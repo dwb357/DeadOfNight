@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/04/15 13:00:13 $
-*  $Revision: 1.36 $
+*  $Date: 2003/04/17 12:39:35 $
+*  $Revision: 1.37 $
 ************************************************************************ */
 
 #include "system.h"
@@ -302,8 +302,7 @@ void do_string(COMMAND_ARGS) {
                 }
                 mob->name = string;
                 mob->short_descr = mob->name;
-		mob->set_modified();
-                do_save(mob, "", cmdSave);
+		AutoSave(ch, mob, CRASH_RENT, false, false);
                 send_to_char(
                     "WARNING: You have changed the name of a player!\n\r", ch);
             } else

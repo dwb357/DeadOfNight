@@ -157,7 +157,7 @@ AS AN EXCUSE FOR ANTISOCIAL BEHAVIOR WILL NOT BE TOLERATED.
   The description command puts you into a text editor which lets you
 customize the description for your character.  Type desc at the prompt,
 followed by a short description of what your character looks like.  Hit
-&lt;enter> after each line, and when you are finished put the @ symbol on a
+&lt;enter&gt; after each line, and when you are finished put the @ symbol on a
 blank line to save your description.  You have approximately four
 80-character lines of text to write your description; anything after that
 will be truncated.
@@ -176,9 +176,9 @@ who is fifty levels above you isn't likely to have chills.
 <keyword>BOARD</keyword>
 <keyword>NOTEBOARD</keyword>
 <syntax>look board</syntax>
-<syntax>read &lt;message #></syntax>
-<syntax>remove &lt;message #></syntax>
-<syntax>write &lt;message title></syntax>
+<syntax>read &lt;message #&gt;</syntax>
+<syntax>remove &lt;message #&gt;</syntax>
+<syntax>write &lt;message title&gt;</syntax>
 <helpdesc>
 
   There are several boards available in various places throughout the
@@ -243,7 +243,7 @@ work out to about the average hit points for your various classes.
 <helpentry>
 <keyword>RACE</keyword>
 <keyword>RACES</keyword>
-<syntax>race &lt;chosen race></syntax>
+<syntax>race &lt;chosen race&gt;</syntax>
 <helpdesc>
   During your character creation, you must select a race for yourself.
 Choosing your race defines qualities ranging from physical to the
@@ -268,7 +268,7 @@ half-orc.
 </helpentry>
 <helpentry>
 <keyword>SEX</keyword>
-<syntax>sex &lt;chosen sex></syntax>
+<syntax>sex &lt;chosen sex&gt;</syntax>
 <helpdesc>
   When you create your character, it helps if you select a gender for
 yourself.  You can choose to be either: male, or female.
@@ -309,14 +309,14 @@ name.  Some of the commands take optional arguments.
 
 COMMAND SUMMARY:
 
-.l [&lt;line1> [&lt;line2>]]  -- List
-.v [&lt;line1> [&lt;line2>]]  -- View
-.p [&lt;line1> [&lt;line2>]]  -- Page
-.d [&lt;line1> [&lt;line2>]]  -- Delete
-.i [&lt;line>] [&lt;text>]    -- Insert
-.r [&lt;line>] [&lt;text>]    -- Replace
-.h [&lt;topic>]            -- Help
-.? [&lt;topic>]            -- Help
+.l [&lt;line1&gt; [&lt;line2&gt;]]  -- List
+.v [&lt;line1&gt; [&lt;line2&gt;]]  -- View
+.p [&lt;line1&gt; [&lt;line2&gt;]]  -- Page
+.d [&lt;line1&gt; [&lt;line2&gt;]]  -- Delete
+.i [&lt;line&gt;] [&lt;text&gt;]    -- Insert
+.r [&lt;line&gt;] [&lt;text&gt;]    -- Replace
+.h [&lt;topic&gt;]            -- Help
+.? [&lt;topic&gt;]            -- Help
 .s                      -- Save
 .m                      -- Memory
 
@@ -330,7 +330,7 @@ DETAILED DESCRIPTION:
 being entered.
 
 
-.l [&lt;line1> [&lt;line2>]] --  List message with line numbers
+.l [&lt;line1&gt; [&lt;line2&gt;]] --  List message with line numbers
 
   List displays each line of your message with their related line
 number.  The display is sent through the page system.
@@ -340,7 +340,7 @@ number.  The display is sent through the page system.
     - Two arguments, lists that line range    .l 5 16
 
 
-.v [&lt;line1> [&lt;line2>]]  -- View message without line numbers
+.v [&lt;line1&gt; [&lt;line2&gt;]]  -- View message without line numbers
 
   The view command is provided for previewing your message without the
 line numbers and without the page system.
@@ -350,7 +350,7 @@ line numbers and without the page system.
     - Two arguments, views that line range    .v 5 16
 
 
-.p [&lt;line1> [&lt;line2>]]  -- Page through message without line numbers
+.p [&lt;line1&gt; [&lt;line2&gt;]]  -- Page through message without line numbers
 
   The page command is provided for previewing your message without the
 line numbers but with the page system.
@@ -360,7 +360,7 @@ line numbers but with the page system.
     - Two arguments, pages that line range    .p 5 16
 
 
-.d [&lt;line1> [&lt;line2>]]  -- Delete line(s)
+.d [&lt;line1&gt; [&lt;line2&gt;]]  -- Delete line(s)
 
   The delete command is used to remove lines of text from your message.
 
@@ -369,40 +369,40 @@ line numbers but with the page system.
     - Two arguments, deletes the line range  .d 5 16
 
 
-.i [&lt;line>] [&lt;text>]    -- Insert a line
+.i [&lt;line&gt;] [&lt;text&gt;]    -- Insert a line
 
-  The insert command can be used to insert the line of text '&lt;text>'
+  The insert command can be used to insert the line of text '&lt;text&gt;'
 before a specified line number.
 
-    - &lt;line> specifies what line to insert before.  If not specified,
+    - &lt;line&gt; specifies what line to insert before.  If not specified,
       the last line will be used.    
-    - &lt;text> is the line of text you with to insert.  If not specified,
+    - &lt;text&gt; is the line of text you with to insert.  If not specified,
       a blank line will be inserted.
 
   .i 3 This line will be inserted before line 3.
   .i This line will be inserted before the last line in the message.
 
 
-.r [&lt;line>] [&lt;text>]    -- Replace a line
+.r [&lt;line&gt;] [&lt;text&gt;]    -- Replace a line
 
   The replace command replaces a specified line with the given text.
 
-    - &lt;line> specifies what line to replace.  If not specified,
+    - &lt;line&gt; specifies what line to replace.  If not specified,
       the last line will be used.
-    - &lt;text> denoted the new text to replace with.  If not specified,
+    - &lt;text&gt; denoted the new text to replace with.  If not specified,
       a blank line will be used as the replacement.
 
   .r 3 This line will take the place of line 3.
   .r And this line will replace the last line in the buffer.
 
 
-.h [&lt;topic>]            -- Access help system
-.? [&lt;topic>]            -- Same as '.h'
+.h [&lt;topic&gt;]            -- Access help system
+.? [&lt;topic&gt;]            -- Same as '.h'
 
   Help gains access to the online help system.
 
     - No arguments, the default help screen will be displayed.  .h
-    - One argument, the topic &lt;topic> will be displayed.        .h steal
+    - One argument, the topic &lt;topic&gt; will be displayed.        .h steal
   
 
 .s                      -- Save your message
@@ -438,7 +438,7 @@ the void.
 </helpentry>
 <helpentry mintrust="1">
 <keyword>ROOMTELEPORT</keyword>
-<syntax>edit tele &lt;time> &lt;room> &lt;FLAGS> [&lt;countdown>]</syntax>
+<syntax>edit tele &lt;time&gt; &lt;room&gt; &lt;FLAGS&gt; [&lt;countdown&gt;]</syntax>
 <helpdesc>
 FLAGS = 
 1    LOOK       (do a look when you get teleported
@@ -446,7 +446,7 @@ FLAGS =
 4    RANDOM     (after first teleport, room teleports at rnd times)
 8    SPIN       (Not implemented yet)
 
-*Note*  If you are going to set COUNT flag, leave &lt;time> = 0
+*Note*  If you are going to set COUNT flag, leave &lt;time&gt; = 0
         COUNT, RANDOM and SPIN are more or less mutually exclusive.
 
 Examples:
@@ -591,7 +591,7 @@ class if provided with a class abbreviation as an argument.
 <helpentry mintrust="1">
 <keyword>ROOM</keyword>
 <keyword>SECTOR</keyword>
-<syntax>edit fs &lt;roomflags> &lt;ROOMSECTOR></syntax>
+<syntax>edit fs &lt;roomflags&gt; &lt;ROOMSECTOR&gt;</syntax>
 <helpdesc>
 These are the current ROOMSECTOR flags:
 
@@ -807,7 +807,7 @@ experience.
 <keyword>BLEED</keyword>
 <type>racial skill</type>
 <race>vampire</race>
-<syntax>bleed &lt;victim></syntax>
+<syntax>bleed &lt;victim&gt;</syntax>
 <level class="mage" lev="1">1</level>
 <level class="cleric" lev="1">1</level>
 <level class="warrior" lev="1">1</level>
@@ -832,7 +832,7 @@ provides a bit of sustenance as well as rejuvenating the vampire a bit.
 <type>racial skill</type>
 <race>vampire</race>
 <mana>30</mana>
-<syntax>shape &lt; wolf | bat | mist ></syntax>
+<syntax>shape &lt; wolf | bat | mist &gt;</syntax>
 <level class="mage" lev="1">1</level>
 <level class="cleric" lev="1">1</level>
 <level class="warrior" lev="1">1</level>
@@ -947,7 +947,7 @@ otherwise people may hear you!
 </helpentry>
 <helpentry>
 <keyword>LOOK</keyword>
-<syntax>look [at/in] [&lt;character>|&lt;mob>|&lt;item>|&lt;direction>]</syntax>
+<syntax>look [at/in] [&lt;character&gt;|&lt;mob&gt;|&lt;item&gt;|&lt;direction&gt;]</syntax>
 <helpdesc>
   Use this command to study your surroundings.
 
@@ -958,7 +958,7 @@ Examples:
   look south
 
 *Note*  If you LOOK AT CORPSE you will not see its contents.  To see
-        what is inside a container (i.e. a corpse) use LOOK IN &lt;OBJECT>.
+        what is inside a container (i.e. a corpse) use LOOK IN &lt;OBJECT&gt;.
 
 </helpdesc>
 <seealso>EXAMINE</seealso>
@@ -986,7 +986,7 @@ AC is roughly defined as follows:
 <keyword>CLOSE</keyword>
 <keyword>LOCK</keyword>
 <keyword>UNLOCK</keyword>
-<syntax>open|close|lock|unlock &lt;door>|&lt;direction>|&lt;container></syntax>
+<syntax>open|close|lock|unlock &lt;door&gt;|&lt;direction&gt;|&lt;container&gt;</syntax>
 <helpdesc>
   These commands are useful for dealing with doors, containers and
 associated locks.
@@ -1014,8 +1014,8 @@ Examples:
 <keyword>DRINK</keyword>
 <keyword>SIP</keyword>
 <keyword>TASTE</keyword>
-<syntax>eat|taste &lt;food></syntax>
-<syntax>drink|sip &lt;drink>|&lt;liquid container></syntax>
+<syntax>eat|taste &lt;food&gt;</syntax>
+<syntax>drink|sip &lt;drink&gt;|&lt;liquid container&gt;</syntax>
 <syntax>Use these commands if you are hungry or thirsty.</syntax>
 <type>Song</type>
 <helpdesc>
@@ -1025,9 +1025,9 @@ Examples:
   eat bread
   eat sausage
 
-  Taste is a very useful command - by typing taste &lt;food item> you
+  Taste is a very useful command - by typing taste &lt;food item&gt; you
 will be to distinguish poisoned food from good food!  This works with
-liquids also by using the "sip" command i.e.: sip &lt;liquid>
+liquids also by using the "sip" command i.e.: sip &lt;liquid&gt;
 
 *Note*  If you are poisoned by eating or drinking something you
         will regain mana/movement/hps very slowly!
@@ -1037,7 +1037,7 @@ liquids also by using the "sip" command i.e.: sip &lt;liquid>
 </helpentry>
 <helpentry>
 <keyword>WHO</keyword>
-<syntax>who [gods|wanted|&lt;name>]</syntax>
+<syntax>who [gods|wanted|&lt;name&gt;]</syntax>
 <helpdesc>
   WHO GODS will give you a list of all currently active (and visible)
 gods.  Please consult this list before shouting "Is there a god on?"
@@ -1058,7 +1058,7 @@ Example:
 </helpentry>
 <helpentry>
 <keyword>WHOZONE</keyword>
-<syntax>whozone [gods|wanted|&lt;name>]</syntax>
+<syntax>whozone [gods|wanted|&lt;name&gt;]</syntax>
 <helpdesc>
   This command lists all the players in the current zone and also tells
 you their location.  If you are a god (not bloody likely) it will also
@@ -1079,7 +1079,7 @@ season and are in the same zone as you.
 </helpentry>
 <helpentry>
 <keyword>GIVE</keyword>
-<syntax>give &lt;item> [to] &lt;mob|player></syntax>
+<syntax>give &lt;item&gt; [to] &lt;mob|player&gt;</syntax>
 <helpdesc>
   If you feel benevolent, you may give items to someone in who is in
 need. 
@@ -1095,17 +1095,25 @@ Example:
 <helpentry>
 <keyword>SAVE</keyword>
 <syntax>save</syntax>
+<syntax gcmd_1="2048">save &lt;name&gt;</syntax&gt;
+<syntax gcmd_1="2048">save room</syntax>
+<syntax gcmd_1="2048">save all</syntax>
 <helpdesc>
   Use this command to save your persona.  This includes experience
 points, strength, gold, etc.  It also saves your equipment, up to the
 first 200 items.
-
+</helpdesc>
+<helpdesc gcmd_1="2048">
+  The save &lt;name&gt;, save room, and save all can be used to force
+a hard save of a character, all active characters in a room, or all
+active characters on the mud.  Note that save room and save all will
+ONLY affect active characters, not those link dead.
 </helpdesc>
 <seealso>REIMB</seealso>
 </helpentry>
 <helpentry gcmd_1="268435456">
 <keyword>STRING</keyword>
-<syntax>string &lt;type> &lt;name> &lt;field> [&lt;string> | &lt;keyword>]</syntax>
+<syntax>string &lt;type&gt; &lt;name&gt; &lt;field&gt; [&lt;string&gt; | &lt;keyword&gt;]</syntax>
 <helpdesc>
   This command is for changing the text-strings associated with objects
 and characters/mobs.
@@ -1114,7 +1122,7 @@ and characters/mobs.
 
   Name is best done using the unique id of the creature/item being
 restrung.  To obtain a unique id use stat on the target object, or
-where &lt;keyword> will show all items with the specified keyword with
+where &lt;keyword&gt; will show all items with the specified keyword with
 their unique ID listed to the far left.
 
 Field is one of the following (the names may be abbreviated):
@@ -1172,7 +1180,7 @@ regularly to see when you need to repair it!
 </helpentry>
 <helpentry>
 <keyword>WEAR</keyword>
-<syntax>wear &lt;item> [&lt;position>]</syntax>
+<syntax>wear &lt;item&gt; [&lt;position&gt;]</syntax>
 <syntax>wear all</syntax>
 <helpdesc>
   Use this if you want to wear some clothes, armor or the likes.  Wear
@@ -1192,7 +1200,7 @@ Example:
 </helpentry>
 <helpentry>
 <keyword>WIELD</keyword>
-<syntax>wield &lt;weapon></syntax>
+<syntax>wield &lt;weapon&gt;</syntax>
 <helpdesc>
   When you get tired of bashing monsters with your fists, you might
 consider wielding a weapon. 
@@ -1228,8 +1236,8 @@ alive and healthy or simply want to see how much money you have left.
 <keyword>TELL</keyword>
 <keyword>WHISPER</keyword>
 <keyword>ASK</keyword>
-<syntax>say|' &lt;message></syntax>
-<syntax>tell|whisper|ask &lt;target> &lt;message></syntax>
+<syntax>say|' &lt;message&gt;</syntax>
+<syntax>tell|whisper|ask &lt;target&gt; &lt;message&gt;</syntax>
 <helpdesc>
   If you consider communicating with other beings, you might be
 understood better if you start your sentences with either say, tell,
@@ -1248,7 +1256,7 @@ Example:
 <helpentry>
 <keyword>KILL</keyword>
 <keyword>HIT</keyword>
-<syntax>kill|hit &lt;target></syntax>
+<syntax>kill|hit &lt;target&gt;</syntax>
 <helpdesc>
   Using this command is probably the most likely way to get someone mad
 and start a fight.
@@ -1260,7 +1268,7 @@ and start a fight.
 </helpentry>
 <helpentry>
 <keyword>KICK</keyword>
-<syntax>kick [&lt;victim>]</syntax>
+<syntax>kick [&lt;victim&gt;]</syntax>
 <move>10</move>
 <level class="warrior" lev="1">1</level>
 <level class="paladin" lev="1">1</level>
@@ -1272,7 +1280,7 @@ higher level you reach, the harder you kick.
 </helpentry>
 <helpentry>
 <keyword>BASH</keyword>
-<syntax>bash [&lt;victim>]</syntax>
+<syntax>bash [&lt;victim&gt;]</syntax>
 <move>10</move>
 <level class="warrior" lev="2">2</level>
 <level class="paladin" lev="2">2</level>
@@ -1290,7 +1298,7 @@ See Also : TRIP
 <helpentry>
 <keyword>RESCUE</keyword>
 <move>10</move>
-<syntax>rescue &lt;victim></syntax>
+<syntax>rescue &lt;victim&gt;</syntax>
 <level class="warrior" lev="8">8</level>
 <type>Skill</type>
 <helpdesc>
@@ -1304,7 +1312,7 @@ is highly useful when playing in groups.
 <helpentry>
 <keyword>STEAL</keyword>
 <move>10</move>
-<syntax>steal gold &lt;victim>, steal &lt;item> &lt;victim></syntax>
+<syntax>steal gold &lt;victim&gt;, steal &lt;item&gt; &lt;victim&gt;</syntax>
 <level class="thief" lev="2">2</level>
 <level class="bard" lev="11">11</level>
 <type>Skill</type>
@@ -1344,7 +1352,7 @@ no more details should be revealed.
 <helpentry>
 <keyword>PICK</keyword>
 <keyword>PICK LOCK</keyword>
-<syntax>pick &lt;object|direction></syntax>
+<syntax>pick &lt;object|direction&gt;</syntax>
 <type>Skill</type>
 <helpdesc>
   Picking locks enables a thief to open objects or doors without the
@@ -1357,7 +1365,7 @@ necessary key.
 <helpentry>
 <keyword>BACKSTAB</keyword>
 <move>10</move>
-<syntax>ba &lt;victim></syntax>
+<syntax>ba &lt;victim&gt;</syntax>
 <level class="thief" lev="11">11</level>
 <type>Skill</type>
 <helpdesc>
@@ -1379,13 +1387,13 @@ you have practiced backstab at your guild, as well as your dexterity.
 </helpentry>
 <helpentry>
 <keyword>CAST</keyword>
-<syntax>cast &lt;spell name> [&lt;target>]</syntax>
+<syntax>cast &lt;spell name&gt; [&lt;target&gt;]</syntax>
 <helpdesc>
   For "magical" people.  If you want to throw a spell at someone or
 something.  
 
 Example: 
-  cast 'burning hands' &lt;victim>
+  cast 'burning hands' &lt;victim&gt;
 
 *Note*  The name of the spell must be enclosed by "'"s if it is more
         than one word.
@@ -1408,7 +1416,7 @@ For help on each individual spell try for example:
 </helpentry>
 <helpentry>
 <keyword>DROP</keyword>
-<syntax>drop &lt;item>|all</syntax>
+<syntax>drop &lt;item&gt;|all</syntax>
 <helpdesc>
   If you lose interest in a carried item, you can drop it on the
 ground.  
@@ -1431,8 +1439,8 @@ until the curse has been lifted.
 <helpentry>
 <keyword>PURGE</keyword>
 <syntax>purge            - To empty a room of monsters and objects.</syntax>
-<syntax>purge &lt;char>     - To remove a living thing. Kicks out a player.</syntax>
-<syntax>purge &lt;object>   - Figure this one out yourself.</syntax>
+<syntax>purge &lt;char&gt;     - To remove a living thing. Kicks out a player.</syntax>
+<syntax>purge &lt;object&gt;   - Figure this one out yourself.</syntax>
 <helpdesc>
   These commands are a way to make the world a little cleaner.
 </helpdesc>
@@ -1440,7 +1448,7 @@ until the curse has been lifted.
 <helpentry gcmd_1="8">
 <keyword>STAT</keyword>
 <type>Wiz Command - Group Basic2</type>
-<syntax>stat &lt;obj|pc|mob> | room</syntax>
+<syntax>stat &lt;obj|pc|mob&gt; | room</syntax>
 <helpdesc>
   Use this command if you are interested in a person/object and want to
 find out about his/her/its details.  In addition, 'stat room' will give
@@ -1449,13 +1457,13 @@ you useful information about the room you are in.
 </helpentry>
 <helpentry>
 <keyword>ORDER</keyword>
-<syntax>order &lt;mob> &lt;command></syntax>
+<syntax>order &lt;mob&gt; &lt;command&gt;</syntax>
 <helpdesc>
   Order allows you to command your followers to do things.  
 
-  As a special form &lt;mob> could be one of "followers", "follower", or
+  As a special form &lt;mob&gt; could be one of "followers", "follower", or
 "all" which will order each of your followers in the same room.  Another
-special form is all.&lt;mob> which would issue the order to each mob with
+special form is all.&lt;mob&gt; which would issue the order to each mob with
 that name.
 
   However, if the subject is not under your control (i.e. your charm
@@ -1481,7 +1489,7 @@ Examples:
 <keyword>BUY</keyword>
 <keyword>SELL</keyword>
 <keyword>LIST</keyword>
-<syntax>buy|sell &lt;item></syntax>
+<syntax>buy|sell &lt;item&gt;</syntax>
 <syntax>list</syntax>
 <helpdesc>
   Commands for use at the shops - very useful too!
@@ -1507,8 +1515,8 @@ pouring down, use this command.
 </helpentry>
 <helpentry>
 <keyword>READ</keyword>
-<syntax>read &lt;message num>|&lt;scroll></syntax>
-<syntax>read &lt;book> [&lt;chapter num>]</syntax>
+<syntax>read &lt;message num&gt;|&lt;scroll&gt;</syntax>
+<syntax>read &lt;book&gt; [&lt;chapter num&gt;]</syntax>
 <helpdesc>
   Use this command when you want to read something.  This is mostly used
 at message boards.  To read a message, look at the board and find the
@@ -1517,8 +1525,8 @@ number of the message you are interested in, then type read # of message.
 </helpentry>
 <helpentry>
 <keyword>REMOVE</keyword>
-<syntax>remove &lt;item>|&lt;eq pos number></syntax>
-<syntax>remove &lt;board post num></syntax>
+<syntax>remove &lt;item&gt;|&lt;eq pos number&gt;</syntax>
+<syntax>remove &lt;board post num&gt;</syntax>
 <syntax>Use this command if you tire of wearing some armor or wielding a</syntax>
 <syntax>weapon.</syntax>
 <type>Spell</type>
@@ -1657,7 +1665,7 @@ command.
 </helpentry>
 <helpentry>
 <keyword>SPLIT</keyword>
-<syntax>split &lt;amount></syntax>
+<syntax>split &lt;amount&gt;</syntax>
 <helpdesc>
   This command is used to split gold among the members of your group.
 
@@ -1727,14 +1735,14 @@ spells by using the practice command.
 </helpentry>
 <helpentry>
 <keyword>PRACTICE</keyword>
-<syntax>practice [&lt;skill|spell|song>]</syntax>
-<syntax>practice [&lt;class abreviation>]</syntax>
+<syntax>practice [&lt;skill|spell|song&gt;]</syntax>
+<syntax>practice [&lt;class abreviation&gt;]</syntax>
 <helpdesc>
   The first syntax of practice is the way you improve your spells and
 skills. You must go to your guildmaster to let him/her help you improve
 (GAIN).  If you type practice, you will see which skills you can improve
 upon and how good you already are at them.  You can then use practice
-&lt;skill> to practice the appropriate skill.  You can only practice a
+&lt;skill&gt; to practice the appropriate skill.  You can only practice a
 certain amount for each level you gain, and you do not have to use all
 your practices each level, they can be accumulated.  Skills and spells
 may also be improved through use and experience.
@@ -1768,7 +1776,7 @@ nearest obvious exit to the outside.
 </helpentry>
 <helpentry>
 <keyword>ENTER</keyword>
-<syntax>enter &lt;direction></syntax>
+<syntax>enter &lt;direction&gt;</syntax>
 <helpdesc>
   If you type 'enter' while you are outdoors, you will enter any nearby
 shelter.  You can also follow 'enter' with an argument. 
@@ -1792,7 +1800,7 @@ example.
 <keyword>BUG</keyword>
 <keyword>TYPO</keyword>
 <keyword>IDEA</keyword>
-<syntax>bug|typo|idea &lt;message></syntax>
+<syntax>bug|typo|idea &lt;message&gt;</syntax>
 <helpdesc>
   These commands are for making useful suggestions to the maintainers of
 the game.  They all take note of which room you are currently in so that
@@ -1858,8 +1866,8 @@ checkin are also safe from purges for longer.
 <helpentry>
 <keyword>GET</keyword>
 <keyword>TAKE</keyword>
-<syntax>get|take &lt;items>|all [[from] &lt;container>]</syntax>
-<syntax>get|take &lt;unique id></syntax>
+<syntax>get|take &lt;items&gt;|all [[from] &lt;container&gt;]</syntax>
+<syntax>get|take &lt;unique id&gt;</syntax>
 <helpdesc>
   If you find something interesting on the ground, you may use 'get'
 to pick it up.  If you are in a hurry, or if you just feel very greedy,
@@ -1882,7 +1890,7 @@ to be obtained no matter its location.
 </helpentry>
 <helpentry>
 <keyword>PUT</keyword>
-<syntax>put &lt;items> [in] &lt;container></syntax>
+<syntax>put &lt;items&gt; [in] &lt;container&gt;</syntax>
 <helpdesc>
   This command is for putting stuff in containers.
 
@@ -1897,7 +1905,7 @@ Examples:
 </helpentry>
 <helpentry>
 <keyword>EXAMINE</keyword>
-<syntax>examine [&lt;target>]</syntax>
+<syntax>examine [&lt;target&gt;]</syntax>
 <helpdesc>
   This command may give you some valuable information about an item or 
 a monster.  If the target is left blank, the room is looked at instead.
@@ -1907,8 +1915,8 @@ a monster.  If the target is left blank, the room is looked at instead.
 </helpentry>
 <helpentry>
 <keyword>WRITE</keyword>
-<syntax>write &lt;message name></syntax>
-<syntax>write [on] &lt;scroll> [with] &lt;pen></syntax>
+<syntax>write &lt;message name&gt;</syntax>
+<syntax>write [on] &lt;scroll&gt; [with] &lt;pen&gt;</syntax>
 <helpdesc>
   The first syntax is used at message boards.  Write your message and
 when you are done use the @ to save it.  The second syntax is to write
@@ -1951,7 +1959,7 @@ to attack sleeping players!
 </helpentry>
 <helpentry>
 <keyword>POUR</keyword>
-<syntax>pour &lt;drink container> &lt;drink container>|out</syntax>
+<syntax>pour &lt;drink container&gt; &lt;drink container&gt;|out</syntax>
 <helpdesc>
   Use pour if you want to pour some liquid from one container to
 another.
@@ -1959,16 +1967,16 @@ another.
 </helpentry>
 <helpentry>
 <keyword>FOLLOW</keyword>
-<syntax>follow &lt;target></syntax>
+<syntax>follow &lt;target&gt;</syntax>
 <helpdesc>
   If you happen to be going in the same direction as someone else, why
 not simply follow that person?  If you are following someone and you
 wish to stop doing that, then all you have to do is follow yourself:
-"follow &lt;your name>".
+"follow &lt;your name&gt;".
 
 Examples:
   follow joe
-  follow self - works the same as follow &lt;your name>.
+  follow self - works the same as follow &lt;your name&gt;.
 
 </helpdesc>
 <seealso>GROUP</seealso>
@@ -2040,9 +2048,9 @@ game.
 <helpentry gcmd_1="4">
 <keyword>WHERE</keyword>
 <type>Wiz Command - Group Basic</type>
-<syntax>where [&lt;item|mob|player>]</syntax>
-<syntax>where &lt;vnum></syntax>
-<syntax>where &lt;unique id></syntax>
+<syntax>where [&lt;item|mob|player&gt;]</syntax>
+<syntax>where &lt;vnum&gt;</syntax>
+<syntax>where &lt;unique id&gt;</syntax>
 <helpdesc>
   Tells you the location of a monster, a player or an object.
 
@@ -2059,7 +2067,7 @@ is in the game.
 <helpentry gcmd_1="4">
 <keyword>USERS</keyword>
 <type>Wiz Command - Group Basic</type>
-<syntax>users [&lt;name>]</syntax>
+<syntax>users [&lt;name&gt;]</syntax>
 <helpdesc>
   Tells you who is logged on to the game, and where they are playing
 from.  Specifying the name limits the list to those for which name
@@ -2086,12 +2094,12 @@ Examples:
 </helpentry>
 <helpentry>
 <keyword>SET</keyword>
-<syntax>set &lt;field> [&lt;value>]</syntax>
+<syntax>set &lt;field&gt; [&lt;value&gt;]</syntax>
 <helpdesc>
   This command is used with a number of fields to set many things.
 Here is a list of possible fields for 'set':
 
-   &lt;field>      |  summary
+   &lt;field&gt;      |  summary
    -------------|------------------------------------------------------
    name         | set the name which will be seen on 'who' and your
                 | short description
@@ -2114,8 +2122,8 @@ Here is a list of possible fields for 'set':
                 | rooms when you enter
    --------------------------------------------------------------------
 
-  By omitting the &lt;value> segment of this command, you will be shown
-the current setting for that particular &lt;field>.
+  By omitting the &lt;value&gt; segment of this command, you will be shown
+the current setting for that particular &lt;field&gt;.
 
 </helpdesc>
 <seealso>SET NAME</seealso>
@@ -2136,7 +2144,7 @@ the current setting for that particular &lt;field>.
 <helpentry>
 <keyword>SET BRIEF</keyword>
 <keyword>BRIEF</keyword>
-<syntax>set brief [&lt;on | off>]</syntax>
+<syntax>set brief [&lt;on | off&gt;]</syntax>
 <helpdesc>
   Toggles "brief mode".  When in brief mode, you do not see the
 descriptions of the room you are in; only the name of the room and
@@ -2160,9 +2168,9 @@ mean the difference between life and death!
 </helpentry>
 <helpentry>
 <keyword>CONSIDER</keyword>
-<syntax>con &lt;monster></syntax>
+<syntax>con &lt;monster&gt;</syntax>
 <helpdesc>
-  This command will compare your level with the &lt;monsters> level.  It
+  This command will compare your level with the &lt;monsters&gt; level.  It
 also compares your average combat damage to the monster's average
 combat damage, your hitpoints to the monster's hitpoints, and it also
 tells you if the mobile has any special procedure (i.e.. casts spells,
@@ -2188,8 +2196,8 @@ get you any experience.
 <helpentry>
 <keyword>GROUP</keyword>
 <keyword>UNGROUP</keyword>
-<syntax>group [&lt;player>|all]</syntax>
-<syntax>ungroup &lt;player>|all</syntax>
+<syntax>group [&lt;player&gt;|all]</syntax>
+<syntax>ungroup &lt;player&gt;|all</syntax>
 <helpdesc>
   If you are a group member, you will share experience points for
 killing monsters among the group.  Experience points will only be shared
@@ -2204,7 +2212,7 @@ grouped.
   To make a group, a "leader" must be selected. All members of the group
 must then "follow" the leader using the follow command.  The leader
 should NOT follow anyone at all!  The leader can now toggle group
-membership for each player in the group, by using "group &lt;player_name>". 
+membership for each player in the group, by using "group &lt;player_name&gt;". 
 The leader should remember to include himself in the group.
 
 Example:
@@ -2230,8 +2238,8 @@ the time) he types : "ungroup Quifael" to kick Quifael out of the group.
 </helpentry>
 <helpentry>
 <keyword>GROUP TELL</keyword>
-<syntax>tell group &lt;message></syntax>
-<syntax>gt &lt;message></syntax>
+<syntax>tell group &lt;message&gt;</syntax>
+<syntax>gt &lt;message&gt;</syntax>
 <helpdesc>
   This command lets you speak to all the members of your group no matter
 where they are in the game.  The message will only be heard by group
@@ -2240,7 +2248,7 @@ members.  The format for its use is tell group (message) or gt (message).
 </helpentry>
 <helpentry>
 <keyword>QUAFF POTIONS</keyword>
-<syntax>quaff &lt;potion></syntax>
+<syntax>quaff &lt;potion&gt;</syntax>
 <helpdesc>
   Quaff is used to "drink" a (magical) potion.  Use caution when using
 potions in battle, there is a chance that they will break before you
@@ -2249,7 +2257,7 @@ can quaff them!
 </helpentry>
 <helpentry>
 <keyword>RECITE SCROLLS</keyword>
-<syntax>recite &lt;scroll> [&lt;target>]</syntax>
+<syntax>recite &lt;scroll&gt; [&lt;target&gt;]</syntax>
 <helpdesc>
   Is used to "read" a magical scroll.  Target can be an object, character
 or nothing (which may be yourself).  Some classes, such as warriors and
@@ -2264,8 +2272,8 @@ thieves, are not sufficiently skilled at magic to even recite a scroll.
 <keyword>STAFF STAVES</keyword>
 <keyword>WANDS</keyword>
 <keyword>RODS</keyword>
-<syntax>use &lt;staff></syntax>
-<syntax>use &lt;wand> &lt;target></syntax>
+<syntax>use &lt;staff&gt;</syntax>
+<syntax>use &lt;wand&gt; &lt;target&gt;</syntax>
 <helpdesc>
   Using staves will automatically target everybody (or everything) in a
 room, in some cases, or everyone not in your group in others.  Therefore
@@ -2291,7 +2299,7 @@ wand to avoid confusion.
   HELP            - This text.
   HELP help       - This text.
 
-  To use help, simply type help &lt;topic>.
+  To use help, simply type help &lt;topic&gt;.
 
 Examples:
   help sneak
@@ -2300,7 +2308,7 @@ Examples:
 
   The end of many help files contains a See Also: section.
 
-  See Also: &lt;topic 1> &lt;topic 2> &lt;topic 3>
+  See Also: &lt;topic 1&gt; &lt;topic 2&gt; &lt;topic 3&gt;
 
   Appropriate checks have been made to help guide you into this system. 
 It should prove easy to use once you are familiar with the format and
@@ -2316,7 +2324,7 @@ files available on the Dead of Night.
 </helpentry>
 <helpentry gcmd_1="16">
 <keyword>ADVANCE</keyword>
-<syntax>advance &lt;player> &lt;class> &lt;level to advance to></syntax>
+<syntax>advance &lt;player&gt; &lt;class&gt; &lt;level to advance to&gt;</syntax>
 <helpdesc>
   This command is used to advance a player to a level higher than his
 present.
@@ -2324,7 +2332,7 @@ present.
 </helpentry>
 <helpentry>
 <keyword>NOSHOUT</keyword>
-<syntax>oset &lt;player> noshout [on|off]</syntax>
+<syntax>oset &lt;player&gt; noshout [on|off]</syntax>
 <helpdesc>
   This command allows you to view, set or remove a player's noshout
 status.  A player with their noshout status set will be unable to use
@@ -2334,8 +2342,8 @@ any channels.
 <helpentry gcmd_1="4">
 <keyword>NOTES</keyword>
 <type>Wiz Command - Group Basic</type>
-<syntax>notes &lt;player></syntax>
-<syntax>notes &lt;player> &lt;text to add></syntax>
+<syntax>notes &lt;player&gt;</syntax>
+<syntax>notes &lt;player&gt; &lt;text to add&gt;</syntax>
 <helpdesc>
   This command allows an immortal to either view a player's PERMANENT
 comments or add PERMANENT comments to the player's record.  As comments
@@ -2357,7 +2365,7 @@ notes dipstick noshouted for 1 day for repeated ic usage of ooc
 </helpentry>
 <helpentry gcmd_1="2097152">
 <keyword>RESTORE</keyword>
-<syntax>restore &lt;player|room|all></syntax>
+<syntax>restore &lt;player|room|all&gt;</syntax>
 <helpdesc>
   If used on a mortal, this command will reset that players mana, move
 hit points hunger and thirst values.  If used on an immortal various
@@ -2390,7 +2398,7 @@ we have worked out a solution.  There are two cases:
 </helpentry>
 <helpentry>
 <keyword>COMPACT</keyword>
-<syntax>set compact [&lt;on | off>]</syntax>
+<syntax>set compact [&lt;on | off&gt;]</syntax>
 <helpdesc>
   If you have a small display you might want to use this command.  It
 turns off (or on) the extra newline after output to your screen.
@@ -2416,7 +2424,7 @@ again be heard.
 <helpentry>
 <keyword>DISPLAY</keyword>
 <keyword>SET DISPLAY</keyword>
-<syntax>set display [&lt;on | off>]</syntax>
+<syntax>set display [&lt;on | off&gt;]</syntax>
 <helpdesc>
   This command is used to toggle your prompt on or off.  Your prompt
 will display Hitpoints, Mana and Movement (H M V) according to your
@@ -2430,7 +2438,7 @@ value you will not see it.
 <keyword>WIMP MODE</keyword>
 <keyword>WIMPY</keyword>
 <keyword>SET WIMPY</keyword>
-<syntax>set wimpy [&lt;on | off>]</syntax>
+<syntax>set wimpy [&lt;on | off&gt;]</syntax>
 <helpdesc>
   By using this, you are enabling (or disabling) automatic fleeing once
 you have sustained a given amount of damage.  The amount of damage you
@@ -2444,10 +2452,10 @@ take before automatically fleeing is given by your 'flee' setting.
 </helpentry>
 <helpentry>
 <keyword>SET FLEE</keyword>
-<syntax>set flee [&lt;number>]</syntax>
+<syntax>set flee [&lt;number&gt;]</syntax>
 <helpdesc>
   If you are in wimp mode, you will automatically flee after you have
-lost all but &lt;number> of your hit points.  If flee is 0 then you will
+lost all but &lt;number&gt; of your hit points.  If flee is 0 then you will
 flee at some game determined point.  For this setting to have any effect
 set wimpy must be on.  The maximum value that your flee can be set to is
 1/3rd of your maximum hit points, any attempt to set it higher will
@@ -2483,7 +2491,7 @@ editing.
 
   The fields work as follows:
 
-  edit &lt;field> &lt;attributes>
+  edit &lt;field&gt; &lt;attributes&gt;
 
   field is one of the following:
 
@@ -2499,38 +2507,38 @@ editing.
 
   attributes:
 
-        name  &lt;name of room>
-        desc  &lt;enter>  (it will prompt you for text)
-        exit  &lt;dir> &lt;door flags> &lt;key> &lt;to_room>
-        fs    &lt;flags> &lt;sector_type>
-        exdsc &lt;dir> &lt;enter>  (prompts you for text)
-        extra &lt;keywords> &lt;enter>  (prompts you for text)
-        riv   &lt;speed> &lt;dir>
-        tele  &lt;time> &lt;to_room> &lt;look-flag>
-        tunn  &lt;mob_lim>
+        name  &lt;name of room&gt;
+        desc  &lt;enter&gt;  (it will prompt you for text)
+        exit  &lt;dir&gt; &lt;door flags&gt; &lt;key&gt; &lt;to_room&gt;
+        fs    &lt;flags&gt; &lt;sector_type&gt;
+        exdsc &lt;dir&gt; &lt;enter&gt;  (prompts you for text)
+        extra &lt;keywords&gt; &lt;enter&gt;  (prompts you for text)
+        riv   &lt;speed&gt; &lt;dir&gt;
+        tele  &lt;time&gt; &lt;to_room&gt; &lt;look-flag&gt;
+        tunn  &lt;mob_lim&gt;
 
-  &lt;dir>  0 = n, 1 = e, 2 = s, 3 = w, 4 = u, 5= d.
-  &lt;door flags> Type help doorflags
-  &lt;key> Item # that opens door, (if no door, use -1)
-  &lt;to_room>  The room # that the exit goes to.
-  &lt;flags>   Type help roomflags.
-  &lt;sector_type>  Type help sector_type
-  &lt;time> The time interval between teleports.  Must be a multiple of 10
+  &lt;dir&gt;  0 = n, 1 = e, 2 = s, 3 = w, 4 = u, 5= d.
+  &lt;door flags&gt; Type help doorflags
+  &lt;key&gt; Item # that opens door, (if no door, use -1)
+  &lt;to_room&gt;  The room # that the exit goes to.
+  &lt;flags&gt;   Type help roomflags.
+  &lt;sector_type&gt;  Type help sector_type
+  &lt;time&gt; The time interval between teleports.  Must be a multiple of 10
          10 is very fast.  60 is much slower.  
-  &lt;look-flag> Whether to do a look when the characters are teleported.
+  &lt;look-flag&gt; Whether to do a look when the characters are teleported.
               if this number is 0, they won't know they've been
               teleported unless they look on their own.  If the number
               is not 0, each time they are teleported, they are forced to 
               look.
 
-  &lt;keywords> Which things will trigger info.  For example if the keyword
+  &lt;keywords&gt; Which things will trigger info.  For example if the keyword
              is case then if you type look at case, the text will be
              displayed.
 
-  &lt;speed> Must be a multiple of 15.  If you do not want the river to
+  &lt;speed&gt; Must be a multiple of 15.  If you do not want the river to
           flow, speed should be 0.  
 
-  &lt;mob_lim> A number, indicating the number of mobiles that can be in 
+  &lt;mob_lim&gt; A number, indicating the number of mobiles that can be in 
             the room at one time.  The TUNNEL roomflag must be set,
             although use of edit tunn X automatically sets the flag.           
 
@@ -2544,7 +2552,7 @@ editing.
 </helpentry>
 <helpentry>
 <keyword>DOORFLAGS</keyword>
-<syntax>edit ex &lt;dir> &lt;doorflags> &lt;key> &lt;to_room></syntax>
+<syntax>edit ex &lt;dir&gt; &lt;doorflags&gt; &lt;key&gt; &lt;to_room&gt;</syntax>
 <helpdesc>
   Doorflags are the sum of:
   EX_ISDOOR		1
@@ -2625,12 +2633,12 @@ be used wisely.
 </helpentry>
 <helpentry>
 <keyword>ASSIST</keyword>
-<syntax>assist &lt;player></syntax>
+<syntax>assist &lt;player&gt;</syntax>
 <helpdesc>
-  If you type "assist &lt;player>" you will begin fighting the same
-person the &lt;player> is.
+  If you type "assist &lt;player&gt;" you will begin fighting the same
+person the &lt;player&gt; is.
 
-  ASSIST is similar to RESCUE except the &lt;player> continues fighting. It
+  ASSIST is similar to RESCUE except the &lt;player&gt; continues fighting. It
 is better than KILL in many cases because you do not have to choose
 between 1.golem and 2.golem (or 1.lamia that just entered the room).
 Even though monsters of the same type assist each other in combat,
@@ -2645,7 +2653,7 @@ ASSIST is better because you will eliminate one aggressor much faster.
 <helpentry gcmd_1="8">
 <keyword>ECHO</keyword>
 <type>Wiz Command - Group Basic2</type>
-<syntax>echo &lt;message></syntax>
+<syntax>echo &lt;message&gt;</syntax>
 <helpdesc>
   This command sends the text of its argument to everyone in the same
 room as the wizard.  The message is only seen by the wizard if they have
@@ -2656,7 +2664,7 @@ the echo variable set.
 </helpentry>
 <helpentry gcmd_1="8">
 <keyword>SECHO</keyword>
-<syntax>secho [&lt;flags>] &lt;target> &lt;message></syntax>
+<syntax>secho [&lt;flags&gt;] &lt;target&gt; &lt;message&gt;</syntax>
 <type>Wiz Command - Group Basic2</type>
 <helpdesc>
   This command sends the message to a collection of players.  The 
@@ -2676,7 +2684,7 @@ not considered.
 </helpentry>
 <helpentry gcmd_1="2048">
 <keyword>FORCE</keyword>
-<syntax>force &lt;target> &lt;action></syntax>
+<syntax>force &lt;target&gt; &lt;action&gt;</syntax>
 <helpdesc>
   Allows a high level Immortal to "force" a player/lower level Immortal
 to do something.  This command is usually employed on problem players
@@ -2685,7 +2693,7 @@ that will not comply to Immortal request.
 </helpentry>
 <helpentry gcmd_2="1">
 <keyword>TRANSFER</keyword>
-<syntax>trans &lt;target></syntax>
+<syntax>trans &lt;target&gt;</syntax>
 <helpdesc>
   This wizard command moves a character into the same room with the
 wizard.  You can also transfer monsters with this command, but be
@@ -2700,7 +2708,7 @@ player killed is NOT good form.
 </helpentry>
 <helpentry>
 <keyword>VALUE</keyword>
-<syntax>value &lt;item></syntax>
+<syntax>value &lt;item&gt;</syntax>
 <helpdesc>
   In a shop, this command will tell you what the shopkeeper is willing
 to pay for the item.
@@ -2720,7 +2728,7 @@ with prices.
 <helpentry gcmd_1="4">
 <keyword>GOTO</keyword>
 <type>Wiz Command - Group Basic</type>
-<syntax>go &lt;rnum|player|mobile|object></syntax>
+<syntax>go &lt;rnum|player|mobile|object&gt;</syntax>
 <helpdesc>
   This wizard command allows you to move about without walking.  You
 can either supply a room Vnumber, a player name, a monster name
@@ -2847,8 +2855,8 @@ variety of situations.
 <helpentry>
 <keyword>ALIAS</keyword>
 <keyword>UNALIAS</keyword>
-<syntax>alias [&lt;alias> &lt;command>]</syntax>
-<syntax>unalias &lt;alias></syntax>
+<syntax>alias [&lt;alias&gt; &lt;command&gt;]</syntax>
+<syntax>unalias &lt;alias&gt;</syntax>
 <helpdesc> 
   These commands are for creating/removing aliases.  They are stored
 WHEN YOU SAVE or rent/quit/checkin.
@@ -2879,7 +2887,7 @@ more.
 <helpentry>
 <keyword>PUSH</keyword>
 <move>10</move>
-<syntax>push &lt;victim> &lt;direction></syntax>
+<syntax>push &lt;victim&gt; &lt;direction&gt;</syntax>
 <level class="warrior" lev="5">5</level>
 <level class="paladin" lev="5">5</level>
 <type>Skill</type>
@@ -2897,7 +2905,7 @@ skill.
 </helpentry>
 <helpentry>
 <keyword>RUN</keyword>
-<syntax>run &lt;direction></syntax>
+<syntax>run &lt;direction&gt;</syntax>
 <helpdesc> 
   This command will make you run in any direction as far as that
 direction will let you go.  *DANGER* Make sure you know where you are
@@ -2910,7 +2918,7 @@ going, because you might run into trouble...
 </helpentry>
 <helpentry>
 <keyword>HOLD</keyword>
-<syntax>hold &lt;item></syntax>
+<syntax>hold &lt;item&gt;</syntax>
 <helpdesc>
   This command will let you hold an item that is holdable.  For
 example: Stone, bag, tulip and other small items you can wear.
@@ -2924,7 +2932,7 @@ example: Stone, bag, tulip and other small items you can wear.
 <helpentry>
 <keyword>DISARM</keyword>
 <move>10</move>
-<syntax>disarm [&lt;victim>]</syntax>
+<syntax>disarm [&lt;victim&gt;]</syntax>
 <level class="warrior" lev="10">10</level>
 <level class="thief" lev="15">15</level>
 <level class="paladin" lev="10">10</level>
@@ -2942,7 +2950,7 @@ level, and your dexterity.
 </helpentry>
 <helpentry>
 <keyword>TRACK</keyword>
-<syntax>track &lt;target></syntax>
+<syntax>track &lt;target&gt;</syntax>
 <level class="warrior" lev="15">15</level>
 <level class="thief" lev="10">10</level>
 <level class="paladin" lev="15">15</level>
@@ -2999,7 +3007,7 @@ spell MINOR TRACK.
 <helpentry>
 <keyword>SET TITLE</keyword>
 <keyword>TITLE</keyword>
-<syntax>set title [&lt;new title>]</syntax>
+<syntax>set title [&lt;new title&gt;]</syntax>
 <helpdesc>
   This command will let you give yourself a title when you have reached
 level 21 or greater.
@@ -3133,7 +3141,7 @@ your site from the game.
 </helpentry>
 <helpentry>
 <keyword>NOTCH</keyword>
-<syntax>notch &lt;missile></syntax>
+<syntax>notch &lt;missile&gt;</syntax>
 <helpdesc> 
   This command will enable you to "load" or ready an arrow or other
 missile type projection when wielding a bow, to get prepared to fire
@@ -3146,7 +3154,7 @@ order to use this command.
 </helpentry>
 <helpentry>
 <keyword>THROW</keyword>
-<syntax>throw &lt;object> &lt;target></syntax>
+<syntax>throw &lt;object&gt; &lt;target&gt;</syntax>
 <level class="thief" lev="9">9</level>
 <level class="bard" lev="47">47</level>
 <type>Skill</type>
@@ -3161,7 +3169,7 @@ than several in the same room.
 </helpentry>
 <helpentry>
 <keyword>FARLOOK</keyword>
-<syntax>farlook &lt;target></syntax>
+<syntax>farlook &lt;target&gt;</syntax>
 <helpdesc>  
   This command will enable you to spot a target in adjacent rooms to
 see how far away the target is from you.
@@ -3174,7 +3182,7 @@ see how far away the target is from you.
 </helpentry>
 <helpentry>
 <keyword>SCAN</keyword>
-<syntax>scan [&lt;direction>]</syntax>
+<syntax>scan [&lt;direction&gt;]</syntax>
 <helpdesc> 
   This command will enable you to scan the area for possible targets.
 You can scan in a particular direction, or you can just do a general
@@ -3206,7 +3214,7 @@ that can be fired at, or thrown at.
 <helpentry>
 <keyword>SET AGGRESSIVE</keyword>
 <keyword>AGGRESSIVE</keyword>
-<syntax>set aggressive [&lt;on | off>]</syntax>
+<syntax>set aggressive [&lt;on | off&gt;]</syntax>
 <helpdesc>
   This command toggles your aggressiveness towards aggressive monsters.
 Be careful - this is a dangerous command if you don't know what area you
@@ -3220,7 +3228,7 @@ aggressive command.
 <helpentry>
 <keyword>SET COLOR</keyword>
 <keyword>COLOR</keyword>
-<syntax>set color [&lt;on | off>]</syntax>
+<syntax>set color [&lt;on | off&gt;]</syntax>
 <helpdesc>
   This command enables ANSI color for prompts, tells, and other various
 things.  As well as being pretty, it is also useful (it is hard to miss
@@ -3251,7 +3259,7 @@ You must be in VT100 or ANSI mode to toggle this feature.
 <helpentry>
 <keyword>SET NOTELL</keyword>
 <keyword>NOTELL</keyword>
-<syntax>set notell [&lt;on | off>]</syntax>
+<syntax>set notell [&lt;on | off&gt;]</syntax>
 <helpdesc>
   Toggling this command will cause you not to receive ANY tells except
 from immortals.  This is a good command for you anti-social people out
@@ -3268,7 +3276,7 @@ there.
 <helpentry>
 <keyword>SET AUTOEXIT</keyword>
 <keyword>AUTOEXIT</keyword>
-<syntax>set autoexit [&lt;on | off>]</syntax>
+<syntax>set autoexit [&lt;on | off&gt;]</syntax>
 <helpdesc>
   This command will toggle whether or not you automatically see visible
 exit directions (north, down, etc.) displayed when you go into a room. 
@@ -3290,7 +3298,7 @@ will not damage people level 3 and under.
 </helpentry>
 <helpentry>
 <keyword>TAG</keyword>
-<syntax>tag &lt;target></syntax>
+<syntax>tag &lt;target&gt;</syntax>
 <helpdesc>
   Play the game of tag!  When you are IT, you can not rent, cast
 certain spells, and you also get hitpoint, mana, and movement points
@@ -3378,7 +3386,7 @@ magic.
 <helpentry>
 <keyword>SHIFT</keyword>
 <mana>20+10/hr</mana>
-<syntax>shift &lt;corpse | target></syntax>
+<syntax>shift &lt;corpse | target&gt;</syntax>
 <duration>type "return" to return to normal state</duration>
 <level class="shifter" lev="8">8</level>
 <type>Skill</type>
@@ -3443,7 +3451,7 @@ the psionist.
 <keyword>BLAST</keyword>
 <keyword>MINDBLAST</keyword>
 <mana>25</mana>
-<syntax>blast [&lt;victim>]</syntax>
+<syntax>blast [&lt;victim&gt;]</syntax>
 <damage>levelD9</damage>
 <level class="psionist" lev="30">30</level>
 <type>Skill</type>
@@ -3467,7 +3475,7 @@ blow an opponents head apart.
 <keyword>SPONTANEOUS COMBUSTION</keyword>
 <type>skill</type>
 <mana>20</mana>
-<syntax>combust [&lt;victim>]</syntax>
+<syntax>combust [&lt;victim&gt;]</syntax>
 <damage>levelD7</damage>
 <helpdesc>
   With power of the mind, the psionist is able to cause his victim to
@@ -3483,7 +3491,7 @@ spontaneously combust, literally causing the victim to erupt in flames.
 <keyword>THOUGHT THROW</keyword>
 <type>skill</type>
 <mana>15</mana>
-<syntax>thought [&lt;victim>]</syntax>
+<syntax>thought [&lt;victim&gt;]</syntax>
 <damage>levelD5</damage>
 <helpdesc>
   With the power of a mere thought, the psionist is able to project a
@@ -3499,7 +3507,7 @@ wall or some other obstruction in the room.
 <helpentry>
 <keyword>CONSTRICT</keyword>
 <mana>10</mana>
-<syntax>constrict [&lt;victim>]</syntax>
+<syntax>constrict [&lt;victim&gt;]</syntax>
 <damage>levelD3</damage>
 <level class="psionist" lev="1">1</level>
 <type>Skill</type>
@@ -3517,7 +3525,7 @@ throat, cutting off their air and strangling them.
 <keyword>DRAIN MANA</keyword>
 <type>skill</type>
 <mana>0</mana>
-<syntax>drain [&lt;victim>]</syntax>
+<syntax>drain [&lt;victim&gt;]</syntax>
 <helpdesc>
   This mental attack on your victim will drain away precious mana
 energy.  The psionist will receive part of the drained mana for himself,
@@ -3527,7 +3535,7 @@ based on his level and the level of the victim.
 <helpentry>
 <keyword>HYPNOSIS</keyword>
 <mana>25</mana>
-<syntax>hypno &lt;victim></syntax>
+<syntax>hypno &lt;victim&gt;</syntax>
 <level class="psionist" lev="5">5</level>
 <type>Skill</type>
 <helpdesc>
@@ -3546,7 +3554,7 @@ to be hypnotized.
 <helpentry>
 <keyword>LEVITATE</keyword>
 <mana>5+1/hr</mana>
-<syntax>levi [&lt;target>]</syntax>
+<syntax>levi [&lt;target&gt;]</syntax>
 <level class="psionist" lev="6">6</level>
 <type>Skill</type>
 <helpdesc>
@@ -3572,7 +3580,7 @@ his powers back more quickly.
 <helpentry>
 <keyword>SCRY</keyword>
 <mana>20</mana>
-<syntax>scry &lt;victim></syntax>
+<syntax>scry &lt;victim&gt;</syntax>
 <level class="psionist" lev="7">7</level>
 <type>Skill</type>
 <helpdesc>
@@ -3584,7 +3592,7 @@ were there himself.
 <helpentry>
 <keyword>ADRENALIZE</keyword>
 <mana>15+4/hr</mana>
-<syntax>adren [&lt;target>]</syntax>
+<syntax>adren [&lt;target&gt;]</syntax>
 <level class="psionist" lev="22">22</level>
 <type>Skill</type>
 <helpdesc>
@@ -3601,7 +3609,7 @@ adrenaline puts the target in a frenzy causing them to fight fiercely.
 <keyword>LESSER GATEWAY</keyword>
 <type>skill</type>
 <mana>100</mana>
-<syntax>lgate &lt;target></syntax>
+<syntax>lgate &lt;target&gt;</syntax>
 <helpdesc>
   The gateway skill is one of the psionists greatest powers.  Through
 his mental prowess, the psionist can open a dimensional gateway to other
@@ -3623,7 +3631,7 @@ them.  You can also look into a gateway to see where it leads.
 <keyword>GREATER GATEWAY</keyword>
 <type>skill</type>
 <mana>120</mana>
-<syntax>ggate &lt;target></syntax>
+<syntax>ggate &lt;target&gt;</syntax>
 <helpdesc>
   Similar to lesser gateways, greater gateways are more stable in that
 they allow multiple usage and only collapse after a small period of
@@ -3654,7 +3662,7 @@ him, causing the psionist to vanish from sight.
 <helpentry>
 <keyword>CANIBALIZE</keyword>
 <mana>0</mana>
-<syntax>can &lt;hp to take></syntax>
+<syntax>can &lt;hp to take&gt;</syntax>
 <level class="psionist" lev="17">17</level>
 <type>Skill</type>
 <helpdesc>
@@ -3687,7 +3695,7 @@ apparition to fight for the summoner.
   This is perhaps the most powerful vision ability in the world.  With
 great sight enabled, not even hidden creatures can escape the
 psionist's watchful eyes.  This skill will also allow the psionist to
-look into adjoining rooms and see what they look like.  Type look &lt;dir>
+look into adjoining rooms and see what they look like.  Type look &lt;dir&gt;
 to use this.
 
 </helpdesc>
@@ -3727,7 +3735,7 @@ he valiantly takes on all of the foes that were fighting his allies.
 </helpentry>
 <helpentry>
 <keyword>BLESSING</keyword>
-<syntax>bless [&lt;target>]</syntax>
+<syntax>bless [&lt;target&gt;]</syntax>
 <level class="paladin" lev="30">30</level>
 <type>Skill</type>
 <helpdesc>Mana :  1 per level but no more than 50
@@ -3747,7 +3755,7 @@ skills that a paladin has.
 <keyword>LAY HANDS</keyword>
 <type>skill</type>
 <mana>1 per level</mana>
-<syntax>lay [&lt;target>]</syntax>
+<syntax>lay [&lt;target&gt;]</syntax>
 <helpdesc>
   The goodness and holiness of the Paladin is evident in this skill. 
 The Paladin calls upon the gods to heal a person of the Paladin's
@@ -3761,7 +3769,7 @@ the Paladin, and cannot be used upon creatures evil in nature.
 <keyword>WARCRY</keyword>
 <mana>5</mana>
 <damage>varies according to level and alignment</damage>
-<syntax>war [&lt;victim>]</syntax>
+<syntax>war [&lt;victim&gt;]</syntax>
 <level class="paladin" lev="5">5</level>
 <type>Skill</type>
 <helpdesc>
@@ -3811,7 +3819,7 @@ natural environment - the wilderness.
 <helpentry>
 <keyword>RATION</keyword>
 <mana>10</mana>
-<syntax>ration &lt;corpse></syntax>
+<syntax>ration &lt;corpse&gt;</syntax>
 <level class="ranger" lev="2">2</level>
 <type>Skill</type>
 <helpdesc>
@@ -3827,7 +3835,7 @@ best intentions, this food will occasionally spoil.
 </helpentry>
 <helpentry>
 <keyword>ARCHERY</keyword>
-<syntax>fire &lt;victim></syntax>
+<syntax>fire &lt;victim&gt;</syntax>
 <level class="ranger" lev="10">10</level>
 <type>Skill</type>
 <helpdesc>
@@ -3843,7 +3851,7 @@ enjoys being showered with lethal missiles and will charge the source.
 <helpentry>
 <keyword>BEFRIEND</keyword>
 <mana>15</mana>
-<syntax>bef &lt;target></syntax>
+<syntax>bef &lt;target&gt;</syntax>
 <level class="druid" lev="2">2</level>
 <level class="ranger" lev="3">3</level>
 <type>Skill</type>
@@ -3858,7 +3866,7 @@ bite if provoked.
 </helpentry>
 <helpentry>
 <keyword>THRUST</keyword>
-<syntax>thrust [&lt;victim>]</syntax>
+<syntax>thrust [&lt;victim&gt;]</syntax>
 <level class="ranger" lev="1">1</level>
 <type>Skill</type>
 <helpdesc>
@@ -3873,7 +3881,7 @@ attack.
 <helpentry>
 <keyword>BREW</keyword>
 <mana>15</mana>
-<syntax>brew &lt;type>|help</syntax>
+<syntax>brew &lt;type&gt;|help</syntax>
 <level class="druid" lev="12">12</level>
 <type>Skill</type>
 <helpdesc>
@@ -3917,7 +3925,7 @@ The Unknown Reagents:
 <helpentry>
 <keyword>TAN</keyword>
 <mana>15</mana>
-<syntax>tan &lt;article of armor desired></syntax>
+<syntax>tan &lt;article of armor desired&gt;</syntax>
 <level class="druid" lev="21">21</level>
 <level class="ranger" lev="5">5</level>
 <type>Skill</type>
@@ -4056,7 +4064,7 @@ saving throws.
 <keyword>PAWN</keyword>
 <helpdesc>
   Slick Willy's shop, which is located in the tower in Migaard, will
-BUY anything which you wish to sell.  Just type sell &lt;object>.  There
+BUY anything which you wish to sell.  Just type sell &lt;object&gt;.  There
 area also several other pawn shops scattered throughout the Realms.
 
 </helpdesc>
@@ -4067,12 +4075,12 @@ area also several other pawn shops scattered throughout the Realms.
 </helpentry>
 <helpentry gcmd_1="64">
 <keyword>CSOCKET</keyword>
-<syntax>csocket &lt;number of player></syntax>
+<syntax>csocket &lt;number of player&gt;</syntax>
 <helpdesc>
   This command is used in conjunction with the Users command.  Type
 users and in the left hand side of the user's name is a number.  That
 number is the player's socket.  To cut the players link type csocket
-&lt;socket number>.
+&lt;socket number&gt;.
 
 </helpdesc>
 <seealso>USERS</seealso>
@@ -4083,7 +4091,7 @@ number is the player's socket.  To cut the players link type csocket
 </helpentry>
 <helpentry gcmd_2="8">
 <keyword>ZRESET</keyword>
-<syntax>zreset &lt;zone number></syntax>
+<syntax>zreset &lt;zone number&gt;</syntax>
 <helpdesc>
   This command is used in conjunction with the Show Zones command. Type
 show zones and to the left hand side of the zone name is a number that
@@ -4093,19 +4101,19 @@ command with -1 will reset all zones.
 </helpentry>
 <helpentry gcmd_1="1024">
 <keyword>EXP</keyword>
-<syntax>exp &lt;player|amount|auth> &lt;amt of exp></syntax>
+<syntax>exp &lt;player|amount|auth&gt; &lt;amt of exp&gt;</syntax>
 <helpdesc>
   This command gives exp points to player, both fields are required.
 Higher immortals may change the maximum number of exp points that can be
 given in a single go by using auth as name instead of the name.
 
 *Note*  The max. exp. (normally) that can be added each time is 100,000.
-        The real max. can be seen with exp &lt;amount> &lt;something>.
+        The real max. can be seen with exp &lt;amount&gt; &lt;something&gt;.
 </helpdesc>
 </helpentry>
 <helpentry gcmd_1="8388608">
 <keyword>RSAVE</keyword>
-<syntax>rsave &lt;beginning room number of block> &lt;end room number of block></syntax>
+<syntax>rsave &lt;beginning room number of block&gt; &lt;end room number of block&gt;</syntax>
 <helpdesc>
   This command saves a block of rooms.  Please note to get permission
 from an IMP before just editing rooms!
@@ -4122,7 +4130,7 @@ from an IMP before just editing rooms!
 </helpentry>
 <helpentry gcmd_1="8388608">
 <keyword>RLOAD</keyword>
-<syntax>rload &lt;beginning room number of block> &lt;end room number of block></syntax>
+<syntax>rload &lt;beginning room number of block&gt; &lt;end room number of block&gt;</syntax>
 <helpdesc>
   This command loads a block of rooms that was previously saved.  Please
 note that blocks of rooms that have not been put into the game, i.e. a
@@ -4141,7 +4149,7 @@ crash/reboots and must rload them to access them.
 </helpentry>
 <helpentry gcmd_1="16384">
 <keyword>INSTAZONE</keyword>
-<syntax>instazone &lt;begin room number> &lt;end room number></syntax>
+<syntax>instazone &lt;begin room number&gt; &lt;end room number&gt;</syntax>
 <helpdesc>
   This command is used after your area is entirely done.  You load your
 mobiles and objects and configure them the way you want them i.e. you
@@ -4178,7 +4186,7 @@ highly discouraged in pc populated areas such as Pangaea.
 <helpentry>
 <keyword>DOORBASH</keyword>
 <move>10</move>
-<syntax>doorb &lt;direction | door name></syntax>
+<syntax>doorb &lt;direction | door name&gt;</syntax>
 <level class="warrior" lev="8">8</level>
 <level class="paladin" lev="12">12</level>
 <type>Skill</type>
@@ -4191,7 +4199,7 @@ exit.  Be warned that a failed attempt will temporarily stun the player.
 </helpentry>
 <helpentry gcmd_1="4096">
 <keyword>FREEZE</keyword>
-<syntax>freeze &lt;player></syntax>
+<syntax>freeze &lt;player&gt;</syntax>
 <helpdesc>
   This command is pretty straight forward, all commands from the player
 are ignored.  To remove a freeze the command is the same as to place it.
@@ -4269,7 +4277,7 @@ you will regain mana but the slower your hit points will recover.
 <type>Spell</type>
 <helpdesc>
   Identify, specifically the identify scroll, is extremely useful.  By
-typing recite identify &lt;object> you can find out all the information on
+typing recite identify &lt;object&gt; you can find out all the information on
 the item in question, including damage, tohit, rent cost, ac, etc.
 
 </helpdesc>
@@ -4316,12 +4324,12 @@ There are 2 solutions:
 <keyword>SHOW</keyword>
 <type>Wiz Command - Group Basic2</type>
 <syntax>show zones</syntax>
-<syntax>show mob|obj|rooms &lt;zone number></syntax>
-<syntax>show mob|obj &lt;keyword></syntax>
-<syntax>show rooms &lt;flagname></syntax>
+<syntax>show mob|obj|rooms &lt;zone number&gt;</syntax>
+<syntax>show mob|obj &lt;keyword&gt;</syntax>
+<syntax>show rooms &lt;flagname&gt;</syntax>
 <syntax>show errors</syntax>
-<syntax>show exits &lt;room number></syntax>
-<syntax>show key &lt;key number></syntax>
+<syntax>show exits &lt;room number&gt;</syntax>
+<syntax>show key &lt;key number&gt;</syntax>
 <helpdesc>
   The main use of show is of the first 3 syntaxes.  These are fairly
 straight forward.  The first syntax includes zone numbers for use with
@@ -4358,7 +4366,7 @@ allows to find all locks which use a given key.
 <helpentry>
 <keyword>SET NAME</keyword>
 <keyword>NAME</keyword>
-<syntax>set name [&lt;new name>]</syntax>
+<syntax>set name [&lt;new name&gt;]</syntax>
 <helpdesc>
   Allows a player to set their short, or action name.  The general
 effect of this is that rather than seeing Dork does such and such,
@@ -4445,11 +4453,11 @@ vampires cannot be accepted.
 <keyword>OOC</keyword>
 <keyword>BUILDER</keyword>
 <keyword>ISAY</keyword>
-<syntax>&lt;channel>                   toggle whether you hear the channel</syntax>
-<syntax>&lt;channel> &lt;message>         channel the message</syntax>
-<syntax>&lt;channel> who               who's on the channel</syntax>
-<syntax>&lt;channel> :&lt;message>        channel an emote</syntax>
-<syntax>&lt;channel> @&lt;social> [targ]  channel a social</syntax>
+<syntax>&lt;channel&gt;                   toggle whether you hear the channel</syntax>
+<syntax>&lt;channel&gt; &lt;message&gt;         channel the message</syntax>
+<syntax>&lt;channel&gt; who               who's on the channel</syntax>
+<syntax>&lt;channel&gt; :&lt;message&gt;        channel an emote</syntax>
+<syntax>&lt;channel&gt; @&lt;social&gt; [targ]  channel a social</syntax>
 <helpdesc>
   Most mass communications are now done by way of channels.  What this
 means to you the player is that you have more say in what communications
@@ -4476,9 +4484,9 @@ channels, more may be coming later:
 </helpentry>
 <helpentry>
 <keyword>EMOTE</keyword>
-<syntax>emote &lt;message containing optional ~ @ &amp; ^ * ` targeters></syntax>
-<syntax>: &lt;message like above></syntax>
-<syntax>channel : &lt;message like above></syntax>
+<syntax>emote &lt;message containing optional ~ @ &amp; ^ * ` targeters&gt;</syntax>
+<syntax>: &lt;message like above&gt;</syntax>
+<syntax>channel : &lt;message like above&gt;</syntax>
 <helpdesc>
   The first 2 syntax variations are for emotes to a room, the last 
 syntax is for emotes to a channel.  An emote is your name followed by a 
@@ -4487,14 +4495,14 @@ word are replaced according to a set of rules which vary depending on
 who is seeing the emote.
 
 Targeter       Seen by character targeted     Seen by everyone else
-~ (tilde)      you                            &lt;characters full name>
-@              your                           &lt;characters full name>'s
+~ (tilde)      you                            &lt;characters full name&gt;
+@              your                           &lt;characters full name&gt;'s
 ^ (carat)      your                           his/her/its
 &amp;              you                            he/she/it
 *              you                            him/her/it
 
 Targeter       Seen by everyone else
-' (back tick)  &lt;full object short description>
+' (back tick)  &lt;full object short description&gt;
 
   Valid targets for the targeters depend on the channel or if it is the 
 emote command.  Currently object target choice is the same for all, 
@@ -4552,7 +4560,7 @@ aclan level is also alterable, if that is also needed to fit your clan.
 <keyword>BURNING HANDS</keyword>
 <type>spell</type>
 <mana>15</mana>
-<syntax>cas 'burn' [&lt;victim>]</syntax>
+<syntax>cas 'burn' [&lt;victim&gt;]</syntax>
 <damage>levelD6</damage>
 <helpdesc>
   Burning hands is an attack where by the caster attempts to scorch
@@ -4568,7 +4576,7 @@ the victim with the summoned flames emanating from his hands.
 <keyword>FIRE WIND</keyword>
 <type>spell</type>
 <mana>15</mana>
-<syntax>cas 'fire wind' [&lt;victim>]</syntax>
+<syntax>cas 'fire wind' [&lt;victim&gt;]</syntax>
 <damage>levelD9</damage>
 <helpdesc>
   The caster conjures up a blast of flames to viciously engulf the
@@ -4583,7 +4591,7 @@ victim in searing fire.
 <helpentry>
 <keyword>FLAMESTRIKE</keyword>
 <mana>15</mana>
-<syntax>cas 'flame' [&lt;victim>]</syntax>
+<syntax>cas 'flame' [&lt;victim&gt;]</syntax>
 <damage>levelD12</damage>
 <level class="mage" lev="30">30</level>
 <type>Spell</type>
@@ -4600,7 +4608,7 @@ flames.
 <helpentry>
 <keyword>FIREBALL</keyword>
 <mana>15</mana>
-<syntax>cas 'fireb' [&lt;victim>]</syntax>
+<syntax>cas 'fireb' [&lt;victim&gt;]</syntax>
 <damage>levelD15</damage>
 <level class="mage" lev="40">40</level>
 <type>Spell</type>
@@ -4635,7 +4643,7 @@ the room not grouped with the caster.
 <keyword>SHOCKING GRASP</keyword>
 <type>spell</type>
 <mana>15</mana>
-<syntax>cas 'shock' [&lt;victim>]</syntax>
+<syntax>cas 'shock' [&lt;victim&gt;]</syntax>
 <damage>level + D8</damage>
 <helpdesc>
   Shocking grasp is an attack where by the caster attempts to deliver
@@ -4649,7 +4657,7 @@ an electrical shock to the victim.
 <helpentry>
 <keyword>ELECTROCUTE</keyword>
 <mana>15</mana>
-<syntax>cas 'electro' [&lt;victim>]</syntax>
+<syntax>cas 'electro' [&lt;victim&gt;]</syntax>
 <damage>levelD6</damage>
 <level class="mage" lev="13">13</level>
 <type>Spell</type>
@@ -4666,7 +4674,7 @@ victim, electrocuting them.
 <keyword>ELECTRIC FIRE</keyword>
 <type>spell</type>
 <mana>15</mana>
-<syntax>cas 'electric f' [&lt;victim>]</syntax>
+<syntax>cas 'electric f' [&lt;victim&gt;]</syntax>
 <damage>levelD9</damage>
 <helpdesc>
   Electric fire surrounds the victim with a crackling mass of
@@ -4697,7 +4705,7 @@ everyone in the room not grouped with the caster.
 <keyword>CHILL TOUCH</keyword>
 <type>spell</type>
 <mana>15</mana>
-<syntax>cas 'chill' [&lt;victim>]</syntax>
+<syntax>cas 'chill' [&lt;victim&gt;]</syntax>
 <damage>levelD3</damage>
 <helpdesc>
   Chill touch is an attack where by the caster attempts to freeze the
@@ -4715,7 +4723,7 @@ victim.
 <keyword>FROST CLOUD</keyword>
 <type>spell</type>
 <mana>15</mana>
-<syntax>cas 'frost c' [&lt;victim>]</syntax>
+<syntax>cas 'frost c' [&lt;victim&gt;]</syntax>
 <damage>levelD6</damage>
 <helpdesc>
   Frost cloud surrounds the victim with a cloud of incredibly cold air
@@ -4752,7 +4760,7 @@ everyone in the room not grouped with the caster.
 <keyword>ACID BLAST</keyword>
 <type>spell</type>
 <mana>15</mana>
-<syntax>cas 'acid blast' [&lt;victim>]</syntax>
+<syntax>cas 'acid blast' [&lt;victim&gt;]</syntax>
 <damage>levelD6</damage>
 <helpdesc>
   Acid blast showers the victim with a powerful blast of burning acid.
@@ -4790,7 +4798,7 @@ in the room who is not grouped with the caster.
 <keyword>ENERGY DRAIN</keyword>
 <type>spell</type>
 <mana>15</mana>
-<syntax>cas 'energy d' [&lt;victim>]</syntax>
+<syntax>cas 'energy d' [&lt;victim&gt;]</syntax>
 <damage>levelD8</damage>
 <helpdesc>
   Energy drain directly attacks the life force of the victim, literally
@@ -4803,7 +4811,7 @@ draining their energy away.
 <keyword>VAMPYRIC TOUCH</keyword>
 <type>spell</type>
 <mana>15</mana>
-<syntax>cas 'vamp' [&lt;victim>]</syntax>
+<syntax>cas 'vamp' [&lt;victim&gt;]</syntax>
 <damage>levelD6</damage>
 <helpdesc>
   Vampyric touch directly attacks the life force of the victim, draining
@@ -4819,7 +4827,7 @@ their energy away and transferring a portion of it to the caster.
 <helpentry>
 <keyword>POISON</keyword>
 <mana>15</mana>
-<syntax>cas 'poison' [&lt;victim>]|&lt;object></syntax>
+<syntax>cas 'poison' [&lt;victim&gt;]|&lt;object&gt;</syntax>
 <duration>level hours (permanent on food or drink items)</duration>
 <level class="cleric" lev="9">9</level>
 <type>Spell</type>
@@ -4865,7 +4873,7 @@ the room that is not grouped with the caster.
 <keyword>HARMFUL TOUCH</keyword>
 <type>spell</type>
 <mana>15</mana>
-<syntax>cas 'harm' [&lt;victim>]</syntax>
+<syntax>cas 'harm' [&lt;victim&gt;]</syntax>
 <damage>levelD3</damage>
 <helpdesc>
   Harmful touch is a direct attack on the physical health of the victim,
@@ -4880,7 +4888,7 @@ having dire consequences on it.
 <helpentry>
 <keyword>WITHER</keyword>
 <mana>20</mana>
-<syntax>cas 'wither' [&lt;victim>]</syntax>
+<syntax>cas 'wither' [&lt;victim&gt;]</syntax>
 <damage>levelD5</damage>
 <level class="cleric" lev="15">15</level>
 <type>Spell</type>
@@ -4897,7 +4905,7 @@ victim's body, which can result in an agonizing death.
 <helpentry>
 <keyword>RUPTURE</keyword>
 <mana>30</mana>
-<syntax>cas 'rupt' [&lt;victim>]</syntax>
+<syntax>cas 'rupt' [&lt;victim&gt;]</syntax>
 <damage>levelD7</damage>
 <level class="cleric" lev="25">25</level>
 <type>Spell</type>
@@ -4914,7 +4922,7 @@ them to literally explode.
 <helpentry>
 <keyword>IMPLODE</keyword>
 <mana>40</mana>
-<syntax>cas 'imp' [&lt;victim>]</syntax>
+<syntax>cas 'imp' [&lt;victim&gt;]</syntax>
 <damage>levelD9</damage>
 <level class="cleric" lev="35">35</level>
 <type>Spell</type>
@@ -4931,7 +4939,7 @@ crush the life out of the victim.
 <helpentry>
 <keyword>DISINTEGRATE</keyword>
 <mana>50</mana>
-<syntax>cas 'disint' [&lt;victim>]</syntax>
+<syntax>cas 'disint' [&lt;victim&gt;]</syntax>
 <damage>levelD11</damage>
 <level class="cleric" lev="45">45</level>
 <type>Spell</type>
@@ -5026,7 +5034,7 @@ enemies flesh is literally cleaned off their bones.
 <keyword>CALL LIGHTNING</keyword>
 <type>spell</type>
 <mana>15</mana>
-<syntax>cas 'call' [&lt;victim>]</syntax>
+<syntax>cas 'call' [&lt;victim&gt;]</syntax>
 <damage>levelD6 indoors, levelD18 outdoors</damage>
 <helpdesc>
   Perhaps the most powerful spell in a druid's arsenal.  Call lightning
@@ -5046,7 +5054,7 @@ forces, directing all its fury at a single victim.
 <helpentry>
 <keyword>ARMOR</keyword>
 <mana>2+2/hr</mana>
-<syntax>cast 'armor' [&lt;target>]</syntax>
+<syntax>cast 'armor' [&lt;target&gt;]</syntax>
 <duration>level hours (min of 10)</duration>
 <level class="mage" lev="2">2</level>
 <level class="cleric" lev="1">1</level>
@@ -5079,7 +5087,7 @@ grouped with the caster.
 <keyword>TELEPORT</keyword>
 <type>mage</type>
 <mana>15</mana>
-<syntax>cast 'teleport' [&lt;target>]</syntax>
+<syntax>cast 'teleport' [&lt;target&gt;]</syntax>
 <level class="mage" lev="14">14</level>
 <type>Spell</type>
 <helpdesc>
@@ -5094,7 +5102,7 @@ that you wish to teleport yourself.
 <helpentry>
 <keyword>BLESS</keyword>
 <mana>2+1/hr</mana>
-<syntax>cast 'bless' [&lt;target>]</syntax>
+<syntax>cast 'bless' [&lt;target&gt;]</syntax>
 <duration>level hours (min of 10)</duration>
 <level class="cleric" lev="13">13</level>
 <level class="paladin" lev="15">15</level>
@@ -5110,7 +5118,7 @@ amount proportional to the level of the caster.
 <helpentry>
 <keyword>BLINDNESS</keyword>
 <mana>10+1/hr</mana>
-<syntax>cast 'blind' [&lt;victim>]</syntax>
+<syntax>cast 'blind' [&lt;victim&gt;]</syntax>
 <duration>level hours (min of 10)</duration>
 <level class="cleric" lev="4">4</level>
 <type>Spell</type>
@@ -5126,7 +5134,7 @@ to the level of the caster.
 <helpentry>
 <keyword>CHARM</keyword>
 <mana>15+(1/10 lvls of victim)/hr</mana>
-<syntax>cas 'charm' &lt;victim></syntax>
+<syntax>cas 'charm' &lt;victim&gt;</syntax>
 <level class="mage" lev="5">5</level>
 <type>Spell</type>
 <helpdesc>
@@ -5144,7 +5152,7 @@ can pay the mana.
 <helpentry>
 <keyword>CLONE</keyword>
 <mana>20</mana>
-<syntax>cas 'clone' &lt;object></syntax>
+<syntax>cas 'clone' &lt;object&gt;</syntax>
 <level class="mage" lev="35">35</level>
 <type>Spell</type>
 <helpdesc>
@@ -5163,7 +5171,7 @@ every time it is cast.
 <keyword>CONTROL WEATHER</keyword>
 <type>spell</type>
 <mana>20</mana>
-<syntax>cas 'control' &lt;better | worse></syntax>
+<syntax>cas 'control' &lt;better | worse&gt;</syntax>
 <helpdesc>
   This spell will change the course of the current weather patterns to
 that which is specified by the caster. 
@@ -5205,7 +5213,7 @@ to be filled with water.
 <keyword>CURE BLIND</keyword>
 <type>spell</type>
 <mana>5</mana>
-<syntax>cas 'cure bl' [&lt;target>]</syntax>
+<syntax>cas 'cure bl' [&lt;target&gt;]</syntax>
 <helpdesc>
   This spell will cure a person affected by the "blindness" spell.  It
 cannot remove blindness caused as an affect by equipped items.
@@ -5217,7 +5225,7 @@ cannot remove blindness caused as an affect by equipped items.
 <keyword>CURE CRITIC</keyword>
 <type>spell</type>
 <mana>25</mana>
-<syntax>cas 'cure cr' [&lt;target>]</syntax>
+<syntax>cas 'cure cr' [&lt;target&gt;]</syntax>
 <helpdesc>
   This spell heals the target by 50 hitpoints.
 
@@ -5234,7 +5242,7 @@ cannot remove blindness caused as an affect by equipped items.
 <keyword>CURE SERIOUS</keyword>
 <type>spell</type>
 <mana>13</mana>
-<syntax>cas 'cure se' [&lt;target>]</syntax>
+<syntax>cas 'cure se' [&lt;target&gt;]</syntax>
 <helpdesc>
   This spell heals the target by 25 hitpoints.
 
@@ -5251,7 +5259,7 @@ cannot remove blindness caused as an affect by equipped items.
 <keyword>CURE LIGHT</keyword>
 <type>spell</type>
 <mana>5</mana>
-<syntax>cas 'cure li' [&lt;target>]</syntax>
+<syntax>cas 'cure li' [&lt;target&gt;]</syntax>
 <helpdesc>
   This spell heals the target by 3D4 hitpoints.
 
@@ -5285,7 +5293,7 @@ everyone in the room who is grouped with the caster.
 <helpentry>
 <keyword>CURSE</keyword>
 <mana>10+1/hr</mana>
-<syntax>cas 'curse' [&lt;victim>] | &lt;object></syntax>
+<syntax>cas 'curse' [&lt;victim&gt;] | &lt;object&gt;</syntax>
 <duration>level hours (min of 10)</duration>
 <level class="cleric" lev="14">14</level>
 <type>Spell</type>
@@ -5303,7 +5311,7 @@ item unable to be removed or dropped.
 <keyword>REMOVE CURSE</keyword>
 <type>spell</type>
 <mana>10</mana>
-<syntax>cas 'remove cur' [&lt;target>] | &lt;object></syntax>
+<syntax>cas 'remove cur' [&lt;target&gt;] | &lt;object&gt;</syntax>
 <helpdesc>
   Will remove the curse on objects in the caster's inventory or lying in
 the room.  Can also be used to remove a curse on a player/mob in the
@@ -5318,7 +5326,7 @@ with or has in inventory will be thrown to the ground.
 <keyword>DETECT INVISIBILITY</keyword>
 <type>spell</type>
 <mana>3+1/hr</mana>
-<syntax>cas 'detect inv' [&lt;target>]</syntax>
+<syntax>cas 'detect inv' [&lt;target&gt;]</syntax>
 <helpdesc>
   This spell enables the target to see invisible items and players.
 
@@ -5352,7 +5360,7 @@ The spell affects everyone in the room who is grouped with the caster.
 <keyword>DETECT POISON</keyword>
 <type>spell</type>
 <mana>10</mana>
-<syntax>cas 'detect po' [&lt;target>] | &lt;object></syntax>
+<syntax>cas 'detect po' [&lt;target&gt;] | &lt;object&gt;</syntax>
 <helpdesc>
   Cast on food or drink containers, you will be able to sense if it is
 poisoned.
@@ -5370,7 +5378,7 @@ by poison.
 <keyword>ENCHANT WEAPON</keyword>
 <type>spell</type>
 <mana>100</mana>
-<syntax>cas 'enchant weapon' &lt;object></syntax>
+<syntax>cas 'enchant weapon' &lt;object&gt;</syntax>
 <duration>Permanent</duration>
 <helpdesc>
   This spell will invest any weapon that does not have the MAGIC flag
@@ -5383,7 +5391,7 @@ The enchantment will modify the weapon as:
         Level   Hit Roll  Damage
         &lt; 21      +1        +1
         &lt; 41      +2        +2
-        >=41      +3        +3
+        &gt;=41      +3        +3
 
   Immortals get a +1 bonus above mortals.
 
@@ -5401,7 +5409,7 @@ The enchantment will modify the weapon as:
 <helpentry>
 <keyword>HEAL</keyword>
 <mana>50</mana>
-<syntax>cas 'heal' [&lt;target>]</syntax>
+<syntax>cas 'heal' [&lt;target&gt;]</syntax>
 <level class="cleric" lev="30">30</level>
 <type>Spell</type>
 <helpdesc>
@@ -5423,7 +5431,7 @@ the target.
 <helpentry>
 <keyword>REGENERATE</keyword>
 <mana>50+15/hr</mana>
-<syntax>cas 'regen' [&lt;target>]</syntax>
+<syntax>cas 'regen' [&lt;target&gt;]</syntax>
 <level class="cleric" lev="25">25</level>
 <type>Spell</type>
 <helpdesc>
@@ -5443,7 +5451,7 @@ allow the target to regenerate hitpoints at an astounding rate.
 <keyword>EMPATHIC HEAL</keyword>
 <type>spell</type>
 <mana>50</mana>
-<syntax>cas 'empath' &lt;target></syntax>
+<syntax>cas 'empath' &lt;target&gt;</syntax>
 <helpdesc>
   This spell heals as many hitpoints as possible of damage from the
 target.  The cleric absorbs the damage into himself, thereby restoring
@@ -5467,7 +5475,7 @@ and blindness from the target.
 <helpentry>
 <keyword>INVISIBILITY</keyword>
 <mana>3+1/hr</mana>
-<syntax>cas 'inv' [&lt;target>] | &lt;object></syntax>
+<syntax>cas 'inv' [&lt;target&gt;] | &lt;object&gt;</syntax>
 <level class="mage" lev="6">6</level>
 <type>Spell</type>
 <helpdesc>
@@ -5506,7 +5514,7 @@ the room who is grouped with the caster.
 <keyword>LOCATE OBJECT</keyword>
 <type>spell</type>
 <mana>20</mana>
-<syntax>cas 'locate' &lt;object></syntax>
+<syntax>cas 'locate' &lt;object&gt;</syntax>
 <helpdesc>
   If possible, you will know exactly where an object is, or the name of
 the creature using it.  If more than one object by the same name
@@ -5525,7 +5533,7 @@ level.
 <helpentry>
 <keyword>SANCTUARY</keyword>
 <mana>30+10/hr</mana>
-<syntax>cas 'sanc' [&lt;target>]</syntax>
+<syntax>cas 'sanc' [&lt;target&gt;]</syntax>
 <duration>3 hours</duration>
 <level class="cleric" lev="41">41</level>
 <type>Spell</type>
@@ -5561,7 +5569,7 @@ items it comes in contact with.
 <keyword>SPELL SLEEP</keyword>
 <keyword>SLEEP SPELL</keyword>
 <mana>15</mana>
-<syntax>cas 'sleep' &lt;victim></syntax>
+<syntax>cas 'sleep' &lt;victim&gt;</syntax>
 <duration>5 hours</duration>
 <level class="mage" lev="4">4</level>
 <level class="psionist" lev="4">4</level>
@@ -5578,7 +5586,7 @@ A person who is affected by sleep can only be awakened if attacked.
 <keyword>SPELL STRENGTH</keyword>
 <type>spell</type>
 <mana>2+1/hr</mana>
-<syntax>cas 'str' [&lt;target>]</syntax>
+<syntax>cas 'str' [&lt;target&gt;]</syntax>
 <helpdesc>
   The benefactor of this spell will gain strength points in proportion
 to the level of the caster.
@@ -5619,7 +5627,7 @@ caster.
 <helpentry>
 <keyword>REMOVE POISON</keyword>
 <type>spell</type>
-<syntax>cas 'remove poi' [&lt;target>] | &lt;object></syntax>
+<syntax>cas 'remove poi' [&lt;target&gt;] | &lt;object&gt;</syntax>
 <helpdesc>Mana    10
 
   This will remove poison from the specified object in the caster's
@@ -5648,7 +5656,7 @@ Invisible persons are also considered to be hidden.
 <helpentry>
 <keyword>INFRAVISION</keyword>
 <mana>3+1/hr</mana>
-<syntax>cas 'infra' [&lt;target>]</syntax>
+<syntax>cas 'infra' [&lt;target&gt;]</syntax>
 <level class="mage" lev="1">1</level>
 <level class="druid" lev="1">1</level>
 <level class="ranger" lev="1">1</level>
@@ -5665,7 +5673,7 @@ conditions.
 <helpentry>
 <keyword>WEAKNESS</keyword>
 <mana>10+1/hr</mana>
-<syntax>cas 'weak' [&lt;victim>]</syntax>
+<syntax>cas 'weak' [&lt;victim&gt;]</syntax>
 <duration>level hours</duration>
 <level class="cleric" lev="18">18</level>
 <type>Spell</type>
@@ -5682,7 +5690,7 @@ level of the caster.
 <keyword>DISPEL MAGIC</keyword>
 <type>spell</type>
 <mana>20</mana>
-<syntax>cas 'dispel' [&lt;victim>]</syntax>
+<syntax>cas 'dispel' [&lt;victim&gt;]</syntax>
 <helpdesc> 
   Casting this spell on a creature will take away any affecting spells
 such as sanctuary, charm, etc.  It can also be cast upon players for
@@ -5695,7 +5703,7 @@ the same affects.
 <helpentry>
 <keyword>KNOCK</keyword>
 <mana>10</mana>
-<syntax>cas 'knock' &lt;object></syntax>
+<syntax>cas 'knock' &lt;object&gt;</syntax>
 <level class="mage" lev="22">22</level>
 <type>Spell</type>
 <helpdesc>
@@ -5710,7 +5718,7 @@ a possible object name.
 <keyword>SENSE AURA</keyword>
 <type>spell</type>
 <mana>3+1/hr</mana>
-<syntax>cas 'sense aura' [&lt;target>]</syntax>
+<syntax>cas 'sense aura' [&lt;target&gt;]</syntax>
 <helpdesc>
   The affects of this spell allow the benefactor to sense the alignment
 of the creatures around them, as well as noticing magical properties of
@@ -5725,7 +5733,7 @@ ability innately.
 <keyword>ANIMATE DEAD</keyword>
 <type>spell</type>
 <mana>10</mana>
-<syntax>cas 'animate' &lt;corpse></syntax>
+<syntax>cas 'animate' &lt;corpse&gt;</syntax>
 <helpdesc>
   This spell creates a zombie servant, from a corpse in the same room,
 to serve as a follower.
@@ -5738,7 +5746,7 @@ to serve as a follower.
 <helpentry>
 <keyword>POSSESSION</keyword>
 <mana>40</mana>
-<syntax>cas 'possess' &lt;corpse name></syntax>
+<syntax>cas 'possess' &lt;corpse name&gt;</syntax>
 <level class="cleric" lev="31">31</level>
 <type>Spell</type>
 <helpdesc>
@@ -5758,7 +5766,7 @@ same room, to serve as a follower.
 <helpentry>
 <keyword>PARALYZE</keyword>
 <mana>15</mana>
-<syntax>cast 'para' [&lt;victim>]</syntax>
+<syntax>cast 'para' [&lt;victim&gt;]</syntax>
 <duration>variable</duration>
 <level class="cleric" lev="16">16</level>
 <type>Spell</type>
@@ -5775,7 +5783,7 @@ or is the target of a 'remove paralysis' spell.
 <keyword>REMOVE PARALYSIS</keyword>
 <type>spell</type>
 <mana>10</mana>
-<syntax>cas 'remove para' &lt;target></syntax>
+<syntax>cas 'remove para' &lt;target&gt;</syntax>
 <helpdesc>
   Will remove the paralysis affect from a stunned target.
 
@@ -5785,7 +5793,7 @@ or is the target of a 'remove paralysis' spell.
 <helpentry>
 <keyword>FEAR</keyword>
 <mana>15</mana>
-<syntax>cas 'fear' [&lt;victim>]</syntax>
+<syntax>cas 'fear' [&lt;victim&gt;]</syntax>
 <level class="mage" lev="5">5</level>
 <level class="psionist" lev="2">2</level>
 <type>Spell</type>
@@ -5801,7 +5809,7 @@ afraid of you and flee from the area.
 <helpentry>
 <keyword>TURN</keyword>
 <mana>15</mana>
-<syntax>cas 'turn' [&lt;victim>]</syntax>
+<syntax>cas 'turn' [&lt;victim&gt;]</syntax>
 <level class="cleric" lev="11">11</level>
 <type>Spell</type>
 <helpdesc>
@@ -5816,7 +5824,7 @@ from the area.
 <helpentry>
 <keyword>WATERBREATH</keyword>
 <mana>3+1/hr</mana>
-<syntax>cas 'water' [&lt;target>]</syntax>
+<syntax>cas 'water' [&lt;target&gt;]</syntax>
 <level class="mage" lev="23">23</level>
 <level class="druid" lev="23">23</level>
 <type>Spell</type>
@@ -5844,7 +5852,7 @@ who is grouped with the caster.
 <helpentry>
 <keyword>FLY</keyword>
 <mana>3+2/hr</mana>
-<syntax>cas 'fly' [&lt;target>]</syntax>
+<syntax>cas 'fly' [&lt;target&gt;]</syntax>
 <level class="mage" lev="7">7</level>
 <type>Spell</type>
 <helpdesc> 
@@ -5873,7 +5881,7 @@ everyone in the room who is grouped with the caster.
 <helpentry>
 <keyword>SHIELD</keyword>
 <mana>3+1/hr</mana>
-<syntax>cas 'shield' [&lt;target>]</syntax>
+<syntax>cas 'shield' [&lt;target&gt;]</syntax>
 <level class="mage" lev="2">2</level>
 <type>Spell</type>
 <helpdesc>
@@ -5888,7 +5896,7 @@ caster.
 <helpentry>
 <keyword>MONSUM</keyword>
 <mana>20</mana>
-<syntax>cas 'monsum' [&lt;name>]</syntax>
+<syntax>cas 'monsum' [&lt;name&gt;]</syntax>
 <level class="mage" lev="5">5</level>
 <type>Spell</type>
 <helpdesc>
@@ -5915,7 +5923,7 @@ maintains charm.
 <helpentry>
 <keyword>ANSUM</keyword>
 <mana>25</mana>
-<syntax>cas 'ansum' [&lt;name>]</syntax>
+<syntax>cas 'ansum' [&lt;name&gt;]</syntax>
 <level class="druid" lev="5">5</level>
 <type>Spell</type>
 <helpdesc>
@@ -5941,7 +5949,7 @@ maintains charm.
 <helpentry>
 <keyword>REFRESH</keyword>
 <mana>10</mana>
-<syntax>cas 'refresh' [&lt;victim>]</syntax>
+<syntax>cas 'refresh' [&lt;victim&gt;]</syntax>
 <level class="cleric" lev="19">19</level>
 <type>Spell</type>
 <helpdesc>
@@ -5971,7 +5979,7 @@ return to the user's home room.
 <keyword>CREATE LIGHT</keyword>
 <type>spell</type>
 <mana>5</mana>
-<syntax>cast 'create light' [&lt;object> | room]</syntax>
+<syntax>cast 'create light' [&lt;object&gt; | room]</syntax>
 <helpdesc>
   This spell instantly creates a glowing light source.  It can also
 cause non magic items to glow.  Also, it can be used to make a room
@@ -5986,7 +5994,7 @@ brighter, but this has an ongoing mana cost.
 <keyword>CREATE DARKNESS</keyword>
 <type>spell</type>
 <mana>5</mana>
-<syntax>cast 'create d' [&lt;object> | room]</syntax>
+<syntax>cast 'create d' [&lt;object&gt; | room]</syntax>
 <helpdesc>
   This spell instantly creates a ball of darkness which can be used to
 make rooms darker.  It can also darken non-magic items that are glowing. 
@@ -6001,7 +6009,7 @@ ongoing mana cost.
 <helpentry>
 <keyword>CALM</keyword>
 <mana>15</mana>
-<syntax>cas 'calm' &lt;victim></syntax>
+<syntax>cas 'calm' &lt;victim&gt;</syntax>
 <level class="druid" lev="1">1</level>
 <level class="ranger" lev="3">3</level>
 <type>Spell</type>
@@ -6015,7 +6023,7 @@ hostile to everything.
 <keyword>STONE SKIN</keyword>
 <type>spell</type>
 <mana>10+4/hr</mana>
-<syntax>cas 'stone s' [&lt;target>]</syntax>
+<syntax>cas 'stone s' [&lt;target&gt;]</syntax>
 <duration>level hours (min of 10)</duration>
 <helpdesc>
   Stone skin transforms the targets skin into rocklike substance,
@@ -6049,7 +6057,7 @@ well as giving resistance to pierce attacks.
 <keyword>CONJURE ELEMENTAL</keyword>
 <type>spell</type>
 <mana>20</mana>
-<syntax>cas 'conjure' &lt;fire | water | earth | air></syntax>
+<syntax>cas 'conjure' &lt;fire | water | earth | air&gt;</syntax>
 <helpdesc>
 A material component is necessary to successfully perform this spell:
   red stone       - fire  elementals
@@ -6074,7 +6082,7 @@ to the level of the caster.
 <keyword>TRUE SIGHT</keyword>
 <type>spell</type>
 <mana>10+2/hr</mana>
-<syntax>cas 'true' [&lt;target>]</syntax>
+<syntax>cas 'true' [&lt;target&gt;]</syntax>
 <helpdesc>
   True sight allows you to see in the dark.  Also, true sight allows you
 to see invisible creatures but it will not allow you to see hidden ones.
@@ -6111,7 +6119,7 @@ in the room who is grouped with the caster.
 <keyword>MINOR CREATION</keyword>
 <type>spell</type>
 <mana>20</mana>
-<syntax>cas 'minor c' &lt;item name></syntax>
+<syntax>cas 'minor c' &lt;item name&gt;</syntax>
 <helpdesc>
   Allows the caster to bring a basic piece of equipment into existence. 
 Objects available for creation are sword, shield, bag, barrel, food.
@@ -6127,7 +6135,7 @@ Objects available for creation are sword, shield, bag, barrel, food.
 <keyword>FAERIE FIRE</keyword>
 <type>spell</type>
 <mana>15</mana>
-<syntax>cas 'faerie fire' [&lt;victim>]</syntax>
+<syntax>cas 'faerie fire' [&lt;victim&gt;]</syntax>
 <duration>level (min 10 hours)</duration>
 <helpdesc>
   Calling upon the tiny magical folk known as faeries, the victim of
@@ -6157,7 +6165,7 @@ them.  Invisible creatures are also considered hidden.
 <helpentry>
 <keyword>POLYMORPH</keyword>
 <mana>30</mana>
-<syntax>cas 'poly' [&lt;poly name>]</syntax>
+<syntax>cas 'poly' [&lt;poly name&gt;]</syntax>
 <duration>type "return" to unpolymorph</duration>
 <type>Spell</type>
 <helpdesc>
@@ -6212,7 +6220,7 @@ the tree is determined by the hit points and level of the druid.
 <keyword>ASTRAL WALK</keyword>
 <type>spell</type>
 <mana>100</mana>
-<syntax>cas 'astral' &lt;target></syntax>
+<syntax>cas 'astral' &lt;target&gt;</syntax>
 <helpdesc> 
   This spell enables you to walk to any monster or player in the game,
 if you are successful.  Failures can be because you are trying to
@@ -6229,7 +6237,7 @@ because you just failed and need to try again.
 <keyword>NATURE WALK</keyword>
 <type>spell</type>
 <mana>100</mana>
-<syntax>cas 'nature' &lt;target></syntax>
+<syntax>cas 'nature' &lt;target&gt;</syntax>
 <helpdesc> 
   This spell enables you to walk to any monster or player in the game,
 as long as both you and they are in a natural environment.
@@ -6242,7 +6250,7 @@ as long as both you and they are in a natural environment.
 </helpentry>
 <helpentry>
 <keyword>RESURRECTION</keyword>
-<syntax>cas 'resur' &lt;corpse name></syntax>
+<syntax>cas 'resur' &lt;corpse name&gt;</syntax>
 <level class="cleric" lev="21">21</level>
 <type>Spell</type>
 <helpdesc>Mana;   30
@@ -6283,7 +6291,7 @@ also the benefits of refreshment and curing of light wounds.
 <helpentry>
 <keyword>WEB</keyword>
 <mana>15</mana>
-<syntax>cas 'web' [&lt;victim>]</syntax>
+<syntax>cas 'web' [&lt;victim&gt;]</syntax>
 <duration>level hours</duration>
 <level class="druid" lev="11">11</level>
 <level class="ranger" lev="16">16</level>
@@ -6334,7 +6342,7 @@ power of creation must be called upon and used.
 </helpentry>
 <helpentry>
 <keyword>RIDE</keyword>
-<syntax>mount &lt;steed name> or dismount &lt;steed name></syntax>
+<syntax>mount &lt;steed name&gt; or dismount &lt;steed name&gt;</syntax>
 <level class="mage" lev="5">5</level>
 <level class="cleric" lev="5">5</level>
 <level class="warrior" lev="5">5</level>
@@ -6374,7 +6382,7 @@ alignment.  You will automatically be saddled in.
 <keyword>SUNRAY</keyword>
 <mana>15</mana>
 <damage>blindness, level*4 if victim is undead</damage>
-<syntax>cas "sun" &lt;victim></syntax>
+<syntax>cas "sun" &lt;victim&gt;</syntax>
 <level class="druid" lev="4">4</level>
 <type>Spell</type>
 <helpdesc>
@@ -6438,7 +6446,7 @@ offer their best berries.
 <helpentry>
 <keyword>THORN</keyword>
 <mana>15</mana>
-<syntax>cas "thorn" [&lt;victim>]</syntax>
+<syntax>cas "thorn" [&lt;victim&gt;]</syntax>
 <damage>levelD6</damage>
 <level class="druid" lev="1">1</level>
 <type>Spell</type>
@@ -6457,7 +6465,7 @@ outside.
 <helpentry>
 <keyword>VINE</keyword>
 <mana>15</mana>
-<syntax>cas 'vine' [&lt;victim>]</syntax>
+<syntax>cas 'vine' [&lt;victim&gt;]</syntax>
 <damage>levelD9 + movement penalty</damage>
 <level class="druid" lev="8">8</level>
 <type>Spell</type>
@@ -6495,11 +6503,11 @@ humming objects have less effect on this ability than do glowing ones.
 </helpentry>
 <helpentry>
 <keyword>DISPEL</keyword>
-<syntax>dispel [&lt;char | object | room> [&lt;spell>]]</syntax>
+<syntax>dispel [&lt;char | object | room&gt; [&lt;spell&gt;]]</syntax>
 <type>Spell</type>
 <helpdesc>
   Dispel can be used to stop paying mana for long term spells with
-ongoing mana.  If &lt;spell> is omitted it will default to all spells on
+ongoing mana.  If &lt;spell&gt; is omitted it will default to all spells on
 the indicated target.  Omitting the target will default to the character
 using dispel.  You must be able to see the character whose enchantments
 you wish to stop paying for.  This does not mean that they must be in
@@ -6540,7 +6548,7 @@ can be used to determine what your current charges are.
 <helpentry>
 <keyword>CIRCLE</keyword>
 <move>10</move>
-<syntax>circle [&lt;target>]</syntax>
+<syntax>circle [&lt;target&gt;]</syntax>
 <level class="thief" lev="26">26</level>
 <type>Skill</type>
 <helpdesc>
@@ -6562,7 +6570,7 @@ attention while you circle around), as well as your dexterity.
 <helpentry>
 <keyword>DUAL WIELD</keyword>
 <type>skill</type>
-<syntax>hold &lt;weapon></syntax>
+<syntax>hold &lt;weapon&gt;</syntax>
 <helpdesc>
   It is possible for warriors, shifters, rangers and thieves to wield
 two weapons at the same time, thus increasing the number of attacks they
@@ -6582,7 +6590,7 @@ hold or wear it.
 <helpentry>
 <keyword>TRIP</keyword>
 <move>10</move>
-<syntax>trip [&lt;victim>]</syntax>
+<syntax>trip [&lt;victim&gt;]</syntax>
 <level class="thief" lev="9">9</level>
 <level class="bard" lev="55">55</level>
 <type>Skill</type>
@@ -6598,7 +6606,7 @@ consequences.
 <helpentry>
 <keyword>QUICK DRAW</keyword>
 <type>skill</type>
-<syntax>quick &lt;weapon></syntax>
+<syntax>quick &lt;weapon&gt;</syntax>
 <helpdesc>
   Using this skill a character is able to change his primary weapon
 without losing any time.  If the attempt is successful the character
@@ -6610,7 +6618,7 @@ combat.
 <helpentry>
 <keyword>SEARCH</keyword>
 <mana>10</mana>
-<syntax>search [&lt;direction | object>]</syntax>
+<syntax>search [&lt;direction | object&gt;]</syntax>
 <level class="thief" lev="22">22</level>
 <level class="bard" lev="41">41</level>
 <type>Skill</type>
@@ -6624,7 +6632,7 @@ or object than if you just search the whole room.
 </helpentry>
 <helpentry>
 <keyword>DONATE</keyword>
-<syntax>donate &lt;item name></syntax>
+<syntax>donate &lt;item name&gt;</syntax>
 <helpdesc>
   Use this command to generously donate any items you wish.  The items
 will be taken automatically from your inventory and dropped off in the
@@ -6634,7 +6642,7 @@ donation room of Pangaea regardless of your current location.
 <helpentry>
 <keyword>^</keyword>
 <keyword>CARET</keyword>
-<syntax>^&lt;old_text>^&lt;new_text></syntax>
+<syntax>^&lt;old_text&gt;^&lt;new_text&gt;</syntax>
 <helpdesc>
   Use this if you made a typo in the last line you typed.  Similar to
 the unix usage of the caret.
@@ -6643,7 +6651,7 @@ the unix usage of the caret.
 <helpentry>
 <keyword>RETREAT</keyword>
 <move>as per move</move>
-<syntax>retreat &lt;direction></syntax>
+<syntax>retreat &lt;direction&gt;</syntax>
 <level class="warrior" lev="3">3</level>
 <type>Skill</type>
 <helpdesc>
@@ -6671,7 +6679,7 @@ appear to be in several places at once, confusing any attackers.
 <helpentry gcmd_1="32768">
 <keyword>JUDGE</keyword>
 <syntax> </syntax>
-<syntax>judge &lt;who> [killer|nokiller|loser|noloser|thief|nothief|innocent]</syntax>
+<syntax>judge &lt;who&gt; [killer|nokiller|loser|noloser|thief|nothief|innocent]</syntax>
 <helpdesc>
   Using this command a god can change the pkill flags on a character.
 Killer and nokiller change the PKILL flag.  Loser and noloser affect
@@ -6696,7 +6704,7 @@ wilderness spells).
 <keyword>FIRE WARD</keyword>
 <type>spell</type>
 <mana>10+10/hr</mana>
-<syntax>cas 'fire wa' [&lt;target>]</syntax>
+<syntax>cas 'fire wa' [&lt;target&gt;]</syntax>
 <helpdesc>
   The mage is able to generate wards of protection from various types
 of spells.  The fire ward offers resistance to such fire based spells
@@ -6717,7 +6725,7 @@ as 'burning hands' and 'lava storm'.
 <keyword>COLD WARD</keyword>
 <type>spell</type>
 <mana>10+10/hr</mana>
-<syntax>cas 'cold wa' [&lt;target>]</syntax>
+<syntax>cas 'cold wa' [&lt;target&gt;]</syntax>
 <helpdesc>
   The mage is able to generate wards of protection from various types
 of spells.  The cold ward offers resistance to such cold based spells
@@ -6738,7 +6746,7 @@ as 'chill touch' and 'ice storm'.
 <keyword>ELECTRIC WARD</keyword>
 <type>spell</type>
 <mana>10+10/hr</mana>
-<syntax>cas 'electric wa' [&lt;target>]</syntax>
+<syntax>cas 'electric wa' [&lt;target&gt;]</syntax>
 <helpdesc>
   The mage is able to generate wards of protection from various types
 of spells.  The electric ward offers resistance to such electric based
@@ -6759,7 +6767,7 @@ spells as 'shocking grasp' and 'chain electrocution'.
 <keyword>ENERGY WARD</keyword>
 <type>spell</type>
 <mana>10+10/hr</mana>
-<syntax>cas 'energy wa' [&lt;target>]</syntax>
+<syntax>cas 'energy wa' [&lt;target&gt;]</syntax>
 <helpdesc>
   The mage is able to generate wards of protection from various types
 of spells.  The energy ward offers resistance to such energy based
@@ -6780,7 +6788,7 @@ spells as 'harmful touch' and 'disintegrate'.
 <keyword>ACID WARD</keyword>
 <type>spell</type>
 <mana>10+10/hr</mana>
-<syntax>cas 'acid wa' [&lt;target>]</syntax>
+<syntax>cas 'acid wa' [&lt;target&gt;]</syntax>
 <helpdesc>
   The mage is able to generate wards of protection from various types
 of spells.  The acid ward offers resistance to such acid based spells
@@ -6918,7 +6926,7 @@ regular basis by using the following criteria:
 <helpentry>
 <keyword>BIND</keyword>
 <mana>5</mana>
-<syntax>bind [&lt;victim>]</syntax>
+<syntax>bind [&lt;victim&gt;]</syntax>
 <duration>type "bind" again to release</duration>
 <level class="shifter" lev="20">20</level>
 <type>Skill</type>
@@ -7049,7 +7057,7 @@ achievable through hard work and use.
 </helpentry>
 <helpentry>
 <keyword>LAST</keyword>
-<syntax>last &lt;player> [&lt;player>...]</syntax>
+<syntax>last &lt;player&gt; [&lt;player&gt;...]</syntax>
 <type>Skill</type>
 <helpdesc>
   The last command will tell you the last time a player was logged on
@@ -7068,7 +7076,7 @@ way in.
 <keyword>THOUGHT FORTRESS</keyword>
 <type>skill</type>
 <mana>for caster: 5/30, for others: 10/40</mana>
-<syntax>fortress [&lt;target>]</syntax>
+<syntax>fortress [&lt;target&gt;]</syntax>
 <helpdesc>
   This powerful skill will allow the psionist to erect a defensive
 shield protecting the target against all psionic attack forms.  The
@@ -7138,7 +7146,7 @@ in the skill.
 </helpentry>
 <helpentry>
 <keyword>CRAFT</keyword>
-<syntax>craft [bow|arrow|&lt;instrument>]</syntax>
+<syntax>craft [bow|arrow|&lt;instrument&gt;]</syntax>
 <helpdesc>
   This command allows rangers to create bows and arrows.  The proper
 usage is either craft bow or craft arrow.  In addition it permits a bard
@@ -7189,7 +7197,7 @@ bless the current room.
 <keyword>LAST RITE</keyword>
 <keyword>LASTRITE</keyword>
 <type>skill</type>
-<syntax>lastrite &lt;corpse></syntax>
+<syntax>lastrite &lt;corpse&gt;</syntax>
 <helpdesc>
   This skill can be used to lay a soul to rest, thus ensuring its long
 and peaceful slumber.
@@ -7200,7 +7208,7 @@ and peaceful slumber.
 </helpentry>
 <helpentry>
 <keyword>SET DELAY</keyword>
-<syntax>set delay [&lt;time>]</syntax>
+<syntax>set delay [&lt;time&gt;]</syntax>
 <helpdesc>
   This command is used to set the time between when a command is
 entered, and when your prompt will appear again.
@@ -7213,7 +7221,7 @@ entered, and when your prompt will appear again.
 </helpentry>
 <helpentry>
 <keyword>SET CONTINUOUS</keyword>
-<syntax>set continuous [&lt;on | off>]</syntax>
+<syntax>set continuous [&lt;on | off&gt;]</syntax>
 <helpdesc>
   This command is used to toggle between paging and no paging.  Using
 paging, scrolling stops after 20 lines of text.
@@ -7223,7 +7231,7 @@ paging, scrolling stops after 20 lines of text.
 </helpentry>
 <helpentry>
 <keyword>SET ECHO</keyword>
-<syntax>set echo [&lt;on | off>]</syntax>
+<syntax>set echo [&lt;on | off&gt;]</syntax>
 <helpdesc>
   This command enables the player to toggle whether their commands are
 echoed to them or not.  This can be useful if you have a small display.
@@ -7233,21 +7241,21 @@ echoed to them or not.  This can be useful if you have a small display.
 </helpentry>
 <helpentry>
 <keyword>PAGE</keyword>
-<syntax>page &lt;immortal> &lt;message></syntax>
-<syntax>page cancel [&lt;immortal>]</syntax>
-<syntax>page answer [&lt;mortal who has paged you>]</syntax>
+<syntax>page &lt;immortal&gt; &lt;message&gt;</syntax>
+<syntax>page cancel [&lt;immortal&gt;]</syntax>
+<syntax>page answer [&lt;mortal who has paged you&gt;]</syntax>
 <syntax>page list</syntax>
 <syntax>page all</syntax>
 <helpdesc>
 MORTALS:    Using this command, you may send a message to the immortals
           of The Dead of Night.  To send a message to a specific
-          immortal, use their name for the &lt;immortal> field.  If you
+          immortal, use their name for the &lt;immortal&gt; field.  If you
           wish to pass the message to all of the immortals, use "any"
           in place of a name.
 
-            To cancel a page you have sent, use 'page cancel &lt;immortal>'.
-          This will negate a page sent to &lt;immortal>.  If you do not use
-          the &lt;immortal> field, it will cancel your oldest page.
+            To cancel a page you have sent, use 'page cancel &lt;immortal&gt;'.
+          This will negate a page sent to &lt;immortal&gt;.  If you do not use
+          the &lt;immortal&gt; field, it will cancel your oldest page.
 
 IMMORTALS:  The page answer command is used to clear that page.
             The page list command lists all waiting pages.
@@ -7256,10 +7264,10 @@ IMMORTALS:  The page answer command is used to clear that page.
 </helpentry>
 <helpentry>
 <keyword>DIAGNOSE</keyword>
-<syntax>diagnose &lt;person></syntax>
+<syntax>diagnose &lt;person&gt;</syntax>
 <helpdesc>
   This handy command tells you the condition that someone is in, without
-the extra spam of 'look'.  If you are in battle, &lt;person> is not
+the extra spam of 'look'.  If you are in battle, &lt;person&gt; is not
 required if you wish to determine the condition of the creature you
 happen to be battling.
 
@@ -7268,7 +7276,7 @@ happen to be battling.
 </helpentry>
 <helpentry>
 <keyword>CLASS</keyword>
-<syntax>class [&lt;chosen classes>]</syntax>
+<syntax>class [&lt;chosen classes&gt;]</syntax>
 <helpdesc>
   This command is used to set your class.  When you create your character,
 you must select a class.  Your class is chosen from:
@@ -7299,7 +7307,7 @@ but you should be aware of the associated implications.
 </helpentry>
 <helpentry>
 <keyword>ACLAN</keyword>
-<syntax>aclan &lt;enlist|eject|resign|level> [&lt;player>]</syntax>
+<syntax>aclan &lt;enlist|eject|resign|level&gt; [&lt;player&gt;]</syntax>
 <helpdesc>
 
   The commands aclan enlist and aclan eject are used by your clan leaders
@@ -7327,7 +7335,7 @@ even see them.
 <helpentry>
 <keyword>STUN</keyword>
 <move>10</move>
-<syntax>stun &lt;victim></syntax>
+<syntax>stun &lt;victim&gt;</syntax>
 <level class="ranger" lev="5">5</level>
 <type>Skill</type>
 <helpdesc>
@@ -7343,7 +7351,7 @@ is slim.
 <helpentry>
 <keyword>HASTE</keyword>
 <mana>20+10/hr</mana>
-<syntax>cast 'haste' [&lt;target>]</syntax>
+<syntax>cast 'haste' [&lt;target&gt;]</syntax>
 <level class="cleric" lev="10">10</level>
 <type>Spell</type>
 <helpdesc>
@@ -7375,11 +7383,11 @@ advised, as these are the easiest to 'hack'.
 <helpentry>
 <keyword>SLOW</keyword>
 <mana>20+10/hr</mana>
-<syntax>cast 'slow' [&lt;target>]</syntax>
+<syntax>cast 'slow' [&lt;target&gt;]</syntax>
 <level class="cleric" lev="20">20</level>
 <type>Spell</type>
 <helpdesc>
-  The slow spell decreases the number of actions &lt;target> gets in a
+  The slow spell decreases the number of actions &lt;target&gt; gets in a
 combat round.
 
 </helpdesc>
@@ -7388,9 +7396,9 @@ combat round.
 <helpentry gcmd_2="4">
 <keyword>SITEBAN</keyword>
 <syntax>siteban list</syntax>
-<syntax>siteban remove &lt;site></syntax>
-<syntax>siteban new &lt;site> ["&lt;comment>"]</syntax>
-<syntax>siteban deny|allow &lt;site> [&lt;trust>|&lt;cname>|"&lt;comment>"]</syntax>
+<syntax>siteban remove &lt;site&gt;</syntax>
+<syntax>siteban new &lt;site&gt; ["&lt;comment&gt;"]</syntax>
+<syntax>siteban deny|allow &lt;site&gt; [&lt;trust&gt;|&lt;cname&gt;|"&lt;comment&gt;"]</syntax>
 <helpdesc>
   The siteban command is used to maintain the site ban list.  The list
 itself has 2 primary types of entries, deny and allow.  "Deny" entries
@@ -7424,7 +7432,7 @@ existing characters (trust 0).
 </helpentry>
 <helpentry gcmd_1="16777216">
 <keyword>@set</keyword>
-<syntax>@set &lt;field> &lt;char> &lt;value></syntax>
+<syntax>@set &lt;field&gt; &lt;char&gt; &lt;value&gt;</syntax>
 <helpdesc>
   @set is used for setting field values.  Here is the list of fields you 
 can set:   
@@ -7439,7 +7447,7 @@ can set:
 </helpentry>
 <helpentry>
 <keyword>CLIMB</keyword>
-<syntax>climb &lt;door></syntax>
+<syntax>climb &lt;door&gt;</syntax>
 <level class="thief" lev="3">3</level>
 <type>Skill</type>
 <helpdesc>
@@ -7455,7 +7463,7 @@ those that would be considered gates.
 <helpentry>
 <keyword>DIRT THROW</keyword>
 <keyword>DIRT</keyword>
-<syntax>dirt [&lt;opponent>]</syntax>
+<syntax>dirt [&lt;opponent&gt;]</syntax>
 <type>Skill</type>
 <helpdesc>
   The thief picks up a handful of dirt and debris and attempts to blind
@@ -7464,7 +7472,7 @@ his opponent.
 </helpentry>
 <helpentry>
 <keyword>APPRAISE</keyword>
-<syntax>appraise &lt;item></syntax>
+<syntax>appraise &lt;item&gt;</syntax>
 <level class="thief" lev="6">6</level>
 <type>Skill</type>
 <helpdesc>
@@ -7490,7 +7498,7 @@ leaving something no longer needed behind.
 <helpentry>
 <keyword>PALM</keyword>
 <type>skill</type>
-<syntax>palm &lt;item> [&lt;container>]</syntax>
+<syntax>palm &lt;item&gt; [&lt;container&gt;]</syntax>
 <helpdesc>
   The thief attempts to surreptitiously take an item from the floor or a
 container.  The container must be either on the thief's person or on the
@@ -7507,7 +7515,7 @@ floor.
 <helpentry>
 <keyword>PLACE</keyword>
 <type>skill</type>
-<syntax>place &lt;item> [&lt;container|person>]</syntax>
+<syntax>place &lt;item&gt; [&lt;container|person&gt;]</syntax>
 <helpdesc>
   The thief attempts to discretely place an item either on the floor,
 into another container, or onto another's person.
@@ -7521,7 +7529,7 @@ into another container, or onto another's person.
 </helpentry>
 <helpentry>
 <keyword>SPY</keyword>
-<syntax>spy &lt;person></syntax>
+<syntax>spy &lt;person&gt;</syntax>
 <level class="thief" lev="10">10</level>
 <type>Skill</type>
 <helpdesc>
@@ -7533,7 +7541,7 @@ future attention.  In other words, what's the mark got on him?
 </helpentry>
 <helpentry>
 <keyword>TRAIL</keyword>
-<syntax>trail &lt;person></syntax>
+<syntax>trail &lt;person&gt;</syntax>
 <level class="thief" lev="20">20</level>
 <type>Skill</type>
 <helpdesc>
@@ -7562,7 +7570,7 @@ weapon is based on the warrior's level.
 <helpentry>
 <keyword>CHRISTEN</keyword>
 <type>skill</type>
-<syntax>christen &lt;weapon> '&lt;name>'</syntax>
+<syntax>christen &lt;weapon&gt; '&lt;name&gt;'</syntax>
 <helpdesc>
   Christen allows you to christen a player-made weapon with a new
 name.  The name will be used when the weapon is wielded, removed,
@@ -7577,7 +7585,7 @@ attacked with, etc.
 <helpentry>
 <keyword>COMPARE</keyword>
 <type>skill</type>
-<syntax>compare &lt;item1> &lt;item2></syntax>
+<syntax>compare &lt;item1&gt; &lt;item2&gt;</syntax>
 <helpdesc>
   This command allows a warrior to utilize his vast expertise with
 weapons and armor to determine the relative merits of various weapons
@@ -7587,7 +7595,7 @@ and pieces of armor.
 <helpentry>
 <keyword>CHARGE</keyword>
 <move>20</move>
-<syntax>charge &lt;target></syntax>
+<syntax>charge &lt;target&gt;</syntax>
 <level class="warrior" lev="30">30</level>
 <type>Skill</type>
 <helpdesc>
@@ -7602,7 +7610,7 @@ afoot.
 </helpentry>
 <helpentry>
 <keyword>REPAIR</keyword>
-<syntax>repair &lt;weapon|armor></syntax>
+<syntax>repair &lt;weapon|armor&gt;</syntax>
 <level class="warrior" lev="60">60</level>
 <type>Skill</type>
 <helpdesc>
@@ -7630,7 +7638,7 @@ mobiles in the room with you.
 <helpentry gcmd_2="4">
 <keyword>BLACKLIST</keyword>
 <syntax>blacklist</syntax>
-<syntax>blacklist &lt;name> [&lt;days>]</syntax>
+<syntax>blacklist &lt;name&gt; [&lt;days&gt;]</syntax>
 <helpdesc>
   Blacklist is used to display and/or update the list of blacklisted
 names.  New characters will not be able to create characters with
@@ -7640,15 +7648,15 @@ blacklist for 15 days.
 
   The first option will display the list of blacklisted names and
 their expiration dates.  The second option will add a name to the
-blacklist for the indicated number of days.  &lt;days> has two special
+blacklist for the indicated number of days.  &lt;days&gt; has two special
 cases.  0 days will cause the blacklist to be permanent.  -1 days will
-remove the name from the blacklist.  Omitting &lt;days> will cause the
+remove the name from the blacklist.  Omitting &lt;days&gt; will cause the
 default blacklist duration of 30 days to be applied.
 </helpdesc>
 </helpentry>
 <helpentry>
 <keyword>SING</keyword>
-<syntax>sing &lt;song name></syntax>
+<syntax>sing &lt;song name&gt;</syntax>
 <level class="bard" lev="1">1</level>
 <type>Skill</type>
 <helpdesc>
@@ -7674,7 +7682,7 @@ type of instrument or even a specific instrument.
 </helpentry>
 <helpentry>
 <keyword>INSTRUMENT</keyword>
-<syntax>craft &lt;instrument></syntax>
+<syntax>craft &lt;instrument&gt;</syntax>
 <level class="bard" lev="19">19</level>
 <type>Skill</type>
 <helpdesc>
@@ -7687,7 +7695,7 @@ violin, lute, flute, pipes, harp, or drum.
 </helpentry>
 <helpentry>
 <keyword>TUNE</keyword>
-<syntax>tune &lt;instrument></syntax>
+<syntax>tune &lt;instrument&gt;</syntax>
 <level class="bard" lev="1">1</level>
 <type>Skill</type>
 <helpdesc>
@@ -7702,7 +7710,7 @@ the instrument becoming permanently damaged.
 </helpentry>
 <helpentry>
 <keyword>SWINDLE</keyword>
-<syntax>swindle &lt;object> &lt;name> [&lt;amount>]</syntax>
+<syntax>swindle &lt;object&gt; &lt;name&gt; [&lt;amount&gt;]</syntax>
 <level class="bard" lev="35">35</level>
 <type>Skill</type>
 <helpdesc>
@@ -7718,7 +7726,7 @@ attempt to sell the item for its full face value.
 </helpentry>
 <helpentry>
 <keyword>LORE</keyword>
-<syntax>lore &lt;item></syntax>
+<syntax>lore &lt;item&gt;</syntax>
 <level class="bard" lev="37">37</level>
 <type>Skill</type>
 <helpdesc>
@@ -7977,7 +7985,7 @@ tired you can hopefully figure out on your own.
 </helpentry>
 <helpentry>
 <keyword>RIDDLE</keyword>
-<syntax>riddle &lt;victim></syntax>
+<syntax>riddle &lt;victim&gt;</syntax>
 <level class="bard" lev="23">23</level>
 <type>Skill</type>
 <helpdesc>
@@ -7996,7 +8004,7 @@ as a song which plays continuously.
 </helpentry>
 <helpentry>
 <keyword>TAUNT</keyword>
-<syntax>taunt &lt;target></syntax>
+<syntax>taunt &lt;target&gt;</syntax>
 <level class="bard" lev="53">53</level>
 <type>Skill</type>
 <helpdesc>

@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2003/04/14 20:40:09 $
-*  $Revision: 1.181 $
+*  $Author: smith $
+*  $Date: 2003/04/26 14:31:15 $
+*  $Revision: 1.182 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1371,8 +1371,7 @@ void spell_resurrection(SPELL_ARGS) {
 
             tmp_ch->abilities.con -= 1;
 
-	    OfferChar(tmp_ch, CRASH_RENT);
-            SaveChar(tmp_ch, CRASH_RENT, true);
+	    AutoSave(tmp_ch, tmp_ch, CRASH_RENT, true, true);
 
             act("A clear bell rings throughout the heavens",
                 true, ch, 0, 0, TO_CHAR);

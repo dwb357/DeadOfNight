@@ -1,5 +1,11 @@
 			 ** IMMORTAL MOTD **
-			     04 Mar 2003
+			     28 Apr 2003
+
+  Added imm options to save:
+    save <name>
+    save room
+    save all
+These bypass the normal checks and force a hard save.
 
   Please test 'helpxml' and 'helptopicsxml' on test, as if they are
   'help' and 'helptopics'.  --Sadis

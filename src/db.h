@@ -8,9 +8,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/04/17 12:39:27 $
-*  $Revision: 1.74 $
+*  $Author: smith $
+*  $Date: 2003/04/21 17:13:42 $
+*  $Revision: 1.75 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -456,9 +456,17 @@ dword index_table<T>::lookup(const char* name) {
 void SetObjectLevel(obj_data* obj, int level);
 int GetObjectLevel(const obj_data* obj);
 
+struct rent_info_t;
+bool AutoSave(char_data* ch,
+	      char_data* targ,
+	      int room,
+	      bool force,
+	      bool silent,
+	      obj_cost* cost = 0);
+
 void SetPlayerDatabase(const sstring_t& dir);
 char_data* LoadChar(sstring_t name, sstring_t file = "");
-int SaveChar(char_data* ch, int in_room, bool force = false);
+bool SaveChar(char_data* ch, int in_room, bool force = false);
 bool CharExists(sstring_t name);
 
 #endif

@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/02/26 12:57:17 $
-*  $Revision: 1.101 $
+*  $Date: 2003/04/10 10:58:50 $
+*  $Revision: 1.102 $
 ************************************************************************* */
 
 #include "system.h"
@@ -214,8 +214,8 @@ void do_quit(COMMAND_ARGS) {
 
     StuffToRoom(ch, ch->in_room);
 
-    OfferChar(ch, NOWHERE);
-    if(SaveChar(ch, NOWHERE, true)) {
+    if(!AutoSave(ch, ch, NOWHERE, true, false))
+    {
         send_to_char("!!! SAVE FAILED !!!\n\r", ch);
         return;
     }
@@ -227,33 +227,49 @@ void do_quit(COMMAND_ARGS) {
     extract_char(ch);
 }
 
-
-
 void do_save(COMMAND_ARGS) {
-    /*
-      if you change this to just if (IS_NPC(ch)) it will fix the poly save
-      for sure, but item duplication is still prevalent unless I find someway
-      to autorent link dead polies OR to save them with with their current
-      stuff...
-      I think I fixed it! if the original body, with no stuff is in room 3,
-      then dont save him/her!!
-      */
-    if(!IS_PC(ch) || (ch->in_room == ROOM_STORAGE))
-        return;
+    char name[MAX_STRING_LENGTH];
+    char_data* targ;
 
-    equip_align_update(ch);
+    one_argument(argument, name);
 
-    if(!ch->is_modified())
-	return;
+    if(!name[0] ||
+       (0 == GET_TRUST(ch)) ||
+       !IS_SET(ch->god_cmds, GCMD_FORCE))
+    {
+	AutoSave(ch, ch, CRASH_RENT, false, cmd == cmd_fake);
+    }
+    else if(!strcmp(name, "all"))
+    {
+	descriptor_data* i;
 
-    if(cmd != cmd_fake)
-        send_to_char("Saving.\n\r", ch);
+	EACH_DESCRIPTOR(i) {
+	    targ = FindChar(i->character);
+	    if (NULL != targ && i->connected == CON_PLAYING)
+		AutoSave(ch, targ, CRASH_RENT, true, false);
+        } END;
+	send_to_char("Ok.\n\r", ch);
+    }
+    else if(!strcmp(name, "room"))
+    {
+	room_data*	rp = real_roomp(ch->in_room);
 
-    OfferChar(ch, CRASH_RENT);
-    if(SaveChar(ch, CRASH_RENT, false) && (cmd!=cmd_fake))
-        send_to_char("!!!SAVE FAILED!!!\n\r", ch);
+	if(!rp) {
+	    send_to_char("I haven't a clue where you are.\n\r", ch);
+	    return;
+	}
+
+	CHAR_IN_GDLIST(vict, rp->people) {
+	    if(IS_PC(vict))
+		AutoSave(ch, vict, CRASH_RENT, true, false);
+	} END;
+	send_to_char("Ok.\n\r", ch);
+    }
+    else if(NULL != (targ = get_char_vis(ch, name)))
+    {
+	AutoSave(ch, targ, CRASH_RENT, true, false);
+    }
 }
-
 
 void do_not_here(COMMAND_ARGS) {
     send_to_char("Sorry, but you cannot do that here!\n\r",ch);

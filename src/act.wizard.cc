@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2003/04/21 03:49:57 $
-*  $Revision: 1.251 $
+*  $Date: 2003/04/21 17:13:41 $
+*  $Revision: 1.252 $
 ************************************************************************* */
 
 #include "system.h"
@@ -352,8 +352,7 @@ void do_passwd(COMMAND_ARGS) {
     /*
      *   save char to file
      */
-    OfferChar(player, player->in_room);
-    SaveChar(player, player->in_room, true);
+    AutoSave(ch, player, player->in_room, true, false);
 
     /*
      * and delete them from memory

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2003/03/02 20:46:30 $
-*  $Revision: 1.89 $
+*  $Author: dwb $
+*  $Date: 2003/04/10 11:03:14 $
+*  $Revision: 1.90 $
 */
 
 #include "system.h"
@@ -267,7 +267,7 @@ public:
         if(!IS_GOD(ch))
             ch->hometown = ch->in_room;
 
-        if(SaveChar(ch, ch->in_room, true))
+        if(!SaveChar(ch, ch->in_room, true))
             return true;
 
         connected--;
@@ -494,7 +494,7 @@ public:
             if(!IS_GOD(ch))
                 ch->hometown = ch->in_room;
 
-            if(SaveChar(ch, ch->in_room, true))
+            if(!SaveChar(ch, ch->in_room, true))
                 return true;
 
             connected--;
@@ -555,7 +555,7 @@ public:
             if(!IS_GOD(ch))
                 ch->hometown = ch->in_room;
 
-            if(SaveChar(ch, ch->in_room, true))
+            if(!SaveChar(ch, ch->in_room, true))
                 return true;
 
             connected--;

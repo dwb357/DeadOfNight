@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/04/10 10:59:52 $
-*  $Revision: 1.167 $
+*  $Date: 2003/04/17 12:39:29 $
+*  $Revision: 1.168 $
  */
 
 
@@ -1344,16 +1344,16 @@ void SetPlayerDatabase(const sstring_t& dir)
 	gPlayerDatabase += '/';
 }
 
-int SaveChar(char_data* ch, int in_room, bool force) 
+bool SaveChar(char_data* ch, int in_room, bool force) 
 {
-    int status = 0;
+    bool status = false;
     char_data*	rch;
     char file[256], new_file[256], bak_file[256];
     char old_file[256];
     char *name;
 
     if(!IS_PC(ch) || (!force && !ch->is_modified()))
-        return 0;
+        return true;
 
     int old_room = ch->in_room;
     ch->in_room = in_room;
@@ -1422,10 +1422,11 @@ int SaveChar(char_data* ch, int in_room, bool force)
 	    print_log("%s: Can't unlink(%s) after save",
 		      strerror(errno), bak_file);
 	}
+
+	status = true;
     }
     catch(...)
     {
-	status = -1;
     }
 
     ch->in_room = old_room;
@@ -1539,4 +1540,35 @@ bool CharExists(sstring_t name)
 	return true;
 
     return false;
+}
+
+bool AutoSave(char_data* ch,
+	      char_data* targ,
+	      int room,
+	      bool force,
+	      bool silent,
+	      obj_cost* cost)
+{
+    if(!IS_PC(targ) || (ch->in_room == ROOM_STORAGE))
+        return true;
+
+    if(!force && !ch->is_modified())
+	return true;
+    
+    if(!silent)
+	print_ch(ch, "Saving %s...\n\r", GET_NAME(targ).c_str());
+
+    equip_align_update(ch);
+
+    OfferChar(ch, room, NULL, cost);
+    
+    if(!SaveChar(ch, room, false))
+    {
+	if(!silent)
+	    print_ch(ch, "Save Failed: %s\n\r", GET_NAME(targ).c_str());
+
+	return false;
+    }
+
+    return true;
 }

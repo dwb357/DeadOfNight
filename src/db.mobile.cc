@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/04/10 10:59:49 $
-*  $Revision: 1.113 $
+*  $Author: smith $
+*  $Date: 2003/04/21 17:13:43 $
+*  $Revision: 1.114 $
  */
 
 #include "system.h"
@@ -1444,12 +1444,7 @@ void SaveRequest::Process(void)
     char_data*	ch = FindChar(ident);
 
     if(NULL != ch)
-    {
-	OfferChar(ch, CRASH_RENT);
-	SaveChar(ch, CRASH_RENT);
-
-	send_to_char("Saved.\n\r", ch);
-    }
+	AutoSave(ch, ch, CRASH_RENT, false, false);
 
     std::list<SaveRequest>::iterator it;
 

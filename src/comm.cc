@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/04/10 10:59:42 $
-*  $Revision: 1.83 $
+*  $Date: 2003/04/17 12:39:25 $
+*  $Revision: 1.84 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1242,8 +1242,7 @@ void check_idling(void)
 	    if(ch->in_room == ROOM_STORAGE)
 		continue;
 
-	    OfferChar(ch, AUTO_RENT, NULL, &cost);
-	    if(SaveChar(ch, AUTO_RENT, true))
+	    if(!AutoSave(ch, ch, AUTO_RENT, true, false, &cost))
 	    {
 		print_log("%s just failed an autosave, we'll try again",
 			  GET_REAL_NAME(ch).c_str());
