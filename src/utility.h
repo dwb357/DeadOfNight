@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:48 $
-*  $Revision: 1.32 $
+*  $Date: 1998/12/27 09:02:32 $
+*  $Revision: 1.33 $
 */
 
 void slog(const char* str);
@@ -152,5 +152,11 @@ void unhide(char_data* ch);
 int SkillCap(char_data* ch, int skillno);
 
 char_data* FindAnnoy(char_data* ch);
+
+bool is_mobname(const char* name);
+bool legal_name(const char* name);
+
+void LoadIllegalNames(void);
+void MakeIllegalName(const char* name);
 
 #endif

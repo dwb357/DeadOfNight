@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/28 10:52:30 $
-*  $Revision: 1.32 $
+*  $Date: 1998/12/30 00:37:38 $
+*  $Revision: 1.33 $
 ***************************************************************************/
 
 #include "config.h"
@@ -139,6 +139,9 @@ void boot_db(void)
 		s, d, e);
 	reset_zone(i, 1);
     }
+
+    log("Loading illegal names.");
+    LoadIllegalNames();
 
     log("Boot db -- DONE.");
     check_allocs();

@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/26 22:02:52 $
-*  $Revision: 1.126 $
+*  $Date: 1998/12/30 00:37:37 $
+*  $Revision: 1.127 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2911,6 +2911,9 @@ void delete_player(const char* name, char_data* ch)
 
     print_log("%s has been deleted", path);
     print_log("%s has been deleted", name);
+
+    // blacklist the name
+    MakeIllegalName(name);
 
     if(ch)
     {

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/02 03:34:00 $
-*  $Revision: 1.79 $
+*  $Date: 1998/12/12 23:39:46 $
+*  $Revision: 1.80 $
 */
 
 #include "config.h"
@@ -398,10 +398,6 @@ int parse_name(const char *arg, char *name)
 
 
 /* returns true if name is the name of a mob */
-int is_mobname(char *name)
-{
-    return mob_index.lookup(name) != -1;
-}
 
 struct con_state
 {
@@ -548,7 +544,7 @@ void nanny_name(descriptor_data* d, const char* arg)
 	else
 	{
 	    /* new character */
-	    if (is_mobname(name))
+	    if (!legal_name(name))
 	    {
 		SEND_TO_Q("Illegal name, please try another.\n\r", d);
 		set_connected(d, CON_NAME);

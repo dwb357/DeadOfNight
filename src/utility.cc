@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/12/27 09:02:32 $						  *
-*  $Revision: 1.120 $							  *
+*  $Date: 1998/12/30 00:37:41 $						  *
+*  $Revision: 1.121 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -16,6 +16,7 @@
 #include <time.h>
 #include <sys/stat.h>
 #include <stdarg.h>
+#include <fstream.h>
 
 #include "structs.h"
 #include "spells.h"
@@ -2783,4 +2784,128 @@ bool IsCorpse(obj_data* obj)
     return (obj->type_flag == ITEM_CONTAINER &&
 	    obj->value[3] != 0 &&
 	    isname("corpse", OBJ_NAME(obj)));
+}
+
+bool is_mobname(const char *name)
+{
+    return mob_index.lookup(name) != -1;
+}
+
+#define ILLEGAL_NAMES	"bad.names"
+
+class string_sort
+{
+public:
+    string_sort(void) {};
+
+    bool operator()(const char* a, const char* b) const {
+	return strcmp(a, b) < 0;
+    }
+};
+
+class illegal_names_t : public map<const char*, const char*, 
+			           string_sort, collectable>
+{
+public:
+    typedef map<const char*, const char*, collectable>::iterator iterator;
+
+    illegal_names_t(void) {};
+    ~illegal_names_t(void) {
+	Erase();
+    }
+
+    void Load(const char* file);
+    void Save(const char* file);
+
+    void Add(const char* name, const char* comment);
+    void Erase(void);
+};
+
+illegal_names_t		illegal_names;
+
+void MakeIllegalName(const char* name)
+{
+    char	buf[10];
+    long	ct = time(0);
+    tm*		tm = localtime(&ct);
+    
+    snprintf(buf, sizeof(buf), "%d/%d/%d",
+	     tm->tm_mon + 1, tm->tm_mday, tm->tm_year);
+    
+    illegal_names.Add(lower(name), buf);
+
+    illegal_names.Save(ILLEGAL_NAMES);
+}
+
+void LoadIllegalNames(void)
+{
+    illegal_names.Load(ILLEGAL_NAMES);
+}
+
+bool legal_name(const char* name)
+{
+    if(is_mobname(name))
+       return false;
+
+    illegal_names_t::iterator	it = illegal_names.find(lower(name));
+
+    return it == illegal_names.end();
+}
+
+void illegal_names_t::Load(const char* file)	
+{
+    char	name[256];
+    char	comment[256];
+    ifstream	stream(file, ios::in);
+
+    if(!stream.is_open())
+    {
+	print_log("Can't open file: %s: %s", file, strerror(errno));
+	return;
+    }
+
+    do
+    {
+	stream >> name >> comment;
+	if(stream.eof())
+	    break;
+	Add(name, comment);
+    } while(1);
+}
+
+void illegal_names_t::Save(const char* file) 
+{
+    ofstream	stream(file, ios::out);
+
+    if(!stream.is_open())
+    {
+	print_log("Can't open file: %s: %s", file, strerror(errno));
+	return;
+    }
+
+    for(iterator it = begin() ; it != end() ; ++it)
+	stream << (*it).first << "\t" << (*it).second << endl;
+}
+
+void illegal_names_t::Add(const char* name, const char* comment) 
+{
+    iterator it = find(name);
+
+    if(it != end())
+    {
+	debug_free((char*) (*it).second);
+	(*it).second = str_dup(comment);
+    }
+    else
+	(*this)[str_dup(name)] = str_dup(comment);
+}
+
+void illegal_names_t::Erase(void) 
+{
+    while(!empty()) {
+	iterator	it = begin();
+	debug_free((char*) (*it).first);
+	debug_free((char*) (*it).second);
+	erase(it);
+    }
 }
