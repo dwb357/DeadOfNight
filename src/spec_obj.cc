@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1999/01/09 21:10:58 $
-*  $Revision: 1.25 $
+*  $Date: 1999/01/09 21:18:44 $
+*  $Revision: 1.26 $
 */
 #include "config.h"
 
@@ -757,12 +757,18 @@ public:
     virtual bool Command(obj_data* obj, char_data* ch,
 		       int cmd, const void* arg,
 		       SpecialProc* sp) {
+	const char* argument = (const char*) arg;
+
 	// only enter is important
 	if(cmd != 7)
 	    return false;
 
+	// skip whitespace
+	while(isspace(*argument))
+	    argument++;
+
 	// make sure they're entering this gate
-	if(!isname((const char*) arg, OBJ_NAME(obj)))
+	if(!isname((const char*) argument, OBJ_NAME(obj)))
 	    return false;
 
 	// make sure there's somewhere to go
@@ -774,13 +780,13 @@ public:
 	}
 
 	// figure out where to go
-	int		index = number(0, mTargets.size());
-	room_data*	rp = real_roomp(mTargets[index]);
+	long		vnum = mTargets[number(0, mTargets.size() - 1)];
+	room_data*	rp = real_roomp(vnum);
 
 	if(!rp)
 	{
 	    print_log("range_gate (%s) has invalid target: %d",
-		      OBJ_NAME(obj), mTargets[index]);
+		      OBJ_NAME(obj), vnum);
 	    return true;
 	}
 
