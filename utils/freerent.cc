@@ -69,8 +69,7 @@ void freerent(const char* file)
 	fprintf(stderr, "%s: version number to high... %d\n", 
 		file, hdr.version);
     }
-    else if(offset = hdr.p_offset + 4,
-	    lseek(fd, offset, 0) != offset)
+    else if(offset = hdr.p_offset, lseek(fd, offset, 0) != offset)
     {
 	fprintf(stderr, "%s: file too short?  can't seek\n", file);
     }
