@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/15 06:18:25 $
-*  $Revision: 1.19 $
+*  $Date: 1998/08/15 07:28:19 $
+*  $Revision: 1.20 $
 */
 #include "config.h"
 
@@ -322,12 +322,13 @@ public:
 	int			doit = false;
 	const char*		line;
 
-	if(!ch)					// singer disappeared
-	{					// we better do likewise
+	if(!ch)			// singer disappeared
+	{			// we better do likewise
 	    delete this;
 	    return;
 	}
     
+	unhide(ch);		// can't perform AND hide...
 
 	// charge mana on the first line of each song
 	if(m_line == 0)
@@ -344,10 +345,7 @@ public:
 
 	// bards become visible when singing 3rd line
 	if(m_line >= 2)
-	{
-	    bit_affect_from_char(ch, AFF_INVISIBLE);
-	    REMOVE_BIT(ch->affected_by, AFF_INVISIBLE);
-	}
+	    appear(ch);
 
 	line = m_song->lines[m_line];		// find the right line
 	if(*line == '*')			// check for affecting line
@@ -695,6 +693,38 @@ class SPELL_CLASS(hiho) : public SongInfo
     }
 };
 REGISTER_SONG(hiho, 23);
+
+
+class SPELL_CLASS(sandman) : public SongInfo
+{
+    static byte levels[NCLASS];
+
+ public:
+    SPELL_CLASS(sandman)(void)
+	: SongInfo("sandman",  SONG_SANDMAN, 15,
+		   TAR_AREA | TAR_VIOLENT, levels) {
+    }
+
+    virtual void spell(byte level, char_data *ch,
+		       int type, char_data *victim,
+		       obj_data *tar_obj) {
+	if (GET_POS(victim)<=POSITION_SLEEPING)
+	    return;
+
+	if(saves_spell(victim, SAVING_SPELL, IMM_SLEEP))
+	    return;
+
+	MakeAffect(ch, victim, type, SONG_SANDMAN, min(5, level), 0, 
+		   APPLY_NONE, 0, AFF_SLEEP, 
+		   APPLY_LAST);
+
+	send_to_char("The lullaby puts you to sleep.\n\r", victim);
+	act("$n lets out a big yawn and goes to sleep.",
+	    TRUE,victim,0,0,TO_ROOM);
+	victim->position=POSITION_SLEEPING;
+    }
+};
+REGISTER_SONG(sandman, 5);
 
 
 bool is_instrument(obj_data* obj, int instrument)
