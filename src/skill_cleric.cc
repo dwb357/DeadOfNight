@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/15 06:47:46 $
-*  $Revision: 1.17 $
+*  $Date: 1998/08/15 06:49:44 $
+*  $Revision: 1.18 $
 */
 #include "config.h"
 
@@ -25,6 +25,9 @@
 #include "craft.h"
 #include "db.h"
 #include "find.h"
+#include "occur.h"
+#include "fight.h"
+#include "spec.h"
 
 class prayer_event : public affected_type
 {
@@ -185,9 +188,27 @@ public:
 		return;
 	
 	    if(m_reverse)
-		REMOVE_BIT(rp->room_flags, SACRED);
+	    {
+		ch->alignment = max(-1000, ch->alignment - 50);
+		if(RoomHasProc(rp, god_protected))
+		{
+		    act("$N is hit by a bolt of lightning from the blue.",
+			FALSE, ch, NULL, NULL, TO_ROOM);
+		    act("A lightning bolt strikes you from above.",
+			FALSE, ch, NULL, NULL, TO_CHAR);
+		    use_hp(ch, dice(GET_MAX_LEVEL(ch), 12));
+		    update_pos(ch);
+		    DamageEpilog(NULL, ch);
+		}
+		else
+		    REMOVE_BIT(rp->room_flags, SACRED);
+	    }
 	    else
+	    {
+		ch->alignment = min(-1000, ch->alignment + 50);
 		SET_BIT(rp->room_flags, SACRED);
+	    }
+	    equip_align_update(ch);
 	}
 	else
 	    LearnFromMistake(ch, SKILL_CONSECRATE, 1);

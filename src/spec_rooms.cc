@@ -1,8 +1,8 @@
 /*
 *
-*  $Author: dwbx $
-*  $Date: 1998/06/23 02:29:52 $
-*  $Revision: 1.44 $
+*  $Author: dwb $
+*  $Date: 1998/07/06 23:56:17 $
+*  $Revision: 1.45 $
 */
 #include "config.h"
 
@@ -949,4 +949,10 @@ int kill_shift(struct room_data* rp, struct char_data *ch,
 	 return TRUE;
      }
      return FALSE;
+}
+
+int god_protected(struct room_data* rp, struct char_data *ch,
+		  OccurType type, int cmd, const void *arg, SpecialProc *sp)
+{
+    return FALSE;
 }

@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/15 19:25:42 $
-*  $Revision: 1.101 $
+*  $Date: 1998/09/29 02:40:05 $
+*  $Revision: 1.102 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2400,6 +2400,7 @@ void spell_animate_dead(byte level, char_data *ch, int type,
     char_data *mob;
     obj_data *obj_object, *next_obj;
     char buf[MAX_STRING_LENGTH];
+    room_data* room;
 
     /* make sure it's a corpse */
     if (!IS_CORPSE(corpse)) {
@@ -2409,6 +2410,18 @@ void spell_animate_dead(byte level, char_data *ch, int type,
 
     if(!CountFollowers(ch, NULL))
 	return;
+
+    // take an alignment hit
+    ch->alignment = max(-1000, ch->alignment - 25);
+    equip_align_update(ch);
+
+    if((room = real_roomp(ch->in_room)) && 
+       IS_SET(room->room_flags, SACRED))
+    {
+	send_to_char("Your evil powers just don't seem to hack it here.\n\r",
+		     ch);
+	return;
+    }
 
     /* load up a zombie and set some things on it */
     if(!(mob=make_mobile(ZOMBIE_PET, VIRTUAL))) {
@@ -2457,64 +2470,77 @@ void spell_animate_dead(byte level, char_data *ch, int type,
 void spell_possession(byte level, char_data *ch, int type,
                       char_data *victim, obj_data *corpse)
 {
-  char_data *mob;
-  obj_data *obj_object, *next_obj;
-  char buf[256];
+    char_data *mob;
+    obj_data *obj_object, *next_obj;
+    char buf[256];
+    room_data* room;
 
-  /* make sure it's a corpse */
-  if (!IS_CORPSE(corpse)) {
-    send_to_char("That is not a corpse!\n\r",ch);
-    return;
-  }
+    /* make sure it's a corpse */
+    if (!IS_CORPSE(corpse)) {
+	send_to_char("That is not a corpse!\n\r",ch);
+	return;
+    }
 
-  if(!CountFollowers(ch, NULL))
-    return;
+    if(!CountFollowers(ch, NULL))
+	return;
 
-  /* load up a possessor and set some things on it */
-  if(!(mob=make_mobile(POSSESS_PET, VIRTUAL))) {
-    log ("screwup in possession.");
-    send_to_char("This spell is experiencing technical difficulty.\n\r",
-		 ch);
-    return;
-  }
+    // take an alignment hit
+    ch->alignment = max(-1000, ch->alignment - 50);
+    equip_align_update(ch);
 
-  act("$n summons a spirit from another plane to possess the corpse.",
-      TRUE,ch,0,0,TO_ROOM);
-  act("$N rises and lets out a furiously insane shriek.",
-      FALSE,ch,0,mob,TO_ROOM);
+    if((room = real_roomp(ch->in_room)) && 
+       IS_SET(room->room_flags, SACRED))
+    {
+	send_to_char("Your evil powers just don't seem to hack it here.\n\r",
+		     ch);
+	return;
+    }
 
-  char_to_room(mob, ch->in_room);
-  fix_mob_bits(mob);
-  add_follower(mob, ch, false);
+    /* load up a possessor and set some things on it */
+    if(!(mob=make_mobile(POSSESS_PET, VIRTUAL))) {
+	log ("screwup in possession.");
+	send_to_char("This spell is experiencing technical difficulty.\n\r",
+		     ch);
+	return;
+    }
 
-  sprintf(buf,"%s is here, grinning evilly\n\r",OBJ_SHORT(corpse));
-  ss_free(mob->long_descr);
-  mob->long_descr = ss_make(buf);
+    act("$n summons a spirit from another plane to possess the corpse.",
+	TRUE,ch,0,0,TO_ROOM);
+    act("$N rises and lets out a furiously insane shriek.",
+	FALSE,ch,0,mob,TO_ROOM);
 
-  mob->alignment = min(mob->alignment, -750);
-  mob->max_hit = dice((level+1),16);
-  mob->hit = mob->max_hit/2; /* one half hp to start */
-  mob->hitroll=mob->damroll=GET_MAX_LEVEL(ch)/5;
-  mob->damnodice=mob->damsizedice=GET_MAX_LEVEL(ch)/10;
-  mob->mult_att=max(1, GET_MAX_LEVEL(ch)/10);
-  mob->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
-  mob->exp = 0;
+    char_to_room(mob, ch->in_room);
+    fix_mob_bits(mob);
+    add_follower(mob, ch, false);
+
+    sprintf(buf,"%s is here, grinning evilly\n\r",OBJ_SHORT(corpse));
+    ss_free(mob->long_descr);
+    mob->long_descr = ss_make(buf);
+
+    mob->alignment = min(mob->alignment, -750);
+    mob->max_hit = dice((level+1),16);
+    mob->hit = mob->max_hit/2; /* one half hp to start */
+    mob->hitroll=mob->damroll=GET_MAX_LEVEL(ch)/5;
+    mob->damnodice=mob->damsizedice=GET_MAX_LEVEL(ch)/10;
+    mob->mult_att=max(1, GET_MAX_LEVEL(ch)/10);
+    mob->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
+    mob->exp = 0;
   
-  GET_RACE(mob) = RACE_UNDEAD;
-  mob->sex = 0;
-  SET_BIT(mob->affected_by, AFF_CHARM);
+    GET_RACE(mob) = RACE_UNDEAD;
+    mob->sex = 0;
+    SET_BIT(mob->affected_by, AFF_CHARM);
 
-  /* transfer items from the corpse to the possesser */
-  IS_CARRYING_W(mob) = 0;
-  IS_CARRYING_N(mob) = 0;
-  for (obj_object=corpse->contains; obj_object; obj_object=next_obj) {
-    next_obj = obj_object->next_content;
-    obj_from_obj(obj_object);
-    obj_to_char(obj_object, mob);
-  }
+    /* transfer items from the corpse to the possesser */
+    IS_CARRYING_W(mob) = 0;
+    IS_CARRYING_N(mob) = 0;
+    for (obj_object=corpse->contains; obj_object; obj_object=next_obj) {
+	next_obj = obj_object->next_content;
+	obj_from_obj(obj_object);
+	obj_to_char(obj_object, mob);
+    }
 
-  /* get rid of corpse */
-  extract_obj(corpse);
+    /* get rid of corpse */
+    extract_obj(corpse);
 }
 
 /*** victim is the type of elemental, obj is the stone used ***/

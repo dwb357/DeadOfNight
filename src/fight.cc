@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/23 22:29:28 $
-*  $Revision: 1.154 $
+*  $Date: 1998/09/21 04:48:24 $
+*  $Revision: 1.155 $
 */
 
 #include "config.h"
@@ -1935,7 +1935,7 @@ int DamageEpilog(struct char_data *ch, struct char_data *victim)
 	if (victim->fighting)
 	    stop_fighting(victim);
   
-    if(victim && GET_POS(victim) == POSITION_DEAD)
+    if(GET_POS(victim) == POSITION_DEAD)
 	LifeSavers(victim);
 
     if(ch && GET_POS(ch) == POSITION_DEAD)
