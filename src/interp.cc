@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/12/15 08:00:28 $
-*  $Revision: 1.50 $
+*  $Date: 1996/12/17 03:21:07 $
+*  $Revision: 1.51 $
 */
 
 #include "config.h"
@@ -844,6 +844,8 @@ char* expand_aliases(struct char_data* ch,
     const char*	source = src;
     char*	target = dest;
     
+    max -= 1;			// room for null-byte
+
     if(!IS_PC(ch) || !ch->aliases)
 	return (char*) src;
     
@@ -863,7 +865,7 @@ char* expand_aliases(struct char_data* ch,
 	    strcpy(target, ch->aliases->alias[cnt]);
 	    max -= strlen(dest);
 	    strncat(dest, src, max);
-
+	    dest[max - 1] = 0;
 	    return target;
 	}
     }
