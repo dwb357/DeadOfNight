@@ -254,6 +254,294 @@ D4
 ~
 0 -1 7091
 S
+#7110
+A Clearing~
+  You enter a clearing in the woods.  Towering over you is a large statue
+of a man wearing a robe and pointy hat.  As you look more closely at the
+base of the statue you can barely make out one word.  It looks like
+Fizban.
+~
+0 0 3
+D2
+~
+~
+0 0 7133
+D5
+~
+Below the Statue
+~
+0 0 7111
+S
+#7111
+Below the Statue~
+  You enter a small cramped corridor.  It is very dark but you see some
+light coming from below you.  You feel an evil presence that sends a
+shiver down your spine.
+~
+0 9 0
+D4
+~
+~
+0 0 7132
+D5
+You see a small stone room with two torches lighting it.  It appears to
+be some sort of checkpoint.  Are you sure you're supposed to be here?~
+The Diablo's Guard Room
+~
+0 0 7112
+S
+#7112
+The Diablo's Guard Room~
+  You enter a small room that is lit by two torches on the wall.  The
+walls and ceiling appear to be stone.  It looks like some sort of check
+point.  You sense you are getting closer to the source of evil.  Are you
+sure you're supposed to be here?
+~
+0 16392 0
+D0
+A large courtyard is north of here.~
+~
+0 0 7113
+D4
+~
+~
+0 0 7133
+S
+#7113
+A Small Courtyard~
+  You've entered a small courtyard carved in the stone.  It is
+illuminated   with an eerie red light.  You smell something good coming
+from the east. 
+~
+0 8 0
+D0
+~
+~
+0 0 7121
+D1
+~
+~
+0 0 7119
+D2
+~
+~
+0 0 7112
+D3
+~
+~
+0 0 7120
+S
+#7119
+The Bakery~
+  The smell of freshly baked bread accosts you.  In front of you is a
+large case filled with bakery items.
+~
+0 184 0
+D3
+~
+~
+0 0 7113
+S
+#7120
+Kranar's Magic Shop~
+  Kranar is hear faithfully mixing potions.  You've heard that he is as
+old as the stone you stand on and wonder if his skills are still sharp.
+~
+0 184 0
+D1
+~
+~
+0 0 7113
+S
+#7121
+Fountain Court~
+  A large fountain stands in the middle of the courtyard.  It looks a lot
+like the statue out in the forest.
+~
+0 8 0
+D0
+~
+~
+0 0 7124
+D1
+~
+~
+0 0 7122
+D2
+~
+~
+0 0 7113
+D3
+~
+~
+0 0 7123
+S
+#7122
+Good Will~
+  You've entered a shop that looks vaguely familiar.  A young man steps
+up to you and asks if you have any items you'd like to donate for the
+less fortunate?
+~
+0 184 0
+D3
+~
+~
+0 0 7121
+S
+#7123
+Diablo Bank and Trust~
+ A very burly man stands at the counter counting money.  "WELL?  Did you
+need something or not?" he hollars.
+~
+0 184 0
+D1
+~
+~
+0 0 7121
+D3
+~
+~
+0 0 7130
+P
+bank
+S
+#7124
+The Great Room~
+  You enter a huge cavernous room.  The ceiling is carved into the stone
+above and is at least 50 feet over your head.  You are awed by the sheer
+size of the room and wonder why it needs to be so large.
+~
+0 8 0
+D0
+~
+~
+0 0 7127
+D1
+~
+~
+0 0 7125
+D2
+~
+~
+0 0 7121
+D3
+~
+~
+0 0 7126
+S
+#7125
+Lom's Spells~
+  Lom hobbles around the room mumbling something about eye of newt.  Are
+you sure you want him to cast a spell for you?
+~
+0 8 0
+D3
+~
+~
+0 0 7124
+S
+#7126
+Infirmary~
+  Ah, you've come to the right place to nurse your wounds.  There are
+several healers scurrying about tending to the wounds of your fellow
+clansmen.
+~
+0 294968 0
+D1
+~
+~
+0 0 7124
+S
+#7127
+The Devil's Brew~
+  You've entered the local tavern.  Grab a stool and have a draft while
+you await your fellow clansmen.  To the west is Zifnab's office.
+~
+0 8 0
+D1
+~
+~
+0 0 7128
+D2
+~
+~
+0 0 7124
+D3
+~
+~
+0 0 7129
+S
+#7128
+Diablo's Bed and Breakfast~
+  For such an evil place this looks like a nice place to spend the night.
+~
+0 184 0
+D0
+~
+~
+0 0 7131
+D3
+~
+~
+0 0 7127
+S
+#7129
+Zifnab's Office~
+  You enter a large office with a magnificant oaken desk.  It is
+cluttered with papers and other items.  It looks like Zifnab is busy
+planning the future of the clan.
+~
+0 40 0
+D1
+~
+~
+0 0 7127
+S
+#7130
+The Vault~
+  You've entered a large vault.  It looks as though it's strong enough to
+save things even if the world crashed.
+~
+0 184 0
+D1
+~
+~
+0 0 7123
+P
+room_saver
+S
+#7131
+The Diablo Board Room~
+  You see a large Black Board on the wall.
+~
+0 1212 0
+D2
+~
+~
+0 0 7128
+S
+#7132
+In the Forest~
+description
+~
+0 0 0
+D0
+~
+~
+0 0 7133
+S
+#7133
+A widening in the path~
+The path widens here and it looks like there is a clearing ahead. 
+However you feel that there is something very, very wrong here.  Maybe
+you want to turn back before it's too late.
+~
+0 1 3
+D5
+~
+~
+0 0 7112
+S
 #MOBILES
 #7050
 solarian guard~
@@ -280,6 +568,120 @@ Van Helsing stands here guarding the ZHA's from intruders.
 7 7 1
 P
 blocker
+#7110
+lom~
+Lom~
+Lom hobbles about.~
+  You see an old man nearly stooped over double.  He uses a cane with a
+skull on it to help himself around the room.
+~
+2 201326592 -1000 A 0
+10 20 20 20d16 5d8
+5400 65003
+7 7 1
+P
+shop_keeper
+#7111
+kranar~
+Kranar~
+A withered old man wanders about.~
+  You see a short, wrinkled old man.
+~
+2 134217728 -1000 A 2
+20 20 20 25d16 10d8
+-1 2312 143002 1
+7 7 4 0 6144 0
+P
+shop_keeper
+#7112
+baker~
+the baker~
+The Baker Stands here baking.~
+  A man stands here wearing a tall white hat.  He has flour on his face.
+~
+2 0 -1000 A 0
+10 20 20 10d16 5d8
+1832 56000
+7 7 1
+P
+shop_keeper
+#7113
+receptionist~
+the receptionist
+~
+A tall slender woman stands here talking to the guests.
+~
+  You see a tall slender woman.
+~
+2 0 -1000 A 0
+10 20 20 10d16 5d8
+1002 56000
+7 7 2
+P
+receptionist
+#7114
+bartender~
+the bartender~
+The bartender is pouring drinks for your fellow clansmen.
+~
+  The bartender is faithfully pouring drinks for you and your fellow
+clansmen.
+~
+2 0 -1000 A 0
+10 20 20 10d16 5d8
+-1 1251 56000 2
+7 7 2
+P
+shop_keeper
+#7115
+diablo guard~
+a Diablo guard~
+A huge Guard stands here asking for your identification.
+~
+  You see a huge man towering over you.  He is asking you for your papers
+and you feel that you had better oblige him.~
+70 1241817096 -1000 A 4
+50 20 20 300d16+400 10d6
+5400 1000000
+7 7 3 32 3072 0
+P
+blocker
+S
+Let me see your papers.  NOW!~
+#7116
+diablo watchman~
+a Diablo watchman~
+A Diablo watchman keeps an eye out for intruders.
+~
+  You see a short stout dwarf scanning the crowd.  He looks mean and
+you're glad you are a clan member and not an intruder.
+~
+77 33817104 -1000 A 2
+25 20 20 200d16 10d16
+-1 1200 300000 2
+7 7 4 32 3072 0
+P
+blocker
+S
+Hello clanmsman.~
+#7117
+diablo repair man~
+The Diablo repair man ~
+The Diablo Repair man stands here repairing something.
+~
+You look at a tall man with nimble fingers.  He is fixing someone's
+armor.
+~
+74 8 -1000 A 2
+50 20 20 300d16 10d16
+3214 1000000
+7 7 1
+P
+RepairGuy
+P
+generic_warrior
+S
+Do you have anything you need repaired?~
 #OBJECTS
 #7050
 solarian key tiny~
@@ -401,6 +803,138 @@ A magical device is on the wall here, with slots for coins.~
 0 0 0
 P
 atm_machine
+#7110
+black mages hat~
+a black pointy hat~
+A Black Pointy hat lies here.~
+~
+11 64 17 2684355582
+0 0 0 0
+1 0 0
+A
+12 50
+A
+9 10
+L
+20
+#7111
+loaf bread
+~
+A loaf of bread
+~
+A loaf of bread sits here.
+~
+~
+19 16 1 0
+12 0 0 0
+1 10 5
+#7112
+seed cake~
+A seed cake~
+A tasty seed cake has been left here.
+~
+~
+19 0 1 0
+12 0 0 0
+2 40 10
+#7113
+danish pastry~
+A danish pastry~
+A small danish pastry sits here.
+~
+~
+19 16 1 0
+5 0 0 0
+0 5 3
+#7114
+healing potion~
+A potion of healing~
+A vial with an international white and red label is here.
+~
+~
+19 0 16385 0
+0 0 0 0
+1 4500 0
+#7115
+staff purple black~
+A purple and black staff~
+A purple and black staff has been carelessly left here.
+~
+~
+4 33554433 24577 260
+20 74 10 10
+1 85000 15000
+L
+15
+#7116
+scroll recall~
+A scroll of recall~
+A scroll of recall is here on the ground.
+~
+~
+2 65616 1 0
+50 42 0 0
+1 3200 0
+L
+1
+#7118
+fountain~
+a fountain~
+You look at a fountain with a statue in the middle of it.
+~
+~
+12 1 0 0
+0 0 0 0
+0 0 0
+P
+fountain
+#7119
+diablo board~
+a black board~
+A Black Board is on the wall.
+~
+~
+24 0 0 0
+0 0 0 0
+0 0 0
+P
+board
+#7120
+silky grey gloves~
+silky grey gloves ~
+A pair of silky grey gloves is on the ground. 
+~
+~
+11 411648 129 2684354560
+0 0 0 0
+2 43000 3000
+A
+29 164
+L
+20
+#7121
+pint guiness~
+A pint of Guinness ~
+You see a pint of dark beer.  It has a smooth white head on it.  You take
+a second and make a smiley face on the head.
+~
+~
+17 16 1 0
+2 2 1 0
+2 100 5
+E
+pint guiness~
+You~
+#7122
+black label shot~
+A shot of Black Label~
+You gaze lovingly at a small shot glass of beautiful amber liquid.
+
+~
+~
+17 16 1 0
+1 1 5 0
+1 50 0
 #ZONE
 #1
 Clan Halls~
@@ -417,5 +951,119 @@ O 0 7080 1 7080		zha fountain
 O 0 7081 1 7080		zha atm machine
 O 0 7090 1 7091		mystic fountain
 O 0 7091 1 7095		mystic atm machine
-S
+M 0 7110 1 7125
+M 0 7111 1 7120
+G 1 7110 1000 7111
+G 2 7114 1000 7111
+G 3 7115 1000 7111
+G 4 7116 1000 7111
+G 5 7120 1000 7111
+M 0 7112 1 7119
+G 1 7111 1000 7112
+G 2 7112 1000 7112
+G 3 7113 1000 7112
+M 0 7113 1 7128
+M 0 7114 1 7127
+G 1 7121 1000 7124
+G 1 7122 1000 7124
+M 0 7115 2 7112
+E 1 7120 1000 9
+M 0 7115 2 7112
+E 1 7120 1000 9
+M 0 7116 4 7121
+E 1 7120 1000 9
+M 0 7116 4 7124
+E 1 7120 1000 9
+M 0 7116 4 7124
+E 1 7120 1000 9
+M 0 7117 1 7124
+O 0 7117 1 7131
+O 0 7118 1 7121
 #SHOPS
+#7111
+7110
+7114
+7115
+7116
+7120
+0.25
+0.5
+4
+6
+3
+10
+0
+Do you see that on the shelf?~
+Try to con me are you?  Get outta here before I call the watchmen.~
+Get that crap out of here.  I only buy quality merchandise.~
+Hey pal, do I look like I can afford that?~
+Get outta here you bum.  Come back when you can afford to PAY for things.~
+I'll give you %d for that.~
+Here you go.  That will be %d.~
+0
+0
+7111
+0
+7120
+0
+23
+0
+0
+#7112
+7113
+7111
+7112
+0
+0
+0.5
+1
+19
+0
+0
+0
+0
+I only sell what I have in the case.~
+I can't buy what you don't have.~
+I'm sorry I don't buy those.~
+Come back when I have more money.~
+Looks like you don't have enough money.  Come back later.~
+Thank you.  Here's %d.~
+That'll cost you %d.~
+0
+0
+7112
+0
+7119
+0
+23
+0
+0
+#7114
+7121
+7122
+0
+0
+0
+0.5
+1
+0
+0
+0
+0
+0
+Sorry I don't have that.~
+I don't buy from patrons even if you had that.~
+Sorry I don't buy from patrons.~
+I'm a little low on cash now.~
+Get out of here you bum before I call the guards. ~
+That will be %d coins.  Enjoy your purchase.~
+Thanks.~
+0
+0
+7114
+0
+7127
+0
+24
+0
+0
