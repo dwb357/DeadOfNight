@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/12/27 23:31:41 $
-*  $Revision: 1.12 $
+*  $Date: 1998/01/02 05:52:30 $
+*  $Revision: 1.13 $
 */
 
 #include "config.h"
@@ -31,6 +31,7 @@
 #include "vnum.h"
 #include "CGuild.h"
 #include "sblock.h"
+#include "ringlog.h"
 
 #include <vector>
 
@@ -143,21 +144,35 @@ bool Board::read(obj_data* obj, char_data* ch,
     char buf[MAX_INPUT_LENGTH];
     int msg;
   
+    assert(obj && ch);
+
     load();
+
+    ring_log(NULL, "board %d: %s", ObjVnum(obj), arg);
 
     one_argument(arg, buf);
 
-    if(!check_limits(ch, mRead))
-      return(1);
-
     if (!*buf || !isdigit(*buf))
-	return(0);
+	return 0;
 
     if (!(msg = atoi(buf)))
-	return(0);
+	return 1;
+
+    if(!check_limits(ch, mRead))
+	return 1;
+
+    if (mWriter)
+    {
+	send_to_char("Sorry, someone is writing on the board.\n\r"
+		     "Please wait a few minutes.\n\r", ch);
+	return 1;
+    }
+
+    ring_log(NULL, "board %d: read %d of %d", ObjVnum(obj), msg, mCount);
 
     if(msg < 1 || msg > mCount)
     {
+	ring_log(NULL, "board %d: no such message");
 	send_to_char("That message exists only in your imagination..\n\r",
 		     ch);
 	return(1);
@@ -165,15 +180,21 @@ bool Board::read(obj_data* obj, char_data* ch,
   
     snprintf(buf, sizeof(buf), "$n reads message %d titled : %s.",
 	     msg, mHead[msg - 1]);
+    ring_log(NULL, "board %d: %s", ObjVnum(obj), buf);
     act(buf, TRUE, ch, 0, 0, TO_ROOM); 
   
     string_block	sb;
 
+    ring_log(NULL, "board %d: header", ObjVnum(obj));
     sb.printf("Message %d : %s\n\r\n\r", msg, mHead[msg - 1]);
+
+    ring_log(NULL, "board %d: body", ObjVnum(obj));
     sb.append(mMsgs[msg - 1]);
 
+    ring_log(NULL, "board %d: page", ObjVnum(obj));
     sb.page_string(ch);
 
+    ring_log(NULL, "board %d: done", ObjVnum(obj));
     return(1);
 }
 
@@ -356,23 +377,39 @@ void Board::load(void)
     
     name_file();
 
+    ring_log(NULL, "board %d: loading %s", ObjVnum(mData), mFilename);
+
     if((fp = fopen(mFilename, "r")) != NULL)
     {
+	ring_log(NULL, "board %d: opened", ObjVnum(mData));
 	if(fread(&ind, sizeof(int), 1, fp) != 1 || ind < 0 || ind > mMax || feof(fp))
+	{
+	    ring_log(NULL, "board %d: corrupt", ObjVnum(mData));
 	    print_log("Board-message file %s corrupt or nonexistent",
 		      mFilename);
+	}
 	else
 	{
 	    mCount = ind;
 
+	    ring_log(NULL, "board %d: loading %d messages", 
+		     ObjVnum(mData), mCount);
+
 	    for(ind = 0 ; ind < mCount ; ++ind)
 	    {
+		ring_log(NULL, "board %d: reading msg# %d", 
+			 ObjVnum(mData), mCount);
+
 		fread(&len, sizeof(int), 1, fp);
 		CREATE(mHead[ind], char, len);
+		ring_log(NULL, "board %d: reading header: %d bytes",
+			 ObjVnum(mData), len);
 		fread(mHead[ind], sizeof(char), len, fp);
 
 		fread(&len, sizeof(int), 1, fp);
 		CREATE(mMsgs[ind], char, len);
+		ring_log(NULL, "board %d: reading body: %d bytes",
+			 ObjVnum(mData), len);
 		fread(mMsgs[ind], sizeof(char), len, fp);
 	    }
 	}
@@ -380,7 +417,10 @@ void Board::load(void)
 	fclose(fp);
     }
     else
+    {
+	ring_log(NULL, "board %d: missing", ObjVnum(mData));
 	print_log("Board: Can't load %s: %s", mFilename, strerror(errno));
+    }
 
     mFlags |= loaded;
 
