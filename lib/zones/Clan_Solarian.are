@@ -1,3 +1,23 @@
+#MOBILES
+#30800
+sylvia receptionist solarian~
+Sylvia~
+A petite young woman waits patiently for you.
+~
+She's cute, she's here.
+~
+2370 33554432 1000 A 9
+127 -20 -20 127d8+11550 13d8+69
+0 0
+7 7 5 0 531456 0
+P
+receptionist -limited=25
+S
+Hiya there! What can I help you with?
+~
+F
+You hear a nail file.
+~
 #OBJECTS
 #30800
 solarian faq charter~
@@ -10,9 +30,149 @@ use~
 5 1 1
 P
 book
+#30801
+solarian atm~
+an atm~
+An atm is here waiting for you.
+~
+use~
+12 0 0 0
+0 0 0 0
+9999 0 0
+P
+atm_machine
+#30802
+solarian board~
+a board~
+A board waits upon your pen.
+~
+use~
+24 0 0 0
+0 0 0 0
+100 0 0
+P
+board -guild=3 -remove=6 -read=1 -write=1
+#30803
+solarian fountain~
+a burbling fountain~
+A gorgeous sun shaped fountain is here.
+~
+use~
+17 0 0 0
+0 0 0 0
+0 0 0
+P
+Fountain
+#ROOMS
+#30800
+Entrance Hall~
+Welcome to the last stronghold of good in the world.  If the Solis fall,
+so too, does the world fall into darkness.  SOLARIANS be stong, let not
+the evil defeat you!
+~
+0 520 0
+D1
+~
+~
+0 0 30801
+D3
+~
+~
+11 0 30805
+S
+#30801
+The corridor branches~
+The main hall branches off into three corridors here.  A sign on the wall
+attracts your attention.
+~
+0 520 0
+D3
+~
+~
+0 0 30800
+D0
+~
+~
+0 0 30802
+D2
+~
+~
+0 0 30803
+D1
+~
+~
+0 0 30804
+E
+sign~
+To the north are the bunks, to the east are the mercenary casters and shops,
+and to the south is the Hospital.~
+S
+#30802
+Bunk Room~
+This is where members of the Solis can relax and sleep away their ills.
+~
+0 520 0
+D2
+~
+~
+0 0 30801
+S
+#30803
+Hospital~
+"Welcome  to the Hospital," says a jovial man dressed in white.  "Feel
+free to rest here until you are feeling better.
+~
+0 33288 0
+D0
+~
+~
+0 0 30801
+S
+#30804
+Shop Hall~
+This is where the shops will be once we have shops....
+~
+0 520 0
+D3
+~
+~
+0 0 30801
+S
+#30805
+Dark River~
+You travel down a slow wide river.  Overhead you can barely see the sky
+for the canopy of the trees.  The shoreline is a tightly tangled thicket
+of bushes.
+~
+0 513 7 1 2
+D2
+~
+~
+0 0 31074
+D1
+~
+~
+11 0 30800
+S
+#LAYOUT
+30800 1 300 100 350 150
+30801 1 300 300 350 350
+30802 1 100 300 150 350
+30803 1 500 300 550 350
+30804 1 300 500 350 550
+30805 1 100 100 600 600
+~
 #ZONE
 #30800
 Solarian Hall~
-30899 10 2
-* AUTHOR: Clan Administrator
+30899 30 2
+* AUTHOR: ...
+*
+M 0     30800     1     30802    load receptionist;COST 10 Mil + 40 Mil (20% lowered) = 50 mil
+O 0     30801     1     30803    load atm; COST 500K
+O 0     30802     1     30804    load board; COST 4Mil
+O 0     30803     1     30803    load fountain;COST 500K
+D 0     30800     3     1    close and do that stuff to the door west
+D 0     30805     1     1    close and do that stuff to the door east; Hidden; Cost 25 mil
+*                      Total Cost: 80million coins
 S
