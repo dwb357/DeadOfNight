@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/24 00:18:50 $
-*  $Revision: 1.53 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -54,6 +54,19 @@ int print_log(const char* fmt, ...) {
     va_end(args);
 
     log(print_buffer);
+
+    return len;
+}
+
+int print_slog(const char* fmt, ...) {
+    va_list	args;
+    int		len;
+
+    va_start(args, fmt);
+    len = vsnprintf(print_buffer, sizeof(print_buffer), fmt, args);
+    va_end(args);
+
+    slog(print_buffer);
 
     return len;
 }
