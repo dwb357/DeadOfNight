@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/04/15 04:45:04 $
-*  $Revision: 1.50 $
+*  $Date: 2001/04/16 09:01:44 $
+*  $Revision: 1.51 $
 */
 #include "config.h"
 
@@ -1050,7 +1050,7 @@ void repair_weapon(char_data* ch, obj_data* obj)
 	print_ch(ch, "You pay %d gold for materials.\n\r", cost);
     }
 
-    act("$n fiddles with $p.", TRUE, ch, obj, NULL, TO_ROOM);
+    act("$n fiddles with $p.", TRUE, ch, obj, ch, TO_ROOM);
 
     if(number(1, 100) < ch->skills[SKILL_REPAIR].learned)
     {

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2001/09/24 20:22:16 $						  *
-*  $Revision: 1.155 $							  *
+*  $Author: sedmonds $							  *
+*  $Date: 2001/10/01 07:25:18 $						  *
+*  $Revision: 1.156 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -1241,6 +1241,8 @@ int IsUndead(char_data *ch)
     return(TRUE);
     break;
   default:
+    if( GET_RACE(real_character(ch)) == RACE_VAMPIRE )
+      return(TRUE);
     return(FALSE);
     break;
   }
