@@ -7,14 +7,25 @@
 * Copyright 1998-2001 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:36 $
-*  $Revision: 1.15 $
+*  $Date: 2002/11/10 09:59:28 $
+*  $Revision: 1.16 $
 ************************************************************************* */
 
 #include "structs.h"
 
 void send_to_all(const char *messg);
 void send_to_all_regardless(const char *messg);
+
+class SendTo {
+public:
+    SendTo(void) {}
+    virtual ~SendTo(void) {}
+
+    virtual bool operator()(char_data* ch) = 0;
+
+    bool send(const char* messg);
+};
+
 void send_to_char(const char *messg, const char_data *ch);
 void send_to_except(const char *messg, const char_data *ch);
 void send_to_room(const char *messg, int room);

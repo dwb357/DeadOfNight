@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/20 21:46:31 $
+*  $Revision: 1.187 $
  ***************************************************************************/
 
 #include "system.h"
@@ -2756,7 +2756,7 @@ void delete_player(const char* name, char_data* ch) {
 
     snprintf(path, sizeof(path), "players.d/%c/%s", *n, n);
     if(unlink(path) && (errno != ENOENT)) {
-        print_log("%s: %s", path, sys_errlist[errno]);
+        print_log("%s: %s", path, strerror(errno));
     }
 
     print_log("%s has been deleted", path);

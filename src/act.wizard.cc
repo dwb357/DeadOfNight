@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/20 21:46:32 $
+*  $Revision: 1.236 $
 ************************************************************************* */
 
 #include "system.h"
@@ -619,6 +619,144 @@ void echo_expand(const char* buf,char* outbuf, int size) {
     *ptr2= '\0';
 }
 
+class SendToFlagged :public SendTo {
+public:
+    SendToFlagged(char_data* sender, const char* params) {\
+        echomaker=sender;
+        char buf[MAX_INPUT_LENGTH + 3];
+        deadish=false;
+        asleep=false;
+        awake=false;
+        inside=false;
+        outside=false;
+        world=false;
+        room=false;
+        zone=false;
+        donothing=false;
+        
+        const char* ptr;
+        ptr=params;
+        bool done=false;
+        while (!done) {
+            while (isspace(*ptr))
+                ptr++;
+                
+            if (ptr[0]=='-') {
+                ptr++;
+                switch(*ptr) {
+                case 'd':
+                    deadish=true;
+                    break;
+                case 's':
+                    asleep=true;
+                    break;
+                case 'a':
+                    awake=true;
+                    break;
+                case 'o':
+                    outside=true;
+                    break;
+                case 'i':
+                    inside=true;
+                    break;
+                default:
+                    send_to_char("Invalid flag passed.\n\r", sender);
+                    send_to_char("Valid flags are -a -s -d -o and -i.\n\r", sender);
+                    break;
+                 }
+                 if (*ptr!='\0')
+                     ptr++;
+            } else {
+                done=true;
+            }
+        }
+
+        ptr=one_argument(ptr,buf);
+        
+        if (buf[0]=='\0') {
+            send_to_char("Need a target.\n\r", sender);
+            donothing=true;
+        } else if (!str_cmp(buf, "room")) {
+            room=true;
+        } else if (!str_cmp(buf, "zone")) {
+            zone=true;
+        } else if (!str_cmp(buf, "world")) {
+            world=true;
+        } else if ((target=get_char_vis(sender,buf))==NULL) {
+            send_to_char("secho who??\n\r", sender);
+            donothing=true;
+        }
+        
+        if (!deadish&&!asleep&&!awake) {
+            deadish=true;
+            asleep=true;
+            awake=true;
+        }
+        if (!inside&&!outside) {
+            inside=true;
+            outside=true;
+        }
+    }
+   
+    ~SendToFlagged() {}
+   
+    bool operator()(char_data* ch) {
+        if (donothing)
+            return false;
+        if (!outside && OUTSIDE(ch))
+            return false;
+        if (!inside && !OUTSIDE(ch))
+            return false;
+        if (!awake && (GET_POS(ch)>POSITION_SLEEPING))
+            return false;        
+        if (!asleep && (GET_POS(ch)==POSITION_SLEEPING))
+            return false;        
+        if (!deadish && (GET_POS(ch)<=POSITION_SLEEPING))
+            return false;        
+        if (room) 
+            return echomaker->in_room==ch->in_room;
+        else if (zone)
+            return same_zone(echomaker, ch);
+        else if (world)
+            return true;
+        else if (target==ch)
+            return true;
+        return false;
+    }
+   
+private:
+// flags for selection - sent if any are set true - and applies to target
+    bool deadish;
+    bool asleep;
+    bool awake;
+    bool inside;
+    bool outside;
+
+// flags for indicating target to send to.
+    bool world;
+    bool zone;
+    bool room;
+    char_data* target;
+    
+// extras needed to make it work.
+    char_data* echomaker;
+    bool donothing;
+};
+
+const char* skip_flags(const char* ptr) {
+    while (true) {
+        while (isspace(*ptr))
+            ptr++;
+            
+        if (ptr[0]=='-') {
+            ptr++;
+            if (*ptr!='\0')
+               ptr++;
+        } else 
+            break;
+    }
+    return ptr;
+}
 
 void do_echo(COMMAND_ARGS)
 {
@@ -626,16 +764,17 @@ void do_echo(COMMAND_ARGS)
     char outbuf[MAX_INPUT_LENGTH*3];
 
     if (cmd==464) {
-        argument=one_argument(argument,buf);
+        SendToFlagged sendthing(ch, argument);
+        argument=skip_flags(argument);
+        argument=one_argument(argument, buf);
 
         while(isspace(*argument))
             argument++;
                 
-        char_data* victim;
-        if ((*buf != '\0') && ((victim = get_char_vis(ch, buf))!=NULL)) {
+        if (*buf != '\0') {
             snprintf(buf,sizeof(buf),"%s\n\r", argument);
             echo_expand(buf,outbuf,sizeof(outbuf));
-            send_to_char(outbuf, victim);
+            sendthing.send(outbuf);
             send_to_char("Ok.\n\r", ch);
         } else {
             send_to_char("secho who??\n\r", ch);

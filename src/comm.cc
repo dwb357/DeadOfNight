@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:36 $
-*  $Revision: 1.76 $
+*  $Date: 2002/11/10 09:59:28 $
+*  $Revision: 1.77 $
 ************************************************************************* */
 
 #include "system.h"
@@ -671,6 +671,22 @@ void send_to_all(const char *messg) {
                     write_to_q(messg, &i->output);
 	} END;
     }
+}
+
+bool SendTo::send(const char* messg) {
+    descriptor_data *i;
+    bool sent_some=false;
+    if (messg) {
+        EACH_DESCRIPTOR(i) {
+            char_data* tmp_char = FindChar(i->character);
+            if (tmp_char && i->connected == CON_PLAYING)
+                if(operator()(tmp_char)) {
+                    write_to_q(messg, &i->output);
+                    sent_some=true;
+                }
+	} END;
+    }
+    return sent_some;
 }
 
 
