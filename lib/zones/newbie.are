@@ -1,11 +1,13 @@
 #ROOMS
 #9250
 Newbie Help Room~
-Getting help in this world is as simple as typing 'help'.  The help
+  Getting help in this world is as simple as typing 'help'.  The help
 command works by typing 'help command' where 'command' is the command you
 want help on.  Try typing 'help help' to get the help file on the help
 command.  For multi word commands you simply type out both words.  For
-example type 'help cure light' now.
+example type 'help cure light' now.  Another important help is 'help
+rules'.  Please take a moment and read them.
+
 ~
 0 524800 0
 D4
@@ -19,8 +21,8 @@ D5
 S
 #9251
 Newbie Movement Room~
-As you've found moving around in the game is very easy.  Simply type the
-direction you want to go.  You may shorten the direction to the first
+  As you've found moving around in the game is very easy.  Simply type
+the direction you want to go.  You may shorten the direction to the first
 character of the word.  For example you may use both 'north' and 'n' to
 go to the north.  Not every exit may be this easy.  Some may be doors
 that you need to unlock or open.  Some exits may be hidden and you have
@@ -55,8 +57,8 @@ D5
 S
 #9252
 Newbie North Room~
-You are just north of the Newbie Movement Room.  You look around, and see
-a plaque on the wall.  Type 'look plaque' to look at it, and read its
+  You are just north of the Newbie Movement Room.  You look around, and
+see a plaque on the wall.  Type 'look plaque' to look at it, and read its
 inscription.
 ~
 0 524800 0
@@ -74,7 +76,7 @@ player.
 S
 #9253
 Newbie South Room~
-Just south of the Newbie Movement Room, you glance around, and see a
+  Just south of the Newbie Movement Room, you glance around, and see a
 plaque upon the wall.  Type 'look plaque' to read its inscription.
 ~
 0 524800 0
@@ -91,7 +93,7 @@ This will give you a general idea of how you may fare in the battle.
 S
 #9254
 Newbie East Room~
-You have entered a small alcove east of the Newbie Movement Room.  Upon
+  You have entered a small alcove east of the Newbie Movement Room.  Upon
 the wall, you see a plaque.  Type 'look plaque' to read its inscription.
 ~
 0 524800 0
@@ -109,7 +111,7 @@ guildmasters located throughout the world.
 S
 #9255
 Newbie West Room~
-You have entered a small alcove just west of the Newbie Movement Room. 
+  You have entered a small alcove just west of the Newbie Movement Room. 
 Upon the wall, you see a plaque.  Type 'look plaque' to read its
 inscription.
 ~
@@ -129,7 +131,7 @@ a list of skills you can practice.
 S
 #9256
 Newbie Command Room~
-There are literally hundreds of commands that you can use.  Type
+  There are literally hundreds of commands that you can use.  Type
 "commands" now to see a list of them.  Some useful ones are get, wear,
 drink, eat, buy, list, consider, look, and quaff.  Have a look at the
 help file for each of these commands to see what they do.  There are also
@@ -152,17 +154,17 @@ D5
 S
 #9257
 Newbie Flee Room~
-An important part of the game is knowing how to get out of a battle.  the
-command to do this is "flee".  When you type flee you will try to escape
-from a battle.  Sometimes this will not work and you will have to flee
-again.  In combination with flee is the 'wimpy' attribute.  When this is
-turned on you will flee automatically when you drop below your set hp
-level.  Type "set wimpy on" to turn on your wimpy mode.  To set the
-minimum number of hp's before fleeing type "set flee nn" where nn is the
-number of hit points you want to automatically flee at.  Turn your wimpy
-on, and set your flee to half of your total hit points.  Then go east,
-and try to kill the monster there.  When you have learned how this works,
-come back here, and go up to continue your training.
+  An important part of the game is knowing how to get out of a battle. 
+the command to do this is "flee".  When you type flee you will try to
+escape from a battle.  Sometimes this will not work and you will have to
+flee again.  In combination with flee is the 'wimpy' attribute.  When
+this is turned on you will flee automatically when you drop below your
+set hp level.  Type "set wimpy on" to turn on your wimpy mode.  To set
+the minimum number of hp's before fleeing type "set flee nn" where nn is
+the number of hit points you want to automatically flee at.  Turn your
+wimpy on, and set your flee to half of your total hit points.  Then go
+east, and try to kill the monster there.  When you have learned how this
+works, come back here, and go up to continue your training.
 ~
 0 524800 0
 D1
@@ -176,7 +178,7 @@ D2
 S
 #9258
 Newbie Battle Ground~
-An important part of the world is battling other creatures and players. 
+  An important part of the world is battling other creatures and players. 
 To start a fight you use the "kill" command or another aggressive skill
 that you may have.  These skills include kick, bash, backstab, or any
 number of magical spells.  Some monsters are wimpy and will flee from you
@@ -213,7 +215,7 @@ D5
 S
 #9259
 Newbie Aggressive Room~
-This monster is aggressive and will attack you if you don't attack him
+  This monster is aggressive and will attack you if you don't attack him
 first.  Be sure to loot the corpse when you kill him.
 ~
 0 524800 0
@@ -224,7 +226,7 @@ D2
 S
 #9260
 Newbie Wimpy Room~
-This monster is wimpy and may flee if you don't kill him first.
+  This monster is wimpy and may flee if you don't kill him first.
 ~
 0 524800 0
 D0
@@ -234,8 +236,8 @@ D0
 S
 #9261
 Newbie Monster Room~
-This is your normal mob or mobile in the world.  He is neither aggressive
-nor wimpy.
+  This is your normal mob or mobile in the world.  He is neither
+aggressive nor wimpy.
 ~
 0 524800 0
 D1
@@ -245,7 +247,7 @@ D1
 S
 #9262
 Newbie Aggressive Wimpy Room~
-This monster is both aggressive and wimpy.  He will attack you but may
+  This monster is both aggressive and wimpy.  He will attack you but may
 flee when he gets hurt.
 ~
 0 524800 0
@@ -254,15 +256,9 @@ D3
 ~
 0 0 9258
 S
-#9263
-Newbie Shop Room~
-description
-~
-0 0 0
-S
 #9264
 Newbie communication Room~
-There are a number of ways to communicate with other players, and
+  There are a number of ways to communicate with other players, and
 immortals in the game.  Some are private channels, which are heard only
 by the intended recipient, while others can be heard by all other players
 in the game.  Still others can only be heard by other players in the same
@@ -285,12 +281,12 @@ D5
 E
 public~
 The three main public channels are segmented.  Each has its own use,
-please use these channels appropriately.
-'Rumor' -- This channel is intended for all public 'in character'
-           messages.
-'Shout' -- This channel is intended for all public 'out of character'
-           messages.  This includes contacting immortals.
-'Auction' -- This channel is intended for publicly auctioning off items.
+please use these channels appropriately. 'Rumor' -- This channel is
+intended for all public 'in character'
+           messages. 'Shout' -- This channel is intended for all public
+'out of character'
+           messages.  This includes contacting immortals. 'Auction' --
+This channel is intended for publicly auctioning off items.
              Please use this only for advertising, or bidding on items.
 ~
 E
@@ -303,7 +299,7 @@ channel.
 S
 #9265
 Newbie Shop Room~
-You have entered a small shop.  The shopkeeper stands before you,
+  You have entered a small shop.  The shopkeeper stands before you,
 shuffling about the shop ordering his stock.  There is a sign on the
 wall, outlining the stores policies.  Up a small set of stairs, you may
 enter the real world.
@@ -319,24 +315,28 @@ D5
 0 0 9264
 E
 sign plaque~
-<--------------------------->
-< To see a list of my wares >
-< type 'list'               >
-< To purchase an item, type >
-< 'buy <item>'              >
-< To sell me an item you    >
-< have, type 'sell <item>'  >
-< Thank you,                >
-< The Management            >
+
+<--------------------------->  
+< To see a list of my wares >  
+< type 'list'               >  
+< To purchase an item, type >  
+< 'buy <item>'              >  
+< To sell me an item you    >  
+< have, type 'sell <item>'  >  
+< To find out what I'll pay > 
+< for an item type 'value   > 
+< item>'                    > 
+< Thank you,                >  
+< The Management            >  
 <--------------------------->
 ~
 S
 #9266
 Newbie Flee Arena~
-Make sure you have set your wimpy on and set your flee at half your total
-hp's.  Typing score will show you your total hp's.  Now try to kill this
-monster.  He cannot die so make sure you test out the flee command to see
-how it works.
+  Make sure you have set your wimpy on and set your flee at half your
+total hp's.  Typing score will show you your total hp's.  Now try to kill
+this monster.  He cannot die so make sure you test out the flee command
+to see how it works.
 ~
 0 655872 0
 D3
