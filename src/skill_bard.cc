@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/01/05 00:07:09 $
-*  $Revision: 1.49.2.7 $
+*  $Date: 2000/01/14 18:49:40 $
+*  $Revision: 1.50 $
 */
 #include "config.h"
 
@@ -1673,7 +1673,7 @@ void do_lore(COMMAND_ARGS)
     if(!can_do(ch, SKILL_LORE, false))
 	return;
 
-    if(NULL == (obj = get_obj_vis(ch, argument)))
+    if(NULL == (obj = get_obj_vis_accessible(ch, argument)))
     {
 	send_to_char("I can't find it!\n\r", ch);
     }
@@ -1697,7 +1697,7 @@ void do_tune(COMMAND_ARGS)
     if(!can_do(ch, SKILL_TUNE, false))
 	return;
 
-    if(NULL == (obj = get_obj_vis(ch, argument)))
+    if(NULL == (obj = get_obj_vis_accessible(ch, argument)))
 	send_to_char("I can't find it!\n\r", ch);
     else if(obj->value[1] == obj->value[2])
 	send_to_char("It seems to be fine already.\n\r", ch);
@@ -1783,7 +1783,7 @@ void do_swindle(COMMAND_ARGS)
 
     // what to sell
     argument = one_argument(argument, name);
-    if(!name[0] || NULL == (obj = get_obj_vis(ch, name)))
+    if(!name[0] || NULL == (obj = get_obj_vis_accessible(ch, name)))
     {
 	send_to_char("Sell what?\n\r", ch);
 	return;
