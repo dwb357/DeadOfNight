@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/07 18:27:17 $
-*  $Revision: 1.197 $
+*  $Date: 1999/06/08 03:00:47 $
+*  $Revision: 1.198 $
 */
 
 #include "config.h"
@@ -550,9 +550,9 @@ int StartFight(char_data* ch, char_data* opp,
     {
 	if(verbose)
 	{
-	    act("$n growls at $N.", TRUE, ch, 0, vict, TO_ROOM);
-	    act("You growl at $N.", TRUE, ch, 0, vict, TO_CHAR);
-	    act("$n growls at you.", TRUE, ch, 0, vict, TO_VICT);
+	    act("$n growls at $N.", TRUE, ch, 0, opp, TO_ROOM);
+	    act("You growl at $N.", TRUE, ch, 0, opp, TO_CHAR);
+	    act("$n growls at you.", TRUE, ch, 0, opp, TO_VICT);
 	}
 	return 0;
     }
