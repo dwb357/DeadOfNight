@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/29 03:44:26 $
-*  $Revision: 1.34 $
+*  $Date: 1998/02/17 03:57:28 $
+*  $Revision: 1.35 $
  */
 
 #include "config.h"
@@ -765,7 +765,7 @@ struct spell_info spell_list[] =
 	  { 0, 0, 0, 0, 0, 0, 0, 2, 0 }},
     { "befriend", 153, 5, WHILE_STANDING, 15, 0,
 	  0,0,
-	  TAR_SKILL | TAR_CHAR_ROOM | TAR_SELF_NONO,
+	  TAR_SKILL | TAR_CHAR_ROOM | TAR_SELF_NONO | TAR_VIOLENT,
 	  { 0, 0, 0, 0, 0, 2, 0, 3, 0 }},
     { "stun", 154, 5, WHILE_STANDING, 0, 0,
 	  logic_stun, pre_stun,

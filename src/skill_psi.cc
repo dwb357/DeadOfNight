@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:09:01 $
-*  $Revision: 1.20 $
+*  $Date: 1998/03/14 05:37:45 $
+*  $Revision: 1.21 $
 */
 #include "config.h"
 
@@ -53,12 +53,6 @@ void do_hypnosis (struct char_data *ch, char *argument, int command)
 
     if (GET_POS(victim)<=POSITION_SLEEPING) {
 	send_to_char("They are not paying any attention to you.\n\r", ch);
-	return;
-    }
-
-    if(IS_IMMORTAL(victim))
-    {
-	send_to_char("Leave the gods alone.\n\r", ch);
 	return;
     }
 
