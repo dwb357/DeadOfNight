@@ -1,3 +1,21 @@
+#OBJECTS
+#100
+board bulletin wiz~
+a bulletin board~
+A large Wizard board is mounted on a wall here.
+~
+~
+24 512 0 0
+0 0 0 0
+0 0 0
+E
+board~
+Use "Look AT board" to see a listing of the messages. Use "Read
+<message number>" or "Remove <message number>" to read or remove
+a message, respectively.
+~
+P
+board -read=1 -write=1
 #ROOMS
 #100
 Asgard~
@@ -151,28 +169,30 @@ D5
 ~
 0 -1 105
 S
-#OBJECTS
-#100
-board bulletin wiz~
-a bulletin board~
-A large Wizard board is mounted on a wall here.
+#107
+Sponsor's Haven~
+This is just a nice little place for the clan sponsors to sit and shoot
+the bull about their guilds.  Sitting in the corner is a bulletin board,
+for leaving message.
 ~
+0 17096 0
+S
+#LAYOUT
+100 1 600 100 650 150
+101 1 400 100 450 150
+102 1 500 200 550 250
+103 1 400 300 450 350
+104 1 300 400 350 450
+105 1 200 500 250 550
+106 1 100 600 150 650
+107 0 0 0 0 0
 ~
-24 512 0 0
-0 0 0 0
-0 0 0
-E
-board~
-Use "Look AT board" to see a listing of the messages. Use "Read
-<message number>" or "Remove <message number>" to read or remove
-a message, respectively.
-~
-P
-board -read=1 -write=1
 #ZONE
 #100
 Immortal Asgard~
 299 20 2
 X 0     100     100
 O 0     100     99     100    Immortal Board
+X 0     403     107           remove sponsor board
+O 0     403     999     107    sponsor board
 S
