@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/02 02:15:25 $
-*  $Revision: 1.13 $
+*  $Date: 1998/01/02 05:52:31 $
+*  $Revision: 1.14 $
 */
 
 #include <stdio.h>
@@ -264,6 +264,9 @@ void __debug_free(void* ptr, const char* file, int line)
 	ring_log(mem_log, "%-20.20s %4d f                  %8x\n",
 		 file, line, ptr);
     
+    if(!ptr)
+	return;
+
     head = ((mem_head*) ptr) - 1;
 
     check_head(head, "free", file, line);
