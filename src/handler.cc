@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:12 $
+*  $Revision: 1.93 $
  ************************************************************************* */
 
 #include "system.h"
@@ -122,6 +122,10 @@ void char_data::affect_modify(byte loc, long mod,
 	    damroll += add ? 2 : -2;
 	    hitroll += add ? 2 : -2;
 	}
+	break;
+
+    case APPLY_ALIGN_SLAYER:
+    case APPLY_RACE_SLAYER:
 	break;
 
     default:
