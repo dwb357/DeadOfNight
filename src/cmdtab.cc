@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/08/24 04:04:50 $
-*  $Revision: 1.46.4.1 $
+*  $Date: 1997/09/30 01:33:47 $
+*  $Revision: 1.48 $
  */
 
 #include "config.h"
@@ -261,7 +261,7 @@ struct command_info cmd_list[] = {
   { "reply", 189, WHILE_RESTING | whMounted | whFighting, do_tell, 0, 0 },
   { "snarl", 190, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "prank", 191, WHILE_RESTING | whMounted, do_action, 0, 0 },
-  { "steam", 192, WHILE_RESTING | whMounted, do_action, 0, 0 },
+/* GAP */
   { "set", 193, WHILE_DEAD, do_mortal_set, 0, 0 },
   { "oset", 194, WHILE_DEAD, do_mortal_set, 1, GCMD_OSET },
   { "think", 195, WHILE_DEAD, do_comm, 1, GCMD_BASIC },
