@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/05/22 05:01:51 $
-*  $Revision: 1.44 $
+*  $Author: egreen $
+*  $Date: 1996/05/24 04:40:57 $
+*  $Revision: 1.45 $
 */
 
 #include "config.h"
@@ -755,6 +755,8 @@ void enter_game(struct descriptor_data* d, int to_room)
     SaveChar(NULL, ch, AUTO_RENT, TRUE);
     
     char_to_world(ch);
+    
+    ch->in_room = NOWHERE;
     
     if((to_room == NOWHERE) ||
        (to_room == AUTO_RENT) ||
