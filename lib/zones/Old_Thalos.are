@@ -560,7 +560,7 @@ A pale blue stone sits here.
 ~
 8 64 1064961 0
 0 0 0 0
-10 5500 2000
+1 5500 2000
 A
 1 1
 #2265
@@ -571,7 +571,7 @@ A pretty scarlet and blue stone has been dropped here.
 ~
 8 64 1064961 0
 0 0 0 0
-10 5500 2000
+1 5500 2000
 A
 3 1
 #2266
@@ -582,7 +582,7 @@ A small incandescent blue stone lies here.
 ~
 8 64 1064961 0
 0 0 0 0
-10 5500 2000
+1 5500 2000
 A
 4 1
 #2267
@@ -593,7 +593,7 @@ Someone has left a deep red stone here.
 ~
 8 64 1064961 0
 0 0 0 0
-10 5500 2000
+1 5500 2000
 A
 2 1
 #2268
@@ -604,7 +604,7 @@ A tiny pink stone lies at your feet.
 ~
 8 64 1064961 0
 0 0 0 0
-10 5500 2000
+1 5500 2000
 A
 5 1
 #2269
@@ -615,7 +615,7 @@ This pearly white stone would probably sell for a good price.
 ~
 8 64 1064961 0
 0 0 0 0
-10 8700 3500
+1 8700 3500
 A
 13 1
 #2270
@@ -626,7 +626,7 @@ A beautiful pale lavender stone lies here.
 ~
 8 192 1064961 0
 0 0 0 0
-10 4300 1700
+1 4300 1700
 A
 24 -2
 #2271
@@ -637,7 +637,7 @@ A stunning lavender and green stone rests on the ground.
 ~
 8 192 1064961 0
 0 0 0 0
-10 4700 1900
+1 4700 1900
 A
 24 -4
 #2272
@@ -648,7 +648,7 @@ This stone is sort of a dusty rose color and very pretty.
 ~
 8 64 1064961 0
 0 0 0 0
-10 9800 4200
+1 9800 4200
 A
 17 -1
 #2273
@@ -659,7 +659,7 @@ You can barely make out a dull grey stone on the ground.
 ~
 8 0 1064961 0
 0 0 0 0
-10 4000 2000
+1 4000 2000
 #2274
 stone purple vibrant~
 a vibrant purple stone~
@@ -668,7 +668,7 @@ A stunningly vibrant purple stone attracts your attention.
 ~
 8 192 1064961 0
 0 0 0 0
-10 10200 4500
+1 10200 4500
 A
 13 -20
 #2275
@@ -679,7 +679,7 @@ A bright pink and green stone has been left here.
 ~
 8 192 1064961 0
 0 0 0 0
-10 6600 2500
+1 6600 2500
 A
 18 -5
 #2276
@@ -690,7 +690,7 @@ A pale green stone lies here collecting dust.
 ~
 8 192 1064961 0
 0 0 0 0
-10 7100 2800
+1 7100 2800
 A
 19 -5
 #2277
@@ -701,7 +701,7 @@ An odd clear stone lies at your feet.
 ~
 8 192 1064961 0
 0 0 0 0
-10 8900 3900
+1 8900 3900
 A
 17 -3
 #2278
@@ -712,7 +712,7 @@ A large irridescent stone has been left here.
 ~
 8 192 1064961 0
 0 0 0 0
-10 3700 1500
+1 3700 1500
 A
 13 -300
 #2279

@@ -1438,7 +1438,7 @@ A bottle of champagne with the image of a stone giant on its label rests here
 use~
 17 16 1 0
 5 5 2 0
-2 2100 100
+1 2100 100
 L
 21
 #15895
@@ -1449,7 +1449,7 @@ A small, glimmering black stone lies on the ground at your feet.
 use~
 8 8 16385 0
 0 0 0 0
-2 15000 0
+1 15000 0
 #15896
 red emote stone~
 a red emote stone~
@@ -1458,7 +1458,7 @@ A small, glimmering red stone lies on the ground at your feet.
 use~
 8 8 16385 0
 0 0 0 0
-2 15000 0
+1 15000 0
 #15897
 blue emote stone~
 a blue emote stone~
@@ -1467,7 +1467,7 @@ A small, glimmering blue stone lies on the ground at your feet.
 use~
 8 8 16385 0
 0 0 0 0
-2 15000 0
+1 15000 0
 #15898
 white emote stone~
 a white emote stone~
@@ -1476,7 +1476,7 @@ A small, glimmering white stone lies on the ground at your feet.
 use~
 8 8 16385 0
 0 0 0 0
-2 15000 0
+1 15000 0
 #15899
 purple emote stone~
 a purple emote stone~
@@ -1485,7 +1485,7 @@ A small, glimmering purple stone lies on the ground at your feet.
 use~
 8 8 16385 0
 0 0 0 0
-2 15000 0
+1 15000 0
 #15900
 pumpernickel bread~
 a loaf of pumpernickel bread~

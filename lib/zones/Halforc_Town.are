@@ -1,3 +1,367 @@
+#MOBILES
+#10185
+village halforc chieftain~
+The village Chieftain~
+The extremely large Chieftain spits in your face
+~
+He stands here clad in furs and feathers.  Why he hasn't killed you yet,
+is a mystery.  His breaths are a series of grunts and other
+indistinguishable sounds. 
+~
+32838 1074004484 -350 A 7
+100 -20 -20 100d8+7115 10d8+55
+-1 45818 0 7
+6 6 4 131328 270336 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#10186
+shaman halforc witchdoctor~
+Village Witchdoctor~
+A shaman stands here carefully examining your skull.
+~
+He is adorned in feathers furs, feathers, and bones.  Large pointy bones
+are pierced through his nose and ears.  His only apparent language is a
+mixture of chants, hand motions, and ear-drum piercing screams.
+~
+68 4 -1000 A 7
+100 -20 -20 100d8+7115 10d8+55
+-1 8970 0 7
+7 7 4 254208 794624 0
+P
+generic_cleric
+P
+generic_psi
+S
+
+~
+F
+
+~
+#10187
+merchant outfitter~
+Outfitter~
+The outfitter looks at you, wondering what you might sell him.
+~
+He is an abnormally small Half-Orc, but his stockiness makes up for his
+size.  Carefully, he watches you check his merchandise.  He longs for the
+days of hunting, but his crippled left arm has made him only capable of
+this village duty. 
+~
+33554498 0 -351 A 6
+75 -20 -20 75d8+3960 8d8+39
+-1 100000 0 7
+7 7 4 0 2048 0
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#10188
+merchant brewmaster~
+Brewmaster~
+An old lady watches some leaves steep in a boiling pot
+~
+She is quite aged and decrepit.  With her age comes much knowledge. 
+Carefully she adds some leaves and roots to a boiling pot to let them
+steep for days.
+~
+33554498 0 351 A 6
+75 -20 -20 75d8+3960 8d8+39
+-1 100000 0 7
+7 7 5 0 3072 0
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#10189
+outcast abomination~
+An Outcast~
+An abomination of of halforc-half-elf scurries out of your way.
+~
+No one is sure who fathered this abomination of races.  Most certainly,
+the mother was been killed at her birth.  Now she must spend her days
+picking up scraps and fleeing from sporadic beatings by the inhabitants
+of her village. 
+~
+1472 32772 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 7
+7 7 2
+S
+
+~
+F
+
+~
+#10190
+halforc warrior guard~
+A Guard~
+A large guard eyes you up for him to practice on
+~
+You turn you head as you catch a whiff of him.  His strength and valor has
+been proven many times in forest.  Through his past actions, he has
+earned the right to not have to hunt anymore, but to be serviced by the
+people of his village.  He spends his day     s guarding the Chief from
+interruptions.
+~
+68 33817088 0 A 7
+90 -20 -20 90d8+5743 9d8+50
+-1 12314 0 7
+7 7 4 246016 270336 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#10191
+man halforc villager~
+A villager~
+A man goes about gathering wood for the fires
+~
+Clad in furs, he is strong and sturdy.  However, his ineptness of
+fighting have excluded him from hunting or being a guard for the village.  
+His bitterness grows.  Maybe he should prove his worth by killing you.
+~
+68 294912 -400 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 5353 0 7
+7 7 1
+S
+
+~
+F
+
+~
+#10192
+female halforc villager~
+A villager~
+A villager carries a rabbit to the fires
+~
+Only another Half-Orc could find this woman attractive.  Her hairy arms,
+massive teeth, and repulsive smell send you reeling.  She hurries to the
+fire, but then stops to size you up.  
+~
+64 294912 400 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 4234 0 7
+7 7 2
+S
+
+~
+F
+
+~
+#10193
+halforc child boy~
+A young Half-Orc~
+An adolescent punches the air, mimicking the guards
+~
+Even in his youth, he looks quite strong.  He is a bully among his peers
+and has killed numerous times, much to the delight of his parents.
+~
+64 294912 -250 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 187 0 7
+7 7 1
+S
+
+~
+F
+
+~
+#10194
+halforc child girl~
+A young Half-Orc~
+A young girl stares at the guards, longing for a mate.
+~
+She's revolting -  her teeth; her hair; her smell; her almost nakedness. 
+She makes you wonder why even Half-Orcs exist.  Don't stare at her too
+long: she might take a liking to you.
+~
+64 294912 250 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 64 0 7
+7 7 2
+S
+
+~
+F
+
+~
+#10195
+drow elf prince~
+The Drow Prince~
+The Drow Prince is chained to a post like an animal.
+~
+Battered and bruised he sits here awaiting his death at the hands of his
+captures.  He is skinny and frail, more so from starvation then his
+lineage.
+~
+66 262144 -1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 0 0 29
+6 6 4 0 3072 0
+S
+
+~
+F
+
+~
+#10196
+bodyguard guard drow~
+The Prince's Bodyguard~
+A bodyguard is tied here, unable to help aid his master
+~
+Once a strong and able fighter, he has been broken by his captures. 
+Haven seen his Prince beaten near death, he longs for death knowing he
+has failed in his duties.
+~
+66 0 -1000 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 1
+7 7 4 0 3072 0
+S
+
+~
+F
+
+~
+#10197
+skexie prince~
+A Skexie Prince~
+The Skexie Prince pulls at his chains
+~
+Without being told he's a prince, you would have never guessed.  His head
+and body all drip blood from his captures beatings.  Now, he looks more
+like an animal then a prince.
+~
+66 0 1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 0 0 1
+6 6 4 0 3072 0
+S
+
+~
+F
+
+~
+#10198
+skexie bodyguard guard~
+The Prince's Bodyguard~
+The Prince's bodyguard tries to stand vigil over his master
+~
+Alas, he has failed in his duties. His master is near death and his time
+is also near.  He tries to stand tall, but cringes at the thought of his
+fate.
+~
+66 0 1000 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 1
+7 7 5 0 3072 0
+S
+
+~
+F
+
+~
+#10199
+woman human~
+A woman~
+A pregnant woman pleads for help
+~
+She is battered and bruised.  It can only be assumed that she is carrying
+the Chieftain's child.  She tries to hide her nakedness with dirt and mud.
+~
+66 0 650 A 3
+40 -19 -19 40d8+1081 4d8+22
+0 0
+6 6 2
+S
+
+~
+F
+
+~
+#OBJECTS
+#10185
+potion cure critical greyish~
+a greyish potion~
+A small grey potion is here waiting to be quaffed.
+~
+~
+10 81 16385 0
+20 15 0 0
+1 2500 0
+#10186
+barrel water~
+a barrel~
+A barrel of water.
+~
+~
+17 0 1 0
+48 48 0 0
+20 100 1
+L
+1
+#10187
+potion refresh opaque~
+an opaque potion~
+An opaque potion sits here in the dust.
+~
+use~
+10 0 16385 0
+20 85 0 0
+1 6500 0
+#10188
+mug beer~
+a mug of beer~
+You see a mug of dark beer.
+~
+~
+17 16 1 0
+2 2 1 0
+2 100 5
+E
+pint guiness~
+  It has a smooth white head on it.  You take a moment to carve a smiley
+face in the foam with your finger.
+~
+#10189
+barrel beer~
+a barrel of beer~
+A barrel of water.
+~
+~
+17 0 1 0
+48 48 1 0
+20 100 1
+L
+1
+#10190
+tiny key~
+a sliver of bone~
+A finely crafted piece of bone is here.
+~
+~
+18 134217728 1 0
+0 0 0 0
+1 1 1
 #ROOMS
 #10185
 A Path~
@@ -1054,370 +1418,94 @@ D2
 ~
 0 0 10239
 S
-#MOBILES
-#10185
-village halforc chieftain~
-The village Chieftain~
-The extremely large Chieftain spits in your face
+#LAYOUT
+10185 1 1900 500 1950 550
+10186 1 1900 700 1950 750
+10187 1 1900 900 1950 950
+10188 1 1900 1100 1950 1150
+10189 1 1700 500 1750 550
+10190 1 1100 100 1150 150
+10191 1 900 100 950 150
+10192 1 700 100 750 150
+10193 1 900 300 950 350
+10194 1 900 500 950 550
+10195 1 1100 500 1150 550
+10196 1 1300 500 1350 550
+10197 1 1100 700 1150 750
+10198 1 1100 900 1150 950
+10199 1 1100 1100 1150 1150
+10200 1 1300 1100 1350 1150
+10201 1 1300 900 1350 950
+10202 1 1300 1300 1350 1350
+10203 1 1500 1100 1550 1150
+10204 1 1700 1100 1750 1150
+10205 1 900 1100 950 1150
+10206 1 900 900 950 950
+10207 1 900 1300 950 1350
+10208 1 700 1100 750 1150
+10209 1 500 1100 550 1150
+10210 1 500 900 550 950
+10211 1 500 1300 550 1350
+10212 1 1100 1300 1150 1350
+10213 1 1100 900 1150 950
+10214 1 1300 900 1350 950
+10215 1 900 900 950 950
+10216 1 700 900 750 950
+10217 1 500 900 550 950
+10218 1 700 1100 750 1150
+10219 1 300 900 350 950
+10220 1 300 700 350 750
+10221 1 100 900 150 950
+10222 1 300 1100 350 1150
+10223 1 100 700 150 750
+10224 1 100 1100 150 1150
+10225 1 1100 1100 1150 1150
+10226 1 1100 1300 1150 1350
+10227 1 900 1300 950 1350
+10228 1 1100 1500 1150 1550
+10229 1 700 1300 750 1350
+10230 1 500 1300 550 1350
+10231 1 500 1100 550 1150
+10232 1 500 900 550 950
+10233 1 700 1100 750 1150
+10234 1 500 700 550 750
+10235 1 500 500 550 550
+10236 1 700 700 750 750
+10237 1 300 500 350 550
+10238 1 700 500 750 550
+10239 1 300 900 350 950
+10240 1 100 900 150 950
 ~
-He stands here clad in furs and feathers.  Why he hasn't killed you yet,
-is a mystery.  His breaths are a series of grunts and other
-indistinguishable sounds. 
-~
-32838 1074004484 -350 A 7
-100 -20 -20 100d8+7115 10d8+55
--1 45818 0 7
-6 6 4 131328 270336 0
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#10186
-shaman halforc witchdoctor~
-Village Witchdoctor~
-A shaman stands here carefully examining your skull.
-~
-He is adorned in feathers furs, feathers, and bones.  Large pointy bones
-are pierced through his nose and ears.  His only apparent language is a
-mixture of chants, hand motions, and ear-drum piercing screams.
-~
-68 4 -1000 A 7
-100 -20 -20 100d8+7115 10d8+55
--1 8970 0 7
-7 7 4 254208 794624 0
-P
-generic_cleric
-P
-generic_psi
-S
-
-~
-F
-
-~
-#10187
-merchant outfitter~
-Outfitter~
-The outfitter looks at you, wondering what you might sell him.
-~
-He is an abnormally small Half-Orc, but his stockiness makes up for his
-size.  Carefully, he watches you check his merchandise.  He longs for the
-days of hunting, but his crippled left arm has made him only capable of
-this village duty. 
-~
-33554498 0 -351 A 6
-75 -20 -20 75d8+3960 8d8+39
--1 100000 0 7
-7 7 4 0 2048 0
-P
-shop_keeper
-S
-
-~
-F
-
-~
+#SHOPS
 #10188
-merchant brewmaster~
-Brewmaster~
-An old lady watches some leaves steep in a boiling pot
-~
-She is quite aged and decrepit.  With her age comes much knowledge. 
-Carefully she adds some leaves and roots to a boiling pot to let them
-steep for days.
-~
-33554498 0 351 A 6
-75 -20 -20 75d8+3960 8d8+39
--1 100000 0 7
-7 7 5 0 3072 0
-P
-shop_keeper
-S
-
-~
-F
-
-~
-#10189
-outcast abomination~
-An Outcast~
-An abomination of of halforc-half-elf scurries out of your way.
-~
-No one is sure who fathered this abomination of races.  Most certainly,
-the mother was been killed at her birth.  Now she must spend her days
-picking up scraps and fleeing from sporadic beatings by the inhabitants
-of her village. 
-~
-1472 32772 0 A 5
-60 -20 -20 60d8+2507 6d8+33
--1 0 0 7
-7 7 2
-S
-
-~
-F
-
-~
-#10190
-halforc warrior guard~
-A Guard~
-A large guard eyes you up for him to practice on
-~
-You turn you head as you catch a whiff of him.  His strength and valor has
-been proven many times in forest.  Through his past actions, he has
-earned the right to not have to hunt anymore, but to be serviced by the
-people of his village.  He spends his day     s guarding the Chief from
-interruptions.
-~
-68 33817088 0 A 7
-90 -20 -20 90d8+5743 9d8+50
--1 12314 0 7
-7 7 4 246016 270336 0
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#10191
-man halforc villager~
-A villager~
-A man goes about gathering wood for the fires
-~
-Clad in furs, he is strong and sturdy.  However, his ineptness of
-fighting have excluded him from hunting or being a guard for the village.  
-His bitterness grows.  Maybe he should prove his worth by killing you.
-~
-68 294912 -400 A 6
-70 -20 -20 70d8+3439 7d8+39
--1 5353 0 7
-7 7 1
-S
-
-~
-F
-
-~
-#10192
-female halforc villager~
-A villager~
-A villager carries a rabbit to the fires
-~
-Only another Half-Orc could find this woman attractive.  Her hairy arms,
-massive teeth, and repulsive smell send you reeling.  She hurries to the
-fire, but then stops to size you up.  
-~
-64 294912 400 A 6
-70 -20 -20 70d8+3439 7d8+39
--1 4234 0 7
-7 7 2
-S
-
-~
-F
-
-~
-#10193
-halforc child boy~
-A young Half-Orc~
-An adolescent punches the air, mimicking the guards
-~
-Even in his youth, he looks quite strong.  He is a bully among his peers
-and has killed numerous times, much to the delight of his parents.
-~
-64 294912 -250 A 6
-65 -20 -20 65d8+2954 7d8+34
--1 187 0 7
-7 7 1
-S
-
-~
-F
-
-~
-#10194
-halforc child girl~
-A young Half-Orc~
-A young girl stares at the guards, longing for a mate.
-~
-She's revolting -  her teeth; her hair; her smell; her almost nakedness. 
-She makes you wonder why even Half-Orcs exist.  Don't stare at her too
-long: she might take a liking to you.
-~
-64 294912 250 A 6
-65 -20 -20 65d8+2954 7d8+34
--1 64 0 7
-7 7 2
-S
-
-~
-F
-
-~
-#10195
-drow elf prince~
-The Drow Prince~
-The Drow Prince is chained to a post like an animal.
-~
-Battered and bruised he sits here awaiting his death at the hands of his
-captures.  He is skinny and frail, more so from starvation then his
-lineage.
-~
-66 262144 -1000 A 3
-40 -19 -19 40d8+1081 4d8+22
--1 0 0 29
-6 6 4 0 3072 0
-S
-
-~
-F
-
-~
-#10196
-bodyguard guard drow~
-The Prince's Bodyguard~
-A bodyguard is tied here, unable to help aid his master
-~
-Once a strong and able fighter, he has been broken by his captures. 
-Haven seen his Prince beaten near death, he longs for death knowing he
-has failed in his duties.
-~
-66 0 -1000 A 5
-60 -20 -20 60d8+2507 6d8+33
--1 0 0 1
-7 7 4 0 3072 0
-S
-
-~
-F
-
-~
-#10197
-skexie prince~
-A Skexie Prince~
-The Skexie Prince pulls at his chains
-~
-Without being told he's a prince, you would have never guessed.  His head
-and body all drip blood from his captures beatings.  Now, he looks more
-like an animal then a prince.
-~
-66 0 1000 A 3
-40 -19 -19 40d8+1081 4d8+22
--1 0 0 1
-6 6 4 0 3072 0
-S
-
-~
-F
-
-~
-#10198
-skexie bodyguard guard~
-The Prince's Bodyguard~
-The Prince's bodyguard tries to stand vigil over his master
-~
-Alas, he has failed in his duties. His master is near death and his time
-is also near.  He tries to stand tall, but cringes at the thought of his
-fate.
-~
-66 0 1000 A 5
-60 -20 -20 60d8+2507 6d8+33
--1 0 0 1
-7 7 5 0 3072 0
-S
-
-~
-F
-
-~
-#10199
-woman human~
-A woman~
-A pregnant woman pleads for help
-~
-She is battered and bruised.  It can only be assumed that she is carrying
-the Chieftain's child.  She tries to hide her nakedness with dirt and mud.
-~
-66 0 650 A 3
-40 -19 -19 40d8+1081 4d8+22
-0 0
-6 6 2
-S
-
-~
-F
-
-~
-#OBJECTS
-#10185
-potion cure critical greyish~
-a greyish potion~
-A small grey potion is here waiting to be quaffed.
-~
-~
-10 81 16385 0
-20 15 0 0
-1 2500 0
-#10186
-barrel water~
-a barrel~
-A barrel of water.
-~
-~
-17 0 1 0
-48 48 0 0
-20 100 1
-L
+10185
+10001
+10187
+10188
+10189
+1.5
+0.5
+10
+17
+0
+0
+0
+I haven't made that in a while.~
+I don't think you have that.~
+pardon?~
+Maybe you should sell something to afford that.~
+The shop is closed until further notice.~
+Want anything else?~
+Thanks.  I could use some more of these.~
 1
-#10187
-potion refresh opaque~
-an opaque potion~
-An opaque potion sits here in the dust.
-~
-use~
-10 0 16385 0
-20 85 0 0
-1 6500 0
-#10188
-mug beer~
-a mug of beer~
-You see a mug of dark beer.
-~
-~
-17 16 1 0
-2 2 1 0
-2 100 5
-E
-pint guiness~
-  It has a smooth white head on it.  You take a moment to carve a smiley
-face in the foam with your finger.
-~
-#10189
-barrel beer~
-a barrel of beer~
-A barrel of water.
-~
-~
-17 0 1 0
-48 48 1 0
-20 100 1
-L
-1
-#10190
-tiny key~
-a sliver of bone~
-A finely crafted piece of bone is here.
-~
-~
-18 134217728 1 0
-0 0 0 0
-1 1 1
+0
+10188
+0
+10228
+8
+20
+0
+0
 #ZONE
 #10185
 Half Orc Town~
@@ -1454,33 +1542,3 @@ M 0     10199     1     10210    Load pregnant woman in #1025
 D 0     10236     0     2    Close and lock exit
 D 0     10234     2     2    Close and lock entrance
 S
-#SHOPS
-#10188
-10185
-10001
-10187
-10188
-10189
-1.5
-0.5
-10
-17
-0
-0
-0
-I haven't made that in a while.~
-I don't think you have that.~
-pardon?~
-Maybe you should sell something to afford that.~
-The shop is closed until further notice.~
-Want anything else?~
-Thanks.  I could use some more of these.~
-1
-0
-10188
-0
-10228
-8
-20
-0
-0
