@@ -3,7 +3,7 @@
 
 # we want coredumps
 limit	coredumpsize	unlimited
-limit	datasize	32M
+limit	datasize	64M
 
 # let other's in group read files too
 umask	2
