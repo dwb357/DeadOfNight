@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/11/12 11:18:04 $
-*  $Revision: 1.85.2.2 $
+*  $Date: 2002/11/12 21:04:39 $
+*  $Revision: 1.85.2.3 $
 */
 
 #include "system.h"
@@ -69,6 +69,9 @@ int SaveChar(char_data* recep, char_data* ch,
     obj_data* was_equip[MAX_WEAR];
     int	i;
     char file[256], new_file[256], bak_file[256];
+#ifdef NUKE_OLD_PFILES
+    char old_file[256];
+#endif
     char *name;
     int hit, mana, move, old_room;
 
@@ -100,6 +103,10 @@ int SaveChar(char_data* recep, char_data* ch,
     snprintf(file, sizeof(file), "players.d/%c/%s.xml", *name, name);
     snprintf(new_file, sizeof(new_file), "players.d/%c/%s.tmp", *name, name);
     snprintf(bak_file, sizeof(bak_file), "players.d/%c/%s.bak", *name, name);
+
+#ifdef NUKE_OLD_PFILES
+    snprintf(old_file, sizeof(old_file), "players.d/%c/%s", *name, name);
+#endif
 
     errno = 0;
 
@@ -150,7 +157,13 @@ int SaveChar(char_data* recep, char_data* ch,
 		      strerror(errno), bak_file);
 	}
 
-	// TBD: remove old-format save file as well
+#ifdef NUKE_OLD_PFILES
+	if(!access(old_file, F_OK) && unlink(old_file))
+	{
+	    print_log("%s: Can't unlink(%s) after save",
+		      strerror(errno), bak_file);
+	}
+#endif
     }
     catch(...)
     {
