@@ -5,8 +5,8 @@
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2003/03/04 09:21:24 $
-*  $Revision: 1.12 $
+*  $Date: 2003/03/04 09:35:39 $
+*  $Revision: 1.13 $
  */
 
 #include <vector>
@@ -134,7 +134,7 @@ public:
         {
             if (i == label.size() && content_node)
             {
-                result = label;
+                result = value;
                 return true;
             }
             if (exact)
