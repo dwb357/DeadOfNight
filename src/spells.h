@@ -3,8 +3,8 @@
 *  Usage : Spells                                                         *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/02 21:12:42 $
-*  $Revision: 1.19 $
+*  $Date: 1998/08/04 05:07:16 $
+*  $Revision: 1.20 $
 ************************************************************************* */
 
 #define MAX_BUF_LENGTH              240
@@ -207,7 +207,7 @@
 #define SKILL_CONSECRATE	     181
 #define SKILL_LAST_RITE		     182
 #define SKILL_DISARM                 183
-#define SONG_VALOR		     184
+#define SONG_LUMBERJACK		     184
 #define SKILL_PUSH                   185
 #define SKILL_DODGE                  186
 #define SKILL_BERSERK                187
