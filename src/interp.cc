@@ -1,7 +1,7 @@
 /*
 *  $Author: egreen $
-*  $Date: 1997/07/03 00:26:52 $
-*  $Revision: 1.56 $
+*  $Date: 1997/07/03 04:29:25 $
+*  $Revision: 1.57 $
 */
 
 #include "config.h"
@@ -596,7 +596,7 @@ int check_reconnect(struct descriptor_data* d)
 {
     char*	conn = GET_REAL_NAME(d->character);
     char*	name;
-    struct char_data*		ch;
+    struct char_data*		ch = 0;
     
     EACH_CHARACTER(c_iter, ch)
     {
@@ -671,7 +671,7 @@ void reconnect(struct descriptor_data* d, struct char_data* ch)
 void create_player(struct char_data* ch)
 {
     char*	pwd = crypt(ss_data(ch->password), GET_NAME(ch));
-    struct char_data*		tch;
+    struct char_data*		tch = 0;
     
 
     // do one last check for player dupping before entering the game

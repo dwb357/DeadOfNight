@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/06/07 01:51:38 $
-*  $Revision: 1.13.2.1 $
+*  $Date: 1997/06/25 06:21:51 $
+*  $Revision: 1.15 $
  ************************************************************************* */
 
 #include "config.h"
@@ -137,8 +137,8 @@ void do_order(struct char_data *ch, char *argument, int cmd)
     char* name = namebuf;
     bool found = FALSE;
     int org_room;
-    struct char_data *victim = 0;
-    struct follow_type *k;
+    char_data* victim = 0;
+    char_data* dude;
     int all_f = 0;
 
     if (apply_soundproof(ch))
@@ -159,8 +159,6 @@ void do_order(struct char_data *ch, char *argument, int cmd)
 	    !str_cmp("all", name) ||
 	    (all_f = !strncmp("all.", name, 4)))
     {
-	struct follow_type* next = 0;
-
 	if(all_f)
 	    name += 4;
 	else
@@ -171,17 +169,18 @@ void do_order(struct char_data *ch, char *argument, int cmd)
       
 	org_room = ch->in_room;
       
-	for (k = ch->followers; k; k = next) 
-	{
-	    next = k->next;
-	    if(org_room == k->follower->in_room &&
-	       IS_AFFECTED(k->follower, AFF_CHARM) &&
-	       (!name || isname(name, GET_IDENT(k->follower))))
+	EACH_FOLLOWER(iter, dude, ch)
 	    {
-		found = TRUE;
-		order_follower(ch, k->follower, message);
+		if(org_room == dude->in_room &&
+		   IS_AFFECTED(dude, AFF_CHARM) &&
+		   (!name || isname(name, GET_IDENT(dude))))
+		{
+		    found = TRUE;
+		    order_follower(ch, dude, message);
+		}
 	    }
-	}
+	END_AITER(iter);
+
 	if (found)
 	    send_to_char("Ok.\n\r", ch);
 	else

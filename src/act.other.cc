@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/07/09 22:31:29 $
-*  $Revision: 1.40 $
+*  $Date: 1997/08/13 03:00:53 $
+*  $Revision: 1.41 $
 ************************************************************************* */
 
 #include "config.h"
@@ -652,7 +652,7 @@ void do_group(struct char_data *ch, char *argument, int cmd)
 {
     char name[MAX_INPUT_LENGTH];
     struct char_data *victim, *k;
-    struct follow_type *f;
+    struct char_data* dude;
 
     only_argument(argument, name);
   
@@ -679,18 +679,19 @@ void do_group(struct char_data *ch, char *argument, int cmd)
 		act(buf,FALSE,ch, 0, k, TO_CHAR);
 	    }
       
-	    for(f=k->followers; f; f=f->next) 
-	    {
-		if(IS_AFFECTED(f->follower, AFF_GROUP)) 
+	    EACH_FOLLOWER(iter, dude, k)
 		{
-		    char buf[256];
-		    sprintf(buf,"             $N   [%d,%d,%d]",
-			    GET_HIT(f->follower),
-			    GET_MANA(f->follower),
-			    GET_MOVE(f->follower));
-		    act(buf,FALSE,ch, 0, f->follower, TO_CHAR);
+		    if(IS_AFFECTED(dude, AFF_GROUP)) 
+		    {
+			char buf[256];
+			sprintf(buf,"             $N   [%d,%d,%d]",
+				GET_HIT(dude),
+				GET_MANA(dude),
+				GET_MOVE(dude));
+			act(buf,FALSE,ch, 0, dude, TO_CHAR);
+		    }
 		}
-	    }
+	    END_AITER(iter);
 	}
     
 	return;
@@ -703,12 +704,12 @@ void do_group(struct char_data *ch, char *argument, int cmd)
     }
     else if(!strcmp(name, "all")) 
     {
-	for(f = ch->followers ; f ; f = f->next)
-	{
-	    victim = f->follower;
-	    if(!IS_AFFECTED(victim, AFF_GROUP))
-		add_group(ch, victim);
-	}
+	EACH_FOLLOWER(iter, victim, ch)
+	    {
+		if(!IS_AFFECTED(victim, AFF_GROUP))
+		    add_group(ch, victim);
+	    }
+	END_AITER(iter);
     }
     else if (!(victim = get_char_room_vis(ch, name))) 
     {
@@ -756,7 +757,6 @@ void do_ungroup(struct char_data *ch, char *argument, int cmd)
 {
     char name[MAX_INPUT_LENGTH];
     struct char_data *victim, *k;
-    struct follow_type *f;
 
     only_argument(argument, name);
   
@@ -767,12 +767,12 @@ void do_ungroup(struct char_data *ch, char *argument, int cmd)
     }
     else if(!strcmp(name, "all")) 
     {
-	for(f = ch->followers ; f ; f = f->next)
-	{
-	    victim = f->follower;
-	    if(IS_AFFECTED(victim, AFF_GROUP))
-		remove_group(ch, victim);
-	}
+	EACH_FOLLOWER(iter, victim, ch)
+	    {
+		if(IS_AFFECTED(victim, AFF_GROUP))
+		    remove_group(ch, victim);
+	    }
+	END_AITER(iter);
     }
     else if (!(victim = get_char_room_vis(ch, name))) 
     {
@@ -792,90 +792,97 @@ void do_ungroup(struct char_data *ch, char *argument, int cmd)
 
 void do_split(struct char_data *ch, char *argument, int cmd)
 {
-  char                buf[MAX_INPUT_LENGTH];
-  int                 money, members, split;
-  struct char_data   *leader;
-  struct follow_type *f;
+    char                buf[MAX_INPUT_LENGTH];
+    int                 money, members, split;
+    struct char_data	*leader, *dude;
 
-  only_argument(argument, buf);
+    only_argument(argument, buf);
 
-  if(!IS_AFFECTED(ch, AFF_GROUP))
-  {
-    send_to_char("You must be member of a group to split !\n\r", ch);
-    return;
-  }
-
-  sscanf(buf, " %d ", &money);
-  if(money < 0 || money > GET_GOLD(ch))
-  {
-    send_to_char("You can't split more than you have !\n\r", ch);
-    return;
-  }
-
-  members = 0;
-  leader = ch->master;
-  if(!leader) leader = ch;
-
-  /* count the members of our group in the room */
-
-  if(IS_AFFECTED(leader, AFF_GROUP) && 
-     leader->in_room == ch->in_room &&
-     IS_PC(leader))
-    members++;
-  for(f = leader->followers; f; f = f->next)
-    if(IS_AFFECTED(f->follower, AFF_GROUP) &&
-       f->follower->in_room == ch->in_room &&
-       IS_PC(f->follower))
-      members++;
-
-  if(!members)
-  {
-    send_to_char("Attempt to split among 0 players.\n\rPlease report !\n\r",
-		 ch);
-    return;
-  }
-
-  if(money>500000) {
-    print_log("%s just split %d coins.", GET_NAME(ch),money);
-  }
-
-  print_ch(ch, "You split %d coins.\n\r", money);
-
-  /* give every member his share */
-  split = money / members;
-  money = split * members;
-  
-  sprintf(buf, "%s splits %d coins.\n\rYou receive %d of them.\n\r",
-	  GET_NAME(ch), money, split);
-  
-  if(IS_AFFECTED(leader, AFF_GROUP) && 
-     leader->in_room == ch->in_room &&
-     IS_PC(leader))
-  {
-    GET_GOLD(leader) += split;
-    GET_GOLD(ch) -= split;
-    if(ch != leader)
-      send_to_char(buf, leader);
-  }
-  for(f = leader->followers; f; f = f->next)
-    if(IS_AFFECTED(f->follower, AFF_GROUP) &&
-       f->follower->in_room == ch->in_room &&
-       IS_PC(f->follower))
+    if(!IS_AFFECTED(ch, AFF_GROUP))
     {
-      if((GET_GOLD(f->follower)<2000000) || (GET_TRUST(ch)>TRUST_SAINT) ||
-	 (GET_TRUST(f->follower)>TRUST_SAINT)) {
-        GET_GOLD(f->follower) += split;
-	GET_GOLD(ch) -= split;
-        if(ch != f->follower)
-	  send_to_char(buf, f->follower);
-      } else {
-	send_to_char("You can not possibly carry any more coins!  Visit a bank.\n\r", f->follower);
-
-	if(ch!=f->follower)
-	    print_ch(ch,"%s can not possibly carry any more coins!\n\r",
-		     GET_NAME(f->follower));
-      }
+	send_to_char("You must be member of a group to split !\n\r", ch);
+	return;
     }
+
+    sscanf(buf, " %d ", &money);
+    if(money < 0 || money > GET_GOLD(ch))
+    {
+	send_to_char("You can't split more than you have !\n\r", ch);
+	return;
+    }
+
+    members = 0;
+    leader = ch->master;
+    if(!leader) leader = ch;
+
+    /* count the members of our group in the room */
+
+    if(IS_AFFECTED(leader, AFF_GROUP) && 
+       leader->in_room == ch->in_room &&
+       IS_PC(leader))
+	members++;
+
+    EACH_FOLLOWER(iter, dude, leader)
+	{
+	    if(IS_AFFECTED(dude, AFF_GROUP) &&
+	       dude->in_room == ch->in_room &&
+	       IS_PC(dude))
+		members++;
+	}
+    END_AITER(iter);
+
+    if(!members)
+    {
+	send_to_char("Attempt to split among 0 players.\n\r"
+		     "Please report !\n\r",
+		     ch);
+	return;
+    }
+
+    if(money>500000) {
+	print_log("%s just split %d coins.", GET_NAME(ch),money);
+    }
+
+    print_ch(ch, "You split %d coins.\n\r", money);
+
+    /* give every member his share */
+    split = money / members;
+    money = split * members;
+  
+    sprintf(buf, "%s splits %d coins.\n\rYou receive %d of them.\n\r",
+	    GET_NAME(ch), money, split);
+  
+    if(IS_AFFECTED(leader, AFF_GROUP) && 
+       leader->in_room == ch->in_room &&
+       IS_PC(leader))
+    {
+	GET_GOLD(leader) += split;
+	GET_GOLD(ch) -= split;
+	if(ch != leader)
+	    send_to_char(buf, leader);
+    }
+    EACH_FOLLOWER(iter, dude, leader)
+	{
+	    if(IS_AFFECTED(dude, AFF_GROUP) &&
+	       dude->in_room == ch->in_room &&
+	       IS_PC(dude))
+	    {
+		if((GET_GOLD(dude)<2000000) || (GET_TRUST(ch)>TRUST_SAINT) ||
+		   (GET_TRUST(dude)>TRUST_SAINT)) {
+		    GET_GOLD(dude) += split;
+		    GET_GOLD(ch) -= split;
+		    if(ch != dude)
+			send_to_char(buf, dude);
+		} else {
+		    send_to_char("You can not possibly carry any more coins!  Visit a bank.\n\r", dude);
+
+		    if(ch!=dude)
+			print_ch(ch,"%s can not possibly carry any more coins!\n\r",
+				 GET_NAME(dude));
+		}
+	    }
+	}
+    END_AITER(iter);
 }
 
 void do_quaff(struct char_data *ch, char *argument, int cmd)

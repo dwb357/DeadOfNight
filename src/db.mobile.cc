@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/06/24 00:48:04 $
-*  $Revision: 1.41.2.2 $
+*  $Date: 1997/06/25 06:21:53 $
+*  $Revision: 1.47 $
  */
 
 #include "config.h"
@@ -1111,7 +1111,6 @@ char_data::~char_data(void)
 
     assert(!RIDDEN(this) &&
 	   !MOUNTED(this) &&
-	   !followers &&
 	   !master);
     
     ss_free(title);
@@ -1134,6 +1133,12 @@ char_data::~char_data(void)
 	}
 	FREE(aliases->pattern[MAX_ALIAS_SAVE]);
 	FREE(aliases);
+    }
+
+    if(followers)
+    {
+	array_kill(followers);
+	followers = 0;
     }
 
     if(skills)

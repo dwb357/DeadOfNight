@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/06/25 06:21:52 $
-*  $Revision: 1.104 $
+*  $Date: 1997/08/11 06:03:34 $
+*  $Revision: 1.105 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1035,13 +1035,12 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
     struct obj_data  *j=0;
     struct obj_data  *j2=0;
     struct extra_descr_data *desc;
-    struct follow_type *fol;
     struct char_data* tch;
     int i, virt;
     int i2, count;
     bool found;
     string_block	sb;
-    
+    char_data*		fol;
 
     only_argument(argument, arg1);
 
@@ -1398,12 +1397,15 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	sb.printf("Master is '%s'\n\r",
 		  ((k->master) ? GET_NAME(k->master) : "NOBODY"));
 	sb.append("Followers are:");
-	for(fol=k->followers; fol; fol = fol->next)
-	    if(CAN_SEE(k, fol->follower))
+	EACH_FOLLOWER(iter, fol, k)
 	    {
-		sb.append("\n\r    ");
-		sb.append(GET_NAME(fol->follower));
+		if(CAN_SEE(k, fol))
+		{
+		    sb.append("\n\r    ");
+		    sb.append(GET_NAME(fol));
+		}
 	    }
+	END_AITER(iter);
 	
 	/* immunities */
 	sb.append("\n\r\n\rImmune to:"); 

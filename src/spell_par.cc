@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/06/25 06:22:05 $
-*  $Revision: 1.28 $
+*  $Date: 1997/07/21 06:15:17 $
+*  $Revision: 1.29 $
  ************************************************************************* */
 
 #include "config.h"
@@ -269,8 +269,6 @@ bool circle_follow(struct char_data *ch, struct char_data *victim)
 /* This will NOT do if a character quits/dies!!          */
 void stop_follower(struct char_data *ch, char* args, int cmd)
 {
-    struct follow_type *j, *k;
-
     if (!ch->master) return;
 
     if (IS_AFFECTED(ch, AFF_CHARM)) {
@@ -291,25 +289,8 @@ void stop_follower(struct char_data *ch, char* args, int cmd)
 	}
     }
   
-    if (ch->master->followers->follower == ch) 
-    { /* Head of follower-list? */
-	k = ch->master->followers;
-	ch->master->followers = k->next;
-	FREE(k);
-    }
-    else
-    {			/* locate follower who is not head of list */
-	for(k = ch->master->followers; k->next && k->next->follower!=ch; 
-	    k=k->next)  
-	    ;
-    
-	if (k->next) {
-	    j = k->next;
-	    k->next = j->next;
-	    FREE(j);
-	}
-    }
-  
+    array_delete(ch->master->followers, ch);
+
     ch->master = 0;
     REMOVE_BIT(ch->affected_by, AFF_CHARM | AFF_GROUP);
 
@@ -321,15 +302,16 @@ void stop_follower(struct char_data *ch, char* args, int cmd)
 /* Called when a character that follows/is followed dies */
 void die_follower(struct char_data *ch)
 {
-    struct follow_type *j, *k;
+    char_data*		dude;
 
     if (ch->master)
 	stop_follower(ch, NULL, 0);
 
-    for (k=ch->followers; k; k=j) {
-	j = k->next;
-	stop_follower(k->follower, NULL, 0);
-    }
+    EACH_FOLLOWER(iter, dude, ch)
+	{
+	    stop_follower(dude, NULL, 0);
+	}
+    END_AITER(iter);
 }
 
 
@@ -338,30 +320,28 @@ void die_follower(struct char_data *ch)
 /* will arise. CH will follow leader                               */
 void add_follower(struct char_data *ch, struct char_data *leader)
 {
-	struct follow_type *k;
+    struct follow_type *k;
 
-	assert(!ch->master);
+    assert(!ch->master);
 
-	ch->master = leader;
+    ch->master = leader;
 
-	CREATE(k, struct follow_type, 1);
+    if(!leader->followers)
+	leader->followers = array_init(NULL, 16, 16);
+    array_insert(leader->followers, ch);
 
-	k->follower = ch;
-	k->next = leader->followers;
-	leader->followers = k;
+    act("You now follow $N.", FALSE, ch, 0, leader, TO_CHAR);
 
-        
-	act("You now follow $N.", FALSE, ch, 0, leader, TO_CHAR);
+    /* remove group flag !  7-16-92 mb */
 
-	/* remove group flag !  7-16-92 mb */
+    if(IS_AFFECTED(ch, AFF_GROUP))
+	REMOVE_BIT(ch->affected_by, AFF_GROUP);
 
-	if(IS_AFFECTED(ch, AFF_GROUP))
-	  REMOVE_BIT(ch->affected_by, AFF_GROUP);
-
-        if (!IS_SET(ch->flags, PLR_STEALTH)) {
-	   act("$n starts following you.", TRUE, ch, 0, leader, TO_VICT);
-	   act("$n now follows $N.", TRUE, ch, 0, leader, TO_NOTVICT);
-	}
+    if (!IS_SET(ch->flags, PLR_STEALTH)) 
+    {
+	act("$n starts following you.", TRUE, ch, 0, leader, TO_VICT);
+	act("$n now follows $N.", TRUE, ch, 0, leader, TO_NOTVICT);
+    }
 }
 
 void say_spell( struct char_data *ch, struct spell_info* spell)

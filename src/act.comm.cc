@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/06/18 20:06:23 $
-*  $Revision: 1.10.2.1 $
+*  $Date: 1997/06/25 06:21:50 $
+*  $Revision: 1.12 $
  ************************************************************************* */
 
 #include "config.h"
@@ -131,9 +131,9 @@ void tell_one(struct char_data *ch, struct char_data *vict,
 
 void do_tell_group(struct char_data *ch, char *message, int)
 {
-    struct char_data *leader;
-    struct follow_type *f;
-    
+    char_data*	leader;
+    char_data*	f;
+
     if(!IS_AFFECTED(ch, AFF_GROUP))
     {
 	send_to_char("You should try to join a group first.\n", ch);
@@ -158,9 +158,12 @@ void do_tell_group(struct char_data *ch, char *message, int)
     
     tell_one(ch, leader, message, 1);
     
-    for(f = leader->followers; f; f = f->next)
-	if(IS_AFFECTED(f->follower, AFF_GROUP))
-	    tell_one(ch, f->follower, message, 1);
+    EACH_FOLLOWER(iter, f, leader) 
+	{
+	    if(IS_AFFECTED(f, AFF_GROUP))
+		tell_one(ch, f, message, 1);
+	}
+    END_AITER(iter);
 }
 
 void do_tell(struct char_data *ch, char *argument, int cmd)

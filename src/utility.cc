@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1997/06/28 02:01:37 $						  *
-*  $Revision: 1.78 $							  *
+*  $Date: 1997/07/09 22:26:32 $						  *
+*  $Revision: 1.79 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -276,19 +276,20 @@ void DoesDisruptSpellAff(struct char_data *ch, struct obj_data *obj, int flag, i
 int CountFollowers(struct char_data *ch, struct char_data* victim)
 {
     int count = 0;
-    struct follow_type *k;
+    char_data *k;
     int	levels = 0;
     
-    for (k = ch->followers; k; k = k->next)
-    {
-	count++;
-
-	if (IS_AFFECTED(k->follower, AFF_CHARM) &&
-	    affected_by_spell(k->follower, SPELL_CHARM))
+    EACH_FOLLOWER(iter, k, ch)
 	{
-	    levels += GET_MAX_LEVEL(k->follower);
+	    count++;
+
+	    if (IS_AFFECTED(k, AFF_CHARM) &&
+		affected_by_spell(k, SPELL_CHARM))
+	    {
+		levels += GET_MAX_LEVEL(k);
+	    }
 	}
-    }
+    END_AITER(iter);
     
     /* limit charmed followers to 6*level */
     if((levels + (victim ? GET_MAX_LEVEL(victim) : 1)) >
@@ -303,8 +304,11 @@ int CountFollowers(struct char_data *ch, struct char_data* victim)
 	return FALSE;
     }
 
-    for(k=ch->followers;k;k=k->next)
-	count++;
+    EACH_FOLLOWER(iter, k, ch)
+	{
+	    count++;
+	}
+    END_AITER(iter);
 
     if(count > 49)
     {

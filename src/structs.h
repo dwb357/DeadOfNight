@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: dwb $
-*  $Date: 1996/12/15 08:00:29 $
-*  $Revision: 1.52 $
+*  $Date: 1997/06/25 06:22:07 $
+*  $Revision: 1.54 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -24,6 +24,7 @@ typedef unsigned long	OBJECT;
 #include "events.h"
 #include "values.h"
 #include "MTaggedObject.h"
+#include "array.h"
 
 #define MAX_STRING_LENGTH   4096
 #define MAX_INPUT_LENGTH     160
@@ -280,12 +281,6 @@ struct affected_type
     expire_proc expire_proc_pointer; /* proc to call when aff expires */
 };
 
-struct follow_type
-{
-    char_data *follower;
-    struct follow_type *next;
-};
-
 #define MAX_ALIAS_SAVE 20
 
 struct alias_data
@@ -443,7 +438,10 @@ public:
     
     char_data *next_in_room;	/* For room->people - list      */
     
-    struct follow_type *followers; /* List of chars followers    */
+    array_t* followers;		// List of chars followers
+#define EACH_FOLLOWER(iter, ch, leader) \
+    AITER_F(iter, ch, struct char_data*, leader->followers)
+
     char_data *master;		/* Who is char following?     */
     
     dword rent_cost;		/* cost of last offer... */

@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: egreen $
-*  $Date: 1997/08/22 04:25:42 $
-*  $Revision: 1.32 $
+*  $Date: 1997/08/22 04:36:52 $
+*  $Revision: 1.33 $
 */
 #include "config.h"
 
@@ -44,7 +44,6 @@ int pet_shops(struct room_data* targ, struct char_data *ch,
     char *argument;
     int pet_room, count=0;
     struct char_data *pet;
-    struct follow_type *pets;
   
     if(type != occurCommand)
 	return FALSE;
@@ -75,10 +74,12 @@ int pet_shops(struct room_data* targ, struct char_data *ch,
 	if(!CountFollowers(ch, NULL))
 	    return(TRUE);
 
-        for (pets=ch->followers; pets; pets=pets->next) {
-            if (!IS_PC(pets->follower))
-	      count++;
-        }
+	EACH_FOLLOWER(iter, pet, ch)
+	    {
+		if (!IS_PC(pet))
+		    count++;
+	    }
+	END_AITER(iter);
 
         if (count>=3) {
             send_to_char("Sorry, but SPCA rules forbid ownership of more than three pets.\n\r", ch);

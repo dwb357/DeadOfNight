@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/08/12 02:14:55 $
-*  $Revision: 1.103 $
+*  $Date: 1997/08/13 03:00:54 $
+*  $Revision: 1.104 $
 */
 
 #include "config.h"
@@ -1162,7 +1162,7 @@ void group_gain(struct char_data *ch, struct char_data *victim)
     int no_members;
     double share;
     struct char_data *k;
-    struct follow_type *f;
+    struct char_data *f;
   
     if (!(k=ch->master))
 	k = ch;
@@ -1174,12 +1174,15 @@ void group_gain(struct char_data *ch, struct char_data *victim)
     else
 	no_members = 0;
   
-    for (f=k->followers; f; f=f->next)
-	if (IS_AFFECTED(f->follower, AFF_GROUP) &&
-	    (f->follower->in_room == ch->in_room))
-	    no_members += GET_MAX_LEVEL(f->follower) * 
-		GET_MAX_LEVEL(f->follower);
-  
+    EACH_FOLLOWER(iter, f, k)
+	{
+	    if (IS_AFFECTED(f, AFF_GROUP) &&
+		(f->in_room == ch->in_room))
+		no_members += GET_MAX_LEVEL(f) * 
+		    GET_MAX_LEVEL(f);
+	}
+    END_AITER(iter);
+
     if (no_members >= 1)
 	share = (double) GET_EXP(victim) / (double) no_members / 2.;
     else
@@ -1194,18 +1197,19 @@ void group_gain(struct char_data *ch, struct char_data *victim)
 	change_alignment(k, victim);
     }
   
-    for (f=k->followers; f; f=f->next) 
-    {
-	if (IS_AFFECTED(f->follower, AFF_GROUP) &&
-	    (f->follower->in_room == ch->in_room)) 
+    EACH_FOLLOWER(iter, f, k)
 	{
-	    gain_exp(f->follower, (int)
-		     ((double) (GET_MAX_LEVEL(f->follower) *
-			       GET_MAX_LEVEL(f->follower)) * share),
-		     FALSE);
-	    change_alignment(f->follower, victim);
+	    if (IS_AFFECTED(f, AFF_GROUP) &&
+		(f->in_room == ch->in_room)) 
+	    {
+		gain_exp(f, (int)
+			 ((double) (GET_MAX_LEVEL(f) *
+				    GET_MAX_LEVEL(f)) * share),
+			 FALSE);
+		change_alignment(f, victim);
+	    }
 	}
-    }
+    END_AITER(iter);
 }
 
 char *replace_string(char *str, char *weapon, char *weapon_s)

@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/04/09 05:08:00 $
-*  $Revision: 1.32 $
+*  $Date: 1997/04/24 04:59:35 $
+*  $Revision: 1.33 $
  ************************************************************************* */
 
 #include "config.h"
@@ -412,9 +412,9 @@ int MoveOne(struct char_data *ch, int dir)
 
 void MoveGroup( struct char_data *ch, int dir)
 {
-    struct char_data *heap_ptr[50];
+    char_data* heap_ptr[50];
     int was_in, i, heap_top, heap_tot[50];
-    struct follow_type *k, *next_dude;
+    char_data* dude;
   
     /*
      *   move the leader. (leader never duplicates)
@@ -425,31 +425,32 @@ void MoveGroup( struct char_data *ch, int dir)
 	DisplayOneMove(ch, dir, was_in);
 	if (ch->followers) {
 	    heap_top = 0;
-	    for(k = ch->followers; k; k = next_dude) {
-		next_dude = k->next;
-		/*
-		 *  compose a list of followers, w/heaping
-		 */
-		if (was_in == k->follower->in_room &&
-		    GET_POS(k->follower) >= POSITION_STANDING &&
-		    !k->follower->fighting &&
-		    !IS_SET(k->follower->mob_act, ACT_IMMOBILE))
+	    EACH_FOLLOWER(iter, dude, ch) 
 		{
-                    hide_test(k->follower, 0);
-		    act("You follow $N.", FALSE, k->follower, 0, ch, TO_CHAR);
+		    /*
+		     *  compose a list of followers, w/heaping
+		     */
+		    if (was_in == dude->in_room &&
+			GET_POS(dude) >= POSITION_STANDING &&
+			!dude->fighting &&
+			!IS_SET(dude->mob_act, ACT_IMMOBILE))
+		    {
+			hide_test(dude, 0);
+			act("You follow $N.", FALSE, dude, 0, ch, TO_CHAR);
       
-		    if (k->follower->followers) {
-			MoveGroup(k->follower, dir);
-		    } else {
-			if (RawMove(k->follower, dir) &&
-			    !AddToCharHeap(heap_ptr, &heap_top,
-					   heap_tot, k->follower))
-			{
-			    DisplayOneMove(k->follower, dir, was_in);
+			if (dude->followers) {
+			    MoveGroup(dude, dir);
+			} else {
+			    if (RawMove(dude, dir) &&
+				!AddToCharHeap(heap_ptr, &heap_top,
+					       heap_tot, dude))
+			    {
+				DisplayOneMove(dude, dir, was_in);
+			    }
 			}
 		    }
 		}
-	    }
+	    END_AITER(iter);
 	}
 	/*
 	 *  now, print out the heaped display message

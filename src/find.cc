@@ -1,7 +1,7 @@
 /*
 *  $Author: egreen $
-*  $Date: 1996/06/11 04:41:39 $
-*  $Revision: 1.6 $
+*  $Date: 1996/06/13 20:16:59 $
+*  $Revision: 1.7 $
 */
 
 #include "config.h"
@@ -21,7 +21,7 @@
 
 char_data* find_player_in_world(const char* name)
 {
-    char_data* tmp_ch;
+    char_data* tmp_ch = 0;
 
     if (IS_UID_CHAR(name))
     {
@@ -79,7 +79,7 @@ obj_data *get_obj_in_list(char *name, struct obj_data *list)
 /*search the entire world for an object, and return a pointer  */
 obj_data *get_obj(char *name)
 {
-    obj_data *i;
+    obj_data *i = 0;
     int j = 0, number;
     char tmpname[MAX_INPUT_LENGTH];
     char *tmp;
@@ -154,7 +154,7 @@ char_data *get_char_room(char *name, int room)
 /* search all over the world for a char, and return a pointer if found */
 char_data *get_char(char *name)
 {
-    char_data *i;
+    char_data *i = 0;
     int j = 0, number;
     char tmpname[MAX_INPUT_LENGTH];
     char *tmp;
@@ -183,7 +183,7 @@ char_data *get_char(char *name)
 /* search all over the world for a char num, and return a pointer if found */
 char_data *get_char_num(int nr)
 {
-    char_data *i;
+    char_data *i = 0;
   
     EACH_CHARACTER(iter, i)
     {
@@ -209,7 +209,7 @@ room_data *get_room(char *name)
 /* search all over the world for a char, not wizinvis */
 char_data *get_char_not_wizinvis(char *name)
 {
-    char_data *i;
+    char_data *i = 0;
     int j = 0, number;
     char tmpname[MAX_INPUT_LENGTH];
     char *tmp;
@@ -406,7 +406,7 @@ char_data *get_char_room_vis(char_data *ch, char *name)
    being in the same room... */
 char_data *get_char_vis_world(char_data *ch, char *name, int *count)
 {
-    char_data *i;
+    char_data *i = 0;
     int j, number;
     char tmpname[MAX_STRING_LENGTH];
     char *tmp;
@@ -486,7 +486,7 @@ obj_data *get_obj_in_list_vis(char_data *ch, char *name, obj_data *list)
 
 obj_data *get_obj_vis_world(char_data *ch, char *name, int *count)
 {
-    obj_data *i;
+    obj_data *i = 0;
     int j, number;
     char tmpname[MAX_INPUT_LENGTH];
     char *tmp;

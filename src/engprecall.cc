@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/05/01 21:59:38 $
-*  $Revision: 1.4 $
+*  $Date: 1997/06/25 06:21:55 $
+*  $Revision: 1.6 $
 */
 
 #include <stdio.h>
@@ -305,20 +305,21 @@ void pre_vampyric_touch (struct char_data *ch, struct char_data *vict)
 
 void pre_monsum (struct char_data *ch, struct char_data *vict)
 {
-   struct follow_type *t;
+    char_data*	dude;
 
-   act("$n conjures assistance from another plane with an utterance of 'monsum'.",
-      TRUE, ch, 0, 0, TO_ROOM);
-   cast_monsum(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, vict, 0);
+    act("$n conjures assistance from another plane with an utterance of 'monsum'.",
+	TRUE, ch, 0, 0, TO_ROOM);
+    cast_monsum(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, vict, 0);
 
-   for (t=ch->followers; t; t=t->next)
-   {
-      if (IS_AFFECTED(t->follower, AFF_CHARM))
-      {
-         if (!IS_SET(t->follower->mob_act, ACT_GUARDIAN))
-            do_order(ch, "followers guard on", 0);
-      }
-   }
+    EACH_FOLLOWER(iter, dude, ch)
+	{
+	    if (IS_AFFECTED(dude, AFF_CHARM))
+	    {
+		if (!IS_SET(dude->mob_act, ACT_GUARDIAN))
+		    do_order(ch, "followers guard on", 0);
+	    }
+	}
+    END_AITER(iter);
 }
 
 void pre_fireshield (struct char_data *ch, struct char_data *vict)
@@ -443,20 +444,21 @@ void pre_sunray (struct char_data *ch, struct char_data *vict)
 
 void pre_ansum (struct char_data *ch, struct char_data *vict)
 {
-   struct follow_type *t;
+    char_data*	dude;
 
-   act("$n conjures assistance from the wilds with an utterance of 'ansum'.",
-      TRUE, ch, 0, 0, TO_ROOM);
-   cast_ansum(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, vict, 0);
+    act("$n conjures assistance from the wilds with an utterance of 'ansum'.",
+	TRUE, ch, 0, 0, TO_ROOM);
+    cast_ansum(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, vict, 0);
 
-   for (t=ch->followers; t; t=t->next)
-   {
-      if (IS_AFFECTED(t->follower, AFF_CHARM))
-      {
-         if (!IS_SET(t->follower->mob_act, ACT_GUARDIAN))
-            do_order(ch, "followers guard on", 0);
-      }
-   }
+    EACH_FOLLOWER(iter, dude, ch)
+	{
+	    if (IS_AFFECTED(dude, AFF_CHARM))
+	    {
+		if (!IS_SET(dude->mob_act, ACT_GUARDIAN))
+		    do_order(ch, "followers guard on", 0);
+	    }
+	}
+    END_AITER(iter);
 }
 
 void pre_thorn (struct char_data *ch, struct char_data *vict)
@@ -514,18 +516,8 @@ void pre_thought_fortress(struct char_data *ch, struct char_data *vict)
 
 void pre_phantasmal (struct char_data *ch, struct char_data *vict)
 {
-   struct follow_type *t;
-
-   do_phantasmal_killer (ch, "", 0);
-
-   for (t=ch->followers; t; t=t->next)
-   {
-      if (IS_AFFECTED(t->follower, AFF_CHARM))
-      {
-         if (!IS_SET(t->follower->mob_act, ACT_GUARDIAN))
-            do_order(ch, "followers guard on", 0);
-      }
-   }
+    do_phantasmal_killer (ch, "", 0);
+    do_order(ch, "followers guard on", 0);
 }
 
 void pre_spell_shield (struct char_data *ch, struct char_data *vict)
