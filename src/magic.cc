@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/18 20:42:24 $
-*  $Revision: 1.111 $
+*  $Date: 1998/12/15 22:13:44 $
+*  $Revision: 1.112 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2143,12 +2143,15 @@ void spell_empathic_heal(byte level, char_data *ch, int type,
 	    ch->position = POSITION_STUNNED;
 	}
     }
-    
-    GET_ALIGNMENT(ch) += (30 * will_heal) / GET_HIT(ch);
-    if(GET_ALIGNMENT(ch) > 1000)
-	GET_ALIGNMENT(ch) = 1000;
-    else if(GET_ALIGNMENT(ch) < -1000)
-	GET_ALIGNMENT(ch) = -1000;
+
+    if(ch != victim)
+    {
+	GET_ALIGNMENT(ch) += (30 * will_heal) / GET_HIT(ch);
+	if(GET_ALIGNMENT(ch) > 1000)
+	    GET_ALIGNMENT(ch) = 1000;
+	else if(GET_ALIGNMENT(ch) < -1000)
+	    GET_ALIGNMENT(ch) = -1000;
+    }
 }
 
 /****************************************/
