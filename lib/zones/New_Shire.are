@@ -261,9 +261,9 @@ F
 
 ~
 #3264
-tinkerer hobbit shire~
-a tinkerer~
-A hobbit tinkerer tries to interest passersby in his inventions.
+tinker hobbit shire~
+a tinker~
+A hobbit tinker tries to interest passersby in his inventions.
 ~
 He has brought some interesting inventions to market.
 ~
@@ -271,12 +271,12 @@ He has brought some interesting inventions to market.
 5 16 16 20 1d1+3
 -1 1000 500 3
 -1 -1 1
-The tinkerer calls to a passer by.
+The tinker calls to a passerby.
 ~
 You hear a merchants call from nearby.
 ~
 S
-The tinkerer calls to a passer by.
+The tinker calls to a passerby.
 ~
 F
 You hear a merchants call from nearby.
@@ -725,7 +725,7 @@ F
 #3287
 elf assistant rivendell~
 an elven assistant~
-An assistant is here, busily carrying out his masters orders.
+An assistant is here, busily carrying out his master's orders.
 ~
 The youthful assistant darts about the room, skillfully carrying out his
 duties.  He passes you a smile as he continues with his work.
@@ -912,8 +912,8 @@ the wood-elf emissary~
 An emissary from the wood-elves is here, awaiting counsel with Elrond.
 ~
 A representative of the elven king, the wood-elves dwell deep in the
-forests of Mirkwood, beyond the mountains and far to the north-east. 
-Wilder than their Rivendell kin, the wood-elves make steadfast allies,
+forests of Mirkwood, beyond the mountains and far to the northeast. 
+Wilder than their Rivendell kin, the wood-elves make steadfast allies
 but terrible and fearsome foes.
 ~
 2 0 400 A 1
@@ -1084,7 +1084,7 @@ A small treasure
 #3259
 boots leather shire~
 a pair of leather boots~
-A well crafted pair of leather boots are here.
+A well-crafted pair of leather boots are here.
 ~
 ~
 12 0 65 0
@@ -1237,7 +1237,7 @@ A loaf of bread has been dropped here.
 #3274
 cheese lone~
 a round of aged cheese~
-A large round of well aged cheese has been left here.
+A large round of well-aged cheese has been left here.
 ~
 ~
 19 0 1 0
@@ -1364,7 +1364,7 @@ S
 Edge of the Forest~
   You stand at the southern borders of the Shire valley.  The Shire is a
 bright and cheerful region, populated by hobbits along the banks and
-hills of the Brandywine river.  From here the road runs east to Hobbiton,
+hills of the Brandywine River.  From here the road runs east to Hobbiton,
 and south into a sparse forest. 
 ~
 7 4 2
@@ -1458,7 +1458,7 @@ S
 Shire Border~
   You stand at the eastern border of the Shire valley.  The Shire is a
 bright and cheerful region, populated by hobbits along the banks and
-hills of the Brandywine river.  From here the road runs west to Hobbiton,
+hills of the Brandywine River.  From here the road runs west to Hobbiton,
 while the Lonelands lie east. 
 ~
 7 4 2
@@ -1477,7 +1477,7 @@ S
 A Road~
   You stand at the end of the road.  Looking eastward you see forest and
 hills, and in the far distance you can make out the peaks of the Misty
-mountains. 
+Mountains. 
 ~
 7 0 4
 D1
@@ -1495,7 +1495,7 @@ South Entrance of Hobbiton~
   You have reached the south entrance of Hobbiton.  Hobbits are a small
 and cheerful folk, though they are wary of strangers and do not take well
 to excitement and adventure.  To the north is the Lane, one of the major
-roads through the village, while to to the west the road continues to the
+roads through the village, while to the west the road continues to the
 Shire border. 
 ~
 7 0 2
@@ -1560,11 +1560,11 @@ S
 Hobbit Farm~
   You find yourself standing in the yard of a hobbit farm with the sounds
 of various farm animals all around you.  You spot a small stable to the
-west, while from the north you see a pig pen.  The Lane is to the east. 
+west, while from the north you see a pigpen.  The Lane is to the east. 
 ~
 7 0 2
 D0
-  A pig pen is to the north.
+  A pigpen is to the north.
 ~
 ~
 0 -1 3275
@@ -1751,7 +1751,7 @@ S
 Bywater Way~
   You are walking along one of the major roads through Hobbiton.  Bywater
 Way continues to the east and west, while from the south can be hear the
-clamour and chatter of the Shire market. 
+clamor and chatter of the Shire market. 
 ~
 7 0 1
 D1
@@ -1795,7 +1795,7 @@ D3
 S
 #3271
 Bywater Bridge~
-  You find yourself on the Bywater bridge.  The Brandywine river flows
+  You find yourself on the Bywater Bridge.  The Brandywine River flows
 lazily underneath inviting you to dip your feet in its cool waters. 
 Bywater Way continues to the east and west. 
 ~
@@ -1878,13 +1878,13 @@ Bywater Way is to the south.
 S
 #3275
 Pig Pen~
-  You are in the pig pen.  To your dismay, you find yourself ankle deep
+  You are in the pigpen.  To your dismay, you find yourself ankle deep
 in mud.  The smells here are not very pleasant either.  To the south is
-the farm yard. 
+the farmyard. 
 ~
 7 0 2
 D2
-  The farm yard is to the south.
+  The farmyard is to the south.
 ~
 ~
 0 -1 3261
@@ -1893,11 +1893,11 @@ S
 A Stable~
   You have entered the stable of this farm.  Hobbits are fond of their
 animals and care for them well.  There is plenty of straw, oats, and
-water for the comfort of the animals.  To the east lies the farm yard. 
+water for the comfort of the animals.  To the east lies the farmyard. 
 ~
 7 0 0
 D1
-The farm yard is to the east.
+The farmyard is to the east.
 ~
 ~
 0 -1 3261
@@ -1905,7 +1905,7 @@ S
 #3277
 The Mill~
   You are in the Hobbiton mill.  Off to the side of the building you can
-see the large waterwheel churning in the Brandywine river.  To the north
+see the large waterwheel churning in the Brandywine River.  To the north
 is the mill storage room, while to the south is Bywater Way. 
 ~
 7 0 0
@@ -1921,7 +1921,7 @@ D2
 0 -1 3270
 E
 wheel~
-  It's a large wooden waterwheel, turning and churning as the Brandywine river flows by.
+  It's a large wooden waterwheel, turning and churning as the Brandywine River flows by.
 ~
 S
 #3278
@@ -2001,7 +2001,7 @@ The Shire market is to the north.
 S
 #3281
 Shire Market~
-  You stand in the south-west corner of the Shire Market.  The market is
+  You stand in the southwest corner of the Shire Market.  The market is
 alive with the calls of vendors and haggling hobbits.  From here the
 market continues to the north and east. 
 ~
@@ -2042,7 +2042,7 @@ The Shire market is to the north.
 S
 #3283
 Shire Market~
-  You stand in the north-east corner of the Shire Market.  The market is
+  You stand in the northeast corner of the Shire Market.  The market is
 alive with the calls of vendors and haggling hobbits.  From here the
 market continues to the west and south. 
 ~
@@ -2060,7 +2060,7 @@ The Shire market is to the north.
 S
 #3284
 Shire Market~
-  You stand in the south-east corner of the Shire Market.  The market is
+  You stand in the southeast corner of the Shire Market.  The market is
 alive with the calls of vendors and haggling hobbits.  From here the
 market continues north and west. 
 ~
@@ -2283,13 +2283,13 @@ The foyer is to the south.
 ~
 0 -1 3294
 D3
-The parlour is to the west.
+The parlor is to the west.
 ~
 ~
 0 -1 3296
 S
 #3296
-The Parlour~
+The Parlor~
   You stand in the parlor of this hobbit home.  Against the wall is a
 fireplace with cozy fire burning within, and there are plenty of
 comfortable chairs provided.  To the east is the hall. 
@@ -2328,7 +2328,7 @@ door east e~
 1 -1 3299
 E
 door polished wooden~
-  You see a polished wooden door which fits in well with the decor of
+  You see a polished wooden door, which fits in well with the decor of
 this hobbit hole.
 ~
 S
@@ -2356,7 +2356,7 @@ door west w~
 1 -1 3298
 E
 door polished wooden~
-  You see a polished wooden door which fits in well with the decor of
+  You see a polished wooden door, which fits in well with the decor of
 this hobbit hole.
 ~
 S
@@ -2459,7 +2459,7 @@ An ancient stone bridge is to the west.
 0 -1 3303
 E
 camp~
-  The elves have made a small camp here, resting up before continuing their journey eastward to the valley of Rivendell and the the Last
+  The elves have made a small camp here, resting up before continuing their journey eastward to the valley of Rivendell and the Last
 Homely House of Elrond.
 ~
 S
@@ -2752,7 +2752,7 @@ dense vegetation of the path...
 S
 #3320
 Dreary Hills~
-  You are traveling through hills which grow ever higher, while dark
+  You are traveling through hills that grow ever higher, while dark
 trees crown their heights and run down their sides.  On some of the hills
 are ruins of an evil looking castle, remnants of a long forgotten age. 
 The sounds of rough water can be heard from the east, while to the south
@@ -2859,7 +2859,7 @@ break the ground before you, only one vast slope going slowly up and up
 to meet the feet of the nearest mountain, a wide land the color of
 heather and crumbling rock, with patches and slashes of grass-green and
 moss-green showing where water might be.  The Wilderlands continue to the
-north, while to the west is a river bank. 
+north, while to the west is a riverbank. 
 ~
 7 4 2
 D0
@@ -2868,7 +2868,7 @@ Wilderlands are to the north.
 ~
 0 -1 3326
 D3
-A river bank is to the west.
+A riverbank is to the west.
 ~
 ~
 0 -1 3323
@@ -3099,7 +3099,7 @@ The Valley of Rivendell~
   You have discovered the hidden valley of Rivendell, home to Elrond the
 half-elf and his people.  Elven magic is strong in this valley, and evil
 dare not enter.  Looking eastward you see a light on the valley-side
-across the water below.  To the north is the beginning of a steep zig-zag
+across the water below.  To the north is the beginning of a steep zigzag
 path descending into the valley, while upwards are the Wilderlands. 
 ~
 7 4 4
@@ -3116,7 +3116,7 @@ Wilderlands are upwards.
 S
 #3337
 A Steep Path~
-  You slither and slip along a steep zig-zag path, clinging to the rock
+  You slither and slip along a steep zigzag path, clinging to the rock
 face at your back.  The air is warmer here than that of the damp and
 gloomy Wilderlands above.  The path continues downwards into the valley,
 while to the south is the hidden path leading out of the valley to the
@@ -3136,7 +3136,7 @@ A steep path into the valley is downwards.
 S
 #3338
 A Steep Path~
-  You slither and slip along a steep zig-zag path, clinging to the rock
+  You slither and slip along a steep zigzag path, clinging to the rock
 face at your back.  The air is warmer here than that of the damp and
 gloomy Wilderlands above.  The path continues south into the valley,
 while upwards the path leads out of the valley to the Wilderlands beyond. 
@@ -3155,7 +3155,7 @@ A steep path leading out of the valley is upwards.
 S
 #3339
 A Steep Path~
-  You slither and slip along a steep zig-zag path, clinging to the rock
+  You slither and slip along a steep zigzag path, clinging to the rock
 face at your back.  The air is warmer here than that of the damp and
 gloomy Wilderlands above.  The path continues downwards to the valley
 floor, while to the north the path leads out of the valley to the
@@ -3279,7 +3279,7 @@ Outside the Gates~
 peoples whose fathers came into strange stories before the beginnings of
 history, the wars of the evil goblins and the elves and the first men in
 the north.  There are still some people who have both elves and heroes of
-the north as ancestors, and Elrond the master of the house is their
+the north as ancestors, and Elrond, the master of the house, is their
 chief.  There is a road leading west, while the gates are to the east. 
 ~
 7 588 0
@@ -3686,7 +3686,7 @@ S
 #3363
 The Anteroom~
   You stand in the anteroom of the council chamber.  You are bathed in
-the magic which seems to permeate from all areas of the room.  The
+the magic that seems to permeate from all areas of the room.  The
 council chamber of Elrond is to the east, while to the west is a set of
 large oak doors with golden details. 
 ~
@@ -3943,12 +3943,12 @@ south.
 ~
 7 584 0
 D0
-The alchemists lab is to the north.
+The alchemist's lab is to the north.
 ~
 ~
 0 -1 3378
 D1
-The metallurgists forge is to the east.
+The metallurgist's forge is to the east.
 ~
 ~
 0 -1 3377
@@ -3999,7 +3999,7 @@ The Herbalist's Atrium~
   You are standing in the atrium of the herbalist.  The air is musty and
 humid, and large skylights let in the natural sunlight.  The room is
 filled with tiered planters of various sizes, out of which grow all
-assortment of herbs and plants.  One wall is lines with shelves full of
+assortment of herbs and plants.  One wall is lined with shelves full of
 jars and bottles containing mixtures of ground up roots and leaves.  A
 strange aroma comes from a small boiling pot of mixed herbs.  The
 workshop foyer is to the east. 
@@ -4014,7 +4014,7 @@ S
 #3380
 West End of the Great Room~
   You are standing at the western end of the great room, warmed by the
-heat of burning logs in two huge firepits located on either side.  The
+heat of burning logs in two huge fire pits located on either side.  The
 ceiling towers high above in a steep vault.  This room is filled with the
 songs of bards and tales from master storytellers.  A set of large oak
 doors is to the west, while the great room continues to the east. 
@@ -4034,7 +4034,7 @@ S
 #3381
 East End of the Great Room~
   You are standing at the eastern end of the great room, warmed by the
-heat of burning logs in two huge firepits located on either side.  The
+heat of burning logs in two huge fire pits located on either side.  The
 ceiling towers high above in a steep vault.  This room is filled with the
 songs of bards and tales from master storytellers.  The great room
 continues to the west. 
@@ -4132,7 +4132,7 @@ S
 #3386
 The Kitchen~
   You have entered the kitchen where all the great feasts are prepared. 
-Six firepits are lined against one wall, four with large black pots
+Six fire pits are lined against one wall, four with large black pots
 hanging over them, and the other two with great spits.  Against another
 wall are four large ovens for baking.  All around are tables for food
 preparation, cabinets full of exotic spices, and endless racks of pots
@@ -4238,7 +4238,7 @@ The banquet hall is to the west.
 0 -1 3390
 S
 #3392
-A Large Parlour~
+A Large Parlor~
   You are standing in a large parlor.  Several cushioned benches and
 large chairs are arranged about the room.  There is a small fireplace
 against the western wall, giving the room a cozy glow.  This is a room in
@@ -4364,7 +4364,7 @@ Guest Quarters~
   You have entered one of the rooms set aside for visitors and guests of
 Elrond.  There is a small stone fireplace with a wide hearth in one
 corner, a comfortable bed, a chest, and a few chairs to provide for the
-residents comfort, as well as several servants to cater to any needs.   A
+residents' comfort, as well as several servants to cater to any needs.   A
 small window offers a view of the gardens below.  A large oak door is to
 the west.
 ~
@@ -4514,7 +4514,7 @@ Guest Quarters~
   You have entered one of the rooms set aside for visitors and guests of
 Elrond.  There is a small stone fireplace with a wide hearth in one
 corner, a comfortable bed, a chest, and a few chairs to provide for the
-residents comfort, as well as several servants to cater to any needs.  A
+residents' comfort, as well as several servants to cater to any needs.  A
 small window offers a view of the gardens below.  A large oak door is to
 the south. 
 ~
@@ -4665,7 +4665,7 @@ Guest Quarters~
   You have entered one of the rooms set aside for visitors and guests of
 Elrond.  There is a small stone fireplace with a wide hearth in one
 corner, a comfortable bed, a chest, and a few chairs to provide for the
-residents comfort, as well as several servants to cater to any needs.   A
+residents' comfort, as well as several servants to cater to any needs.   A
 small window offers a view of the gardens below.  A large oak door is to
 the north. 
 ~
@@ -4833,7 +4833,7 @@ S
 A Road~
   This is the beginning of the road leading to the mountains.  The road
 makes a steep climb out of the valley to the north, before reaching the
-slopes of the Misty mountains beyond.  From here the road continues
+slopes of the Misty Mountains beyond.  From here the road continues
 south. 
 ~
 7 0 3

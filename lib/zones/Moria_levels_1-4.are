@@ -57,7 +57,7 @@ F
 #4253
 kobold~
 the kobold~
-A ugly kobold drools hungrily.
+An ugly kobold drools hungrily.
 ~
 It looks ugly.
 ~
@@ -323,7 +323,7 @@ snake~
 the snake~
 A large green snake looks like a guardian for an evil force.
 ~
-You see a evil creature.
+You see an evil creature.
 ~
 34 0 -700 A 0
 2 18 19 4 1d1+2
@@ -376,7 +376,7 @@ F
 #4271
 warrior~
 a warrior~
-A human warrior is here.  He has a evil grin in his face.
+A human warrior is here.  He has an evil grin in his face.
 ~
 He doesn't look friendly at all...
 ~
@@ -1039,7 +1039,7 @@ D3
 S
 #4281
 Tunnel Bend~
-  You are in a tunnel which bends to the south.  There is an
+  You are in a tunnel, which bends to the south.  There is an
 illuminated cave to the west. 
 ~
 27 8 2
@@ -1054,7 +1054,7 @@ D3
 S
 #4282
 Tunnel Bend~
-  You are in a tunnel which bends to the north.  There is an
+  You are in a tunnel, which bends to the north.  There is an
 illuminated cave to the west. 
 ~
 27 9 3
@@ -1085,7 +1085,7 @@ D3
 S
 #4284
 Tunnel Bend~
-  You are in a tunnel which bends to the south and to the east.
+  You are in a tunnel, which bends to the south and to the east.
 ~
 27 13 0
 D1
@@ -1585,7 +1585,7 @@ hole~
 S
 #4311
 The Tunnel~
-  You are in a small tunnel which leads from east to the west.  There is
+  You are in a small tunnel, which leads from east to the west.  There is
 a small tunnel to the south. 
 ~
 27 9 0

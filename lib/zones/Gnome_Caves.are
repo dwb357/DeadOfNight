@@ -4,7 +4,7 @@ guard gnome~
 the gnome guard~
 A deep gnome guard stands here watching you intently.
 ~
-Before you stands a burly deep gnome guard. His gaze sweeps over the
+Before you stands a burly deep gnome guard.  His gaze sweeps over the
 surrounding rocky terrain. He is dressed in dull gray plate mail and
 carries a large warhammer.
 ~
@@ -21,12 +21,11 @@ F
 #4551
 miner gnome~
 the gnome miner~
-A deep gnome miner stands here tapping his pick axe against the walls.
+A deep gnome miner stands here tapping his pickaxe against the walls.
 ~
-Standing here is a deep gnome miner. His bald head glistens with sweat as
-he works at mining the surrounding walls. He is very short and no body
-hair can be seen at all on his body. Shabby dark clothing covers his
-body.
+Standing here is a deep gnome miner.  His bald head glistens with sweat
+as he works at mining the surrounding walls.  He is very short and has no
+body hair at all.  Shabby dark clothing covers his body.
 ~
 2 0 370 A 1
 15 6 6 15d8+123 2d8+6
@@ -43,8 +42,8 @@ woman gnome~
 the gnome woman~
 A deep gnome woman peers around here looking for her children.
 ~
-Standing here is a deep gnome woman. She looks around intently for her
-children. Dressed in ragged earth toned rags she finds little to smile
+Standing here is a deep gnome woman.  She looks around intently for her
+children.  Dressed in ragged, earth-toned rags she finds little to smile
 about in this underground home.
 ~
 2 0 370 A 0
@@ -62,10 +61,10 @@ warlord gnome~
 the gnome warlord~
 The deep gnome warlord stands here gazing intently around.
 ~
-Before you stand one of the most powerful and brutal deep gnomes you have
-ever seen. He for some reason is of human height about 5'6" and is
-dressed in dull gray plate mail. In his left hand he wield a large
-warhammer. He scans his surrounding for the enemy.
+Before you stands one of the most powerful and brutal deep gnomes you
+have ever seen.  He is, for some reason, of human height - about 5'6" -
+and is dressed in dull gray plate mail.  In his left hand he wields a
+large warhammer.  He scans his surroundings for the enemy.
 ~
 3 0 370 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -84,9 +83,9 @@ milander gnome wizard~
 Milander~
 The renowned deep gnome wizard Milander stands here.
 ~
-Before you stand a small wizened deep gnome. His short bald body almost
-shines with magical powers. Around him dances several potions and strange
-devices. About his waist is a beautiful crystal belt.
+Before you stands a small, wizened deep gnome.  His short, bald body
+almost shines with magical powers.  Around him dance several potions and
+strange devices.  About his waist is a beautiful crystal belt.
 ~
 3 8 370 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -105,10 +104,10 @@ delthor gnome king~
 Delthor~
 The deep gnome king stands before you.
 ~
-Standing before you is the wise king Delthor of the deep gnomes. He has
-rules here for generations and before him, his father ruled. Kind and
-intelligent as a ruler he isn't about to let any thing happen to his
-people. At his side is a huge hammer covered in many rough gems.
+Standing before you is the wise king, Delthor, of the deep gnomes.  He
+has ruled here for generations, and before him his father ruled.  Kind
+and intelligent as a ruler, he isn't about to let anything happen to his
+people.  At his side is a huge hammer covered in many rough gems.
 ~
 3 0 370 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -127,9 +126,10 @@ child gnome~
 the gnome child~
 A small deep gnome child is standing here.
 ~
-Before you stand and ugly wrinkled up old man... oops no wait, it's a
-deep gnome child. He is dressed in dirt old gray rags and looks at the
-rocks around him with a great respect. He seems unaware of your presence.
+Before you stands and ugly wrinkled up old man... oops no wait, it's a
+deep gnome child.  He is dressed in dirty old gray rags and looks at the
+rocks around him with a great respect.  He seems unaware of your
+presence.
 ~
 2 0 370 A 0
 5 16 16 20 1d8+1
@@ -144,10 +144,10 @@ F
 #4557
 warrior elite drow~
 the elite drow warrior~
-An elite drow warrior stands he gazing insanely at you.
+An elite drow warrior stands here gazing insanely at you.
 ~
-Before you stand an ebony elf, a drow. You can see cruelty and hate in
-his eyes. He takes a step closer to you and you can hear the sound of
+Before you stand an ebony elf, a drow.  You can see cruelty and hate in
+his eyes.  He takes a step closer to you and you can hear the sound of
 steel being drawn.
 ~
 35 0 -370 A 1
@@ -167,9 +167,9 @@ gnome wounded~
 a wounded gnome~
 A small wounded gnome lays here bleeding to death.
 ~
-On the ground in front of you lies a small deep gnome. He has the bald
-head and wrinkled features that all of his brothers have. Now he is
-slowly bleeding to death with none to help him.
+On the ground in front of you lies a small deep gnome.  He has the bald
+head and wrinkled features that all of his brothers have.  Now he is
+slowly bleeding to death with no one to help him.
 ~
 2 0 370 A 0
 10 11 11 10d8+41 1d8+6
@@ -186,9 +186,9 @@ drow wounded~
 a wounded drow~
 A slim drow elf lays here bleeding to death
 ~
-On the ground in front of you lies a slim drow elf. He has the pointed
-ears and ebony skin of his race. Now he lies here bleeding to death but
-as he does so he looks at you with hate in his eyes.
+On the ground in front of you lies a slim drow elf.  He has the pointed
+ears and ebony skin of his race.  Now he lies here bleeding to death -
+but as he does so he looks at you with hate in his eyes.
 ~
 2 0 -270 A 0
 10 11 11 10d8+41 1d8+6
@@ -205,8 +205,8 @@ gnome rich~
 a wealthy gnome~
 A very wealthy gnome glares are you greedily.
 ~
-Before you stand a deep gnome who is clothed in very rich cloth and
-covered with small rough gemstones. He looks at you as you come in and
+Before you stands a deep gnome who is clothed in very rich cloth and
+covered with small rough gemstones.  He looks at you as you come in, and
 glares at you with contempt and greed.
 ~
 6 0 370 A 1
@@ -222,7 +222,7 @@ F
 #OBJECTS
 #4550
 key granite~
-A granite key~
+a granite key~
 A gray granite key lies here on the ground.
 ~
 ~
@@ -241,7 +241,7 @@ A beautiful gemstone key lies here sparkling on the ground.
 #4552
 belt crystal~
 a crystal belt~
-A beautiful crystal belt rest here on the ground.
+A beautiful crystal belt rests here on the ground.
 ~
 ~
 9 33554435 2049 16777216
@@ -258,7 +258,7 @@ L
 #4553
 headband black~
 a black headband~
-A piece of black discarded cloth lays here on the ground.
+A piece of discarded black cloth lays here on the ground.
 ~
 ~
 9 33554435 17 16777216
@@ -297,7 +297,7 @@ A
 #4556
 giant warhammer excavator~
 the excavator~
-A giant warhammer lays here with stone dust all around it.
+A giant warhammer lays here, with stone dust all around it.
 ~
 ~
 5 570425411 8193 33554505
@@ -323,11 +323,11 @@ A
 #ROOMS
 #4550
 Entrance Way~
-  You have just squeezed yourself into a small rock tunnel.  On all
-sides of you cool granite presses in.  The passage way is strangely
-lit by a profuse growth of green glowing moss.  The glow extends to
-the north An occasional sound of metal on stone can be hear coming
-down the passage way along with some strange chatter. 
+  You have just squeezed yourself into a small, rock tunnel.  On all
+sides of you cool granite presses in.  The passageway is strangely lit by
+a profuse growth of green glowing moss.  The glow extends to the north. 
+An occasional sound of metal on stone can be heard coming down the
+passageway along with some strange chatter. 
 ~
 80 8 0
 D0
@@ -342,9 +342,9 @@ D2
 S
 #4551
 Granite Doorway~
-  You are in a small granite tunnel.  Your have to occasional duck you
+  You are in a small granite tunnel.  Your have to occasionally duck your
 head so that you don't smash it on the low ceiling.  Dominating the
-center of this room is a large granite doorway made out of roughly
+center of this room is a large, granite doorway made out of roughly
 chiseled rock.  Every so often two short bald men come and protect the
 door. 
 ~
@@ -356,7 +356,7 @@ a remarkable beauty to it.
 door granite~
 1 4550 4552
 D2
-The passage way leads back to the south. You can see day light in that
+The passageway leads back to the south. You can see daylight in that
 direction.
 ~
 ~
@@ -369,11 +369,10 @@ runes can barely be made out on it.
 S
 #4552
 Glowing Tunnel~
-  All around you the tunnel is covered with green glowing moss.
-The sounds of metal on stone can be hear echoing down the passage ways.
-To the south is the large granite door way.  Every now and then you
-can catch a glimpse of what you believe to be a vein of gems or metal
-in the walls 
+  All around you the tunnel is covered with green, glowing moss.  The
+sounds of metal on stone can be heard echoing down the passageways.  To
+the south is the large granite doorway.  Every now and then you can catch
+a glimpse of what you believe to be a vein of gems or metal in the walls 
 ~
 80 8 0
 D0
@@ -388,17 +387,17 @@ door granite~
 1 4550 4551
 E
 door~
-The door has been carved out of a large piece of granite. You can barely
-make out some runes on it.
+  The door has been carved out of a large piece of granite.  You can
+barely make out some runes on it.
 ~
 S
 #4553
 Glowing Tunnel~
-  All around you the granite walls are covered with a green glowing
-moss that sheds an eerie dim light on your surroundings.  Now and then
-as you travel along you have to bow your head so you don't smash it
-against the low ceiling.  All around you now you can hear the sounds
-of strange chatter accompanied with the sounds of ringing metal. 
+  All around you the granite walls are covered with a green, glowing moss
+that sheds an eerie dim light on your surroundings.  Now and then, as you
+travel along, you have to bow your head so you don't smash it against the
+low ceiling.  All around you now you can hear the sounds of strange
+chatter accompanied with the sounds of ringing metal. 
 ~
 80 8 0
 D0
@@ -414,11 +413,11 @@ glowing passage way
 S
 #4554
 Glowing Tunnel~
-  All around you the granite walls are covered with a green glowing
-moss that sheds an eerie dim light on your surroundings.  Now and
-then as you travel along you have to bow your head so you don't smash
-it against the low ceiling.  All around you, you hear the sounds of
-strange chatter accompanied with the sounds of ringing metal. 
+  All around you the granite walls are covered with a green, glowing moss
+that sheds an eerie dim light on your surroundings.  Now and then, as you
+travel along, you have to bow your head so you don't smash it against the
+low ceiling.  All around you, you hear the sounds of strange chatter
+accompanied with the sounds of ringing metal. 
 ~
 80 8 0
 D0
@@ -444,11 +443,11 @@ glowing passage way
 S
 #4555
 Glowing Tunnel~
-  All around you the granite walls are covered with a green glowing
-moss that sheds and eerie dim light on your surroundings.  Now and
-then a you travel along you have to bow your head so you don't smash
-it against the low ceiling.  All around you, you can hear the sounds
-of strange chatter accompanied with the sounds of ringing metal. 
+  All around you the granite walls are covered with a green, glowing moss
+that sheds and eerie dim light on your surroundings.  Now and then, as
+you travel along, you have to bow your head so you don't smash it against
+the low ceiling.  All around you, you can hear the sounds of strange
+chatter accompanied with the sounds of ringing metal. 
 ~
 80 8 0
 D0
@@ -464,11 +463,11 @@ glowing passage way
 S
 #4556
 Glowing Tunnel~
-  All around you the granite walls are covered with a green glowing
-moss that sheds an eerie dim light on your surroundings.  Now and
-then as you travel along you have to bow your head so you don't smash
-it against the low ceiling.  All around you, you can hear the sounds
-of strange chatter accompanied with the sounds of ringing metal. 
+  All around you the granite walls are covered with a green, glowing moss
+that sheds an eerie dim light on your surroundings.  Now and then, as you
+travel along, you have to bow your head so you don't smash it against the
+low ceiling.  All around you, you can hear the sounds of strange chatter
+accompanied with the sounds of ringing metal. 
 ~
 80 8 0
 D1
@@ -484,11 +483,11 @@ glowing passage way
 S
 #4557
 Glowing Tunnel~
-  All around you the granite walls are covered with a green glowing
-moss that sheds an eerie dim light on your surroundings.  Now and
-then as you travel along you have to bow your head so you don't smash
-it against the low ceiling.  All around you, you can hear the sounds
-of strange chatter accompanied with the sounds of ringing steel. 
+  All around you the granite walls are covered with a green, glowing moss
+that sheds an eerie dim light on your surroundings.  Now and then, as you
+travel along, you have to bow your head so you don't smash it against the
+low ceiling.  All around you, you can hear the sounds of strange chatter
+accompanied with the sounds of ringing steel. 
 ~
 80 8 0
 D1
@@ -504,10 +503,10 @@ glowing passage way
 S
 #4558
 Glowing Tunnel~
-  All around you the granite walls are covered with a strange glowing
-moss.  To the west side of the passage way you can make out the fine
-details of a beautiful door.  Behind the door you can hear a deep
-voice grumbling. 
+  All around you the granite walls are covered with a strange, glowing
+moss.  To the west side of the passageway you can make out the fine
+details of a beautiful door.  Behind the door you can hear a deep voice
+grumbling. 
 ~
 80 8 0
 D1
@@ -516,7 +515,7 @@ glowing passage way
 ~
 0 -1 4557
 D3
-A small finely made granite door with small gold veins running through i
+A small finely made granite door with small gold veins running through it.
 ~
 door~
 37 4550 4586
@@ -528,9 +527,9 @@ it.
 S
 #4559
 Glowing Tunnel~
-  All around you the granite walls are covered with strange green
-glowing moss.  On the west side of the passage way you can make out
-a vague outline of a granite door. 
+  All around you the granite walls are covered with strange, green,
+glowing moss.  On the west side of the passageway you can make out the
+vague outline of a granite door. 
 ~
 80 8 0
 D0
@@ -555,11 +554,11 @@ The door is made from granite and it shows great workmanship.
 S
 #4560
 Glowing Tunnel~
-  All around you the granite walls are covered with a green glowing
-moss that sheds an eerie dim light on your surroundings.  Now and
-then as you travel along you have to bow your head so you don't smash
-it against the low ceiling.  All about you, you hear the sounds of
-strange chatter accompanied by the sounds of ringing steel. 
+  All around you the granite walls are covered with a green, glowing moss
+that sheds an eerie dim light on your surroundings.  Now and then, as you
+travel along, you have to bow your head so you don't smash it against the
+low ceiling.  All about you, you hear the sounds of strange chatter
+accompanied by the sounds of ringing steel. 
 ~
 80 8 0
 D1
@@ -575,9 +574,9 @@ glowing passage way
 S
 #4561
 Glowing Tunnel~
-  The moss glowing in this passage reveals a door to the south.
-The tunnel itself is carved from granite.  Every now and then you
-can catch a glimpse of a silver vein. 
+  The moss glowing in this passage reveals a door to the south.  The
+tunnel itself is carved from granite.  Every now and then you can catch a
+glimpse of a silver vein. 
 ~
 80 8 0
 D1
@@ -586,7 +585,7 @@ glowing passage way
 ~
 0 -1 4562
 D2
-a small carved granite door
+a small, carved granite door
 ~
 door small~
 1 -1 4588
@@ -602,11 +601,11 @@ A small granite door. Looks very sturdy.
 S
 #4562
 Glowing Tunnel~
-  All around you the granite walls are covered with a green glowing
-moss that sheds an eerie dim light on your surroundings.  Now and
-then as you travel along you have to bow your head so you don't smash
-it against the low ceiling.  All about you, you can hear the sounds
-of strange chatter accompanied by the sounds of ringing metal. 
+  All around you the granite walls are covered with a green, glowing moss
+that sheds an eerie dim light on your surroundings.  Now and then, as you
+travel along, you have to bow your head so you don't smash it against the
+low ceiling.  All about you, you can hear the sounds of strange chatter
+accompanied by the sounds of ringing metal. 
 ~
 80 8 0
 D1
@@ -622,11 +621,11 @@ glowing passage way
 S
 #4563
 Glowing Tunnel~
-  All around you the granite walls are covered with a green glowing
-moss that sheds an eerie dim light on your surroundings.  Now and
-then as you travel along you have to bow your head so you don't smash
-it against the low ceiling.  All about you, you can hear the sounds
-of strange chatter accompanied with the sounds of ringing metal. 
+  All around you the granite walls are covered with a green, glowing moss
+that sheds an eerie dim light on your surroundings.  Now and then, as you
+travel along, you have to bow your head so you don't smash it against the
+low ceiling.  All about you, you can hear the sounds of strange chatter
+accompanied with the sounds of ringing metal. 
 ~
 80 8 0
 D1
@@ -647,11 +646,11 @@ glowing passage way
 S
 #4564
 Glowing Tunnel~
-  All around you the granite walls are covered with a green glowing
-moss that sheds an eerie dim light on your surroundings.  Now and
-then as you travel along you have to bow your head so you don't smash
-it against the low ceiling.  All about you, you hear the sounds of
-strange chatter accompanied with the sounds of ringing steel. 
+  All around you the granite walls are covered with a green, glowing moss
+that sheds an eerie dim light on your surroundings.  Now and then, as you
+travel along, you have to bow your head so you don't smash it against the
+low ceiling.  All about you, you hear the sounds of strange chatter
+accompanied with the sounds of ringing steel. 
 ~
 80 8 0
 D0
@@ -667,10 +666,10 @@ glowing passage way
 S
 #4565
 Glowing Tunnel~
-  The carved granite walls here are covered with a strange green
-glowing moss.  On the eastern wall you can make out a carved stone
-door.  In front of it hangs a ball of glowing moss.  The door it self
-is quite simple looking. 
+  The carved granite walls here are covered with a strange, green,
+glowing moss.  On the eastern wall you can make out a carved stone door. 
+In front of it hangs a ball of glowing moss.  The door itself is quite
+simple looking. 
 ~
 80 8 0
 D0
@@ -690,16 +689,16 @@ glowing passage way
 0 -1 4566
 E
 door~
-The door is smooth and small, carved from a single piece of granite.
+  The door is smooth and small, carved from a single piece of granite.
 ~
 S
 #4566
 Glowing Tunnel~
-  All around you the granite walls are covered with a green glowing
-moss that sheds an eerie dim light on your surroundings.  Now and
-then as you travel along you have to bow your head so you don't smash
-it against the low ceiling.  All about you, you can hear the sounds
-of strange chatter accompanied with the sounds of ringing metal. 
+  All around you the granite walls are covered with a green, glowing moss
+that sheds an eerie dim light on your surroundings.  Now and then, as you
+travel along, you have to bow your head so you don't smash it against the
+low ceiling.  All about you, you can hear the sounds of strange chatter
+accompanied with the sounds of ringing metal. 
 ~
 80 8 0
 D0
@@ -720,10 +719,9 @@ glowing passage way
 S
 #4567
 Glowing Passage~
-  You have just entered a very low tunnel.  The moss glowing on
-the walls barely illuminates a small granite door to the north.
-The passage way continues in both an east and west direction.  A small
-ball of moss hangs over the door. 
+  You have just entered a very low tunnel.  The moss glowing on the walls
+barely illuminates a small granite door to the north.  The passageway
+continues east and west.  A small ball of moss hangs over the door. 
 ~
 80 8 0
 D0
@@ -748,10 +746,10 @@ The door looks strong but it is open a tiny crack.
 S
 #4568
 Gnome Mine~
-  The granite walls in this area have recently been mined and pieces
-of stone still litter the floor.  Light in this area comes from balls
-of glowing moss hung from the ceiling.  The sounds of working picks
-and shovels is quite loud in this area. 
+  The granite walls in this area have recently been mined and pieces of
+stone still litter the floor.  Light in this area comes from balls of
+glowing moss hung from the ceiling.  The sound of working picks and
+shovels is quite loud in this area. 
 ~
 80 8 0
 D0
@@ -767,11 +765,11 @@ gnome mine
 S
 #4569
 Gnome Mine~
-  The granite walls in this area have recently been mined and pieces
-of stone still litter the floor.  Light in this area comes from balls
-of glowing moss hung from the ceiling.  The sounds of working picks
-and shovels is quite loud in this area.  Now and then you catch a
-glimpse of small gold and silver veins. 
+  The granite walls in this area have recently been mined and pieces of
+stone still litter the floor.  Light in this area comes from balls of
+glowing moss hung from the ceiling.  The sound of working picks and
+shovels is quite loud in this area.  Now and then you catch a glimpse of
+small gold and silver veins. 
 ~
 80 8 0
 D0
@@ -787,11 +785,10 @@ gnome mine
 S
 #4570
 Gnome Mine~
-  The granite walls in this area have very recently been mined,
-piece of stone and some large chucks of rock litter the floor here.
-Light in the area is coming from balls of green glowing moss hung from
-the ceiling and walls.  Sound of gnomes working can be heard just up
-ahead. 
+  The granite walls in this area have very recently been mined, pieces of
+stone and some large chucks of rock litter the floor here.  Light in the
+area is coming from balls of green, glowing moss hung from the ceiling
+and walls.  Sound of gnomes working can be heard just up ahead. 
 ~
 80 8 0
 D1
@@ -807,10 +804,10 @@ gnome mine
 S
 #4571
 Unfinished Mine~
-  You have just entered a section of the mine that is not quite
-finished a few picks lie about the floor.  Several miners work the
-walls ignoring you.  A few of the miner move carts of rock of to
-unknown places 
+  You have just entered a section of the mine that is not quite finished 
+- a few picks lie about the floor.  Several miners work the walls
+ignoring you.  A few of the miners move carts of rock off to unknown
+places.
 ~
 80 8 0
 D3
@@ -821,11 +818,11 @@ gnome mine
 S
 #4572
 Glowing Tunnel~
-  All around you the granite walls are covered with a green glowing
-moss that sheds an eerie dim light on your surroundings.  Now and
-then as you travel along you have to bow your head so you don't smash
-it against the low ceiling.  All about you, you hear the sounds of
-strange chatter accompanied with faint sounds of ringing steel. 
+  All around you the granite walls are covered with a green, glowing moss
+that sheds an eerie dim light on your surroundings.  Now and then, as you
+travel along, you have to bow your head so you don't smash it against the
+low ceiling.  All about you, you hear the sounds of strange chatter
+accompanied with faint sounds of ringing steel. 
 ~
 80 8 0
 D0
@@ -845,11 +842,11 @@ D3
 S
 #4573
 Glowing Tunnel~
-  All around you the granite walls are covered with a green glowing
-moss that sheds an eerie dim light on your surroundings.  Now and
-then as you travel along you have to bow your head so you don't smash
-it against the low ceiling.  All about you, you can hear the sounds
-of strange chatter accompanied with the sounds of ringing metal. 
+  All around you the granite walls are covered with a green, glowing moss
+that sheds an eerie dim light on your surroundings.  Now and then, as you
+travel along, you have to bow your head so you don't smash it against the
+low ceiling.  All about you, you hear the sounds of strange chatter
+accompanied with faint sounds of ringing steel. 
 ~
 80 8 0
 D0
@@ -865,11 +862,11 @@ glowing passage way
 S
 #4574
 Glowing Tunnel~
-  You notice the walls of this section of tunnel are devoid of
-the glowing moss.  Instead several balls of it have been collected
-and hung from the ceiling.  To the west is a large granite door,
-you can barely make out the sounds of deep grumblings behind it.
-Many shavings of stone lie about the floor. 
+  You notice the walls of this section of tunnel are devoid of the
+glowing moss.  Instead several balls of it have been collected and hung
+from the ceiling.  To the west is a large granite door - you can barely
+make out the sounds of deep grumbling behind it.  Many shavings of stone
+lie about the floor. 
 ~
 80 8 0
 D0
@@ -895,11 +892,11 @@ the floor under it.
 S
 #4575
 Glowing Tunnel~
-  All around you the granite walls are covered with a green glowing
-moss that sheds an eerie dim light on your surroundings.  Now and
-then as you travel along you have to bow your head so you don't smash
-it against the low ceiling.  All about you, you hear the sounds of
-strange chatter accompanied with the sounds of ringing steel. 
+  All around you the granite walls are covered with a green, glowing moss
+that sheds an eerie dim light on your surroundings.  Now and then, as you
+travel along, you have to bow your head so you don't smash it against the
+low ceiling.  All about you, you hear the sounds of strange chatter
+accompanied with faint sounds of ringing steel. 
 ~
 80 8 0
 D1
@@ -915,12 +912,11 @@ glowing passage way
 S
 #4576
 Bright Tunnel~
-  This passage way is the brightest that you have ventured into.
-All about the walls it a thick growth of the glowing moss beside that
+  This passageway is the brightest that you have ventured into.  All
+about the walls is a thick growth of the glowing moss - besides that,
 several balls of it hang from the ceiling.  To the east and west the
-passage continues but to the south a large well carved door is set
-into the wall.
-  Many loud sounds seem to be coming from this direction. 
+passage continues, but to the south a large, well-carved door is set into
+the wall.  Many loud sounds seem to be coming from this direction. 
 ~
 80 8 0
 D1
@@ -949,11 +945,11 @@ The door is very well crafted and is covered with tiny pieces of quartz.
 S
 #4577
 Glowing Tunnel~
-  All around you the granite walls are covered with a green glowing
-moss that sheds and eerie dim light on your surroundings.  Now and
-then you travel along you have to bow your head so you don't smash
-it against the low ceiling.  All about you, you hear the sound of
-strange chatter accompanied with the sounds of ringing steel. 
+  All around you the granite walls are covered with a green, glowing moss
+that sheds an eerie dim light on your surroundings.  Now and then, as you
+travel along, you have to bow your head so you don't smash it against the
+low ceiling.  All about you, you hear the sounds of strange chatter
+accompanied with faint sounds of ringing steel. 
 ~
 80 8 0
 D1
@@ -969,11 +965,11 @@ bright passage way
 S
 #4578
 Glowing Tunnel~
-  All around you the granite walls are covered with a green glowing
-moss that sheds and eerie dim light on your surroundings.  Now and
-then a you travel along you have to bow your head so you don't smash
-it against the low ceiling.  All about you, you hear the sounds of
-strange chatter accompanied with the sounds of ringing steel. 
+  All around you the granite walls are covered with a green, glowing moss
+that sheds an eerie dim light on your surroundings.  Now and then, as you
+travel along, you have to bow your head so you don't smash it against the
+low ceiling.  All about you, you hear the sounds of strange chatter
+accompanied with faint sounds of ringing steel. 
 ~
 80 8 0
 D2
@@ -989,11 +985,11 @@ glowing passage way
 S
 #4579
 Glowing Tunnel~
-  All around you the granite walls are covered with a green glowing
-moss that sheds an eerie dim light on your surroundings.  Now and
-then as you travel along you have to bow you head so you don't smash
-it against the low ceiling.  All about you, you hear the sounds of
-strange chatter accompanied with the sounds of ringing steel. 
+  All around you the granite walls are covered with a green, glowing moss
+that sheds an eerie dim light on your surroundings.  Now and then, as you
+travel along, you have to bow your head so you don't smash it against the
+low ceiling.  All about you, you hear the sounds of strange chatter
+accompanied with faint sounds of ringing steel. 
 ~
 80 8 0
 D0
@@ -1009,11 +1005,11 @@ bright passage way
 S
 #4580
 Bright Tunnel~
-  You notice the walls of this section of tunnel are total covered
-with green glowing moss besides that three balls of the moss hang
-from the ceiling.  To the east is a large granite door, you can hear
-what sounds to be a party coming from behind it.  Many granite shaving
-lie about the floor. 
+  You notice the walls of this section of tunnel are total covered with
+green, glowing moss.  Besides that, three balls of the moss hang from the
+ceiling.  To the east is a large granite door, you can hear what sounds
+to be a party coming from behind it.  Many granite shaving lie about the
+floor. 
 ~
 80 8 0
 D0
@@ -1033,17 +1029,17 @@ glowing passage way
 0 -1 4581
 E
 door~
-You see a large roughly carved stone door, many pieces of stone litter
+  You see a large roughly carved stone door; many pieces of stone litter
 the floor below it.
 ~
 S
 #4581
 Glowing Tunnel~
-  All around you the granite walls are covered with a green glowing
-moss that sheds an eerie dim light on your surroundings.  Now and
-then as you travel along you have to bow your head so you don't smash
-it against the low ceiling.  All about you, you hear the sounds of
-strange chatter accompanied with the sounds of ringing steel. 
+  All around you the granite walls are covered with a green, glowing moss
+that sheds an eerie dim light on your surroundings.  Now and then, as you
+travel along, you have to bow your head so you don't smash it against the
+low ceiling.  All about you, you hear the sounds of strange chatter
+accompanied with faint sounds of ringing steel. 
 ~
 80 8 0
 D0
@@ -1068,11 +1064,11 @@ glowing passage way
 S
 #4582
 Glowing Tunnel~
-  All around you the granite walls are covered with a green glowing
-moss that sheds an eerie dim light on your surroundings.  Now and
-then as you travel along you have to bow your head so you don't smash
-it against the low ceiling.  All about you, you hear the sounds of
-strange chatter accompanied by the sounds of ringing steel. 
+  All around you the granite walls are covered with a green, glowing moss
+that sheds an eerie dim light on your surroundings.  Now and then, as you
+travel along, you have to bow your head so you don't smash it against the
+low ceiling.  All about you, you hear the sounds of strange chatter
+accompanied with faint sounds of ringing steel. 
 ~
 80 8 0
 D1
@@ -1088,10 +1084,10 @@ glowing passage way
 S
 #4583
 Glowing Tunnel~
-  Around you the granite walls are covered with a green glowing
-moss. To the south you can barely make out the outline of a granite
-door. Over the door hangs a small ball of glowing moss.  You can hear
-the what sound to be children playing behind the door. 
+  Around you the granite walls are covered with a green, glowing moss. To
+the south you can barely make out the outline of a granite door.  Over
+the door hangs a small ball of glowing moss.  You can hear the sound of
+children playing behind the door. 
 ~
 80 8 0
 D1
@@ -1116,11 +1112,11 @@ You see a smooth granite door carved into the stone wall.
 S
 #4584
 Kingdom Entrance~
-  Before you are two great steel double doors, they are covered with
-many small gemstones and detailed in gold and silver.  Pictures of
-tiny men fighting some kind of elves is depicted on them.  Every so
-often short gnome guards come and check on the double doors.  The walls
-are still covered with the green glowing moss. 
+  Before you are two great steel double doors; they are covered with many
+small gemstones and are detailed in gold and silver.  Pictures of tiny
+men fighting some kind of elves are depicted on them.  Every so often
+short gnome guards come and check on the double doors.  The walls are
+still covered with the green, glowing moss. 
 ~
 80 8 0
 D1
@@ -1135,14 +1131,15 @@ glowing passage way
 0 -1 4581
 E
 door~
-You see large double doors covered with gold, silver, and many small gem
+  You see large double doors covered with gold, silver, and many small
+gem
 ~
 S
 #4585
 Gnome Home~
-  You have just enter a small stone home of a family of deep
-gnomes. Around the room you see three small cots, a fire pit, and
-various implements of mining.  Besides this the room is very plain. 
+  You have just enter the small stone home of a family of deep gnomes.
+Around the room you see three small cots, a fire pit, and various
+implements of mining.  Besides this the room is very plain. 
 ~
 80 8 0
 D1
@@ -1152,14 +1149,14 @@ door small~
 1 -1 4559
 E
 door~
-The door is made from granite and it shows great workmanship.
+  The door is made from granite and it shows great workmanship.
 ~
 S
 #4586
 Rich Dwelling~
-  You have just entered a small dwelling.  About the room you see a
-small bed covered in silk sheets, a sturdy wooden chest, and tapestries
-hug from the walls.  It is quite well lit by a large ball of moss
+  You have just entered a small dwelling.  About the room you see a small
+bed covered in silk sheets, a sturdy wooden chest, and a few tapestries
+hung from the walls.  It is quite well lit by a large ball of moss
 hanging from the ceiling.  The room is very comfortable. 
 ~
 80 8 0
@@ -1170,20 +1167,20 @@ door~
 37 4550 4558
 E
 chest~
-You see a sturdy wooden chest.
+  You see a sturdy wooden chest.
 ~
 E
 door~
-The door is finely made from granite with small gold veins running though
-it.
+  The door is finely made from granite with small gold veins running
+though it.
 ~
 S
 #4587
 Glowing Tunnel~
-  Around you the walls are covered with a strange green glowing
-moss. In front of you is a granite stairway leading down into the
-ground, you can not see the bottom of it from here.  From below the
-sounds of battle can be heard, steel on steel. 
+  Around you the walls are covered with a strange, green, glowing moss.
+In front of you is a granite stairway leading down into the ground - you
+cannot see the bottom of it from here.  From below the sounds of battle
+can be heard, steel on steel. 
 ~
 80 8 0
 D0
@@ -1200,25 +1197,25 @@ S
 #4588
 Gnome Home~
   You have just entered a small dwelling.  Around you see three small
-cots, a fire pit, and implements of mining.  The room must belong to
-a deep gnome family.  To the north is a granite door. 
+cots, a fire pit, and implements of mining.  The room must belong to a
+deep gnome family.  To the north is a granite door. 
 ~
 80 8 0
 D0
-a small carved granite door
+a small, carved granite door
 ~
 door small~
 1 -1 4561
 E
 door~
-A small granite door. Looks very sturdy.
+  A small granite door.  Looks very sturdy.
 ~
 S
 #4589
 Large Gnome Home~
-  You have just entered a dwelling place of the deep gnomes.
-Around you are four small cots, a fire pit, and tools for mining.
-Besides these things the room is very plain. 
+  You have just entered a dwelling place of the deep gnomes.  Around you
+are four small cots, a fire pit, and tools for mining.  Besides these
+things the room is very plain. 
 ~
 80 8 0
 D2
@@ -1228,15 +1225,15 @@ door small~
 1 -1 4567
 E
 door~
-The door looks strong but it is open a tiny crack.
+  The door looks strong but it is open a tiny crack.
 ~
 S
 #4590
 Gnome Miners Barracks~
-  The room you have just entered is very sparce in decoration the
-walls are all roughly chipped and a fine layer of stone dust seems
-to coat everything in here.  You can however make out many footprints
-in the dust.  Lining the walls are ten bunk beds. 
+  The room you have just entered is very sparse in decoration.  The walls
+are all roughly chipped and a fine layer of stone dust seems to coat
+everything in here.  You can, however, make out many footprints in the
+dust.  Lining the walls are ten bunk beds. 
 ~
 80 8 0
 D1
@@ -1246,16 +1243,15 @@ door stone~
 1 -1 4574
 E
 door~
-You see a large roughly carved stone door, many pieces of stone litter
+  You see a large roughly carved stone door.  Many pieces of stone litter
 the floor under it.
 ~
 S
 #4591
 Gnome Home~
-  You have just entered a small stone home of a family of deep gnomes
+  You have just entered the small stone home of a family of deep gnomes
 Around the room you see three small cots, a fire pit, and various
-implements of mining.  Besides this the room is very simple and
-plain. 
+implements of mining.  Besides this the room is very simple and plain. 
 ~
 80 8 0
 D0
@@ -1265,15 +1261,14 @@ door granite~
 1 -1 4583
 E
 door~
-You see a smooth granite door carved into the stone wall.
+  You see a smooth granite door carved into the stone wall.
 ~
 S
 #4592
 Gnome Home~
-  You have just entered a small stone home of a family of deep gnomes
+  You have just entered the small stone home of a family of deep gnomes
 Around the room you see three small cots, a fire pit, and various
-implements of mining.  Besides this the room is very simple and
-plain. 
+implements of mining.  Besides this the room is very simple and plain. 
 ~
 80 8 0
 D3
@@ -1283,7 +1278,7 @@ door small~
 1 -1 4565
 E
 door~
-You the door is smooth and small, carved from a single piece of granite.
+  The door is smooth and small, carved from a single piece of granite.
 ~
 S
 #4593
@@ -1311,20 +1306,21 @@ large gnome home
 0 -1 4594
 E
 quartz~
-Tiny white crystals.
+  Tiny white crystals.
 ~
 E
 door~
-The door is very well crafted and is covered with tiny pieces of quartz.
+  The door is very well crafted and is covered with tiny pieces of
+quartz.
 ~
 S
 #4594
 Large Gnome Home~
-  In this section of the house several short beds have been set
-up. Along with the beds are several small tables.  Into the surrounding
-walls has been carved pictures of various family members.  Only the
-ceiling in here is covered with green glowing moss which cast strange
-shadows everywhere. 
+  In this section of the house several short beds have been set up. 
+Along with the beds are several small tables.  Into the surrounding walls
+have been carved pictures of various family members.  Only the ceiling in
+here is covered with green, glowing moss, which casts strange shadows
+everywhere. 
 ~
 80 8 0
 D0
@@ -1340,11 +1336,11 @@ cooking area
 S
 #4595
 Large Gnome Home~
-  In this section of the dwelling a large table dominates the room.
-The table itself is made out of granite, it must weigh a ton.
-All around the table are chairs and stools.  At the far end of the
-table sits a very large stone chair for the head of the family.
-The house expands to the south and west. 
+  In this section of the dwelling a large table dominates the room.  The
+table itself is made out of granite - it must weigh a ton.  All around
+the table are chairs and stools.  At the far end of the table sits a very
+large stone chair for the head of the family.  The house expands to the
+south and west. 
 ~
 80 8 0
 D2
@@ -1360,10 +1356,10 @@ large gnome home
 S
 #4596
 The Gnome Kitchen~
-  This section of the house contains a large fire pit in the
-back corner.  All about this room are large stone pots and plates.
-Next to the far wall a small underground stream emerges.  It looks
-as if some plates had been washed in the water not long ago. 
+  This section of the house contains a large fire pit in the back corner. 
+All about this room are large stone pots and plates.  Next to the far
+wall a small underground stream emerges.  It looks as if some plates had
+been washed in the water not long ago. 
 ~
 80 8 0
 D0
@@ -1379,10 +1375,10 @@ large gnome home
 S
 #4597
 Gnome Miners Barracks~
-  The room you have just entered is very sparce in decoration the
-walls are all roughly chipped and a fine layer of stone dust seems
-to coat everything in here.  You can however make out many footprints
-in the dust.  Lining both walls are ten bunk beds. 
+  The room you have just entered is very sparse in decoration.  The walls
+are all roughly chipped and a fine layer of stone dust seems to coat
+everything in here.  You can however make out many footprints in the
+dust.  Lining both walls are ten bunk beds. 
 ~
 80 8 0
 D3
@@ -1392,17 +1388,17 @@ door stone~
 1 -1 4580
 E
 door~
-You see a large roughly carved stone door, many pieces of stone litter
+  You see a large roughly carved stone door.  Many pieces of stone litter
 the floor below it.
 ~
 S
 #4598
 Stone Hallway~
-  You are walking along a smooth granite hallway.  No moss grows on
-the walls here.  The light comes from balls of moss hung every few
-feet from the ceiling.  To the north is a stone door, to the south
-is a stone door, and to the west are the grand doors.  To the east
-the passage way continues. 
+  You are walking along a smooth granite hallway.  No moss grows on the
+walls here.  The light comes from balls of moss hung every few feet from
+the ceiling.  To the north is a stone door, to the south is a stone door,
+and to the west are the grand doors.  To the east the passageway
+continues. 
 ~
 80 8 0
 D0
@@ -1427,24 +1423,24 @@ double door grand~
 33 4551 4584
 E
 door~
-You see large double doors. They look very sturdy.
+  You see large double doors.  They look very sturdy.
 ~
 E
 stone~
-You see a well carved stone door.
+  You see a well-carved stone door.
 ~
 E
 simple~
-You see a simple stone door.
+  You see a simple stone door.
 ~
 S
 #4599
 Stone Hallway~
-  You are walking along a smooth granite hallway.  No moss grows on
-the walls here.  The light comes from balls of moss hung every few
-feet from the ceiling.  The hallway continues to the north.  On the
-walls surrounding you are large tapestries depicting great finds of
-gems and gold by the deep gnomes. 
+  You are walking along a smooth granite hallway.  No moss grows on the
+walls here.  The light comes from balls of moss hung every few feet from
+the ceiling.  The hallway continues to the north.  On the walls
+surrounding you are large tapestries depicting great finds of gems and
+gold by the deep gnomes. 
 ~
 80 8 0
 D0
@@ -1460,11 +1456,11 @@ stone hallway
 S
 #4600
 Stone Hallway~
-  You are walking along a smooth granite hallway.  No moss grows on
-the walls here.  The light comes from balls of moss hung every few
-feet from the ceiling.  The hallway continues to the north.  On the
-walls surrounding you are large tapestries depicting great finds of
-gems and gold by the deep gnomes. 
+  You are walking along a smooth granite hallway.  No moss grows on the
+walls here.  The light comes from balls of moss hung every few feet from
+the ceiling.  The hallway continues to the north.  On the walls
+surrounding you are large tapestries depicting great finds of gems and
+gold by the deep gnomes. 
 ~
 80 8 0
 D0
@@ -1480,11 +1476,11 @@ stone hallway
 S
 #4601
 The Great Doors~
-  You stand before two huge grand doors both are made out of solid
+  You stand before two huge, grand doors.  Both are made out of solid
 gold and studded with precious gemstones.  On both doors is etched a
-large hammer.  Before the gate usually stands two guards dressed in
-gold armor.  Two huge torches are on either side of the doors, the
-flames flickering up against the ceiling. 
+large hammer.  Before the gate usually stand two guards dressed in gold
+armor.  Two huge torches are on either side of the doors, the flames
+flickering up against the ceiling. 
 ~
 80 8 0
 D1
@@ -1503,16 +1499,16 @@ stone hallway
 0 -1 4602
 E
 door~
-You see a large set of doors made out of solid gold.
+  You see a large set of doors made out of solid gold.
 ~
 S
 #4602
 Stone Hallway~
-  Walking down this passage way you come to a door.  The walls are
-still smooth hear.  The light comes from balls of moss hung every few
-fee from the ceiling.  The door itself is a great piece of work being
-made  of a solid piece of silver.  On the door you can barely make
-out a design of stars and moons. 
+  Walking down this passageway, you come to a door.  The walls are still
+smooth here.  The light comes from balls of moss hung every few feet from
+the ceiling.  The door itself is a great piece of work, being made of a
+solid piece of silver.  On the door you can barely make out a design of
+stars and moons. 
 ~
 80 8 0
 D1
@@ -1527,16 +1523,16 @@ door silver~
 1 -1 4605
 E
 door~
-You see a beautiful silver door with many design on it.
+  You see a beautiful silver door with many designs on it.
 ~
 S
 #4603
 Guard Barracks~
-  You have just entered the barracks of the deep gnome guards.
-Many bunks line the walls along with each is a small chest.  A large
-fire pit is in the center of the room and a few stone chairs are
-strewn about. Strange there are not many guards here.  To the south
-is a small stone door. 
+  You have just entered the barracks of the deep gnome guards.  Many
+bunks line the walls, and along with each is a small chest.  A large
+firepit is in the center of the room and a few stone chairs are strewn
+about. Strange, there are not many guards here.  To the south is a small
+stone door. 
 ~
 80 8 0
 D0
@@ -1546,16 +1542,16 @@ door small~
 1 -1 4598
 E
 door~
-You see a small stone door.
+  You see a small stone door.
 ~
 S
 #4604
 Guard Barracks~
-  You have just entered the barracks of the deep gnome guards.
-Many bunks line the walls along with each is a small chest.  A large
-fire pit is in the center of the room and a few stone chairs are
-strewn about. Strange there are not many guards here.  To the north
-a small stone door. 
+  You have just entered the barracks of the deep gnome guards.  Many
+bunks line the walls, and along with each is a small chest.  A large
+firepit is in the center of the room and a few stone chairs are strewn
+about.  Strange, there are not many guards here.  To the north is a small
+stone door. 
 ~
 80 8 0
 D2
@@ -1564,16 +1560,16 @@ door~
 1 0 4598
 E
 door~
-You see a simple stone door.
+  You see a simple stone door.
 ~
 S
 #4605
-Milanders Home~
-  You have just entered the home of Milander, the court advisor to
-the king.  His room is full of magic apparatus, bubbling potions, and
-small misshapen experiments flutter around.  Off in one corner is his
-bed while in another corner is a pile of experimental mining equipment.
-In the eastern wall is a beautiful door made out of solid silver. 
+Milander's Home~
+  You have just entered the home of Milander, the court advisor to the
+king.  His room is full of magic apparatuses, bubbling potions, and small
+misshapen experiments that flutter around.  Off in one corner is his bed,
+while in another corner is a pile of experimental mining equipment.  In
+the eastern wall is a beautiful door made out of solid silver. 
 ~
 80 8 0
 D1
@@ -1583,18 +1579,18 @@ door~
 1 0 4602
 E
 door~
-You see a door made out of solid silver. Tiny stars and moons decorate
+  You see a door made out of solid silver.  Tiny stars and moons decorate
 it.
 ~
 S
 #4606
 Royal Hallway~
-  You have just entered the royal hallway.  Instead of the plain
-granite walls as before, the walls are stunning arrays of gemstones
-and precious metals.  The light in this area seems to come from the
-very air and it sets of the metals and gems into a brilliant display.
-To the east you can see the king's throne.  To the west are the huge
-golden doors. 
+  You have just entered the royal hallway.  Instead of the plain granite
+walls in the rest of the caverns, the walls are stunning arrays of
+gemstones and precious metals.  The light in this area seems to come from
+the very air and it sets of the metals and gems into a brilliant display. 
+To the east you can see the king's throne.  To the west are huge golden
+doors. 
 ~
 80 8 0
 D1
@@ -1609,16 +1605,16 @@ doors double~
 1 -1 4601
 E
 doors~
-You see a large set of double doors made out of solid gold.
+  You see a large set of double doors made out of solid gold.
 ~
 S
 #4607
 Gemstone Throne~
-  You have just entered a large audience room.  Dominating this room is
-a large gemstone throne made out of a single ruby.  The ruby itself
-gives off a brilliant red light.  The walls are also covered with
-gems and rich veins of silver and gold which criss cross the walls.
-To the west the hallway continues. 
+  You have just entered a large audience room.  Dominating this room is a
+large gemstone throne made out of a single ruby.  The ruby itself gives
+off a brilliant red light.  The walls are also covered with gems and rich
+veins of silver and gold that crisscross the walls.  To the west the
+hallway continues. 
 ~
 80 8 0
 D3
@@ -1628,17 +1624,16 @@ royal hallway
 0 -1 4606
 E
 throne~
-You see a large beautiful throne made from a single giant ruby.
+  You see a large beautiful throne made from a single giant ruby.
 ~
 S
 #4608
 Stairway~
-  You have just finished coming down off of the stone stair way and
-you gaze out over what is before you.  In front of you is a large
-mushroom forest.  The area is quite well lit but the light source
-however can not be seen.  The forest is huge each mushroom stands
-anywhere from six to eight feet tall and you can't see the far wall
-of the ceiling from here. 
+  You are at the bottom of a stone stairway.  In front of you is a large
+mushroom forest.  The area is quite well lit but the light source however
+cannot be seen.  The forest is huge - each mushroom stands anywhere from
+six to eight feet tall and you can't see the far wall of the ceiling from
+here. 
 ~
 80 8 3
 D1
@@ -1654,11 +1649,11 @@ glowing passage way
 S
 #4609
 Mushroom Forest~
-  You are walking among the largest mushrooms you have ever seen
-in your life.  Some of them are eight feet tall in height and are
-all different shades of colors from vibrant reds to dull browns and
-greens A fine grey mist blankets the forest floor.  To the north and
-south you think you can hear deep grumblings. 
+  You are walking among the largest mushrooms you have ever seen in your
+life.  Some of them are eight feet tall in height, and all are different
+shades of colors from vibrant reds to dull browns and greens.  A fine
+grey mist blankets the forest floor.  To the north and south you think
+you can hear deep grumbling. 
 ~
 80 8 3
 D0
@@ -1684,11 +1679,10 @@ stairway
 S
 #4610
 Mushroom Forest~
-  You are walking amount the largest mushrooms you have ever seen
-in your life.  Some of them are eight feet tall and they are all
-shades of colors, from vibrant red to dull browns and greens.  A fine
-mist blankets the forest floor.  To the south you can hear some quiet
-whisperings. 
+  You are walking amount the largest mushrooms you have ever seen in your
+life.  Some of them are eight feet tall, and they are all shades of
+colors, from vibrant red to dull browns and greens.  A fine mist blankets
+the forest floor.  To the south you can hear some quiet whisperings. 
 ~
 80 8 3
 D0
@@ -1714,11 +1708,11 @@ mushroom forest
 S
 #4611
 Mushroom Forest~
-  You are walking among the largest mushrooms you have ever seen
-in your life.  Some of them are eight feet tall and they are all
-different shades of colors from vibrant red to dull browns and greens.
-A fine mist blankets the forest floor.  To the west you can hear some
-deep rumbling voices. 
+  You are walking among the largest mushrooms you have ever seen in your
+life.  Some of them are eight feet tall, and they are all different
+shades of colors from vibrant red to dull browns and greens.  A fine mist
+blankets the forest floor.  To the west you can hear some deep rumbling
+voices. 
 ~
 80 8 3
 D1
@@ -1739,13 +1733,12 @@ clearing in forest
 S
 #4612
 Mushroom Forest~
-  You are walking among the largest mushrooms you have seen in
-your life.  Some of them are up to eight feet tall.  They are all
-shades of colors from vibrant red to dull browns and greens.  A fine
-mist blankets the forest floor.  A strange quietness seems to surround
-you. 
+  You are walking among the largest mushrooms you have seen in your life. 
+Some of them are up to eight feet tall.  They are all shades of colors,
+from vibrant red to dull browns and greens.  A fine mist blankets the
+forest floor.  A strange quietness seems to surround you. 
 ~
-80 8 3
+80 1032 3
 D1
 mushroom forest
 ~
@@ -1764,11 +1757,11 @@ mushroom forest
 S
 #4613
 Mushroom Forest~
-  You are walking among the largest mushrooms you have ever seen
-in your life.  Some of them are eight feet in height.  They are
-all shades of colors from vibrant reds to dull browns and greens.
-A fine gray mist blankets the forest floor.  To the east and south
-you can hear moans and gasps. 
+  You are walking among the largest mushrooms you have ever seen in your
+life.  Some of them are eight feet in height.  They are all shades of
+colors, from vibrant reds to dull browns and greens.  A fine gray mist
+blankets the forest floor.  To the east and south you can hear moans and
+gasps. 
 ~
 80 8 3
 D1
@@ -1789,11 +1782,11 @@ mushroom forest
 S
 #4614
 Mushroom Forest~
-  You are walking among the largest mushrooms you have ever seen in
-your life.  Some of them are eight feet tall and they are all shades
-of colors from vibrant reds to dull browns and greens.  A fine grey
-mist hangs over the forest floor.  To the east you can hear screams
-of pain and misery coming from the forest. 
+  You are walking among the largest mushrooms you have ever seen in your
+life.  Some of them are eight feet tall, and they are all shades of
+colors, from vibrant reds to dull browns and greens.  A fine grey mist
+hangs over the forest floor.  To the east you can hear screams of pain
+and misery coming from the forest. 
 ~
 80 8 3
 D0
@@ -1819,11 +1812,11 @@ mushroom forest
 S
 #4615
 Mushroom Forest~
-  You are walking among the largest mushrooms you have ever seen in
-your life.  Some of them are eight feet tall and they are all different
-shades of colors from vibrant reds to dull greens and browns.  A fine
-grey mist blankets the forest floor.  A slight breeze from the west
-carries an occasional sound of metal on metal. 
+  You are walking among the largest mushrooms you have ever seen in your
+life.  Some of them are eight feet tall and they are all different shades
+of colors, from vibrant reds to dull greens and browns.  A fine grey mist
+blankets the forest floor.  A slight breeze from the west carries an
+occasional sound of metal on metal. 
 ~
 80 8 3
 D0
@@ -1844,11 +1837,11 @@ mushroom forest
 S
 #4616
 Mushroom Forest~
-  You are walking among the largest mushrooms you have ever seen
-in your life.  Some of them are up to eight feet tall and they are
-all shades of colors from vibrant reds to dull browns and greens.
-A fine grey mist blankets the forest floor.  To north screams of pain
-can be heard issuing from the mushrooms. 
+  You are walking among the largest mushrooms you have ever seen in your
+life.  Some of them are up to eight feet tall and they are all shades of
+colors, from vibrant reds to dull browns and greens.  A fine grey mist
+blankets the forest floor.  To north screams of pain can be heard issuing
+from the mushrooms. 
 ~
 80 8 3
 D0
@@ -1869,11 +1862,11 @@ mushroom forest
 S
 #4617
 Mushroom Forest~
-  You are walking among the largest mushrooms you have ever seen in
-your life.  Some of them are eight feet tall and they are all shades
-of colors, from vibrant red to dull browns and greens.  A fine mist
-blankets the forest floor.  To the east strange sounds are coming
-from the mushrooms. 
+  You are walking among the largest mushrooms you have ever seen in your
+life.  Some of them are eight feet tall and they are all shades of
+colors, from vibrant red to dull browns and greens.  A fine mist blankets
+the forest floor.  To the east strange sounds are coming from the
+mushrooms. 
 ~
 80 8 3
 D0
@@ -1894,11 +1887,11 @@ mushroom forest
 S
 #4618
 Mushroom Forest~
-  You are walking among the largest mushrooms you have ever seen in
-your life.  Some of them are eight feet tall and they are all shades
-of colors from vibrant red to dull browns and greens.  A fine mist
-blankets the forest floor.  To the north and west you can hear screams
-of pain coming forest. 
+  You are walking among the largest mushrooms you have ever seen in your
+life.  Some of them are eight feet tall and they are all shades of
+colors, from vibrant red to dull browns and greens.  A fine mist blankets
+the forest floor.  To the north and west you can hear screams of pain
+coming forest. 
 ~
 80 8 3
 D0
@@ -1924,11 +1917,11 @@ war torn forest
 S
 #4619
 Mushroom Forest~
-  You are walking among the largest mushrooms you have seen in you
-life.  Some of them are eight feet tall and they are all shades of
-colors , from vibrant red to dull browns and greens.  A fine grey mist
-blankets the forest floor.  To the south strange sounds are issuing
-forth from the forest. 
+  You are walking among the largest mushrooms you have seen in your life. 
+Some of them are eight feet tall and they are all shades of colors, from
+vibrant red to dull browns and greens.  A fine grey mist blankets the
+forest floor.  To the south strange sounds are issuing forth from the
+forest. 
 ~
 80 8 3
 D0
@@ -1954,11 +1947,11 @@ mushroom forest
 S
 #4620
 Mushroom Forest~
-  You are walking among the largest mushrooms you have seen in
-your life.  Some of them are eight feet in height and they are all
-shades of colors, from vibrant red to dull browns and greens.  A fine
-mist grey mist blankets the forest floor.  To the north strange sounds
-can be heard and to the east you can hear a large amount of movement. 
+  You are walking among the largest mushrooms you have seen in your life. 
+Some of them are eight feet in height and they are all shades of colors,
+from vibrant red to dull browns and greens.  A fine grey mist blankets
+the forest floor.  To the north strange sounds can be heard and to the
+east you can hear a large amount of movement. 
 ~
 80 8 3
 D0
@@ -1984,11 +1977,11 @@ mushroom forest
 S
 #4621
 Mushroom Forest~
-  You are walking among the largest mushrooms you have ever seen
-in you life.  Some of them are eight feet in height and they are
-all shades of colors, from vibrant reds to dull browns and greens.
-A fine grey mist blankets the forest floor.  To the west strange
-sounds can be heard issuing from the forest. 
+  You are walking among the largest mushrooms you have ever seen in your
+life.  Some of them are eight feet in height and they are all shades of
+colors, from vibrant reds to dull browns and greens.  A fine grey mist
+blankets the forest floor.  To the west strange sounds can be heard
+issuing from the forest. 
 ~
 80 8 3
 D0
@@ -2009,11 +2002,10 @@ war torn forest
 S
 #4622
 Mushroom Forest~
-  You are walking among the largest mushrooms you have seen in
-you life.  Some of them are eight feet tall and they are all shades
-of colors from vibrant red to dull browns and greens.  A fine grey
-mist covers the forest floor.  To the north you can make out the
-sounds of movement. 
+  You are walking among the largest mushrooms you have seen in your life. 
+Some of them are eight feet tall and they are all shades of colors, from
+vibrant red to dull browns and greens.  A fine grey mist covers the
+forest floor.  To the north you can make out the sounds of movement. 
 ~
 80 8 3
 D0
@@ -2029,11 +2021,11 @@ mushroom forest
 S
 #4623
 Mushroom Forest~
-  You are walking among the largest mushrooms you have ever seen
-in your life.  Some of them are eight feet in height and they are
-all different shades of colors, from vibrant reds to dull browns
-and greens. A fine grey mist covers the forest floor.  To the east
-strange sounds can be heard coming from the forest. 
+  You are walking among the largest mushrooms you have ever seen in your
+life.  Some of them are eight feet in height and they are all different
+shades of colors, from vibrant reds to dull browns and greens. A fine
+grey mist covers the forest floor.  To the east strange sounds can be
+heard coming from the forest. 
 ~
 80 8 3
 D0
@@ -2059,9 +2051,9 @@ war torn forest
 S
 #4624
 Mushroom Forest~
-  You are walking among the largest mushrooms you have ever seen in
-you life.  Some of them are eight feet tall and they are all shades
-of colors from vibrant reds to dull browns and greens.  A fine mist
+  You are walking among the largest mushrooms you have ever seen in your
+life.  Some of them are eight feet tall and they are all shades of
+colors, from vibrant reds to dull browns and greens.  A fine mist
 blankets the forest floor.  To the south and west you can hear strange
 whispers. 
 ~
@@ -2084,11 +2076,11 @@ war torn forest
 S
 #4625
 Mushroom Forest~
-  You are walking among the largest mushrooms you have seen in
-your life.  Some of them are eight fee in height and they are all
-different shades of colors, from vibrant reds to dull greens and
-browns.  A fine grey mist blankets the forest floor.  The mushrooms
-from the north give off an eerie glow. 
+  You are walking among the largest mushrooms you have seen in your life. 
+Some of them are eight feet in height and they are all different shades
+of colors, from vibrant reds to dull greens and browns.  A fine grey mist
+blankets the forest floor.  The mushrooms from the north give off an
+eerie glow. 
 ~
 80 8 3
 D0
@@ -2109,12 +2101,11 @@ mushroom forest
 S
 #4626
 Mushroom Forest~
-  You are walking among the largest mushrooms you have seen in
-your life.  Some of them are up to eight feet in height and they are
-all different shades of colors, from vibrant reds to dull greens and
-browns. A fine grey mist blankets the forest floor.  To the north
-there are strange glowing mushrooms while from the south you can hear
-unusual mutterings. 
+  You are walking among the largest mushrooms you have seen in your life. 
+Some of them are up to eight feet in height and they are all different
+shades of colors, from vibrant reds to dull greens and browns.  A fine
+grey mist blankets the forest floor.  To the north there are strange
+glowing mushrooms, while from the south you can hear unusual mutterings. 
 ~
 80 8 3
 D0
@@ -2140,10 +2131,10 @@ mushroom forest
 S
 #4627
 Mushroom Forest~
-  You are walking among the largest mushrooms you have seen in your
-life.  Some of them are eight feet tall and they are all different
-shades of colors, from vibrant reds to dull browns and greens.
-To the north you can see strange glowing mushrooms. 
+  You are walking among the largest mushrooms you have seen in your life. 
+Some of them are eight feet tall and they are all different shades of
+colors, from vibrant reds to dull browns and greens.  To the north you
+can see strange glowing mushrooms. 
 ~
 80 8 3
 D0
@@ -2165,10 +2156,9 @@ S
 #4628
 War Torn Forest~
   You have just entered an area of the forest in which most of the
-surrounding mushrooms have been chopped down or blow apart in some
-way. On the ground lie twisted masses of flesh that you think might
-have once been humanoid.  Blood is slowing being absorbed by the
-fertile soil. 
+surrounding mushrooms have been chopped down or blown apart in some way.
+On the ground lie twisted masses of flesh that look like they might have
+once been humanoid.  Blood is slowly being absorbed by the fertile soil. 
 ~
 80 8 3
 D0
@@ -2189,13 +2179,12 @@ mushroom forest
 S
 #4629
 Drow War Camp~
-  You have just emerged from the mushroom forest into a small
-clearing. All around you the forest has been cut down to allow for an
-encampment. Various pots, weapons, and armor lie here on the ground.
-You hope the owners are polite.  To the east you can make out the
-cavern wall. Covering the wall is a large crack, it is too small for
-you to crawl into however.  You wonder if the drow used some type of
-magic to pass through it and into here. 
+  You are in a small clearing in the mushroom forest.  All around you the
+forest has been cut down to allow for an encampment.  Various pots,
+weapons, and armor lie here on the ground.  To the east you can make out
+the cavern wall.  Covering the wall is a large crack, which is too small
+for you to crawl into.  Maybe the drow used some type of magic to pass
+through it and into here. 
 ~
 80 8 3
 D0
@@ -2216,10 +2205,10 @@ mushroom forest
 S
 #4630
 Mushroom Forest~
-  You are walking among the largest mushrooms you have ever seen in
-your life.  Some of them are eight feet tall and they are all shades
-of colors from vibrant reds to dull browns and greens.  A fine grey
-mist blankets the forest floor.  All around you the forest looms. 
+  You are walking among the largest mushrooms you have ever seen in your
+life.  Some of them are eight feet tall and they are all shades of
+colors, from vibrant reds to dull browns and greens.  A fine grey mist
+blankets the forest floor.  All around you the forest looms. 
 ~
 80 8 3
 D1
@@ -2239,8 +2228,8 @@ S
 War Torn Forest~
   You have just entered an area of the forest in which most of the
 surrounding mushrooms have been chopped down or blown apart in some
-manner.  On the ground lie twisted masses of flesh that you think
-might have once been humanoid.  Blood is slowly being absorbed by
+manner.  On the ground lie twisted masses of flesh that that look like
+they might have once been humanoid.  Blood is slowly being absorbed by
 the fertile soil. 
 ~
 80 8 3
@@ -2267,12 +2256,12 @@ mushroom forest
 S
 #4632
 Gnome War Encampment~
-  You have just entered a clearing in the mushroom forest.
-All around you, you can see small gnomes scurrying here and there
-making preparation for war.  None of the mushrooms here have been
-cut down or harmed in anyway the gnomes just move in and out of them.
-Some wounded gnomes lie here on the forest, they are being prepared
-to be taken back to the caverns. 
+  You have just entered a clearing in the mushroom forest.  All around
+you, you can see small gnomes scurrying here and there making preparation
+for war.  None of the mushrooms here have been cut down or harmed in any
+way - the gnomes just move in and out of them.  Some wounded gnomes lie
+here on the forest, they are being prepared to be taken back to the
+caverns. 
 ~
 80 8 3
 D1
@@ -2288,10 +2277,10 @@ mushroom forest
 S
 #4633
 Mushroom Forest~
-  You have just entered a section of the forest in which a small force
-of deep gnomes is moving through.  The gnomes are moving around the
-mushrooms heading to the east.  They are chanting a strange tune as
-they march. 
+  You have just entered a section of the forest in which a small force of
+deep gnomes is moving through.  The gnomes are moving around the 
+mushrooms heading to the east.  They are chanting a strange tune as they
+march. 
 ~
 80 8 3
 D0
@@ -2307,12 +2296,12 @@ mushroom forest
 S
 #4634
 Enchanted Mushrooms~
-  You move forward through the beautiful mushrooms into an enchanting
-area.  You take a step up onto a small ledge.  The mushrooms here
-seem to be growing in patches.  The patches are all vibrant colors,
-bright reds, yellows, blues, and greens.  Some of the mushrooms seem
-to sway slightly, it must just be your imagination.  A fine warm grey
-mist comes up to your waist but it doesn't impair your vision. 
+  You move through the beautiful mushrooms into an enchanting area.  You
+take a step up onto a small ledge.  The mushrooms here seem to be growing
+in patches.  The patches are all vibrant colors, bright reds, yellows,
+blues, and greens.  Some of the mushrooms seem to sway slightly - it must
+just be your imagination.  A fine, warm grey mist comes up to your waist
+but it doesn't impair your vision. 
 ~
 80 8 3
 D1
@@ -2328,13 +2317,12 @@ mushroom forest
 S
 #4635
 Enchanted Mushrooms~
-  You move forward through the beautiful mushrooms into an enchanting
-area.  You take a step up onto a small ledge.  The mushrooms here
-seem to be growing in patches.  The patches are all vibrant colors,
-bright reds, yellows, blues, and greens.  Some of the mushrooms seem
-to sway slightly, it must be you imagination.  A fine warm grey mist
-comes up to your waist but it doesn't impair you vision.  To the north
-the mist gets thicker. 
+  You move through the beautiful mushrooms into an enchanting area.  You
+take a step up onto a small ledge.  The mushrooms here seem to be growing
+in patches.  The patches are all vibrant colors, bright reds, yellows,
+blues, and greens.  Some of the mushrooms seem to sway slightly - it must
+be your imagination.  A fine, warm grey mist comes up to your waist but
+it doesn't impair you vision.  To the north the mist gets thicker. 
 ~
 80 8 3
 D0
@@ -2360,12 +2348,12 @@ enchanted mushrooms
 S
 #4636
 Enchanted Mushrooms~
-  You move forward though the beautiful mushrooms into and enchanting
-area.  You take a step up onto a small ledge.  The mushrooms here
-seem to be growing in patches.  Patches that are all vibrant colors,
-bright reds yellow, blues, and greens.  Some of the mushrooms seem
-to sway slightly, it must be you imagination.  A fine warm grey mist
-comes up to your waist but it doesn't impair you vision. 
+  You move though the beautiful mushrooms into an enchanting area.  You
+take a step up onto a small ledge.  The mushrooms here seem to be growing
+in patches.  Patches that are all vibrant colors, bright reds yellow,
+blues, and greens.  Some of the mushrooms seem to sway slightly - it must
+be your imagination.  A fine, warm grey mist comes up to your waist but
+it doesn't impair you vision. 
 ~
 80 8 3
 D2
@@ -2381,11 +2369,11 @@ enchanted mushrooms
 S
 #4637
 Enchanted Mushrooms~
-  As you move farther into this enchanted realm of beautiful mushrooms
-you can feel the humidity rise as the mist get thicker and higher.
-The mushrooms here are taller than before reaching up to twelve feet
-in height.  The grey mist is up to you chest now.  Did a mushroom
-move .. Nawh couldn't have. 
+  As you move into this enchanted realm of beautiful mushrooms you can
+feel the humidity rise as the mist get thicker and higher.  The mushrooms
+here are taller than before, reaching up to twelve feet in height.  The
+grey mist is up to your chest now.  Did a mushroom move?  Naahh...
+couldn't have. 
 ~
 80 8 3
 D0
@@ -2400,11 +2388,11 @@ D2
 S
 #4638
 Enchanted Grotto~
-  The mushrooms here are divided into three patches.  The northern
-patch is all red, the eastern is green, and the western all blue.
-The caves in each of those directions seem to radiate their given
-colors.  Wait a second didn't that mushroom move!?!?!  You barely
-notice a half covered flat stone sitting on the ground. 
+  The mushrooms here are divided into three patches.  The northern patch
+is all red, the eastern is green, and the western all blue.  The caves in
+each of those directions seem to radiate their given colors.  Wait a
+second - didn't that mushroom move!?!?!  You barely notice a half-covered
+flat stone sitting on the ground. 
 ~
 80 8 3
 D0
@@ -2429,16 +2417,18 @@ blue mushroom forest
 0 -1 4643
 E
 stone~
-You see that the stone has writing on it. It says to the north is the
-home of the ruling mushrooms. No humanoid or beast may enter!
+  You see that the stone has writing on it.  It says:
+
+To the north is the home of the ruling mushrooms.  No humanoid or beast
+may enter!
 ~
 S
 #4639
 Green Mushroom Forest~
-  The humidity is very hight now.  The mushrooms here all different
-shades of green even the cavern walls seem to radiate the color.
-The warm grey mist is from floor to ceiling covering you entirely in
-tiny warm water droplets. 
+  The humidity is very high now.  The mushrooms here are all different
+shades of green; even the cavern walls seem to radiate the color.  The
+warm grey mist is from floor to ceiling, covering you entirely in tiny
+warm water droplets. 
 ~
 80 8 3
 D3
@@ -2449,10 +2439,10 @@ mushroom grotto
 S
 #4640
 Red Mushroom Forest~
-  All around you are mushrooms colored in various shades of red.
-The humidity here is almost unbearable.  Very large mushrooms seem
-to sway about you.  The cavern walls give off an unusual red glow.
-Tiny water droplets cling to your exposed flesh. 
+  All around you are mushrooms colored in various shades of red.  The
+humidity here is almost unbearable.  Very large mushrooms seem to sway
+about you.  The cavern walls give off an unusual red glow.  Tiny water
+droplets cling to your exposed flesh. 
 ~
 80 8 3
 D0
@@ -2469,9 +2459,9 @@ S
 War Torn Forest~
   You have just entered an area of the forest in which most of the
 surrounding mushrooms have been chopped down or blown apart in some
-manner.  On the ground lie twisted masses of flesh that you think
-might have once been humanoid.  Blood is slowly being absorbed by
-the fertile soil. 
+manner.  On the ground lie twisted masses of flesh that look like they
+might have once been humanoid.  Blood is slowly being absorbed by the
+fertile soil. 
 ~
 80 8 3
 D0
@@ -2497,10 +2487,10 @@ mushroom forest
 S
 #4642
 Mushroom Forest~
-  Walking in to this patch of mushrooms you notice how brilliant
-the colors are compared with the dark shadows that surround you.
-Then you realize they aren't shadows but drow warriors coming in for the
-kill! They make no noise as they move through the mushroom forest. 
+  Walking in to this patch of mushrooms, you can see how brilliant
+the colors are compared with the dark shadows that surround you.  Then
+you realize they aren't shadows, but drow warriors coming in for the
+kill!  They make no noise as they move through the mushroom forest. 
 ~
 80 8 3
 D0
@@ -2521,10 +2511,10 @@ mushroom forest
 S
 #4643
 Blue Mushroom Forest~
-  This section of forest is occupied by various brilliant shades of
-blue mushrooms.  The humidity is very high and tiny water droplets
-cling to your exposed flesh.  Movement catches the corner of your
-eye, but when you turn to look...  nothing. 
+  This section of forest is occupied by various brilliant shades of blue
+mushrooms.  The humidity is very high and tiny water droplets cling to
+your exposed flesh.  Movement catches the corner of your eye, but when
+you turn to look...  nothing. 
 ~
 80 8 3
 D1
@@ -2535,12 +2525,11 @@ mushroom grotto
 S
 #4644
 Enchanted Red Mushrooms~
-  This part of the forest is huge.  Surrounding you are large bright
-red mushrooms.  These are the largest ones you have seen yet, some
-stand up to fourteen feet tall.  One mushroom in particular stands
-out, a eighteen feet tall, fluorescent red monster.  On either side of
-you the mushrooms begin to move.  Sweat is dripping from your body
-as the reaches its height. 
+  This part of the forest is huge.  Surrounding you are large, bright red
+mushrooms.  These are the largest ones you have seen yet, some stand up
+to fourteen feet tall.  One mushroom in particular stands out, a eighteen
+foot tall, fluorescent red monster.  On either side of you the mushrooms
+begin to move.  
 ~
 80 8 3
 D2

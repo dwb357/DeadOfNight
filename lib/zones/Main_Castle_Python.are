@@ -290,7 +290,7 @@ You see a large archway leading to the entry hall.
 ~
 0 -1 3653
 D1
-You see a small archway leading to the ball room.
+You see a small archway leading to the ballroom.
 ~
 ~
 0 -1 3651
@@ -301,10 +301,9 @@ Actually, the throne isn't that big, it's just that the room is small.
 S
 #3651
 Southern Ball Room~
- The south end of a large ball room.  There are no furnishings here
-except for some chairs along the walls.  There are several murals painted
-on the walls here.  The ball room continues to the north, and an exit
-leads west.
+ The south end of a large ballroom.  There are no furnishings here except
+for some chairs along the walls.  There are several murals painted on the
+walls here.  The ballroom continues to the north, and an exit leads west.
 ~
 59 8 0
 D0
@@ -460,7 +459,7 @@ The Courtyard is north of here.
 ~
 0 -1 3661
 D1
-You see a small guard room.
+You see a small guardroom.
 ~
 ~
 0 -1 3658
@@ -470,7 +469,7 @@ You see a large hall that extends out to the horizon.
 ~
 0 -1 3653
 D3
-The castle armourer works there.
+The castle armorer works there.
 ~
 ~
 0 -1 3660
@@ -513,7 +512,7 @@ Dungeon Entrance~
 ~
 59 8 0
 D3
-  The large iron bound door leads back to the guard house.  You feel that
+  The large iron bound door leads back to the guardhouse.  You feel that
 it would be safer to stand on the other side of the door.
 ~
 ominous iron door~
@@ -526,12 +525,12 @@ The dungeon is still under construction.  Sorry.
 S
 #3660
 Armory~
-  The castle Armoury is here.  All sorts of armor and weapons line the
+  The castle armory is here.  All sorts of armor and weapons line the
 walls here.  The room is unusually warm, the forge must be nearby.
 ~
 59 72 0
 D1
-The gate house lies ahead.
+The gatehouse lies ahead.
 ~
 ~
 0 -1 3657
@@ -549,7 +548,7 @@ You see a fountain in the courtyard to the north.
 ~
 0 -1 3663
 D1
-The bakery emits a mouth watering aroma.
+The bakery emits a mouth-watering aroma.
 ~
 ~
 0 -1 3668
@@ -653,7 +652,7 @@ sign inn~
 S
 #3665
 Gate House~
-  This is the gate house to Castle Python.  The drawbridge lies to the
+  This is the gatehouse to Castle Python.  The drawbridge lies to the
 north and a courtyard lies to the south.
 ~
 59 8 0
@@ -825,7 +824,7 @@ S
 #3675
 Inn of the Flying Circus~
   This is the reception of the Inn of the Flying Circus.  The walls are
-covered with pictures of herring, the holy Grail, gumby, and dead
+covered with pictures of herring, the Holy Grail, gumby, and dead
 parrots.  There is a stairway leading down.
 ~
 59 24 0
