@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1996/12/09 00:17:26 $
-#  $Revision: 1.42 $
+#  $Date: 1997/05/20 01:23:57 $
+#  $Revision: 1.43 $
 #
 
 C = cc
@@ -260,7 +260,7 @@ TAR_FILE = ../src.tar.z
 
 all : dmserver db.a
 
-install: $(INST_BIN)
+install: $(INST_BIN) db.a
 
 $(BINDIR)% : %.sh
 	install $< $@

@@ -1,4 +1,4 @@
-DIRS = src utils lib
+DIRS = src utils lib dbedit
 
 install:
 	install -d bin

@@ -674,7 +674,7 @@ S
 Hello clansman.~
 #7117
 diablo repair man~
-The Diablo repair man ~
+The Diablo repair man~
 The Diablo Repair man stands here repairing something.
 ~
 You look at a tall man with nimble fingers.  He is fixing someone's
@@ -917,7 +917,7 @@ P
 board
 #7120
 silky grey gloves~
-silky grey gloves ~
+silky grey gloves~
 A pair of silky grey gloves is on the ground. 
 ~
 ~
@@ -932,7 +932,7 @@ L
 20
 #7121
 pint guiness~
-A pint of Guinness ~
+A pint of Guinness~
 You see a pint of dark beer.
 ~
 ~
@@ -954,6 +954,19 @@ You gaze lovingly at a small shot glass of beautiful amber liquid.
 17 16 1 0
 1 1 5 0
 1 50 0
+#7123
+diablo earring~
+a black ruby earring~
+A dark stone earring rests on the floor.
+~
+~
+11 8 262145 2684354560
+0 0 0 0
+1 0 1000
+A
+29 16
+L
+15
 #ZONE
 #1
 Clan Halls~
@@ -1075,7 +1088,7 @@ Sorry I don't have that.~
 I don't buy from patrons even if you had that.~
 Sorry I don't buy from patrons.~
 I'm a little low on cash now.~
-Get out of here you bum before I call the guards. ~
+Get out of here you bum before I call the guards.~
 That will be %d coins.  Enjoy your purchase.~
 Thanks.~
 0
