@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/03/04 00:52:14 $
-*  $Revision: 1.80 $
+*  $Date: 1998/04/20 19:02:46 $
+*  $Revision: 1.81 $
  */
 
 
@@ -1461,10 +1461,10 @@ struct obj_data* object_from_data(struct char_data* ch, struct obj_data* tmpl)
   if(tmpl->level)
       obj->level = tmpl->level;
   
-  /* if the old one isn't cursed, assume remove curse has been
-     cast and remove it from the new one too */
-  if(!IS_SET(tmpl->extra_flags, ITEM_NODROP))
-    REMOVE_BIT(obj->extra_flags, ITEM_NODROP);
+  /* copy the NODROP flag from the template to save state of
+     curse/remove curse */
+  obj->extra_flags = ((obj->extra_flags & ~ITEM_NODROP) | 
+		      (tmpl->extra_flags & ITEM_NODROP));
 
   switch(obj->type_flag)
   {
