@@ -6,8 +6,8 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1995/05/02 19:39:48 $
-*  $Revision: 1.2 $
+*  $Date: 1995/10/08 06:10:00 $
+*  $Revision: 1.3 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -261,6 +261,38 @@ extern array_t		character_list;
 
 #define EACH_CHARACTER(iter, ch) \
     AITER_B(iter, ch, struct char_data*, &character_list)
+
+#define	CHAR_IN_ZONE(_start, _v)					\
+    {									\
+	struct room_data*	_rp = real_roomp(_start);		\
+	struct zone_data*	_zp = &zone_table[_rp->zone];		\
+	int			_room;					\
+									\
+	for(_room = _zp[-1].top + 1 ; _room < _zp[0].top ; _room++)	\
+	{								\
+	    struct char_data*	_nch;					\
+									\
+	    if((_rp = real_roomp(_room)) != NULL)			\
+	    {								\
+		_nch = _rp->people;					\
+		while(_nch)						\
+		{							\
+		    _v = _nch;						\
+		    _nch = _nch->next_in_room;		    
+
+		
+#define END_CIZ								\
+		}							\
+	    }								\
+	}								\
+    }
+	    
+// use the above two macros as:
+//	CHAR_IN_ZONE(zone#, vict)
+//	{
+//	    send_to_char("some message\n\r", vict);
+//	}
+//	END_CIZ
 
 extern struct index_data* mob_index;
 extern int top_of_mobt;
