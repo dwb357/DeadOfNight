@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1998/12/27 09:02:30 $
-*  $Revision: 1.12 $
+*  $Date: 1999/03/05 06:56:12 $
+*  $Revision: 1.13 $
 */
 #include "config.h"
 
@@ -25,6 +25,7 @@
 #include "fight.h"
 #include "handler.h"
 #include "newsaves.h"
+#include "multiclass.h"
 
 /*** paladin skills ***/
 
@@ -183,59 +184,80 @@ void do_blessing(struct char_data *ch, char *argument, int cmd)
  
 void do_lay_on_hands (struct char_data *ch, char *argument, int cmd)
 {
-  struct char_data *victim;
-  int healing;
+    struct char_data *victim;
+    int level = GET_MAX_LEVEL(ch);
 
-  if (!can_do(ch, SKILL_LAY_ON_HANDS, FALSE))
-    return;
+    if (!can_do(ch, SKILL_LAY_ON_HANDS, FALSE))
+	return;
 
-  if (!(victim=set_target(ch, argument, SKILL_LAY_ON_HANDS)))
-    return;
+    if (!(victim=set_target(ch, argument, SKILL_LAY_ON_HANDS)))
+	return;
 
-  if (ch->alignment < 350) {
-    send_to_char("You better shape up or no help from your diety.\n\r",ch);
-    return;
-  }
-  
-  if (GET_HIT(victim) >= GET_MAX_HIT(victim)) {
-    send_to_char("Don't try to heal what ain't hurt!\n\r",ch);
-    return;
-  }
-  
-  if (ch->skills[SKILL_LAY_ON_HANDS].learned<number(1,101)) {
-    send_to_char("You never did get First Aid Merit Badge did you?\n\r",ch);
-    charge_mana(ch, SKILL_LAY_ON_HANDS, FALSE);
-    LearnFromMistake(ch, SKILL_LAY_ON_HANDS, 0);
-  } else {
-    charge_mana(ch, SKILL_LAY_ON_HANDS, TRUE);
-
-    if (ch == victim)
+    if (ch->alignment < 350) 
     {
-      send_to_char ("You lay hands on yourself.\n\r", ch);
-      act ("$n lays hands on $mself.",TRUE, ch, 0, 0, TO_ROOM);
-    }
-    else
-    {
-      act ("$n lays hands on $N.",FALSE,ch,0,victim, TO_ROOM);
-      act ("You lay hands on $N.",FALSE,ch,0,victim,TO_CHAR);
-      act ("$n lays hands on you.",FALSE,ch,0,victim,TO_VICT);
+	send_to_char("You better shape up or no help from your diety.\n\r",ch);
+	return;
     }
   
-    if (victim->alignment<0)
+    if (GET_HIT(victim) >= GET_MAX_HIT(victim)) 
     {
-      act ("You are too evil to benefit from this treatment.",FALSE,ch,0,victim,TO_VICT);
-      act ("$n is too evil to benefit from this treatment.",FALSE,victim,0,0,TO_ROOM);
-      return;
+	send_to_char("Don't try to heal what ain't hurt!\n\r",ch);
+	return;
+    }
+  
+    if(GET_MANA(ch) < level)
+    {
+	send_to_char("You don't have enough mana for that.\n\r", ch);
+	return;
     }
 
-    healing = GET_MAX_LEVEL(ch) * 2 * ch->alignment / 1000;
-    if(IsUndead(victim))
-	healing /= 2;
-    use_hp(victim, -healing);
-    update_pos (victim);
-  }
+    if (ch->skills[SKILL_LAY_ON_HANDS].learned<number(1,101)) 
+    {
+	use_mana(ch, level / 2);
 
-  WAIT_STATE (ch,PULSE_VIOLENCE*2);
+	send_to_char("You never did get First Aid Merit Badge did you?\n\r",
+		     ch);
+
+	LearnFromMistake(ch, SKILL_LAY_ON_HANDS, 0);
+    }
+    else 
+    {
+	use_mana(ch, level);
+
+	if (ch == victim)
+	{
+	    send_to_char ("You lay hands on yourself.\n\r", ch);
+	    act ("$n lays hands on $mself.",TRUE, ch, 0, 0, TO_ROOM);
+	}
+	else
+	{
+	    act ("$n lays hands on $N.",FALSE,ch,0,victim, TO_ROOM);
+	    act ("You lay hands on $N.",FALSE,ch,0,victim,TO_CHAR);
+	    act ("$n lays hands on you.",FALSE,ch,0,victim,TO_VICT);
+	}
+  
+	if (victim->alignment < 0)
+	{
+	    act("You are too evil to benefit from this treatment.",
+		FALSE,ch,0,victim,TO_VICT);
+	    act("$n is too evil to benefit from this treatment.",
+		FALSE,victim,0,0,TO_ROOM);
+	    return;
+	}
+
+	int healing = level * 2 * ch->alignment / 1000;
+
+	if(IsUndead(victim))
+	    healing /= 2;
+
+	if(HowManyClasses(ch) > 1)
+	    healing = healing * 2 / 3;
+
+	use_hp(victim, -healing);
+	update_pos(victim);
+    }
+
+    WAIT_STATE(ch, PULSE_VIOLENCE*2);
 }
 
 void do_holy_warcry (struct char_data *ch, char *argument, int cmd)
