@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:37 $
-*  $Revision: 1.6.2.1 $
+*  $Date: 1999/12/08 08:57:18 $
+*  $Revision: 1.7 $
 */
 #include "config.h"
 
@@ -58,12 +58,12 @@ bool SkillSave (int clss,struct char_data *ch,struct char_data *target)
     return (FALSE);
 }
 
-int can_do(struct char_data *ch, int skill, bool quiet)
+int can_do(struct char_data *ch, int skill, bool quiet, bool concentration)
 {
     struct spell_info *ability;
     int x, flag=FALSE;
  
-    if(ch->timers[CRAFT_TIMER])
+    if(concentration && ch->timers[CRAFT_TIMER])
     {
 	if(!quiet)
 	    send_to_char("You're way too busy right now.\n\r", ch);
