@@ -512,7 +512,7 @@ of silver.
 0 0
 7 7 2
 P
-receptionist -limited=20
+receptionist -limited=20 -guild=2
 #359
 snuffleupagus~
 Snuffleupagus~
@@ -674,7 +674,7 @@ A board labeled "Imm/Builders" is on the wall.
 0 0 0 0
 1000 0 0
 P
-board
+board -guild=2 -read=1
 #361
 rose god~
 an incredibly beautiful rose~
@@ -763,7 +763,7 @@ A board labeled "Builders Exchange" is on the wall.
 0 0 0 0
 1000 0 0
 P
-board
+board -guild=2 -read=1
 #368
 gold wedding ring~
 a gold wedding band~
