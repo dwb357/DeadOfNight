@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:55:30 $
-*  $Revision: 1.79 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -169,6 +169,7 @@ void do_drink(COMMAND_ARGS) {
                 temp->value[2]=0;
                 temp->value[3]=0;
             }
+
 #ifdef PURGE_EMPTY_DRINKCON
             if (temp->value[1] < 1) {  /* its empty */
                 if (temp->value[0] < 20) {

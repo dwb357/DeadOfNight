@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/11/09 19:13:22 $
-*  $Revision: 1.14 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -108,7 +108,6 @@ int main (int argc, char **argv) {
      */
 
 #ifdef RLIMIT_NOFILE
-
     res = getrlimit(RLIMIT_NOFILE, &rl);
 
     if(rl.rlim_cur < MAX_OPEN_FILES) {
@@ -223,7 +222,6 @@ int run_the_game(int port) {
     int s;
 
 #ifdef JAVA
-
     start_java();
 #endif
 
@@ -553,7 +551,6 @@ void game_loop(int s) {
         purge_deleted();
 
 #ifdef USE_GC
-
         GC_collect_a_little();
 #endif
 

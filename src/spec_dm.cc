@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:59 $
-*  $Revision: 1.23 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 // FIXME:  Unused File.
@@ -485,7 +485,6 @@ static int dm_pick_item(dm_info* info) {
     start = number(0, info->obj_count - 1);
 
 #if 1
-
     EACH_OBJECT(obj) {
         if(obj->item_number >= 0)
             map[obj->item_number / BITS_PER_LONG] |=

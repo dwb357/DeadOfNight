@@ -1,9 +1,9 @@
 /*
  * Copr. 1996-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:39 $
-*  $Revision: 1.55 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -647,7 +647,6 @@ void zone_update(void) {
 
             update_u->queue(next_pulse(number(1, PULSE_PER_MUD_HOUR)));
 #else
-
             if((*zone).reset_mode == 2 || is_empty(i))
                 reset_zone(i);
 #endif

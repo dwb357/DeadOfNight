@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:58:17 $
-*  $Revision: 1.19 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -47,8 +47,8 @@ Sigfunc *signal_intr(int signo, Sigfunc * func) {
     act.sa_handler = func;
     sigemptyset(&act.sa_mask);
     act.sa_flags = 0;
-#ifdef SA_INTERRUPT
 
+#ifdef SA_INTERRUPT
     act.sa_flags |= SA_INTERRUPT;	/* SunOS */
 #endif
 

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/11 13:25:13 $
-*  $Revision: 1.232 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -70,7 +70,6 @@ extern "C" {
     char* crypt(const char*, const char*);
 
 #ifdef AUX
-
     FILE* popen(const char*, const char*);
 #endif
 
@@ -1246,11 +1245,11 @@ void do_stat(COMMAND_ARGS) {
 
         sb.printf("Birth:  %s\r", ctime(&k->birth));
         sb.printf("Logon:  %s\r", ctime(&k->logon));
+
 #if 0
 #define SECSPERMIN	60
 #define SECSPERHOUR	(60 * SECSPERMIN)
 #define	SECSPERDAY	(24 * SECSPERHOUR)
-
         if(k->played > SECSPERDAY)
             sb.printf("Played: %d days, %d:%02d hours\n\r",
                       k->played / SECSPERDAY,
@@ -3739,12 +3738,11 @@ void do_debug(COMMAND_ARGS) {
 
     switch(atoi(flag)) {
     case 1:
-#ifndef USE_GC
 
+#ifndef USE_GC
         one_argument(argument, flag);
         malloc_debug(atoi(flag));
 #else
-
         send_to_char("memory debugging disabled with GC in use\n\r", ch);
 #endif
 
@@ -3752,7 +3750,6 @@ void do_debug(COMMAND_ARGS) {
 
     case 2:
 #ifdef HAVE_MALLINFO
-
     {
 	mallinfo	mi;
 	mi = mallinfo();
@@ -3774,7 +3771,6 @@ void do_debug(COMMAND_ARGS) {
 	print_ch(ch, "allocated:    %x\n\r", mi.allocated);
 	print_ch(ch, "treeoverhead: %x\n\r", mi.treeoverhead);
     }
-
 #else
     send_to_char("Memory usage info disabled for this platform\n\r", ch);
 #endif

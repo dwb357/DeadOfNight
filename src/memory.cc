@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/11/01 17:32:35 $
-*  $Revision: 1.43 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -158,8 +158,8 @@ static void check_head(mem_head* head, const char* when,
 
         fprintf(stderr, "File: \"%s\"  Line: %d: %s: freed block (0x%lx)\n",
                 file, line, when, (long) (head + 1));
-#if DEBUG >= 2
 
+#if DEBUG >= 2
         fprintf(stderr, "Block freed at \"%s\": %d\n",
                 head->file, head->line);
 #endif
@@ -366,12 +366,10 @@ void __debug_free(void* ptr, const char* file, int line)
     check_tail(head->tail, "free", file, line);
 
 #if DEBUG >= 3
-
     alloc_delete(head);
 #endif
 
 #if DEBUG >= 2
-
     head->file = file;
     head->line = line;
     set_magic((unsigned long*) (head + 1),

@@ -159,21 +159,18 @@ bool string_block::is_empty(void) {
 void string_block::require(int need) {
     if(!size) {
         size = (need + SIZE_MASK) & ~SIZE_MASK;
-#ifdef USE_GC
 
+#ifdef USE_GC
         data = (char*) GC_debug_malloc_atomic(size, __FILE__, __LINE__);
 #else
-
         data = new char[size];
 #endif
-
     } else if (need > size) {
         size = (need + SIZE_MASK) & ~SIZE_MASK;
-#ifdef USE_GC
 
+#ifdef USE_GC
         data = (char*) GC_debug_realloc(data, size, __FILE__, __LINE__);
 #else
-
         RECREATE(data, char, size);
 #endif
 
@@ -217,11 +214,10 @@ void string_block::load(const char* filename) {
     lseek(fd, 0, SEEK_SET);
 
     size = length;
-#ifdef USE_GC
 
+#ifdef USE_GC
     data = (char*) GC_debug_malloc_atomic(size + 1, __FILE__, __LINE__);
 #else
-
     data = new char[size + 1];
 #endif
 

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:36 $
-*  $Revision: 1.83 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -317,7 +317,6 @@ obj_data* parse_object(FILE* obj_f_in, int nr) {
         obj->value[3] = 100;
 
 #ifdef BYTE_COUNT
-
     fprintf(stderr, "Object [%d] uses %d bytes\n", obj_index[nr].virt, bc);
 #endif
 

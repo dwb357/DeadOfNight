@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 19:13:13 $
-*  $Revision: 1.184 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ***************************************************************************/
 
 #include "system.h"
@@ -1381,8 +1381,8 @@ void do_score(COMMAND_ARGS) {
              GET_MOVE(ch),GET_MAX_MOVE(ch));
 
     print_ch(ch, "Your alignment (-1000 : +1000): %d.\n\r", GET_ALIGNMENT(ch));
-#if 0
 
+#if 0
     if(GET_CHOSEN_ALIGNMENT(ch) > 350)
         send_to_char("You have chosen to be a minion of goodness.\n\r", ch);
     else if (GET_CHOSEN_ALIGNMENT(ch) < -350)
@@ -2471,14 +2471,12 @@ void do_world(COMMAND_ARGS) {
 
     ot = Uptime;
     otmstr = asctime(tm = localtime(&ot));
-#if defined(HAVE_TM_ZONE)
 
+#if defined(HAVE_TM_ZONE)
     tz = tm->tm_zone;
 #elif defined(HAVE_TZNAME)
-
     tz = tzname[tm->tm_isdst];
 #else
-
     tz = TM_ZONE;
 #endif
 
@@ -2491,10 +2489,8 @@ void do_world(COMMAND_ARGS) {
     print_ch(ch, "Current time is: %s (%s)\n\r", tmstr, tz);
 
 #if HASH
-
     print_ch(ch, "Total number of rooms in world: %d\n\r", room_db.klistlen);
 #else
-
     print_ch(ch, "Total number of rooms in world: %ld\n\r", room_count);
 #endif
 
