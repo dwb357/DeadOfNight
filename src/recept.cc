@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/20 23:16:07 $
-*  $Revision: 1.28.2.1 $
+*  $Date: 1997/06/25 06:21:59 $
+*  $Revision: 1.30 $
 */
 
 #include "config.h"
@@ -336,8 +336,8 @@ int OfferChar(struct char_data* recep, struct char_data* ch,
   {
     if (recep) {
       sprintf(buf,
-	      "$n tells you 'Sorry, but I can't store more than %d items.",
-	      MAX_OBJ_SAVE);
+	      "$n tells you 'Sorry, but I can't store more than %d items.  You have %d items.",
+	      MAX_OBJ_SAVE, cost->no_carried);
       act(buf,FALSE,recep,0,ch,TO_VICT);
     }
     return 2;
