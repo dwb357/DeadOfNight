@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/11 04:07:35 $
+*  $Revision: 1.50 $
 */
 #include "system.h"
 
@@ -669,7 +669,7 @@ public:
 	if((target = get_obj_vis_accessible(ch, name)) != obj)
 	    return false;
 
-	read(ch, arg);
+	read(ch, name, arg);
 
 	return true;
     }
@@ -706,7 +706,7 @@ private:
 	make_index();
     }
 
-    void	read(char_data* ch, const char* arg)
+    void	read(char_data* ch, const char* name, const char* arg)
     {
 	if(0 == mChapters.size())
 	    read_book_file();
@@ -734,6 +734,8 @@ private:
 
 	    index += buf;
 	}
+
+	index += "To read a specific chapter try 'read <book> <chapter>'\n\r";
 
 	mChapters.insert(mChapters.begin(),
 			 chapter("Table of Contents", index));
