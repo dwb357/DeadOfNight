@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/12 11:16:09 $
-*  $Revision: 1.159.2.2 $
+*  $Date: 2002/11/13 06:15:23 $
+*  $Revision: 1.159.2.3 $
  */
 
 
@@ -63,7 +63,6 @@ int player_count = 0;
 DIR* open_sub_dir(const char* path, char sub);
 obj_data* object_from_data(char_data* ch, obj_data* tmpl);
 
-int putint(uqword number, int bytes, FILE* fp);
 int getint(uqword* number, int bytes, FILE* fp);
 
 /* object mapping stuff */
@@ -176,10 +175,6 @@ void reset_char(char_data *ch) {
     ch->guild_level = 0;
 }
 
-int putbyte(byte data, FILE* fp) {
-    return fwrite(&data, sizeof(byte), 1, fp) != 1;
-}
-
 int getbyte(ubyte* ptr, FILE* fp) {
     return fread(ptr, sizeof(byte), 1, fp) != 1;
 }
@@ -188,16 +183,8 @@ int getbyte(byte* ptr, FILE* fp) {
     return fread(ptr, sizeof(byte), 1, fp) != 1;
 }
 
-int putbytearray(byte* ptr, size_t len, FILE* fp) {
-    return fwrite(ptr, sizeof(byte), len, fp) != len;
-}
-
 int getbytearray(byte* ptr, size_t len, FILE* fp) {
     return fread(ptr, sizeof(byte), len, fp) != len;
-}
-
-int putword(word data, FILE* fp) {
-    return putint(data, sizeof(word), fp);
 }
 
 int getword(word* ptr, FILE* fp) {
@@ -222,16 +209,6 @@ int getword(uword* ptr, FILE* fp) {
     return 0;
 }
 
-int putwordarray(word* array, int len, FILE* fp) {
-    int error;
-
-    while(len-- > 0) {
-        if((error = putint(*array, sizeof(word), fp)) != 0)
-            return error;
-    }
-    return 0;
-}
-
 int getwordarray(word* array, int len, FILE* fp) {
     int		error;
 
@@ -243,10 +220,6 @@ int getwordarray(word* array, int len, FILE* fp) {
         *array++ = temp;
     }
     return 0;
-}
-
-int putdword(dword data, FILE* fp) {
-    return putint(data, sizeof(dword), fp);
 }
 
 int getdword(dword* ptr, FILE* fp) {
@@ -270,27 +243,12 @@ int getdword(time_t* ptr, FILE* fp) {
 }
 #endif
 
-int putqword(qword data, FILE* fp) {
-    return putint(data, sizeof(qword), fp);
-}
-
 int getqword(qword* ptr, FILE* fp) {
     return getint((uqword*) ptr, sizeof(qword), fp);
 }
 
 int getqword(uqword* ptr, FILE* fp) {
     return getqword((qword*) ptr, fp);
-}
-
-int putint(uqword word, int bytes, FILE* fp) {
-    int error = 0;
-
-    while(bytes-- > 0) {
-        if((error = putbyte(word >> (bytes * 8), fp)) != 0)
-            return error;
-    }
-
-    return 0;
 }
 
 int getint(uqword* word, int bytes, FILE* fp) {
@@ -307,24 +265,6 @@ int getint(uqword* word, int bytes, FILE* fp) {
     }
 
     return 0;
-}
-
-int putsstring(const sstring_t& string, FILE* fp)
-{
-    size_t len;
-
-    if(!string)
-        return putbyte(0, fp);
-
-    len = string.length();
-
-    if(len > 254)
-        return (putbyte(255, fp) ||
-                putword(len, fp) ||
-                fwrite(string.c_str(), sizeof(char), len, fp) != len);
-    else
-        return (putbyte(len, fp) ||
-                (fwrite(string.c_str(), sizeof(char), len, fp) != len));
 }
 
 int getstring(char** string, FILE* fp) {
@@ -382,33 +322,6 @@ int getsstring(sstring_t& string, FILE* fp)
     return 0;
 }
 
-
-int putstring(const char* string, FILE* fp) {
-    size_t	len;
-
-    if(!string)
-        return putbyte(0, fp);
-
-    len = strlen(string);
-
-
-    if(len > 254)
-        return (putbyte(255, fp) ||
-                putword(len, fp) ||
-                fwrite(string, sizeof(char), len, fp) != len);
-    else
-        return (putbyte(len, fp) ||
-                (fwrite(string, sizeof(char), len, fp) != len));
-}
-
-int putabilities(char_ability_data* abil, FILE* fp) {
-    return (putbyte(abil->str, fp) ||
-            putbyte(abil->intel, fp) ||
-            putbyte(abil->wis, fp) ||
-            putbyte(abil->dex, fp) ||
-            putbyte(abil->con, fp));
-}
-
 int getabilities(char_ability_data* abil, FILE* fp) {
     int ret;
 
@@ -419,26 +332,6 @@ int getabilities(char_ability_data* abil, FILE* fp) {
            getbyte(&abil->con, fp));
 
     return ret;
-}
-
-int putskills(vector<word>& p, FILE* fp) {
-    word	i, cnt = 0;
-
-    if(!p.empty())
-        for(i = 0 ; i < MAX_SKILLS ; ++i)
-            if(p[i])
-                cnt = i + 1;
-
-    if(putword(cnt, fp))
-        return 1;
-
-    for(i = 0 ; i < cnt ; ++i) {
-        word	data = (p[i] << 1);
-        if(putword(data, fp))
-            return 1;
-    }
-
-    return 0;
 }
 
 int getskills(char_data* ch, FILE* fp) {
@@ -480,29 +373,6 @@ int getskills(char_data* ch, FILE* fp) {
     }
 
     return 0;
-}
-
-int putaffects(list<affected_type*>& aff, FILE* fp) {
-#if 0
-    for(; aff ; aff = aff->next()) {
-        if(aff->mana_cost())		/* don't save mana costing spells */
-            continue;
-
-        if(putbyte(1, fp) ||
-                putword(aff->type(), fp) ||
-                putword(aff->duration(), fp) ||
-                putbyte(aff->count(), fp))
-            return 1;
-
-        for(int i = 0 ; i < aff->count() ; ++i) {
-            if(putdword(aff->modifier(i), fp) ||
-                    putbyte(aff->location(i), fp) ||
-                    putdword(aff->bitvector(i), fp))
-                return 1;
-        }
-    }
-#endif
-    return putbyte(0, fp);
 }
 
 int getaffects(char_data* ch, FILE* fp) {
@@ -547,74 +417,6 @@ int getaffects(char_data* ch, FILE* fp) {
 
         delete[] affs;
     }
-}
-
-int putobject(obj_data* obj, int pos, int own, object_map* map, FILE* fp);
-
-int putobject(GDLIST& list, int own, object_map* map, FILE* fp) {
-
-    OBJ_IN_GDLIST(obj, list) {
-	if(putobject(obj, -1, own, map, fp))
-	    return 1;
-    } END;
-
-    return 0;
-}
-
-int putobject(obj_data* obj, int pos, int own,
-              object_map* map, FILE* fp) {
-    int me;
-
-    if(obj->cost_per_day >= 0) {
-        me = map_add_object(map, obj);
-
-        if(putdword(virt_object(obj->item_number), fp) ||
-                putbyte(obj->type_flag, fp) ||
-                putdword(obj->wear_flags, fp) ||
-                putdword(obj->value[0], fp) ||
-                putdword(obj->value[1], fp) ||
-                putdword(obj->value[2], fp) ||
-                putdword(obj->value[3], fp) ||
-                putdword(obj->extra_flags, fp) ||
-                putdword(obj->rest_flags, fp) ||
-                putbyte(obj->level, fp) ||
-                putdword(obj->weight, fp) ||
-                putdword(obj->timer, fp) ||
-                putdword(obj->cost_per_day, fp) ||
-                putsstring(obj->name, fp) ||
-                putsstring(obj->short_description, fp) ||
-                putsstring(obj->description, fp) ||
-                putsstring(obj->action_description, fp) ||
-                putword(pos, fp) ||
-                putword(own, fp) ||
-                putword(me, fp) ||
-                putsstring(obj->loader, fp))
-            return 1;
-
-	if(putword(obj->affected.size(), fp))
-	    return 1;
-
-        for(unsigned int i = 0 ; i < obj->affected.size() ; ++i)
-	{
-            if(putword(obj->affected[i].location, fp) ||
-	       putdword(obj->affected[i].modifier, fp))
-                return 1;
-        }
-
-        // save the extra descriptions
-        if(putword(obj->ex_descriptions.size(), fp))
-            return 1;
-
-	for(unsigned int i = 0 ; i < obj->ex_descriptions.size() ; ++i)
-            if(putsstring(obj->ex_descriptions[i].keyword, fp) ||
-	       putsstring(obj->ex_descriptions[i].description, fp))
-                return 1;
-
-        if(putobject(obj->contains, me, map, fp))
-            return 1;
-    }
-
-    return 0;
 }
 
 extern void split_object_flags(obj_data* obj);
@@ -740,44 +542,6 @@ int getobject(obj_data** objP, obj_data* cont,
     return 0;
 }
 
-int putobjects(char_data* ch, FILE* fp) {
-    int i;
-    object_map*	map;
-    dword start, end;
-
-    start = ftell(fp);
-
-    putword(0, fp);
-
-    map = new_object_map();
-
-    for(i = 1 ; i < MAX_WEAR ; ++i) {
-        obj_data* item;
-        if((item=FindObject(ch->equipment[i])))
-            if(putobject(item, i, 0, map, fp)) {
-                kill_object_map(map);
-                return 1;
-            }
-    }
-
-    if(!ch->carrying.empty())
-        if(putobject(ch->carrying, 0, map, fp)) {
-            kill_object_map(map);
-            return 1;
-        }
-
-    end = ftell(fp);
-    fseek(fp, start, 0);
-
-    putword(map->size(), fp);
-
-    fseek(fp, end, 0);
-
-    kill_object_map(map);
-
-    return 0;
-}
-
 int getobjects(char_data* ch, FILE* fp) {
     object_map*	map;
     short	count;
@@ -804,146 +568,11 @@ int getobjects(char_data* ch, FILE* fp) {
     return 0;
 }
 
-int putaliases(char_data* ch, FILE* fp) {
-    if(!ch->aliases.empty())
-        return ch->aliases.Write(fp);
-    else
-        return putbyte(0, fp);
-}
-
 int getaliases(char_data* ch, FILE* fp) {
     if(!ch->aliases.empty()) {
         ch->aliases.erase();
     }
     return ch->aliases.Read(fp);
-}
-
-/* new single file code */
-int write_player(char_data* ch, FILE* fp) {
-    int	now, status;
-    dword directory_off = 0, player_off = 0, objects_off, aliases_off;
-
-    now = time(0);
-    ch->played += (now - ch->logon);
-    ch->logon = now;
-
-    /* remove all spell affects */
-    /* subtract effect of the spell or the effect will be doubled */
-    enable_affects(ch, false);
-
-    // minor diagnostics
-    if(ch->armor != default_ac(ch))
-    {
-	print_log("%s: ac not reset to default %d != %d",
-		  GET_NAME(ch).c_str(), ch->armor, default_ac(ch));
-    }
-
-    status = 0;
-
-    if(putdword(PLAYER_MAGIC, fp) ||
-            putdword(PLAYER_VERSION, fp)) {
-        status = 8;
-        goto wrapup;
-    }
-
-    directory_off = ftell(fp);
-    if(putdword(0, fp) ||		/* offset of player */
-            putdword(0, fp) ||		/* offset of objects */
-            putdword(0, fp))			/* offset of aliases */
-    {
-        status = 9;
-        goto wrapup;
-    }
-
-    player_off = ftell(fp);
-    if(putdword(ch->rent_cost, fp) || /* place holder for rent per day */
-       putsstring(ch->name, fp) ||
-       putsstring(ch->short_descr, fp) ||
-       putsstring(ch->description, fp) ||
-       putsstring(ch->title, fp) ||
-       putsstring(ch->password, fp) ||
-       putdword(ch->birth, fp) ||
-       putdword(ch->played, fp) ||
-       putdword(ch->logon, fp) ||
-       putdword(GET_HOME(ch), fp) ||
-       putdword(ch->in_room, fp) ||
-       putword(ch->weight, fp) ||
-       putword(ch->height, fp) ||
-       putbyte(GET_SEX(ch), fp) ||
-       putword(ch->clss, fp) ||
-       putbytearray(ch->level, MAX_CLASS, fp) ||
-       putbytearray(ch->high_level, MAX_CLASS, fp) ||
-       putbyte(ch->trust, fp) ||
-       putword(GET_RACE(ch), fp) ||
-       putabilities(&ch->abilities, fp) ||
-       putword(ch->mana, fp) ||
-       putword(ch->max_mana, fp) ||
-       putword(ch->hit, fp) ||
-       putword(ch->max_hit, fp) ||
-       putword(ch->flee, fp) ||
-       putword(ch->move, fp) ||
-       putword(ch->max_move, fp) ||
-       putword(ch->armor, fp) ||
-       putdword(ch->gold, fp) ||
-       putdword(ch->bankgold, fp) ||
-       putdword(ch->exp, fp) ||
-       putbyte(ch->hitroll, fp) ||
-       putbyte(ch->damroll, fp) ||
-       putword(ch->alignment, fp) ||
-       putbyte(ch->spells_to_learn, fp) ||
-       putqword(ch->god_cmds, fp) ||
-       putdword(ch->flags, fp) ||
-       putbyte(ch->invis_level, fp) ||
-       putskills(ch->skills, fp) ||
-       putwordarray(ch->apply_saving_throw, 5, fp) ||
-       putbytearray(ch->conditions, 3, fp) ||
-       putaffects(ch->affected, fp) ||
-       putword(ch->delete_flag, fp) ||
-       putsstring(ch->prompt, fp) ||
-       putdword(ch->channels, fp) ||
-       putsstring(ch->hostname, fp) ||
-       putbyte(ch->res_info.valid, fp) ||
-       (ch->res_info.valid &&
-	(putbyte(ch->res_info.clss, fp) ||
-	 putbyte(ch->res_info.level, fp) ||
-	 putdword(ch->res_info.exp, fp))) ||
-       putdword(ch->motd, fp) ||
-       putdword(ch->imotd, fp) ||
-       putword(ch->c_alignment, fp) ||
-       putword(ch->prompt_delay, fp) ||
-       putword(ch->guild, fp) ||
-       putword(ch->guild_level, fp) ||
-       putsstring(ch->notes, fp)
-       )
-        status = 10;
-
-wrapup:
-    /* restore the affects */
-    enable_affects(ch, true);
-
-    if(status)
-        return status;
-
-    objects_off = ftell(fp);
-    if(putobjects(ch, fp))
-        return 11;
-
-    aliases_off = ftell(fp);
-    if(putaliases(ch, fp))
-        return 12;
-
-    fflush(fp);
-
-    if(ferror(fp) || fseek(fp, directory_off, 0) ||
-            putdword(player_off, fp) ||
-            putdword(objects_off, fp) ||
-            putdword(aliases_off, fp))
-        return 13;
-
-    if(ferror(fp))
-        status = 14;
-
-    return status;
 }
 
 int read_player(char_data* ch, FILE* fp) 

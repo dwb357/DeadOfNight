@@ -9,8 +9,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/12 11:16:03 $
-*  $Revision: 1.69.2.1 $
+*  $Date: 2002/11/13 06:14:48 $
+*  $Revision: 1.69.2.2 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -76,7 +76,6 @@ obj_data *unequip_char(char_data *ch, int pos);
 
 void advance_level(char_data* ch, int clss);
 
-int write_player(char_data* ch, FILE* fp);
 int read_player(char_data* ch, FILE* fp);
 
 /* structure for the reset commands */
@@ -347,7 +346,6 @@ int default_ac(const char_data* ch);
 
 SpecialProc*	ProcInList(vector<SpecialProc>& head, void* proc);
 
-int putsstring(const sstring_t& string, FILE* fp);
 int getsstring(sstring_t& string, FILE* fp);
 int getstring(char** string, FILE* fp);
 
