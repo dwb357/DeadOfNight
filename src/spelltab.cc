@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/07/20 02:44:14 $
-*  $Revision: 1.24 $
+*  $Date: 1996/11/27 05:57:48 $
+*  $Revision: 1.25 $
  */
 
 #include "config.h"
@@ -682,7 +682,7 @@ struct spell_info spell_list[] =
     { "lesser gate", 137, 5, WHILE_STANDING, 100, 0,
 	  0,0,
 	  TAR_SKILL,
-	  { 0, 0, 0, 0, 0, 0, 8, 0, 0 }},
+	  { 0, 0, 0, 0, 0, 0, 15, 0, 0 }},
     { "canibalize", 138, 5, WHILE_STANDING, 0, 0,
 	  0,0,
 	  TAR_SKILL,
