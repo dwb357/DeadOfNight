@@ -24,10 +24,11 @@
 <!ELEMENT	level		(#PCDATA)>
 <!ATTLIST	level
 	class		CDATA	"ANY"
+	type		CDATA   ""
 >
 
 <!ELEMENT	syntax		(#PCDATA)>
-<!ATTLIST	level
+<!ATTLIST	syntax
 	mintrust	CDATA	"0"
 >
 
