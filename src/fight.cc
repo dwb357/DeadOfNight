@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/05/22 22:05:05 $
-*  $Revision: 1.84 $
+*  $Date: 1996/11/30 06:02:08 $
+*  $Revision: 1.85 $
 */
 
 #include "config.h"
@@ -2398,13 +2398,14 @@ void root_hit(struct char_data *ch, struct char_data *victim, int type,
 	if (!HasClass(ch, CLASS_RANGER))
 	    thaco = +5;		/* offhand has a -5 penalty */
     }
-    w_type = Getw_type(wielded);
-    thaco += CalcThaco(ch, wielded);
-    if(!wielded && IS_NPC(ch))
-    {
+
+    if(!wielded)
 	w_type = ch->attack_type;
+    else
+    {
+	w_type = Getw_type(wielded);
+	thaco += CalcThaco(ch, wielded);
     }
-    
 
     switch (HitOrMiss(ch, victim, thaco))
     {
