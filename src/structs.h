@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/12 03:20:53 $
-*  $Revision: 1.69 $
+*  $Date: 1998/12/15 22:13:46 $
+*  $Revision: 1.70 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -78,7 +78,7 @@ class game_data
 {
 public:
     game_data(void) {};
-    virtual ~game_data(void) {};
+    virtual ~game_data(void);
 
     virtual int cmd_interp(char *arg) { return 0; };
     virtual byte type(void) = 0;
@@ -94,8 +94,9 @@ class game_list : public list<T, Alloc>
 {
 public:
     void erase(T targ) {
-	iterator	it = find(begin(), end(), targ);
-	if(it != end())
+	iterator	it;
+
+	while((it = find(begin(), end(), targ)) != end())
 	    list<T, Alloc>::erase(it);
     }
     void push_front(T& targ) {
@@ -121,7 +122,7 @@ typedef game_list<char_data*>	char_list;
 #define OBJ_IN_LIST(obj, list)	LIVE_IN_LIST(obj_data, obj, list)
 #define CHAR_IN_LIST(ch, list)	LIVE_IN_LIST(char_data, ch, list)
 
-extern vector<game_data*, collectable>	delete_list;
+extern game_list<game_data*>		delete_list;
 
 /* ======================== Structure for object ========================= */
 struct extra_descr_data
