@@ -58,3 +58,12 @@ be "get all corpse" or "get all.potion".
 #
 I'm at the store, how can I buy 9 loaves of bread?
   "buy 9*bread"
+#
+How can I change my password?
+  Try the chpwd command
+#
+How can I change my description?
+  The describe command.
+  The editor used by the describe command is the same as that used by
+the bulletin boards.  .? will give you the help page.  Either .s or @
+will save the description as it stands.
