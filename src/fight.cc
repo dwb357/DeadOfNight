@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/10 05:36:51 $
-*  $Revision: 1.116 $
+*  $Date: 1998/01/11 00:30:08 $
+*  $Revision: 1.117 $
 */
 
 #include "config.h"
@@ -2999,20 +2999,24 @@ void DamageAllStuff( struct char_data *ch, int dam_type)
 
 int DamageItem(struct char_data *ch, struct obj_data *o, int num)
 {
-  /*  damage weapons or armor */
-  
-  if (ITEM_TYPE(o) == ITEM_ARMOR) {
-    o->value[0] -= num;
-    if (o->value[0] < 0) {
-      return(TRUE);
-    }    
-  } else if (ITEM_TYPE(o) == ITEM_WEAPON) {
-    o->value[2] -= num;
-    if (o->value[2] <= 0) {
-      return(TRUE);
+    /*  damage weapons or armor */
+    if (ITEM_TYPE(o) == ITEM_ARMOR) 
+    {
+	ch->armor += apply_ac(o);
+	o->value[0] -= num;
+	ch->armor -= apply_ac(o);
+
+	if (o->value[0] < 0)
+	    return TRUE;
     }
-  }
-  return(FALSE);
+    else if (ITEM_TYPE(o) == ITEM_WEAPON) 
+    {
+	o->value[2] -= num;
+	if (o->value[2] < 0)
+	    return TRUE;
+    }
+
+    return FALSE;
 }
 
 int ItemSave(struct char_data* ch, struct obj_data *i, int dam_type) 

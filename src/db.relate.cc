@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/12/10 04:11:28 $
-*  $Revision: 1.30 $
+*  $Date: 1998/01/10 05:36:48 $
+*  $Revision: 1.31 $
  */
 
 #include "config.h"
@@ -197,8 +197,7 @@ void raw_equip(struct char_data* ch, struct obj_data* obj, int pos)
     obj->equipped_by = ch;
     obj->eq_pos = pos;
   
-    if (GET_ITEM_TYPE(obj) == ITEM_ARMOR)
-	ch->armor -= apply_ac(ch, pos);
+    ch->armor -= apply_ac(obj);
   
     for(j=0; j<MAX_OBJ_AFFECT; j++)
 	affect_modify(ch, obj->affected[j].location,
@@ -244,8 +243,7 @@ struct obj_data *unequip_char(struct char_data *ch, int pos)
 
     assert(!obj->in_obj && obj->in_room == NOWHERE && !obj->carried_by);
 
-    if (GET_ITEM_TYPE(obj) == ITEM_ARMOR)
-	ch->armor += apply_ac(ch, pos);
+    ch->armor += apply_ac(obj);
   
     if (GET_ITEM_TYPE(obj) == ITEM_WEAPON && IsRacialWeapon(ch, obj)) {
       GET_DAMROLL(ch) -= 2;

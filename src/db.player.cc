@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/10 06:06:37 $
-*  $Revision: 1.69 $
+*  $Date: 1998/01/11 00:29:13 $
+*  $Revision: 1.70 $
  */
 
 
@@ -39,7 +39,7 @@
 #include "timers.h"
 #include "periodic.h"
 
-#define PLAYER_VERSION		13
+#define PLAYER_VERSION		14
 #define TANNED_GEAR_WEAPON      6648
 
 static long file_version;
@@ -1139,7 +1139,7 @@ int read_player(struct char_data* ch, FILE* fp, int flags)
 
 	if(ch->armor != armor)
 	{
-	    if(file_version > 12)
+	    if(file_version > 13)
 		print_log("%s has invalid ac %d should be %d",
 			  GET_IDENT(ch), ch->armor, armor);
 	    else

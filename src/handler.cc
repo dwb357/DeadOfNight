@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/12/10 04:11:32 $
-*  $Revision: 1.44 $
+*  $Date: 1998/01/10 05:36:52 $
+*  $Revision: 1.45 $
  ************************************************************************* */
 
 #include "config.h"
@@ -375,29 +375,22 @@ void affect_remove_all(struct char_data* ch)
     
 
 /* Return the effect of a piece of armor in position eq_pos */
-int apply_ac(struct char_data *ch, int eq_pos)
+int apply_ac(obj_data* obj)
 {
-    assert(ch->equipment[eq_pos]);
+    assert(obj);
   
-    if (!(GET_ITEM_TYPE(ch->equipment[eq_pos]) == ITEM_ARMOR))
+    if(GET_ITEM_TYPE(obj) != ITEM_ARMOR)
 	return 0;
   
-    switch (eq_pos) {
-    
-    case WEAR_BODY:
-	return (3*ch->equipment[eq_pos]->value[0]);  /* 30% */
-    case WEAR_HEAD:
-	return (2*ch->equipment[eq_pos]->value[0]);  /* 20% */
-    case WEAR_LEGS:
-	return (2*ch->equipment[eq_pos]->value[0]);  /* 20% */
-    case WEAR_FEET:
-	return (ch->equipment[eq_pos]->value[0]);    /* 10% */
-    case WEAR_HANDS:
-	return (ch->equipment[eq_pos]->value[0]);    /* 10% */
-    case WEAR_ARMS:
-	return (ch->equipment[eq_pos]->value[0]);    /* 10% */
-    case WEAR_OFFHAND:
-	return (ch->equipment[eq_pos]->value[0]);    /* 10% */
+    switch (obj->eq_pos)
+    {
+    case WEAR_BODY:	return 3*obj->value[0];		/* 30% */
+    case WEAR_HEAD:	return 2*obj->value[0];		/* 20% */
+    case WEAR_LEGS:	return 2*obj->value[0];		/* 20% */
+    case WEAR_FEET:	return obj->value[0];		/* 10% */
+    case WEAR_HANDS:	return obj->value[0];		/* 10% */
+    case WEAR_ARMS:	return obj->value[0];		/* 10% */
+    case WEAR_OFFHAND:	return obj->value[0];		/* 10% */
     }
     return 0;
 }

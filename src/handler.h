@@ -3,8 +3,8 @@
 *  Usage: Various routines for moving about objects/players               *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/02 03:01:16 $
-*  $Revision: 1.11 $
+*  $Date: 1997/12/10 04:11:32 $
+*  $Revision: 1.12 $
 ************************************************************************* */
 
 #include "events.h"
@@ -111,7 +111,7 @@ void equip_char(struct char_data *ch, struct obj_data *obj, int pos);
 void extract_char(struct char_data *ch);
 
 int GiveMinStrToWield(struct obj_data* obj, struct char_data*ch);
-int apply_ac(struct char_data *ch, int eq_pos);
+int apply_ac(obj_data* obj);
 void equip_align_update(struct char_data *ch);
 int equip_align_fail(struct char_data *ch, struct obj_data *obj);
 void update_speed(struct char_data* ch);
