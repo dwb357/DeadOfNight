@@ -4,8 +4,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:07 $
-*  $Revision: 1.18 $
+*  $Date: 1999/06/08 03:52:10 $
+*  $Revision: 1.19 $
 ************************************************************************* */
 
 #include "events.h"
@@ -35,15 +35,15 @@ public:
     // constructor
     affected_type(char_data* holder, char_data* caster,
 		  int spell_type, word aff_type, 
-		  word duration, int mana_cost,
+		  dword duration, int mana_cost,
 		  ...);  //byte location, dword modifier, FLAGS bitvector,
     affected_type(char_data* holder, char_data* caster,
 		  int spell_type, word aff_type, 
-		  word duration, int mana_cost,
+		  dword duration, int mana_cost,
 		  va_list affects);
     affected_type(char_data* holder, char_data* caster,
 		  int spell_type, word aff_type, 
-		  word duration, int mana_cost,
+		  dword duration, int mana_cost,
 		  int count, raw_affect* affs);
 
     ~affected_type(void);
@@ -77,7 +77,7 @@ public:
     // common accessors
     affected_type* next() const { return m_next; }
     word type() const		{ return m_type; }
-    word duration() const	{ return m_duration; }
+    dword duration() const	{ return m_duration; }
     int count(void) const	{ return m_count; }
     byte location(int i) const	{ return m_affs[i].m_location; }
     dword modifier(int i) const	{ return m_affs[i].m_modifier; }
@@ -92,7 +92,7 @@ public:
 private:
     void init(char_data* holder, char_data* caster,
 		  int spell_type, word aff_type, 
-		  word duration, int mana_cost);
+		  dword duration, int mana_cost);
 
 protected:
     void set_affects(int count, raw_affect* affects);
@@ -100,7 +100,7 @@ protected:
 
     affected_type* m_next;	// should use a list<affected_type*>...
     word m_type;		/* The type of spell that caused this      */
-    word m_duration;		/* For how long its effects will last      */
+    dword m_duration;		/* For how long its effects will last      */
 
     int m_count;		// # of affects to apply
     raw_affect* m_affs;		// real affects

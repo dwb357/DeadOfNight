@@ -2,8 +2,8 @@
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/08 03:52:11 $
-*  $Revision: 1.32 $
+*  $Date: 1999/06/29 20:43:09 $
+*  $Revision: 1.33 $
  */
 
 #include "config.h"
@@ -717,7 +717,7 @@ void zone_update(void)
 affected_type::affected_type(
     char_data* holder, char_data* caster, 
     int spell_type, word aff_type, 
-    word duration, int mana_cost,
+    dword duration, int mana_cost,
     ...	// byte location, dword modifier, FLAGS bitvector,
     ) : event_t("affect: ch(%s) skill(%s)",
 		GET_NAME(holder), spell_name(aff_type))
@@ -736,7 +736,7 @@ affected_type::affected_type(
 affected_type::affected_type(
     char_data* holder, char_data* caster, 
     int spell_type, word aff_type, 
-    word duration, int mana_cost,
+    dword duration, int mana_cost,
     va_list args
     ) : event_t("affect: ch(%s) skill(%s)",
 		GET_NAME(holder), spell_name(aff_type))
@@ -751,7 +751,7 @@ affected_type::affected_type(
 affected_type::affected_type(
     char_data* holder, char_data* caster, 
     int spell_type, word aff_type, 
-    word duration, int mana_cost,
+    dword duration, int mana_cost,
     int count, raw_affect* affs
     ) : event_t("affect: ch(%s) skill(%s)",
 		GET_NAME(holder), spell_name(aff_type))
@@ -771,7 +771,7 @@ affected_type::~affected_type(void)
 void affected_type::init(
     char_data* holder, char_data* caster, 
     int spell_type, word aff_type, 
-    word duration, int mana_cost
+    dword duration, int mana_cost
 )
 {
     assert(holder);
