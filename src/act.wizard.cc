@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/04/13 21:36:26 $
-*  $Revision: 1.124 $
+*  $Date: 1998/04/20 19:02:41 $
+*  $Revision: 1.125 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1992,7 +1992,7 @@ void do_set(struct char_data *ch, char *argument, int cmd)
 	}
 
     } else if (is_abbrev(field, "godcmd")) {
-	if ((GET_TRUST(ch) < MAX_TRUST) ||
+	if ((GET_TRUST(ch) < TRUST_IMP) ||
 	    !IS_SET(ch->god_cmds, GCMD_CMDSET) || IS_NPC(mob))
 	    send_to_char("You can't do that!\n\r", ch);
 	else
