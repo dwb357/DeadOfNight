@@ -52,7 +52,7 @@ travel.
 64 33816704 -1000 A 3
 40 -19 -19 40d8+1081 4d8+22
 -1 0 0 48
-7 7 4 528 0 7
+7 7 4 528 1050624 7
 S
 
 ~
@@ -71,7 +71,7 @@ eyes set into the middle of the ball.
 64 33824896 -1000 A 2
 30 -9 -9 30d8+588 3d8+17
 -1 0 0 13
-7 7 4 16 0 199
+7 7 4 16 1050624 199
 P
 janitor
 S
@@ -92,7 +92,7 @@ stump-like extension at the base of the creature.
 64 33816576 -1000 A 2
 30 -9 -9 30d8+588 3d8+17
 -1 0 0 48
-7 7 4 16 0 0
+7 7 4 16 1050624 0
 P
 web_slinger
 S
