@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:00:40 $
-*  $Revision: 1.202 $
+*  $Date: 2002/10/22 02:00:14 $
+*  $Revision: 1.203 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1363,6 +1363,38 @@ void do_stat(COMMAND_ARGS) {
             END
         }
 
+        /*  race, action pointer */
+        sb.append("\n\rRace: ");
+        sb.append(GET_RACE_NAME(k));
+
+	if(k->i_immune)
+	{
+	    sb.append("\n\rInherently Immune to: ");
+	    snprintbit(k->i_immune, immunity_names, buf,sizeof(buf));
+	    sb.append(buf);
+	}
+
+	if(k->i_resist)
+	{
+	    sb.append("\n\rInherently Resistant to: ");
+	    snprintbit(k->i_resist, immunity_names, buf,sizeof(buf));
+	    sb.append(buf);
+	}
+
+	if(k->i_susc)
+	{
+	    sb.append("\n\rInherently Susceptible to: ");
+	    snprintbit(k->i_susc, immunity_names, buf,sizeof(buf));
+	    sb.append(buf);
+	}
+
+	if(k->i_affected_by)
+	{
+	    sb.append("\n\rInherently Affected by: ");
+	    snprintbit(k->i_affected_by,affected_bits,buf,sizeof(buf));
+	    sb.append(buf);
+	}
+
         /* immunities */
         sb.append("\n\r\n\rImmune to: ");
         snprintbit(k->immune, immunity_names, buf,sizeof(buf));
@@ -1378,14 +1410,11 @@ void do_stat(COMMAND_ARGS) {
         snprintbit(k->susc, immunity_names, buf,sizeof(buf));
         sb.append(buf);
 
-        /*  race, action pointer */
-        sb.append("\n\rRace: ");
-        sb.append(GET_RACE_NAME(k));
-
         /* Showing the bitvector */
         sb.append("\n\rAffected by: ");
         snprintbit(k->affected_by,affected_bits,buf,sizeof(buf));
         sb.append(buf);
+
         sb.append("\n\r");
         affects_stat(k,sb);
 
