@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1996/04/01 01:16:26 $						  *
-*  $Revision: 1.51 $							  *
+*  $Date: 1996/04/01 02:18:14 $						  *
+*  $Revision: 1.52 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -1718,7 +1718,7 @@ int apply_soundproof(struct char_data *ch)
 
 }
 
-int check_nomagic(struct char_data* ch)
+int check_nomagic(struct char_data* ch, int noisy)
 {
     struct room_data* rp;
 
@@ -1730,7 +1730,8 @@ int check_nomagic(struct char_data* ch)
 
     if(IS_SET(rp->room_flags, NO_MAGIC))
     {
-	send_to_room("The magic fades away.\n\r", ch->in_room);
+	if(noisy)
+	    send_to_room("The magic fades away.\n\r", ch->in_room);
 	return 1;
     }
 
