@@ -877,9 +877,9 @@ a bloody head~
 A bloody head lies here.
 ~
 ~
-15 0 16385 0
+15 0 1 0
 1 0 0 0
-3 0 500
+3 0 0
 #413
 pen system write quill~
 a pen~
