@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/10 03:27:43 $
-*  $Revision: 1.28 $
+*  $Date: 2000/01/22 01:41:14 $
+*  $Revision: 1.29 $
 ************************************************************************* */
 
 #include "config.h"
@@ -294,7 +294,7 @@ void CGuild::DoLevel(char_data* ch, const char* argument)
 	argument++;
     
     if(!buf[0])
-	print_ch(ch, "Your guild level is %d\n", ch->guild_level);
+	print_ch(ch, "Your guild level is %d\n\r", ch->guild_level);
     else if(Level(ch) < level)
 	send_to_char("You can't do that\n\r", ch);
     else if(level > maxlevel)
