@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/08/25 01:15:46 $
-*  $Revision: 1.37.2.2 $
+*  $Date: 1997/09/30 01:33:44 $
+*  $Revision: 1.44 $
 ************************************************************************* */
 
 #include "config.h"
@@ -371,7 +371,7 @@ void do_idea(struct char_data *ch, char *argument, int cmd)
 
 	fclose(fl);
 
-	send_to_char("Ok. Thanks.\n\r", ch);
+	send_to_char("Thank you.\n\r", ch);
 }
 
 
@@ -408,7 +408,7 @@ void do_typo(struct char_data *ch, char *argument, int cmd)
 
 	fclose(fl);
 
-	send_to_char("Ok. thanks.\n\r", ch);
+	send_to_char("Thank you.\n\r", ch);
 }
 
 void do_bug(struct char_data *ch, char *argument, int cmd)
@@ -438,7 +438,7 @@ void do_bug(struct char_data *ch, char *argument, int cmd)
 
     fclose(fl);
 
-    send_to_char("Ok.\n\r", ch);
+    send_to_char("Thank you.\n\r", ch);
 }
 
 void do_afk(struct char_data *ch, char *argument, int cmd)

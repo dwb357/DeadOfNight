@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/08/24 04:04:58 $
-*  $Revision: 1.59.2.1 $
+*  $Date: 1997/09/30 01:34:12 $
+*  $Revision: 1.64 $
 */
 
 #include "config.h"
@@ -3240,7 +3240,7 @@ int earth_elemental(struct char_data* targ, struct char_data *ch,
 	return (TRUE);
     }
 
-    act("$n draws upon its abilities and ulneashes and earthquake!",
+    act("$n draws upon its abilities and ulneashes an earthquake!",
 	TRUE,targ,0,0,TO_ROOM);
     cast_earthquake(GET_MAX_LEVEL(targ)+20, targ, "", SPELL_TYPE_SPELL,
 		    FindChar(targ->fighting), 0);

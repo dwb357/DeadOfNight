@@ -1989,9 +1989,9 @@ He looks cunning and fearless.
 P
 generic_thief
 #16010
-traveller~
-a traveller~
-A weary traveller wanders about.
+traveler~
+a traveler~
+A weary traveler wanders about.
 ~
 He looks as though he has walked many miles.
 ~
@@ -2000,9 +2000,9 @@ He looks as though he has walked many miles.
 400 200
 8 8 1
 #16011
-traveller~
-a traveller~
-A weary traveller wanders about.
+traveler~
+a traveler~
+A weary traveler wanders about.
 ~
 He looks as though he has walked many miles.
 ~
@@ -2011,9 +2011,9 @@ He looks as though he has walked many miles.
 800 400
 8 8 1
 #16012
-traveller~
-a traveller~
-A weary traveller wanders about.
+traveler~
+a traveler~
+A weary traveler wanders about.
 ~
 She looks as though he has walked many miles.
 ~
@@ -2022,9 +2022,9 @@ She looks as though he has walked many miles.
 400 200
 8 8 2
 #16013
-traveller~
-a traveller~
-A weary traveller wanders about.
+traveler~
+a traveler~
+A weary traveler wanders about.
 ~
 He looks as though he has walked many miles.
 ~
@@ -2706,7 +2706,7 @@ E 2 16008 0 17		; A leather pouch
 G 3 16024 0 		; A mandolin
 M 0 201 10 16002      ; a goblin
 G 1 16034 0 		; A piece of bone
-M 0 16013 5 16003    ; A traveller
+M 0 16013 5 16003    ; A traveler
 M 0 16004 5 16004    ; A mime
 M 0 16001 5 16004    ; An aged mercenary
 E 1 3041 0 5		; a chain mail shirt
@@ -2770,12 +2770,12 @@ P 2 1103 0 8121		; a pipeweed bread
 P 3 1103 0 8121		; a pipeweed bread
 P 4 3640 0 8121		; a hunk of cheese
 P 5 3640 0 8121		; a hunk of cheese
-M 0 16010 5 16012   ; A traveller
+M 0 16010 5 16012   ; A traveler
 M 0 16018 4 16013   ; A hawk
 M 0 16018 4 16013   ; A hawk
 M 0 16000 5 16014   ; A wandering minstrel
 E 1 16026 0 17		; A lute
-M 0 16011 1 16015   ; A traveller
+M 0 16011 1 16015   ; A traveler
 M 0 16024 5 16020   ; An ogre
 E 1 3040 0 5		; a breast plate
 E 2 19209 20 16		; a long spear
@@ -2837,7 +2837,7 @@ E 4 3073 0 9		; a pair of plate gauntlets
 E 5 3088 0 10		; a pair of plate sleeves
 E 6 16021 0 11		; A glass shield
 G 7 5221 0 		; A two-handed sword
-M 0 16012 1 16029   ; A traveller
+M 0 16012 1 16029   ; A traveler
 E 1 8121 0 17		; a leather satchel
 P 1 1103 0 8121		; a pipeweed bread
 P 2 1103 0 8121		; a pipeweed bread

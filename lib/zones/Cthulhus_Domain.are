@@ -785,9 +785,9 @@ D2
 S
 #MOBILES
 #5950
-traveller~
-a traveller~
-A weary traveller wanders about.
+traveler~
+a traveler~
+A weary traveler wanders about.
 ~
 He looks as though he has walked many miles.
 ~
@@ -1120,6 +1120,6 @@ M 0 5952 1 6043                         ; Mother Hydra
 E 1 5953 0 3		; the amulet of Mother Hydra
 M 0 5951 1 6043                        ; Father Dagon
 E 1 5952 0 3		; The Amulet of Dagon
-M 0 5950 3 6047                        ; A traveller
+M 0 5950 3 6047                        ; A traveler
 S
 #SHOPS

@@ -1410,7 +1410,7 @@ S
 The Troll Cave~
   You have discovered the lair of the Trolls.  It is dark, damp,
 and smelly.  You shiver as you look upon the remains of several
-unfortunate travellers and the PLUNDER the Trolls have stashed here.
+unfortunate travelers and the PLUNDER the Trolls have stashed here.
 To the north is a great STONE door. 
 ~
 7 525 0
@@ -3870,7 +3870,7 @@ the innkeeper~
 The innkeeper is here, busily going over the inn's reservations.
 ~
 The hobbit proprietor of the Green Dragon Inn is always happy to see
-travellers, and potential guests, passing through the Shire.
+travelers, and potential guests, passing through the Shire.
 ~
 2 0 351 L 1
 5 16 16 20 1d1+3
@@ -3963,9 +3963,9 @@ You hear large footsteps thumping nearby.
 P
 lone_troll
 #3281
-elf elven traveller lone~
-an elven traveller~
-An elven traveller sits here resting.
+elf elven traveler lone~
+an elven traveler~
+An elven traveler sits here resting.
 ~
 This elf is one of Elrond's people from the fair valley of Rivendell far
 to the east.  The elves are wise in the ways of the world and are a great
@@ -3980,9 +3980,9 @@ An elf warns "Beware the trolls, they have come down from the mountains".
 You hear some quiet voices nearby.
 ~
 #3282
-elf elven traveller lone~
-an elven traveller~
-An elven traveller sits here resting.
+elf elven traveler lone~
+an elven traveler~
+An elven traveler sits here resting.
 ~
 This elf is one of Elrond's people from the fair valley of Rivendell far
 to the east.  The elves are wise in the ways of the world and are a great
@@ -4002,7 +4002,7 @@ an elf~
 An elf greets you to Rivendell.
 ~
 You look upon an elf of Rivendell, tall and fair, merry and friendly, and
-ever kind to weary travellers.
+ever kind to weary travelers.
 ~
 2 0 500 L 1
 15 8 8 180 2d2+9
@@ -4736,8 +4736,8 @@ X 0 3273 3318
 O 0 3273 0 3318		;bread
 X 0 3274 3318
 O 0 3274 0 3318		;cheese
-M 0 3281 1 3304   ;elven traveller one
-M 0 3282 1 3304   ;elven traveller two
+M 0 3281 1 3304   ;elven traveler one
+M 0 3282 1 3304   ;elven traveler two
 D 0 3345 1 1     ;outer gate closed
 D 0 3346 3 1             ;close from other side
 D 0 3346 1 1     ;great door closed

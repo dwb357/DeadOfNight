@@ -6,8 +6,7 @@ The trees above block all light and wind.  The air is stagnant and
 smells of death and decay.  The lack of sounds and other signs of
 life make your skin crawl and you feel very much like turning back
 and heading for safer areas.  The path leads south into the darkness
-of the forest.  A SMALL SIGN is posted here.  A NOTE is also lying
-here on the cold earth. 
+of the forest.  A sign-post stands by the path.
 ~
 12 4 3
 D0
@@ -19,28 +18,7 @@ D2
 ~
 0 -1 5851
 E
-sign small~
-[]==========================================================================[]
-                AREA'S AVERAGE LEVEL:  37
-                MONSTER'S LEVEL RANGE:  3-50
-                MOST MONSTERS ARE LEVEL  30
-
-BEWARE!!!   Travellers are advised to stay in groups for safety.
-
-There are 2 VERY challenging mazes in this zone!
-It is possible to navigate them, but it may take some time.
-
-                Mahn-Tor's story:
-                ---------------
-here on Pancea.  It lies hidden in the frigid arctic midst to the south.  He has
-gathered the minotaur masters of several minotaur hordes, and hopes to lead
-them against the soft human and demi-human populations.  Midgaard is his
-first target! There is also a dark forest and haunted swamp within this zone!
-Rumor has it that ogres and other nasty things inhabit the swamp!!
-[]==========================================================================[]
-~
-E
-note~
+sign signpost~
 []=====================================================[]
 Zone by Chris Boggs, summer of 1992.
 Modifications by Jonathan Monteleone, spring of 1993.
@@ -1852,7 +1830,7 @@ D0
 0 -1 5937
 D1
 ~
-yellow~
+yellow door~
 37 5905 5940
 D2
 ~
@@ -1860,7 +1838,7 @@ D2
 0 -1 5939
 D3
 ~
-red~
+red door~
 37 5901 5922
 E
 yellow~
@@ -1884,7 +1862,7 @@ D0
 0 -1 5938
 D1
 ~
-maroon~
+maroon door~
 37 5906 5941
 D2
 ~
@@ -1892,7 +1870,7 @@ D2
 0 -1 5942
 D3
 ~
-black~
+black door~
 37 5902 5923
 E
 maroon~
@@ -1912,7 +1890,7 @@ a studying cleric.  A YELLOW door leads west.
 12 585 0
 D3
 ~
-yellow~
+yellow door~
 33 5905 5938
 S
 #5941
@@ -1925,7 +1903,7 @@ extensively by a practicing mage.  A MAROON door leads west.
 12 585 0
 D3
 ~
-maroon~
+maroon door~
 33 5906 5939
 S
 #5942
@@ -1942,7 +1920,7 @@ D0
 0 -1 5939
 D1
 ~
-green~
+green door~
 37 5907 5944
 D2
 ~
@@ -1950,7 +1928,7 @@ D2
 0 -1 5947
 D3
 ~
-white~
+white door~
 37 5903 5924
 E
 green~
@@ -1987,7 +1965,7 @@ The room is like an indoor garden.  A GREEN door leads west.
 12 585 0
 D3
 ~
-green~
+green door~
 33 5907 5942
 S
 #5945
@@ -2038,11 +2016,11 @@ D0
 0 -1 5942
 D1
 ~
-grey~
+grey door~
 37 5908 5948
 D3
 ~
-brown~
+brown door~
 33 5904 5949
 E
 grey~
@@ -2063,7 +2041,7 @@ left again.  A GREY door leads west.
 12 585 0
 D3
 ~
-grey~
+grey door~
 37 5908 5947
 S
 #5949
@@ -2076,7 +2054,7 @@ lives here.  A BROWN door leads east.
 12 585 0
 D1
 ~
-brown~
+brown door~
 33 5904 5947
 S
 #MOBILES

@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/08/24 04:05:00 $
-*  $Revision: 1.27.2.2 $
+*  $Date: 1997/09/30 01:34:15 $
+*  $Revision: 1.31 $
  ************************************************************************* */
 
 #include "config.h"
@@ -588,12 +588,6 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
     char	buffer[256];
     char	*ptr;
   
-    if (IS_NPC(ch) && (!IS_SET(ch->mob_act, ACT_POLYSELF)))
-    {
-	send_to_char("You're not even a monkey!\n\r", ch);
-	return;
-    }
-
     if (!IsHumanoid(ch) && !IS_IMMORTAL(ch) &&
 	!(GET_RACE(ch) == RACE_TREANT && IS_SET(ch->mob_act, ACT_POLYSELF)))
     {
