@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/06 03:44:33 $
-*  $Revision: 1.82 $
+*  $Author: dwb $
+*  $Date: 2002/05/20 22:20:27 $
+*  $Revision: 1.83 $
 **************************************************************************/
 
 #include "system.h"
@@ -85,7 +85,7 @@ mob_proc_associations[] =
         MAKE_PROC(fire_elemental, interestCombat),
         MAKE_PROC(firecaster, interestCombat),
         MAKE_PROC(gate_proc, interestCommand),
-        MAKE_PROC(generic_bard, interestSmart),
+        MAKE_PROC(generic_bard, interestSmart | interestTimeOut),
         MAKE_PROC(generic_cleric, interestSmart),
         MAKE_PROC(generic_druid, interestSmart),
         MAKE_PROC(generic_mage, interestSmart),
