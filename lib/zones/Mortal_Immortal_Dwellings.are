@@ -115,15 +115,19 @@ board
 #ROOMS
 #357
 Malice's Office~
-  You stand in a finely furnished room.  At least, you think that if
-you dug down deep enough under all of the books, papers, and computers
+  You stand in a finely furnished room.  At least, you think that if you
+dug down deep enough under all of the books, papers, and computers
 stacked all over, you'd find a finely furnished room. 
 ~
 2 8956 2
-D1
+D5
 ~
 ~
-33 -1 1208
+0 0 3703
+D2
+~
+~
+0 0 3815
 S
 #358
 The Pangaea Construction Company~
