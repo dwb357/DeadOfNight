@@ -935,7 +935,7 @@ A large pile of gold.
 use~
 20 0 1 0
 20000 0 0 0
-0 0 0
+20 0 0
 #10419
 asha sword sharp golden~
 a razor sharp sword~
@@ -1086,7 +1086,7 @@ A small pair of goggles, they seem to be changing color.
 use~
 11 33554432 524289 0
 0 0 0 0
-0 90000 80000
+3 90000 80000
 A
 3 1
 A
