@@ -1,7 +1,7 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
+*  $Author: dwb $
 */
 #include "system.h"
 
@@ -580,6 +580,8 @@ void do_track(COMMAND_ARGS) {
                          ch);
         }
         send_to_char("You are unable to find traces of one.\n\r", ch);
+        /* Lets not give away the fact the mob exists or not */
+        WAIT_STATE(ch, PULSE_VIOLENCE*1);
         return;
     }
 
