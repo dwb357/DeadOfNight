@@ -7,8 +7,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1997/05/21 07:12:47 $
-*  $Revision: 1.21 $
+*  $Date: 1997/03/26 22:13:00 $
+*  $Revision: 1.20 $
 */
 
 /*  structures */
@@ -188,8 +188,6 @@ int punching_bag(struct char_data* targ, struct char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int pawn_owner (char_data* owner, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int caster_for_hire (char_data* owner, char_data *ch,
-		OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 
 /* generic smart mobs */
@@ -251,8 +249,6 @@ int womb(struct room_data* targ,  struct char_data* ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int room_saver(struct room_data* targ,  struct char_data* ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int diablo_gate(struct room_data* targ,  struct char_data* ch,
-		OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 /* for scripts */
 int script_special(game_data *targ, char_data *ch, OccurType type,

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/03/15 07:59:27 $
-*  $Revision: 1.91 $
+*  $Date: 1997/04/19 04:34:41 $
+*  $Revision: 1.92 $
 */
 
 #include "config.h"
@@ -51,20 +51,6 @@
 #include "vnum.h"
 #include "craft.h"
 
-typedef struct
-{
-    event_t		event;
-    struct char_data*	ch;
-}	CombatEvent;
-
-typedef struct
-{
-    event_t		event;
-    struct char_data*	charac;
-    struct char_data*	charging;
-    int			charge_dir;
-}	ChargeEvent;
-
 /* forward declarations */
 void DamageStuff(struct char_data *v, int type, int dam);
 void BreakLifeSaverObj( struct char_data *ch);
@@ -82,8 +68,6 @@ void FireShieldCheck(struct char_data* ch, struct char_data* v,
 void death_exp(struct char_data* ch, struct char_data* victim);
 void death_cries(struct char_data* ch, struct char_data* victim);
 int IsWeaponTooHeavy(struct char_data *ch, struct obj_data* wpn);
-int combat_func(CombatEvent* event, long now);
-int charge_func(ChargeEvent* event, long now);
 int get_speed(struct char_data* ch);
 void deal_bound(struct char_data* attacker);
 void deal_binding(struct char_data* attacker);
@@ -220,34 +204,234 @@ void kill_messages(void)
     }
 }
 
-struct suffer_event
+class CombatEvent : public event_t
 {
-    event		header;
-    CHARACTER		target;
+public:
+    CombatEvent(char_data* ch)
+	: event_t("combat: %s", GET_NAME(ch))
+    {
+	m_char = ch->myIdent;
+	ch->timers[COMBAT_TIMER] = this;
+    }
+    ~CombatEvent(void)
+    {
+	char_data* ch = FindChar(m_char);
+	if(ch)
+	    ch->timers[COMBAT_TIMER] = 0;
+    }
+
+    void		process(int when)
+    {
+	struct char_data*	attacker = FindChar(m_char);
+	struct char_data*	victim = 0;
+    
+	BEGIN_ACTOR(attacker) 
+	    {
+		struct room_data*	rp = real_roomp(attacker->in_room);
+
+		if(!rp)
+		{
+		    print_log("combat_func: %s fighting in NULL room.",
+			      GET_IDENT(attacker));
+		    stop_fighting(attacker);
+		}
+		else if(rp->room_flags & PEACEFUL)
+		{
+		    print_log("combat_func: %s fighting in PEACEFUL room.",
+			      GET_IDENT(attacker));
+		    stop_fighting(attacker);
+		}
+		else if(attacker->binded_by)
+		    deal_bound(attacker);
+		else if(!AWAKE(attacker) || IS_AFFECTED(attacker, AFF_PARALYSIS))
+		    stop_fighting(attacker);
+		else if(attacker->binding)
+		    deal_binding(attacker);
+		else if((victim = FindChar(attacker->fighting)))
+		{
+		    if(!IS_PC(attacker))
+			DevelopHatred(attacker, victim);
+
+		    if(attacker->in_room != victim->in_room)
+		    {
+			print_log("%s: found fighting absent opponent %s",
+				  GET_IDENT(attacker),
+				  GET_IDENT(victim));
+			stop_fighting(attacker);
+		    }
+		    else if(GET_POS(attacker) < POSITION_STANDING)
+		    {
+			StandUp(attacker);
+		    }
+		    else if(!OccurToMob(attacker, victim, occurCombat, 0, NULL))
+		    {
+			int			skill = 0;
+			struct obj_data*	weapon = 0;
+
+			hit(attacker, victim, TYPE_MELEE);
+
+			if((victim = FindChar(attacker->fighting)) &&
+			   (weapon = attacker->equipment[WEAR_OFFHAND]) &&
+			   (weapon->type_flag == ITEM_WEAPON) &&
+			   can_do(attacker, SKILL_DUAL_WIELD, TRUE) &&
+			   (skill = attacker->skills[SKILL_DUAL_WIELD].learned))
+			{
+			    if(number(0, MAX_STAT) < (GET_DEX(attacker) * skill / 100))
+			    {
+				hit(attacker, victim, SKILL_DUAL_WIELD);
+			    }
+			    else
+			    {
+				LearnFromMistake(attacker, SKILL_DUAL_WIELD, 0);
+			    }
+			}
+		    }
+		}
+		else if((victim = FindAHatee(attacker)) && victim->attackers < 6)
+		    hit(attacker, victim, TYPE_MELEE);
+		else if((victim = FindAnAttacker(attacker)) && victim->attackers < 6)
+		    hit(attacker, victim, TYPE_MELEE);
+		else			/* nobody left to fight */
+		    stop_fighting(attacker);
+	    }
+
+	ACTOR_FAILED		/* attacker died, clear it out */
+	    {
+		attacker = 0;
+	    }
+	END_ACTOR;
+    
+	/* if we're still alive and kicking, schedule us to come back soon */
+	if(attacker && attacker->timers[COMBAT_TIMER])
+	{
+	    int		  next = next_combat(attacker);
+
+	    if(attacker->desc)
+		attacker->desc->wait = next;
+
+	    if(!queued())
+		queue(next_pulse(next), TRUE);
+	}
+    }
+
+protected:
+    CHARACTER		m_char;
 };
 
-void suffer_proc(event_t* evt, long now)
+class ChargeEvent : public event_t
 {
-    suffer_event*	event = (suffer_event*) evt;
-    struct char_data*	victim;
-    CHARACTER		targ = event->target;
-    
-    if((victim = FindChar(targ)) != NULL)
+public:
+    ChargeEvent(char_data* charger, char_data* chargee, int dir)
+	: event_t("charge: %s->%s", GET_NAME(charger), GET_NAME(chargee))
     {
-	BEGIN_ACTOR(victim)
+	m_charger = charger->myIdent;
+	m_chargee = charger->myIdent;
+	m_dir = dir;
+	charger->timers[CHARGE_TIMER] = this;
+    }
+    ~ChargeEvent(void)
+    {
+	char_data* ch = FindChar(m_charger);
+	if(ch)
+	    ch->timers[CHARGE_TIMER] = 0;
+    }
+
+    bool		charging(char_data* ch) const
+    {
+	return ch->myIdent == m_chargee;
+    }
+
+    void		process(int when)
+    {
+	struct char_data*	charger = FindChar(m_charger);
+	struct char_data*	victim = FindChar(m_chargee);
+    
+	if(!charger || !victim)
 	{
-	    damage(victim, victim, 1, TYPE_SUFFERING, NULL);
-	    event_queue_pulse(evt,
-			      next_pulse(PULSE_PER_MUD_HOUR - 50 +
-					 number(0, 100)),
-			      suffer_proc,
-			      NULL);
+	    delete this;
+	    return;
+	}
+
+	BEGIN_ACTOR(charger)	
+	{
+	    if(charger->in_room == victim->in_room)
+	    {
+		stop_charging(charger);
+		act("$n sees $N, and attacks!",
+		    TRUE,charger,0,victim,TO_NOTVICT);
+		act("$n sees you, and attacks!",
+		    TRUE,charger,0,victim,TO_VICT);
+		hit(charger, victim, TYPE_MELEE);
+	    }
+	    else if (clearpath(charger, charger->in_room, m_dir))
+	    {
+		do_move(charger, "\0", m_dir + 1);
+	    }
+	    else
+	    {
+		stop_charging(charger);
+		act("$n growls and starts searching for $N.",
+		    TRUE, charger, 0, victim, TO_ROOM);
+		SetHunting(charger, victim);
+	    }
+	}
+	ACTOR_FAILED
+	{
+	    charger = 0;
 	}
 	END_ACTOR;
+
+	if(charger && charger->timers[CHARGE_TIMER])
+	    queue(next_pulse(next_combat(charger)), TRUE);
     }
-    else
-	event_free(evt);
-}
+
+
+protected:
+    CHARACTER		m_charger;
+    CHARACTER		m_chargee;
+    int			m_dir;
+};
+
+class suffer_event : public event_t
+{
+public:
+    suffer_event(char_data* target)
+	: event_t("suffer: %s", GET_NAME(target))
+    {
+	m_target = target->myIdent;
+	target->timers[SUFFER_TIMER] = this;
+    }
+
+    ~suffer_event(void)
+    {
+	char_data* target = FindChar(m_target);
+
+	if(target)
+	    target->timers[SUFFER_TIMER] = 0;
+    }
+
+    void process(int now)
+    {
+	struct char_data*	victim = FindChar(m_target);
+    
+	if(victim)
+	{
+	    BEGIN_ACTOR(victim)
+		{
+		    damage(victim, victim, 1, TYPE_SUFFERING, NULL);
+		    queue(next_pulse(PULSE_PER_MUD_HOUR - 50 +
+				     number(0, 100)),
+			  TRUE);
+		}
+	    END_ACTOR;
+	}
+	else
+	    delete this;
+    }
+
+protected:
+    CHARACTER		m_target;
+};
 
 void update_pos( struct char_data *victim )
 {
@@ -278,33 +462,9 @@ void update_pos( struct char_data *victim )
     }
 
     if(suffering)
-    {
-	if(!victim->timers[SUFFER_TIMER])
-	{
-	    suffer_event*	event;
-	    char		tag[256];
-	    
-	    CREATE(event, suffer_event, 1);
-	    event->target = victim->myIdent;
-	    
-	    sprintf(tag, "suffer %s", GET_REAL_NAME(victim));
-	    
-	    victim->timers[SUFFER_TIMER] = 
-		event_queue_pulse((event_t*) event,
-				  next_pulse(PULSE_PER_MUD_HOUR - 50 +
-					     number(0, 100)),
-				  suffer_proc,
-				  tag);
-	}
-    }
-    else
-    {
-	if(victim->timers[SUFFER_TIMER])
-	{
-	    event_cancel(victim->timers[SUFFER_TIMER], 1);
-	    victim->timers[SUFFER_TIMER] = 0;
-	}
-    }
+	new suffer_event(victim);
+    else if(victim->timers[SUFFER_TIMER])
+	delete victim->timers[SUFFER_TIMER];
 }
 
 
@@ -525,129 +685,19 @@ void set_fighting(struct char_data *ch, struct char_data *vict)
     player_attack(ch, vict);
     
     if(!ch->timers[COMBAT_TIMER])
-    {
-	CREATE(event, CombatEvent, 1);
-	event->ch = ch;
-	ch->timers[COMBAT_TIMER] = (event_t*) event;
-
-	sprintf(buf, "combat: %s", GET_NAME(ch));
-	ch->timers[COMBAT_TIMER]->tag = str_dup(buf);
-    }
+	ch->timers[COMBAT_TIMER] = new CombatEvent(ch);
     
-    if(!ch->timers[COMBAT_TIMER]->list.list)
+    if(!ch->timers[COMBAT_TIMER]->queued())
     {
 	int wait = first_combat(ch);
 	
 	if(ch->desc)
 	    ch->desc->wait = wait;
 
-	event_queue_pulse(ch->timers[COMBAT_TIMER],
-			  next_pulse(wait),
-			  (event_func) combat_func,
-			  NULL);
+	ch->timers[COMBAT_TIMER]->queue(next_pulse(wait), TRUE);
     }
 
     update_regens(ch, updateAll);
-}
-
-int combat_func(CombatEvent* event, long now)
-{
-    struct char_data*	attacker = event->ch;
-    struct char_data*	victim;
-    
-    BEGIN_ACTOR(attacker)
-    {
-	struct room_data*	rp = real_roomp(attacker->in_room);
-
-	if(!rp)
-	{
-	    print_log("combat_func: %s fighting in NULL room.",
-		      GET_IDENT(attacker));
-	    stop_fighting(attacker);
-	}
-	else if(rp->room_flags & PEACEFUL)
-	{
-	    print_log("combat_func: %s fighting in PEACEFUL room.",
-		      GET_IDENT(attacker));
-	    stop_fighting(attacker);
-	}
-	else if(attacker->binded_by)
-	    deal_bound(attacker);
-	else if(!AWAKE(attacker) || IS_AFFECTED(attacker, AFF_PARALYSIS))
-	    stop_fighting(attacker);
-	else if(attacker->binding)
-	    deal_binding(attacker);
-	else if((victim = FindChar(attacker->fighting)))
-	{
-	    if(!IS_PC(attacker))
-		DevelopHatred(attacker, victim);
-
-	    if(attacker->in_room != victim->in_room)
-	    {
-		print_log("%s: found fighting absent opponent %s",
-			  GET_IDENT(attacker),
-			  GET_IDENT(victim));
-		stop_fighting(attacker);
-	    }
-	    else if(GET_POS(attacker) < POSITION_STANDING)
-	    {
-		StandUp(attacker);
-	    }
-	    else if(!OccurToMob(attacker, victim, occurCombat, 0, NULL))
-	    {
-		int			skill = 0;
-		struct obj_data*	weapon = 0;
-
-		hit(attacker, victim, TYPE_MELEE);
-
-		if((victim = FindChar(attacker->fighting)) &&
-		   (weapon = attacker->equipment[WEAR_OFFHAND]) &&
-		   (weapon->type_flag == ITEM_WEAPON) &&
-		   can_do(attacker, SKILL_DUAL_WIELD, TRUE) &&
-		   (skill = attacker->skills[SKILL_DUAL_WIELD].learned))
-		{
-		    if(number(0, MAX_STAT) < (GET_DEX(attacker) * skill / 100))
-		    {
-			hit(attacker, victim, SKILL_DUAL_WIELD);
-		    }
-		    else
-		    {
-			LearnFromMistake(attacker, SKILL_DUAL_WIELD, 0);
-		    }
-		}
-	    }
-	}
-	else if((victim = FindAHatee(attacker)) && victim->attackers < 6)
-	    hit(attacker, victim, TYPE_MELEE);
-	else if((victim = FindAnAttacker(attacker)) && victim->attackers < 6)
-	    hit(attacker, victim, TYPE_MELEE);
-	else			/* nobody left to fight */
-	    stop_fighting(attacker);
-    }
-    ACTOR_FAILED		/* attacker died, clear it out */
-    {
-	attacker = 0;
-    }
-    END_ACTOR;
-    
-    /* if we're still alive and kicking, schedule us to come back soon */
-    if(attacker && (event = (CombatEvent*) attacker->timers[COMBAT_TIMER]))
-    {
-	int		  next = next_combat(attacker);
-
-	if(attacker->desc)
-	    attacker->desc->wait = next;
-
-	if(!event->event.list.list)
-	{
-	    event_queue_pulse((event_t*) event,
-			      next_pulse(next),
-			      (event_func) combat_func,
-			      NULL);
-	}
-    }
-    
-    return 1;
 }
 
 void deal_binding(struct char_data* attacker)
@@ -759,8 +809,8 @@ void stop_fighting(struct char_data *ch)
 	ch->binded_by=0;
     }
 
-    event_cancel(ch->timers[COMBAT_TIMER], 1);
-    ch->timers[COMBAT_TIMER] = 0;
+    if(ch->timers[COMBAT_TIMER])
+	delete ch->timers[COMBAT_TIMER];
 
     if(ch->desc)
 	ch->desc->wait = 0;
@@ -775,43 +825,8 @@ void stop_fighting(struct char_data *ch)
     update_regens(ch, updateAll);
 }
 
-
-
 #define MAX_NPC_CORPSE_TIME 5
 #define MAX_PC_CORPSE_TIME 15
-
-int corpse_timer(object_event* event, long now)
-{
-    struct obj_data* j = event->object;
-
-    if(--j->timer <= 0)
-    {
-	if (j->carried_by)
-	    act("$p dissolves.", 
-		FALSE, j->carried_by, j, 0, TO_CHAR);
-	else if ((j->in_room != NOWHERE) && 
-		 (real_roomp(j->in_room)->people))
-	{
-	    act("$p dissolves.",
-		TRUE, real_roomp(j->in_room)->people, j, 0, TO_ROOM);
-	    act("$p dissolves.",
-		TRUE, real_roomp(j->in_room)->people, j, 0, TO_CHAR);
-	}
-	j->corpse_timer = 0;
-	event_free((event_t*) event);
-	ObjFromCorpse(j);
-	return 1;
-    }
-    else
-    {
-	event_queue_pulse((event_t*) event,
-			  next_pulse(PULSE_PER_MUD_HOUR),
-			  (event_func) corpse_timer,
-			  NULL);
-
-	return 1;
-    }
-}
 
 void make_corpse(struct char_data *ch)
 {
@@ -901,14 +916,8 @@ void make_corpse(struct char_data *ch)
     
     obj_to_room(corpse, ch->in_room);
 
-    CREATE(event, object_event, 1);
-    event->object = corpse;
-
     sprintf(buf, "corpse %s", OBJ_NAME(corpse));
-    corpse->corpse_timer = event_queue_pulse((event_t*) event,
-					     next_pulse(PULSE_PER_MUD_HOUR),
-					     (event_func) corpse_timer,
-					     buf);
+    (new corpse_timer(corpse))->requeue();
 }
 
 
@@ -2282,9 +2291,9 @@ int GetWeaponDam(struct char_data *ch, struct char_data *v,
           w_type == TYPE_PIERCE || w_type == TYPE_CLEAVE ||
           w_type == TYPE_STAB || w_type == TYPE_WHIP ||
           w_type == TYPE_SLASH)  ) {
-        for(aff = ch->affected; aff; aff = aff->next) 
-          if(aff->type == SPELL_STONE_FIST) 
-            typemod = aff->modifier;
+        for(aff = ch->affected; aff; aff = aff->next()) 
+          if(aff->type() == SPELL_STONE_FIST) 
+            typemod = aff->modifier(0);
         }
    }
     
@@ -2507,83 +2516,21 @@ void set_charging(struct char_data* ch, struct char_data* targ, int dir)
     
     if(!ch->timers[CHARGE_TIMER])
     {
-	ChargeEvent*	event;
-
-	CREATE(event, ChargeEvent, 1);
-	event->charac = ch;
-	event->charging = targ;
-	event->charge_dir = dir;
-
-	ch->timers[CHARGE_TIMER] = (event_t*) event;
-
-	sprintf(buf, "charge: %s->%s", GET_NAME(ch), GET_NAME(targ));
-	event_queue_pulse(ch->timers[CHARGE_TIMER],
-			  next_pulse(first_combat(ch)),
-			  (event_func) charge_func,
-			  buf);
+	ChargeEvent*	event = new ChargeEvent(ch, targ, dir);
+	event->queue(next_pulse(first_combat(ch)), TRUE);
     }
 }
 
 void stop_charging(struct char_data* charger)
 {
     if(charger->timers[CHARGE_TIMER])
-    {
-	event_cancel(charger->timers[CHARGE_TIMER], 1);
-	charger->timers[CHARGE_TIMER] = 0;
-    }
+	delete charger->timers[CHARGE_TIMER];
 }
 
 int is_charging(struct char_data* charger, struct char_data* chargee)
 {
     return (charger->timers[CHARGE_TIMER] &&
-	    ((ChargeEvent*) charger->timers[CHARGE_TIMER])->charging == chargee);
-}
-
-int charge_func(ChargeEvent* event, long now)
-{
-    struct char_data*	charger = event->charac;
-    struct char_data*	victim = event->charging;
-    
-    BEGIN_ACTOR(charger)
-    {
-	if(charger->in_room == victim->in_room)
-	{
-	    stop_charging(charger);
-	    act("$n sees $N, and attacks!",
-		TRUE,charger,0,victim,TO_NOTVICT);
-	    act("$n sees you, and attacks!",
-		TRUE,charger,0,victim,TO_VICT);
-	    hit(charger, victim, TYPE_MELEE);
-	}
-	else if (clearpath(charger, charger->in_room, event->charge_dir))
-	{
-	    do_move(charger, "\0", event->charge_dir+1);
-	}
-	else
-	{
-	    stop_charging(charger);
-	    act("$n growls and starts searching for $N.",
-		TRUE, charger, 0, victim, TO_ROOM);
-	    SetHunting(charger, victim);
-	}
-    }
-    ACTOR_FAILED
-    {
-	charger = 0;
-    }
-    END_ACTOR;
-
-    if(charger && charger->timers[CHARGE_TIMER])
-    {
-	assert(charger->timers[CHARGE_TIMER] == (event_t*) event);
-	
-	event_queue_pulse((event_t*) event,
-			  next_pulse(next_combat(charger)),
-			  (event_func) charge_func,
-			  NULL);
-    }
-    
-    return 1;
+	    ((ChargeEvent*) charger->timers[CHARGE_TIMER])->charging(chargee));
 }
 
 /* control the fights going on */

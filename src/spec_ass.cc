@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/05/21 07:12:48 $
-*  $Revision: 1.36 $
+*  $Date: 1997/03/26 22:13:00 $
+*  $Revision: 1.35 $
 **************************************************************************/
 
 #include "config.h"
@@ -61,7 +61,6 @@ mob_proc_associations[] =
     MAKE_PROC(bounty_hunter, interestIdle),
     MAKE_PROC(BreathWeapon, interestCombat | interestFume),
     MAKE_PROC(CarrionCrawler, interestCombat | interestFume),
-    MAKE_PROC(caster_for_hire, interestCommand),
     MAKE_PROC(citizen, interestCombat),
     MAKE_PROC(cityguard, interestCombat | interestIdle),
     MAKE_PROC(cleric_guildmasters, interestGM),
@@ -162,14 +161,14 @@ struct obj_proc_assoc
 }
 obj_proc_associations[] =
 {
-    MAKE_PROC(astral_berry, interestCommand),
-    MAKE_PROC(board, interestCommand),
     MAKE_PROC(Fountain, interestCommand),
-    MAKE_PROC(obj_hero_ring, interestCommand),
-    MAKE_PROC(soap, interestCommand),
-    MAKE_PROC(nodrop, interestCommand),
+    MAKE_PROC(astral_berry, interestCommand),
     MAKE_PROC(atm_machine, interestCommand),
-    MAKE_PROC(book, interestCommand | interestCreate | interestDelete)
+    MAKE_PROC(board, interestCommand),
+    MAKE_PROC(book, interestCommand | interestCreate | interestDelete),
+    MAKE_PROC(nodrop, interestCommand),
+    MAKE_PROC(obj_hero_ring, interestCommand),
+    MAKE_PROC(soap, interestCommand)
     };
 const int	obj_proc_count = (sizeof(obj_proc_associations) /
 				  sizeof(*obj_proc_associations));
@@ -182,18 +181,15 @@ struct room_proc_assoc
 }
 room_proc_associations[] =
 {
-    MAKE_PROC(bank, interestCommand),
     MAKE_PROC(Donation, interestCommand),
-    MAKE_PROC(dump, interestCommand | interestLeft),
     MAKE_PROC(House, interestCommand),
+    MAKE_PROC(bank, interestCommand),
+    MAKE_PROC(dump, interestCommand | interestLeft),
     MAKE_PROC(pawnshop, interestCommand),
     MAKE_PROC(pet_shops, interestCommand),
     MAKE_PROC(pray_for_items, interestCommand),
-    MAKE_PROC(womb, interestCommand | interestHuh | interestEnter |
-	            interestCreate | interestLeft),
-    MAKE_PROC(room_saver, interestDropped | interestPicked | 
-	                  interestDelete | interestCreate),
-    MAKE_PROC(diablo_gate, interestHuh)
+    MAKE_PROC(room_saver, interestDropped | interestPicked | interestDelete | interestCreate),
+    MAKE_PROC(womb, interestCommand | interestHuh | interestEnter | interestCreate | interestLeft)
     };
 const int	room_proc_count = (sizeof(room_proc_associations) /
 				   sizeof(*room_proc_associations));

@@ -3,9 +3,9 @@
 *  Usage: Loading/Saving chars, booting world, resetting etc.             *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
-*  $Author: egreen $
-*  $Date: 1996/07/14 02:15:04 $
-*  $Revision: 1.13 $
+*  $Author: dwb $
+*  $Date: 1996/11/16 07:15:31 $
+*  $Revision: 1.14 $
 ***************************************************************************/
 
 #include "config.h"
@@ -80,7 +80,7 @@ void boot_db(void)
 {
     int i;
     
-    event_init();
+    event_t::init();
 
     log("Boot db -- BEGIN.");
 
@@ -195,7 +195,7 @@ void close_world(void)
     log("kill mobiles");
     purge_mobiles();
     log("kill events");
-    event_kill();
+    event_t::kill();
 }
 
 /* reset the time in the game from file */

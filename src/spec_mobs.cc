@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1997/05/21 07:12:49 $
-*  $Revision: 1.55 $
+*  $Author: egreen $
+*  $Date: 1997/03/08 09:08:04 $
+*  $Revision: 1.54 $
 */
 
 #include "config.h"
@@ -4000,94 +4000,5 @@ int pawn_owner (char_data* owner, char_data *ch,
 	break;
     }
     
-    return TRUE;
-}
-
-int SpellCost(struct char_data* ch, spell_info* spell)
-{
-    int i;
-    int cost = 100;
-    int mask;
-
-    for(i = 0, mask = 1 ; i <= MAX_LEVEL_IND ; ++i, mask <<= 1)
-	if(HasClass(ch, mask) &&
-	   spell->min_level[i] &&
-	   (GET_LEVEL(ch, i) >= spell->min_level[i]) &&
-	   (cost > spell->min_level[i]))
-	{
-	    cost = spell->min_level[i];
-	}
-
-    return cost * 1000;
-}
-
-int caster_for_hire(struct char_data* targ, struct char_data *ch,
-		    OccurType type, int cmd, const void *arg, SpecialProc *sp)
-{
-    spell_info*		info;
-    int			cost;
-    char*		ptr = (char*) arg;
-    char		buf[256];
-
-    /* make sure we're doing a buy, we don't do anything else */
-    if(type != occurCommand || cmd != 56)
-	return FALSE;
-
-    /* skip the spaces */
-    while(isspace(*ptr))
-	ptr++;
-	
-    /* see if we can do this one */
-    if((info = locate_spell(ptr, false)) == NULL ||
-       !CanLearn(targ, info))
-    {
-	do_say(targ, "I'm afraid I've never heard of that one.", 0);
-	return TRUE;
-    }
-
-    /* figure out how much to charge */
-    if((cost = SpellCost(targ, info)) > GET_GOLD(ch))
-    {
-	do_say(targ, "You can't afford it!", 0);
-	return TRUE;
-    }
-
-    /* enough mana? */
-    if(info->min_usesmana > GET_MANA(targ))
-    {
-	do_say(targ, "I'm a little tired right now, try again later.", 0);
-	do_sleep(targ, "", 0);
-	return TRUE;
-    }
-
-    /* see if we should cast it on the loser */
-    if(IS_SET(info->targets, TAR_SELF_ONLY) ||
-       !IS_SET(info->targets, TAR_CHAR_ROOM))
-    {
-	do_say(targ, "I can't cast that on you.", 0);
-	return TRUE;
-    }
-
-    if(IS_SET(info->targets, TAR_VIOLENT))
-    {
-	do_say(targ, "Attacking you after taking your money would be rude.", 
-	       0);
-	return TRUE;
-    }
-
-    /* visible? */
-    if(!CAN_SEE(targ, ch))
-    {
-	do_say(targ, "I would, but I can't see you.", 0);
-	return TRUE;
-    }
-
-    /* pay for it */
-    GET_GOLD(ch) -= cost;
-
-    /* last but not least, cast it */
-    sprintf(buf, " '%s' #C%ld", info->name, ch->myIdent);
-    do_cast(targ, buf, 0);
-
     return TRUE;
 }

@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: dwb $
-*  $Date: 1996/12/09 19:12:48 $
-*  $Revision: 1.51 $
+*  $Date: 1996/12/15 08:00:29 $
+*  $Revision: 1.52 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -21,7 +21,6 @@ typedef unsigned long	OBJECT;
 
 #include "list.h"
 #include "sstring.h"
-#include "events.h"
 #include "values.h"
 #include "MTaggedObject.h"
 
@@ -31,6 +30,7 @@ typedef unsigned long	OBJECT;
 #define MAX_OBJ_AFFECT		5
 #define OBJ_NOTIMER    -7000000
 
+class event_t;
 
 /* class to link to memory debugging */
 class mem_debug
@@ -260,26 +260,6 @@ struct char_skill_data
     bool recognize : 1;		/* If you can recognise the scroll etc.   */
 };
 
-typedef void (*expire_proc)(struct char_data *ch, char *arg, int cmd);
-struct affected_type
-{
-    event_t* timer;		/* Timer */
-    word type;			/* The type of spell that caused this      */
-    byte location;		/* Tells which ability to change(APPLY_XXX)*/
-    word duration;		/* For how long its effects will last      */
-    long modifier;		/* This is added to apropriate ability     */
-    FLAGS bitvector;		/* Tells which bits to set (AFF_XXX)       */
-    
-    int mana_cost;		/* cost per tick to maintain */
-    int save_bonus;		/* some affects get a periodic save */
-    CHARACTER	caster;		/* payer of said mana... */
-    char_data* holder;		/* who the affect is on */
-    
-    struct affected_type *next;
-    
-    expire_proc expire_proc_pointer; /* proc to call when aff expires */
-};
-
 struct follow_type
 {
     char_data *follower;
@@ -295,6 +275,8 @@ struct alias_data
 };
 
 /* ================== Structure for player/non-player ===================== */
+class affected_type;
+
 class char_data : public game_data, virtual public MTaggedObject
 {
 public:
@@ -433,7 +415,7 @@ public:
     
     struct char_skill_data *skills; /* Skills                     */
     
-    struct affected_type *affected; /* affected by what spells    */
+    affected_type *affected; /* affected by what spells    */
     obj_data *equipment[MAX_WEAR]; /* Equipment array            */
     
     obj_data *carrying;		/* Head of list               */

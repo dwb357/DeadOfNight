@@ -3,9 +3,9 @@
 *                                                                         *
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
-*  $Author: egreen $
-*  $Date: 1996/06/11 04:41:39 $
-*  $Revision: 1.10 $
+*  $Author: dwb $
+*  $Date: 1996/11/30 06:02:06 $
+*  $Revision: 1.11 $
 **************************************************************************/
 
 #include "config.h"
@@ -371,7 +371,8 @@ void free_script(struct script_data *script)
 	next_trg = trg->next;
 
 	ss_free(trg->sarg);
-	event_cancel(trg->wait_event, 1);
+	delete trg->wait_event;
+
 	free_var_list(trg->var_list);
 
 	/* free command list */

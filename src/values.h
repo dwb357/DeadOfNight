@@ -370,6 +370,7 @@
 
 /* modifiers to char's abilities */
 
+#define APPLY_LAST	      (-1)
 #define APPLY_NONE              0
 #define APPLY_STR               1
 #define APPLY_DEX               2
@@ -596,6 +597,7 @@
 #define DATATYPE_CHAR	1
 #define DATATYPE_ROOM	2
 
+#define TRUE  1
+#define FALSE 0
+
 #endif
-
-

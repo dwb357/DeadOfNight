@@ -6,12 +6,14 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1997/01/02 02:44:36 $
-*  $Revision: 1.25 $
+*  $Date: 1997/03/14 08:08:22 $
+*  $Revision: 1.26 $
 ************************************************************************* */
 
 #include "structs.h"
 #include "array.h"
+#include "events.h"
+#include "utils.h"
 
 /* data files used by the game system */
 
@@ -342,12 +344,6 @@ extern int count_objects;
 
 struct time_info_data age(struct char_data *ch);
 
-typedef struct 
-{
-    event_t	event;
-    struct obj_data* object;
-} object_event;
-
 void purge_rooms(void);
 void purge_objects(void);
 void purge_mobiles(void);
@@ -367,6 +363,51 @@ void cancel_mobile_activity(struct char_data* mobile);
 int is_empty(int zone_nr);
 
 SpecialProc*	ProcInList(SpecialProc* head, void* proc);
+
+class object_event : public event_t
+{
+public:
+    object_event(obj_data* object, const char* type)
+	: event_t("%s: %s", type, OBJ_NAME(object))
+    {
+	m_object = object->myIdent;
+    }
+
+    obj_data*			obj() const	{ return FindObject(m_object);}
+    OBJECT			obj_id() const	{ return m_object; }
+
+    void		requeue(void);
+
+private:
+    OBJECT m_object;
+};
+
+class mobile_event : public event_t
+{
+public:
+    mobile_event(char_data* mob, const char* type)
+	: event_t("%s: %s", type, GET_NAME(mob))
+    {
+	m_mob = mob->myIdent;
+    }
+
+    char_data*			mob() const	{ return FindChar(m_mob); }
+    CHARACTER			mob_id() const	{ return m_mob; }
+
+private:
+    CHARACTER m_mob;
+};
+
+class corpse_timer : public object_event
+{
+public:
+    corpse_timer(obj_data* object);
+    ~corpse_timer(void);
+
+    void		process(int now);
+
+    void		requeue(void);
+};
 
 #endif
 

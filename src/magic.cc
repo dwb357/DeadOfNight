@@ -51,63 +51,82 @@
 void fix_mob_bits(struct char_data *mob);
 int web_fire_affect(struct char_data *ch, struct char_data *target);
 
-struct affected_type* MakeAffect(struct char_data* caster,
-			       struct char_data* target,
-			       int spell_type,
-			       int aff_type, int modifier,
-			       int location, int bitvector,
-			       int duration, int mana_cost,
-			       bool add_affect, bool avg_dur, bool avg_mod,
-			       expire_proc exp_func, event_func ev_func)
+affected_type* MakeAffect(struct char_data* caster,
+			  struct char_data* target,
+			  int spell_type, int aff_type, 
+			  int duration, int mana_cost,
+// int location, int modifier, int bitvector,
+			  ...)
 {
-    struct affected_type af;
+    affected_type*	aff;
+    va_list		args;
 
-    if(spell_type == SPELL_TYPE_PAYSPELL)
-	mana_cost = 0;
+    va_start(args, mana_cost);
+    aff = new affected_type(target, caster, spell_type, 
+			    aff_type,  duration, mana_cost,
+			    args);
+    va_end(args);
 
-    af.timer = 0;
-    af.type = aff_type;
-    af.location = location;
-    af.modifier = modifier;
-    af.bitvector = bitvector;
-    af.expire_proc_pointer = exp_func;
-    af.save_bonus = 0;
-    af.holder = target;
-    
-    if(duration && mana_cost && !(bitvector & AFF_CHARM))
-    {
-	if(spell_type == SPELL_TYPE_SPELL)
-	    duration = 0;
-	else
-	{
-	    mana_cost = 0;
-	    caster = 0;
-	}
-    }
-    else if(duration < 0)
-	duration = 0;
-    
-    af.duration = duration;
-    af.mana_cost = mana_cost;
-    af.caster = caster ? caster->myIdent : 0;
+    aff->requeue();
 
-    if(add_affect)
-	return affect_to_char(target, &af, ev_func);
-    else
-	return affect_join(target, &af, avg_dur, avg_mod);
+    return aff;
 }
+
+class charm_affect : public affected_type 
+{
+public:
+    charm_affect(char_data* caster, char_data* victim,
+		 int level, int spell_type, int bonus)
+	: affected_type(victim, caster, SPELL_TYPE_SPELL, spell_type,
+			(GET_MAX_LEVEL(caster) + GET_INT(caster)) -
+			(GET_MAX_LEVEL(victim) + GET_INT(victim)) - bonus,
+			CHARM_COST(victim, caster),
+			APPLY_NONE, 0, AFF_CHARM, APPLY_LAST)
+    {
+	m_save_bonus = bonus;
+    }
+
+    void	process(int)
+    {
+	pay_costs();
+
+	/* charm is special, the duration is just a delay until
+	   we start getting saves, we should probably find a better
+	   way of dealing with this, but for now it works */
+	if(m_duration < 0)
+	{
+	    char_data*	h = holder();
+	    char_data*	c = caster();
+
+	    if(!c || NewSkillSave(c, h, m_type, m_save_bonus, IMM_CHARM))
+		m_duration = -1;
+	    else
+	    {
+		m_save_bonus--;
+		m_duration = 0;
+	    }
+	}
+
+	if(m_duration < 0)
+	    expire();
+	else
+	    requeue();
+    }
+
+    void	do_expire(void)
+    {	// mobs should have a chance of exacting revenge here...
+    }
+
+protected:
+    int m_save_bonus;
+};
 
 void MakeCharmed(struct char_data* caster, struct char_data* victim,
 		 int level, int spell_type, int bonus)
 {
-/* create and initialize the affect */
-    MakeAffect(caster, victim, SPELL_TYPE_SPELL,
-	       spell_type, 0, 0, AFF_CHARM,
-	       (GET_MAX_LEVEL(caster) + GET_INT(caster)) -
-	       (GET_MAX_LEVEL(victim) + GET_INT(victim)) - bonus,
-	       CHARM_COST(victim, caster),
-	       FALSE, FALSE, FALSE,
-	       (expire_proc) stop_follower, NULL);
+    charm_affect* aff = new charm_affect(caster, victim, level,
+					 spell_type, bonus);
+    aff->requeue();
 
     /* make sure the charmee doesn't still hate the charmer */
     if(!IS_PC(victim))
@@ -151,9 +170,8 @@ void poison_effect(byte	level, struct char_data *ch, struct char_data *victim)
   send_to_char("Deadly poison runs through your body!\n\r",victim);
   act("$n is poisoned!",TRUE,victim,0,0,TO_ROOM);
 
-  MakeAffect(0, victim, SPELL_TYPE_POTION,
-             SPELL_POISON, -1, APPLY_STR, AFF_POISON,
-             level, 0, TRUE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(0, victim, SPELL_TYPE_POTION, SPELL_POISON, level, 0,
+	     APPLY_STR, -1, AFF_POISON, APPLY_LAST);
 
   if (!IS_AFFECTED(victim, AFF_PARALYSIS)) {
     if (!saves_spell(victim, SAVING_SPELL, IMM_HOLD)) { 
@@ -175,9 +193,8 @@ void cold_effect(byte level, struct char_data *victim)
   send_to_char("You are frozen by the biting cold!\n\r", victim);
   act("$n's strength is sapped by the biting cold!",TRUE,victim,0,0,TO_ROOM);
 
-  MakeAffect(0, victim, SPELL_TYPE_POTION,
-             SPELL_WEAKNESS, -3, APPLY_STR, 0,
-             level, 0, TRUE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(0, victim, SPELL_TYPE_POTION, SPELL_WEAKNESS, level, 0,
+	     APPLY_STR, -3, 0, APPLY_LAST);
 }
 
 void wind_effect(byte level, struct char_data *victim)
@@ -544,9 +561,8 @@ void spell_infravision(byte level, struct char_data *ch, int type,
     return;
   }
 
-  MakeAffect(ch, victim, type,
-	     SPELL_INFRAVISION, 0, APPLY_NONE, AFF_INFRAVISION,
-	     level, 1, FALSE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, victim, type, SPELL_INFRAVISION, level, 1,
+	     APPLY_NONE, 0, AFF_INFRAVISION, APPLY_LAST);
   
   send_to_char("Your eyes glow red.\n\r", victim);
   act("$n's eyes glow red.\n\r", FALSE, victim, 0, 0, TO_ROOM);
@@ -575,28 +591,26 @@ void spell_invisibility(byte level, struct char_data *ch, int type,
   act("$n slowly fades out of existence.", TRUE, victim,0,0,TO_ROOM);
   send_to_char("You vanish.\n\r", victim);
 
-  MakeAffect(ch, victim, type,
-	     SPELL_INVISIBLE, 0, 0, AFF_INVISIBLE,
-	     level * 2, 1, FALSE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, victim, type, SPELL_INVISIBLE, level * 2, 1,
+	     APPLY_NONE, 0, AFF_INVISIBLE, APPLY_LAST);
 }
 
 void spell_holy_veil(byte level, struct char_data *ch, int type,
 		     struct char_data *victim, struct obj_data *obj)
 {
-  assert((ch && obj) || victim);
-  assert(level >= 0);
+    assert((ch && obj) || victim);
+    assert(level >= 0);
 
-  if (IS_AFFECTED(victim, AFF_HOLY_VEIL)) {
-    send_to_char("Nothing seems to happen.\n\r", ch);
-    return; 
-  }
+    if (IS_AFFECTED(victim, AFF_HOLY_VEIL)) {
+	send_to_char("Nothing seems to happen.\n\r", ch);
+	return; 
+    }
 
-  act("$n begins to glow with holy essence.", TRUE, victim, 0, 0, TO_ROOM);
-  send_to_char("You begin to glow with holy essence.\n\r", victim);
+    act("$n begins to glow with holy essence.", TRUE, victim, 0, 0, TO_ROOM);
+    send_to_char("You begin to glow with holy essence.\n\r", victim);
   
-  MakeAffect(ch, victim, type,
-	     SPELL_HOLY_VEIL, 0, 0, AFF_HOLY_VEIL,
-	     level * 2, 1, FALSE, FALSE, FALSE, NULL, NULL);
+    MakeAffect(ch, victim, type, SPELL_HOLY_VEIL, level * 2, 1,
+	       APPLY_NONE, 0, AFF_HOLY_VEIL, APPLY_LAST);
 }
 
 void spell_detect_invisibility(byte level, struct char_data *ch, int type,
@@ -610,12 +624,11 @@ void spell_detect_invisibility(byte level, struct char_data *ch, int type,
     return;
   }
 
-  MakeAffect(ch, victim, type,
-	     SPELL_DETECT_INVISIBLE, 0, APPLY_NONE, AFF_DETECT_INVISIBLE,
-	     level / 2, 1, FALSE, FALSE, FALSE, NULL, NULL);
-
   act("$n's eyes briefly glow yellow", FALSE, victim, 0, 0, TO_ROOM);
   send_to_char("Your eyes tingle.\n\r", victim);
+
+  MakeAffect(ch, victim, type, SPELL_DETECT_INVISIBLE, level / 2, 1,
+	     APPLY_NONE, 0, AFF_DETECT_INVISIBLE, APPLY_LAST);
 }
 
 void spell_sense_life(byte level, struct char_data *ch, int type,
@@ -629,9 +642,8 @@ void spell_sense_life(byte level, struct char_data *ch, int type,
     return;
   }
 
-  MakeAffect(ch, victim, type,
-	     SPELL_SENSE_LIFE, 0, APPLY_NONE, AFF_SENSE_LIFE,
-	     level / 2, 1, FALSE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, victim, type, SPELL_SENSE_LIFE, level / 2, 1,
+	     APPLY_NONE, 0, AFF_SENSE_LIFE, APPLY_LAST);
 
   send_to_char("Your feel your awareness improve.\n\r", ch);
   act("$n seems to be more aware.\n\r", FALSE, victim, 0, 0, TO_ROOM);
@@ -648,9 +660,8 @@ void spell_true_seeing(byte level, struct char_data *ch, int type,
     return;
   }
 
-  MakeAffect(ch, victim, type,
-	     SPELL_TRUE_SIGHT, 0, APPLY_NONE, AFF_TRUE_SIGHT,
-	     level / 2, 2, FALSE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, victim, type, SPELL_TRUE_SIGHT, level / 2, 2,
+	     APPLY_NONE, 0, AFF_TRUE_SIGHT, APPLY_LAST);
 
   send_to_char("Your eyes glow silver.\n\r", victim);
   act("$n's eyes glow silver.\n\r", FALSE, victim, 0, 0, TO_ROOM);
@@ -667,9 +678,8 @@ void spell_sense_aura(byte level, struct char_data *ch, int type,
     return;
   }
 
-  MakeAffect(ch, victim, type,
-	     SPELL_SENSE_AURA, 0, APPLY_NONE, AFF_SENSE_AURA,
-	     level / 2, 1, FALSE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, victim, type, SPELL_SENSE_AURA, level / 2, 1,
+	     APPLY_NONE, 0, AFF_SENSE_AURA, APPLY_LAST);
 
   send_to_char("Your eyes blur and then refocus.\n\r", victim);
   act("$n's eyes blur and then refocus.\n\r", FALSE, victim, 0, 0, TO_ROOM);
@@ -863,9 +873,8 @@ void spell_armor(byte level, struct char_data *ch, int type,
   if (affected_by_spell(victim, SPELL_ARMOR))
     return;
 
-  MakeAffect(ch, victim, type,
-	     SPELL_ARMOR, -10 - level, APPLY_AC, 0,
-	     (level + 4) / 5, 2, FALSE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, victim, type, SPELL_ARMOR, (level + 4) / 5, 2,
+	     APPLY_AC, -10 - level, APPLY_AC, APPLY_LAST);
 
   send_to_char("You feel less vulnerable now.\n\r", victim);
   act("$n is less vulnerable now.", TRUE, victim, 0, 0, TO_ROOM);
@@ -883,9 +892,8 @@ void spell_fireshield(byte level, struct char_data *ch, int type,
   send_to_char("You start glowing red.\n\r", victim);
   act("$n is surrounded by a flaming red aura.",TRUE,victim,0,0,TO_ROOM);
 
-  MakeAffect(ch, victim, type,
-	     SPELL_FIRESHIELD, 0, APPLY_NONE, AFF_FIRESHIELD,
-	     3, 10, FALSE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, victim, type, SPELL_FIRESHIELD, 3, 10,
+	     APPLY_NONE, 0, AFF_FIRESHIELD, APPLY_LAST);
 }
 
 void spell_sanctuary(byte level, struct char_data *ch, int type,
@@ -900,9 +908,8 @@ void spell_sanctuary(byte level, struct char_data *ch, int type,
   send_to_char("You start glowing white.\n\r", victim);
   act("$n is surrounded by a glowing white aura.",TRUE,victim,0,0,TO_ROOM);
 
-  MakeAffect(ch, victim, type,
-	     SPELL_SANCTUARY, 0, APPLY_NONE, AFF_SANCTUARY,
-	     3, 10, FALSE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, victim, type, SPELL_SANCTUARY, 3, 10,
+	     APPLY_NONE, 0, AFF_SANCTUARY, APPLY_LAST);
 }
 
 void spell_stone_skin(byte level, struct char_data *ch, int type,
@@ -914,15 +921,10 @@ void spell_stone_skin(byte level, struct char_data *ch, int type,
   if (affected_by_spell(victim, SPELL_STONE_SKIN))
     return;
 
-  /* improve armor class */
-  MakeAffect(ch, victim, type,
-	     SPELL_STONE_SKIN, -10 - level, APPLY_AC, 0,
-	     6, 1, TRUE, FALSE, FALSE, NULL, NULL);
-
-  /* resistance to piercing weapons */
-  MakeAffect(ch, victim, type,
-	     SPELL_STONE_SKIN, IMM_PIERCE, APPLY_IMMUNE, 0,
-	     6, 3, TRUE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, victim, type, SPELL_STONE_SKIN, 6, 4,
+	     APPLY_AC, -10 - level, 0,		/* improve armor class */
+	     APPLY_IMMUNE, IMM_PIERCE, 0,	/* resistance to pierce */
+	     APPLY_LAST);
   
   send_to_char("Your skin hardens into a stone like substance.\n\r",victim);
   act("$n's skin hardens into a stone like substance.", TRUE, victim, 0, 0, TO_ROOM);
@@ -937,15 +939,10 @@ void spell_petrify(byte level, struct char_data *ch, int type,
   if (affected_by_spell(ch, SPELL_PETRIFY))
     return;
 
-  /* improve armor class */
-  MakeAffect(ch, victim, type,
-	     SPELL_PETRIFY, -10 - level, APPLY_AC, 0,
-	     6, 1, TRUE, FALSE, FALSE, NULL, NULL);
-
-  /* resistance to piercing weapons */
-  MakeAffect(ch, victim, type,
-	     SPELL_PETRIFY, IMM_PIERCE, APPLY_IMMUNE, 0,
-	     6, 3, TRUE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, victim, type, SPELL_PETRIFY, 6, 4,
+	     APPLY_AC, -10 - level, 0,		// improve ac
+	     APPLY_IMMUNE, IMM_PIERCE, 0,	// resist pierce
+	     APPLY_LAST);
 
   send_to_char("Your skin becomes very hard and petrifies.\n\r",ch);
   act("$n's skin becomes very hard and petrifies.", TRUE, ch, 0, 0, TO_ROOM);
@@ -960,9 +957,8 @@ void spell_shield(byte level, struct char_data *ch, int type,
   if (affected_by_spell(victim, SPELL_SHIELD))
     return;
 
-  MakeAffect(ch, victim, type,
-	     SPELL_SHIELD, -10 - level, APPLY_AC, 0,
-	     10, 1, FALSE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, victim, type, SPELL_SHIELD, 10, 1,
+	     APPLY_AC, -10 - level, 0, APPLY_LAST);
 
   send_to_char("You are surrounded by a force shield.\n\r",victim);
   act("$n is surrounded by a force shield.",TRUE,victim,0,0,TO_ROOM);
@@ -1030,9 +1026,8 @@ void spell_flying(byte level, struct char_data *ch, int type,
   if(IS_AFFECTED(victim, AFF_FLYING))
     return;
 
-  MakeAffect(ch, victim, type,
-	     SPELL_FLY, 0, 0, AFF_FLYING,
-	     level, 2, FALSE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, victim, type, SPELL_FLY, level, 2,
+	     APPLY_NONE, 0, AFF_FLYING, APPLY_LAST);
 
   send_to_char("Your feet rise up off the ground.\n\r", victim);
   act("$n's feet rise off the ground.", TRUE, victim, 0, 0, TO_ROOM);
@@ -1055,9 +1050,8 @@ void spell_windwalk(byte level, struct char_data *ch, int type,
   if(IS_AFFECTED(ch, AFF_FLYING))
     return;
 
-  MakeAffect(ch, ch, type,
-             SPELL_WINDWALK, 0, 0, AFF_FLYING,
-             level, 2, FALSE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, ch, type, SPELL_WINDWALK, level, 2,
+	     APPLY_NONE, 0, AFF_FLYING, APPLY_LAST);
 
   send_to_char("You rise up off the ground.\n\r", ch);
   act("$n rises off the ground.", TRUE, ch, 0, 0, TO_ROOM);
@@ -1072,9 +1066,8 @@ void spell_water_breath(byte level, struct char_data *ch, int type,
   if(IS_AFFECTED(victim, AFF_WATERBREATH))
     return;
 
-  MakeAffect(ch, victim, type,
-	     SPELL_WATER_BREATH, 0, 0, AFF_WATERBREATH,
-	     level, 1, FALSE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, victim, type, SPELL_WATER_BREATH, level, 1,
+	     APPLY_NONE, 0, AFF_WATERBREATH, APPLY_LAST);
 
   send_to_char("You make a face like a fish.\n\r",victim);
   act("$n makes a face like a fish.",TRUE,victim,0,0,TO_ROOM);
@@ -1088,9 +1081,8 @@ void spell_bless(byte level, struct char_data *ch, int type,
   if (victim->fighting ||  affected_by_spell(victim, SPELL_BLESS))
     return;
 
-  MakeAffect(ch, victim, type,
-	     SPELL_BLESS, -(MAX(1, level/10)), APPLY_SAVING_SPELL, 0,
-	     level, 1, FALSE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, victim, type, SPELL_BLESS, level, 1,
+	     APPLY_SAVING_SPELL, -(MAX(1, level/10)), 0, APPLY_LAST);
 
   send_to_char("You feel truly blessed.\n\r", victim);
   act("$n is truly blessed.", TRUE, victim, 0, 0, TO_ROOM);
@@ -1116,9 +1108,8 @@ void spell_strength(byte level, struct char_data *ch, int type,
     else
 	mod = MAX(level/11,1);
 
-    MakeAffect(ch, victim, type,
-	       SPELL_STRENGTH, mod, APPLY_STR, 0,
-	       MAX(level, 10), 1, FALSE, FALSE, FALSE, NULL, NULL);
+    MakeAffect(ch, victim, type, SPELL_STRENGTH, MAX(level, 10), 1,
+	       APPLY_STR, mod, 0, APPLY_LAST);
 
     act("You feel stronger.", FALSE, victim,0,0,TO_CHAR);
     act("$n seems stronger.\n\r", FALSE, victim, 0, 0, TO_ROOM);
@@ -1245,10 +1236,10 @@ void spell_remove_paralysis(byte level, struct char_data *ch, int type,
 {
   assert(ch && victim);
 
-  if (!IS_AFFECTED(victim,AFF_PARALYSIS))
+  if (!IS_AFFECTED(victim, AFF_PARALYSIS))
     return;
 
-  affect_from_char(victim,SPELL_PARALYSIS);
+  bit_affect_from_char(victim, AFF_PARALYSIS);
 
   send_to_char("A warm feeling penetrates your body and you are able to move again.", victim);
   act("$n is able to move again.",TRUE,victim,0,0,TO_ROOM);
@@ -1470,20 +1461,16 @@ void spell_refresh(byte level, struct char_data *ch, int type,
 void spell_track(byte level, struct char_data *ch, int type,
                  struct char_data *victim, int major)
 {
-  assert(ch && victim);
+    assert(ch && victim);
     assert(level >= 0);
 
-  if(major)
-      MakeAffect(ch, victim, type,
-		 SPELL_MAJOR_TRACK, 0, APPLY_NONE, 0,
-		 level / 10, 2, FALSE, FALSE, FALSE, NULL, NULL);
-  else
-      MakeAffect(ch, victim, type,
-		 SPELL_MINOR_TRACK, 0, APPLY_NONE, 0,
-		 level / 10, 1, FALSE, FALSE, FALSE, NULL, NULL);
+    MakeAffect(ch, victim, type, major ? SPELL_MAJOR_TRACK : SPELL_MINOR_TRACK,
+	       level / 10, major ? 2 : 1,
+	       APPLY_NONE, 0, 0, APPLY_LAST);
       
-  send_to_char("You feel your awareness grow!\n\r", victim);
-  act("$n's eyes become brighter and more alert!",FALSE,victim,0,0,TO_NOTVICT);
+    send_to_char("You feel your awareness grow!\n\r", victim);
+    act("$n's eyes become brighter and more alert!",
+	FALSE,victim,0,0,TO_NOTVICT);
 }
 
 /* really only practical for a poly to cast, but oh well */
@@ -1774,9 +1761,8 @@ void spell_blindness(byte level, struct char_data *ch, int type,
   if (saves_spell(victim,SAVING_SPELL,0))
     return;
 
-  MakeAffect(ch, victim, type,
-	     SPELL_BLINDNESS, -MAX(level/10, 1), APPLY_HITROLL, AFF_BLIND,
-	     10, 1, FALSE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, victim, type, SPELL_BLINDNESS, 10, 1,
+	     APPLY_HITROLL, -MAX(level/10, 1), AFF_BLIND, APPLY_LAST);
 
   send_to_char("You have been blinded!\n\r", victim);
   act("$n seems to be blinded!", TRUE, victim, 0, 0, TO_ROOM);
@@ -1829,9 +1815,8 @@ void spell_paralyze(byte level, struct char_data *ch, int type,
   if (saves_spell(victim, SAVING_SPELL, IMM_HOLD))
     return;
 
-  MakeAffect(ch, victim, SPELL_TYPE_POTION,
-	     SPELL_PARALYSIS, 0, APPLY_NONE, AFF_PARALYSIS,
-	     1, 0, FALSE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, victim, SPELL_TYPE_POTION, SPELL_PARALYSIS, 1, 0,
+	     APPLY_NONE, 0, AFF_PARALYSIS, APPLY_LAST);
 
   act("Your limbs freeze in place!",FALSE,victim,0,0,TO_CHAR);
   act("$n is paralyzed!",TRUE,victim,0,0,TO_ROOM);
@@ -1857,9 +1842,8 @@ void spell_curse(byte level, struct char_data *ch, int type,
   if (saves_spell(victim, SAVING_SPELL, 0))
     return;
 
-  MakeAffect(ch, victim, type,
-	     SPELL_CURSE, MAX(level/10, 1), APPLY_SAVING_SPELL, 0,
-	     10, 1, FALSE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, victim, type, SPELL_CURSE, 10, 1,
+	     APPLY_SAVING_SPELL, MAX(level/10, 1), 0, APPLY_LAST);
 
   send_to_char("You feel very uncomfortable!\n\r", victim);
   act("$n is cursed!", TRUE, victim, 0, 0, TO_ROOM);
@@ -1877,9 +1861,8 @@ void spell_faerie_fire (byte level, struct char_data *ch, int type,
   if (saves_spell(victim, SAVING_SPELL, 0))
     return;
 
-  MakeAffect(ch, victim, 0,
-	     SPELL_FAERIE_FIRE, 10 + level, APPLY_AC, 0,
-	     10, 1, FALSE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, victim, 0, SPELL_FAERIE_FIRE, 10, 1,
+	     APPLY_AC, 10 + level, 0, APPLY_LAST);
 
   send_to_char("You are briefly surrounded by a redish glow!\n\r",victim);
   act("$n is briefly surrounded by a redish glow!",TRUE,victim,0,0,TO_ROOM);
@@ -1950,9 +1933,8 @@ void spell_weakness(byte level, struct char_data *ch, int type,
   if (saves_spell(victim, SAVING_SPELL, 0))
     return;
 
-  MakeAffect(ch, victim, type,
-	     SPELL_WEAKNESS, -MAX(1, level / 10), APPLY_STR, 0,
-	     10, 1, TRUE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, victim, type, SPELL_WEAKNESS, 10, 1,
+	     APPLY_STR, -MAX(1, level / 10), 0, APPLY_LAST);
 
   send_to_char("You feel weakend!\n\r",victim);
   act("$n is weakened!",TRUE, victim, 0, 0, TO_ROOM);
@@ -1967,13 +1949,11 @@ void spell_web(byte level, struct char_data *ch, int type,
   if (saves_spell(victim, SAVING_SPELL, IMM_HOLD))
     return;
 
-  MakeAffect(ch, victim, type,
-	     SPELL_WEB, -level, APPLY_MOVE, 0,
-	     level, 1, TRUE, FALSE, FALSE, NULL, NULL);
-  MakeAffect(ch, victim, type,
-	     SPELL_WEB, IMM_FIRE, APPLY_SUSC, 0,
-	     0, 1, TRUE, FALSE, FALSE, NULL, NULL);
-  
+  MakeAffect(ch, victim, type, SPELL_WEB, level, 2,
+	     APPLY_MOVE, -level, 0,
+	     APPLY_SUSC, IMM_FIRE, 0,
+	     APPLY_LAST);
+
   if(GET_MOVE(victim) > GET_MAX_MOVE(victim))
     GET_MOVE(victim) = GET_MAX_MOVE(victim);
   update_regens(victim, updateMove);
@@ -1995,9 +1975,8 @@ void spell_sleep(byte level, struct char_data *ch, int type,
     return;
   }
 
-  MakeAffect(ch, victim, type,
-	     SPELL_SLEEP, 0, APPLY_NONE, AFF_SLEEP,
-	     MIN(5, level), 0, FALSE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, victim, type, SPELL_SLEEP, MIN(5, level), 0, 
+	     APPLY_NONE, 0, AFF_SLEEP, APPLY_LAST);
 
   send_to_char("You suddenly feel very sleepy... zzz...\n\r",victim);
   act("$n lets out a big yawn and goes to sleep.",TRUE,victim,0,0,TO_ROOM);
@@ -2082,8 +2061,9 @@ void spell_regen(byte level, struct char_data *ch, int type,
   send_to_char("You feel a regenerative force enter your body.\n\r", victim);
   act("A regenerative force is channeled into $n.",TRUE,victim,0,0,TO_ROOM);
 
-  MakeAffect(ch, victim, type, SPELL_REGEN, 0, APPLY_NONE, AFF_REGENERATE,
-             3, 15, FALSE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, victim, type, SPELL_REGEN, 3, 15,
+	     APPLY_NONE, 0, AFF_REGENERATE, APPLY_LAST);
+
   update_regens(victim, updateAll);
 }
 
@@ -2730,7 +2710,7 @@ void spell_charm(byte level, struct char_data *ch, int type,
   
   if(NewSkillSave(ch, victim, SPELL_CHARM, 0, IMM_CHARM))
   {
-    if(!NewSkillSave(victim, ch, 0, 0, 0)) {
+    if(!IS_PC(victim) && !NewSkillSave(victim, ch, 0, 0, 0)) {
       act("You fail to charm the now angry $N!",FALSE,ch,0,victim,TO_CHAR);
       act("You are angered by $n's attempt to charm you!",TRUE,ch,0,victim,TO_VICT);
       act("$n fails to charm the now angry $N!",TRUE,ch,0,victim,TO_ROOM);
@@ -3607,33 +3587,21 @@ void spell_dispel_magic(byte level, struct char_data *ch, int type,
     flag = GET_MAX_LEVEL(victim) <= level;
 
     for (af=victim->affected; af; af=naf) {
-	for(naf = af->next ; naf && naf->type == af->type ; naf = naf->next)
-	    ;
+	naf = af->next();
 	
 	if(GET_TRUST(victim) < TRUST_LORD)
 	{
 	    for(i = 0 ; remove[i] ; ++i)
-		if (af->type==remove[i])
+		if (af->type()==remove[i])
 		    break;
 	    if(!remove[i])
 		continue;
-	    if(af->type==SPELL_SANCTUARY || af->type==SPELL_FIRESHIELD)
+	    if(af->type()==SPELL_SANCTUARY || af->type()==SPELL_FIRESHIELD)
 		agg = TRUE;
 	}
 	
-	if ((flag || !saves_spell(victim, SAVING_SPELL, 0)) &&
-           !af->expire_proc_pointer) { 
-	    act("Some of the magic around $n's body fades.",
-		TRUE,victim,0,0,TO_ROOM);
-	    if((af->type >= 0) &&
-	       (af->type < MAX_SKILLS) &&
-	       *spell_wear_off_msg[af->type])
-	    {
-		send_to_char(spell_wear_off_msg[af->type], victim);
-		send_to_char("\n\r", victim);
-	    }
-            affect_from_char(victim, af->type);
-	}
+	if (flag || !saves_spell(victim, SAVING_SPELL, 0))
+	    af->expire();
     }
 
     if (IS_AFFECTED(victim, AFF_SANCTUARY)) {
@@ -3664,128 +3632,98 @@ void spell_dispel_magic(byte level, struct char_data *ch, int type,
 /*** wards of protection ***/
 /***************************/
 
+static void ward(char_data* ch, char_data* victim,
+		 int type, int spell, FLAGS bits)
+{
+    int apply, leech;
+
+    if(affected_by_spell(victim, spell)) 
+    {
+	apply = APPLY_M_IMMUNE;
+	leech = 40;
+    } 
+    else
+    {
+	apply = APPLY_IMMUNE;
+	leech = 10;
+    }
+
+    MakeAffect(ch, victim, type, spell, 3, leech, apply, bits, 0, APPLY_LAST);
+}
+
 void spell_ward_fire(byte level, struct char_data *ch, int type,
                      struct char_data *victim, struct obj_data *obj)
 {
-  int leech;
-  long apply;
+    assert(victim);
+    assert(level >= 0);
 
-  assert(victim);
-  assert(level >= 0);
+    if (IsImmune(victim, IMM_FIRE))
+	return;
 
-  if (IsImmune(victim, IMM_FIRE))
-    return;
-  apply=APPLY_IMMUNE; leech=10;
-  if (affected_by_spell(victim, SPELL_WARD_FIRE)) {
-    affect_from_char(victim, SPELL_WARD_FIRE);
-    apply=APPLY_M_IMMUNE; leech=40;
-  }
+    ward(ch, victim, type, SPELL_WARD_FIRE, IMM_FIRE);
 
-  MakeAffect(ch, victim, type,
-             SPELL_WARD_FIRE, IMM_FIRE, apply, 0,
-             3, leech, FALSE, FALSE, FALSE, NULL, NULL);
-
-  send_to_char("You are protected by a fire ward.\n\r",victim);
-  act("$n is protected by a fire ward.", TRUE, victim, 0, 0, TO_ROOM);
+    send_to_char("You are protected by a fire ward.\n\r",victim);
+    act("$n is protected by a fire ward.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
 void spell_ward_cold(byte level, struct char_data *ch, int type,
                      struct char_data *victim, struct obj_data *obj)
 {
-  int leech;
-  long apply;
+    assert(victim);
+    assert(level >= 0);
 
-  assert(victim);
-  assert(level >= 0);
+    if (IsImmune(victim, IMM_COLD))
+	return;
 
-  if (IsImmune(victim, IMM_COLD))
-    return;
-  apply=APPLY_IMMUNE; leech=10;
-  if (affected_by_spell(victim, SPELL_WARD_COLD)) {
-    affect_from_char(victim, SPELL_WARD_COLD);
-    apply=APPLY_M_IMMUNE; leech=40;
-  }
+    ward(ch, victim, type, SPELL_WARD_COLD, IMM_COLD);
 
-  MakeAffect(ch, victim, type,
-             SPELL_WARD_COLD, IMM_COLD, apply, 0,
-             3, leech, FALSE, FALSE, FALSE, NULL, NULL);
-
-  send_to_char("You are protected by a cold ward.\n\r",victim);
-  act("$n is protected by a cold ward.", TRUE, victim, 0, 0, TO_ROOM);
+    send_to_char("You are protected by a cold ward.\n\r",victim);
+    act("$n is protected by a cold ward.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
 void spell_ward_elec(byte level, struct char_data *ch, int type,
                      struct char_data *victim, struct obj_data *obj)
 {
-  int apply, leech;
+    assert(victim);
+    assert(level >= 0);
 
-  assert(victim);
-  assert(level >= 0);
+    if (IsImmune(victim, IMM_ELEC))
+	return;
 
-  if (IsImmune(victim, IMM_ELEC))
-    return;
-  apply=APPLY_IMMUNE; leech=10;
-  if (affected_by_spell(victim, SPELL_WARD_ELEC)) {
-    affect_from_char(victim, SPELL_WARD_ELEC);
-    apply=APPLY_M_IMMUNE; leech=40;
-  }
+    ward(ch, victim, type, SPELL_WARD_ELEC, IMM_ELEC);
 
-  MakeAffect(ch, victim, type,
-             SPELL_WARD_ELEC, IMM_ELEC, apply, 0,
-             3, leech, FALSE, FALSE, FALSE, NULL, NULL);
-
-  send_to_char("You are protected by an electric ward.\n\r",victim);
-  act("$n is protected by an electric ward.", TRUE, victim, 0, 0, TO_ROOM);
+    send_to_char("You are protected by an electric ward.\n\r",victim);
+    act("$n is protected by an electric ward.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
 void spell_ward_energy(byte level, struct char_data *ch, int type,
                        struct char_data *victim, struct obj_data *obj)
 {
-  int leech;
-  long apply;
+    assert(victim);
+    assert(level >= 0);
 
-  assert(victim);
-  assert(level >= 0);
+    if (IsImmune(victim, IMM_ENERGY))
+	return;
 
-  if (IsImmune(victim, IMM_ENERGY))
-    return;
-  apply=APPLY_IMMUNE; leech=10;
-  if (affected_by_spell(victim, SPELL_WARD_ENERGY)) {
-    affect_from_char(victim, SPELL_WARD_ENERGY);
-    apply=APPLY_M_IMMUNE; leech=40;
-  }
+    ward(ch, victim, type, SPELL_WARD_ENERGY, IMM_ENERGY);
 
-  MakeAffect(ch, victim, type,
-             SPELL_WARD_ENERGY, IMM_ENERGY, apply, 0,
-             3, leech, FALSE, FALSE, FALSE, NULL, NULL);
-
-  send_to_char("You are protected by an energy ward.\n\r",victim);
-  act("$n is protected by an energy ward.", TRUE, victim, 0, 0, TO_ROOM);
+    send_to_char("You are protected by an energy ward.\n\r",victim);
+    act("$n is protected by an energy ward.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
 void spell_ward_acid(byte level, struct char_data *ch, int type,
                      struct char_data *victim, struct obj_data *obj)
 {
-  int leech;
-  long apply;
+    assert(victim);
+    assert(level >= 0);
 
-  assert(victim);
-  assert(level >= 0);
+    if (IsImmune(victim, IMM_ACID))
+	return;
 
-  if (IsImmune(victim, IMM_ACID))
-    return;
-  apply=APPLY_IMMUNE; leech=10;
-  if (affected_by_spell(victim, SPELL_WARD_ACID)) {
-    affect_from_char(victim, SPELL_WARD_ACID);
-    apply=APPLY_M_IMMUNE; leech=40;
-  }
+    ward(ch, victim, type, SPELL_WARD_ACID, IMM_ACID);
 
-  MakeAffect(ch, victim, type,
-             SPELL_WARD_ACID, IMM_ACID, apply, 0,
-             3, leech, FALSE, FALSE, FALSE, NULL, NULL);
-
-  send_to_char("You are protected by an acid ward.\n\r",victim);
-  act("$n is protected by an acid ward.", TRUE, victim, 0, 0, TO_ROOM);
+    send_to_char("You are protected by an acid ward.\n\r",victim);
+    act("$n is protected by an acid ward.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
 void spell_stone_fist(byte level, struct char_data *ch, int type,
@@ -3807,9 +3745,8 @@ void spell_stone_fist(byte level, struct char_data *ch, int type,
   mod_amt = MIN(GET_MAX_LEVEL(victim)/10,GET_MAX_LEVEL(ch)/10);
   mod_amt = MAX(1,(mod_amt - 1));
 
-  MakeAffect(ch, victim, type,
-             SPELL_STONE_FIST, mod_amt, APPLY_BHD, 0,
-             3, 10, FALSE, FALSE, FALSE, NULL, NULL);
+  MakeAffect(ch, victim, type, SPELL_STONE_FIST, 3, 10,
+	     APPLY_BHD, mod_amt, 0, APPLY_LAST);
 
   send_to_char("Your fists become lethally hard and stone like.\n\r", victim);
   act("$n's fists become lethally hard and stone like.",TRUE,victim,0,0,TO_ROOM);

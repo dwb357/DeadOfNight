@@ -3,9 +3,9 @@
 *                                                                         *
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
-*  $Author: egreen $
-*  $Date: 1996/07/24 05:08:57 $
-*  $Revision: 1.16 $
+*  $Author: dwb $
+*  $Date: 1996/11/30 06:02:16 $
+*  $Revision: 1.17 $
 **************************************************************************/
 
 
@@ -42,11 +42,35 @@ int eval_lhs_op_rhs(char *expr, char *result, game_data *go,
 int room_data::cmd_interp(char *arg) { log(arg); return 1; }
 
 /* local structures */
-struct wait_event_t {
-    event_t event;
-    struct trigger_data *trigger;
-    struct script_data *script;
-    game_data *go;
+class wait_event_t : public event_t 
+{
+public:
+    wait_event_t(trigger_data* trigger, script_data* script, game_data* go)
+	: event_t("wait: %s %x", ss_data(script->name), trigger->interest)
+    {
+	m_trigger = trigger;
+	m_script = script;
+	m_go = go;
+
+	m_trigger->wait_event = this;
+    }
+    ~wait_event_t(void)
+    {
+	m_trigger->wait_event = 0;
+    }
+
+    void process(int now)
+    {
+	script_driver(m_go, m_script, m_trigger, TRIG_RESTART);
+
+	delete this;
+    }
+
+
+protected:
+    trigger_data *m_trigger;
+    script_data *m_script;
+    game_data *m_go;
 };
 
 
@@ -340,16 +364,6 @@ void assign_script_cmd_ptrs(void)
     //assign_mob_cmd_ptrs();
     //assign_wld_cmd_ptrs();
 }
-
-void trig_wait_event(wait_event_t* event, long now)
-{
-    TRIG_WAIT(event->trigger) = NULL;
-
-    script_driver(event->go, event->script, event->trigger, TRIG_RESTART);
-
-    FREE(event);  
-}
-
 
 /* adds a variable with given name and value to trigger */
 void add_var(struct trig_var_data **var_list, char *name, char *value)
@@ -1221,14 +1235,8 @@ void process_wait(game_data *go, struct script_data *sc,
 	}
     }
 
-    CREATE(event, struct wait_event_t, 1);
-    event->trigger = trig;
-    event->script = sc;
-    event->go = go;
-
-    TRIG_WAIT(trig) = event_queue_pulse((event_t*) event,
-					next_pulse(time),
-					(event_func) trig_wait_event, NULL);
+    event = new wait_event_t(trig, sc, go);
+    event->queue(next_pulse(time), TRUE);
 
     trig->curr_state = cl->next;
 }

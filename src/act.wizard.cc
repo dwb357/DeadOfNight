@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/04/30 04:43:29 $
-*  $Revision: 1.101 $
+*  $Date: 1997/05/01 06:40:52 $
+*  $Revision: 1.102 $
 ************************************************************************* */
 
 #include "config.h"
@@ -80,11 +80,6 @@ extern "C"
     void CreateOneRoom(dword loc_nr);
 
 
-/* for automatic shutdown */
-event_t *shutdown_event = NULL;
-int shutdown_time = 0;
-
-
 void stop_all_followers(struct char_data *ch)
 {
   register struct char_data *i;
@@ -98,16 +93,13 @@ void stop_all_followers(struct char_data *ch)
 
 void trans_affects(struct char_data *from, struct char_data *to)
 {
-  struct affected_type *af, *next_af_dude, afcopy;
+    struct affected_type *af;
 
-  for (af = from->affected ; af ; af = next_af_dude) {
-    next_af_dude = af->next;
-
-    afcopy = *af;
-
-    affect_join(to, &afcopy, FALSE, FALSE);
-    affect_remove(from, af);
-  }
+    while((af = from->affected) != NULL)
+    {
+	af->remove();
+	af->apply(to);
+    }
 }
 
 void do_reimburse(struct char_data *ch, char *argument, int cmd)
@@ -1428,48 +1420,52 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	if (k->affected) {
 	    sb.append(
 	       "\n\rAffecting Spells/Skills:\n\r------------------------\n\r");
-	    for(aff = k->affected; aff; aff = aff->next) {
-		if (IS_SET(spell_by_number(aff->type)->targets, TAR_SKILL))
-		    sb.printf("Skill : '%s'\n\r", spell_name(aff->type));
+	    for(aff = k->affected; aff; aff = aff->next()) 
+	    {
+		if (IS_SET(spell_by_number(aff->type())->targets, TAR_SKILL))
+		    sb.printf("Skill : '%s'\n\r", spell_name(aff->type()));
                 else
-                    sb.printf("Spell : '%s'\n\r", spell_name(aff->type));
-		switch(aff->location)
+                    sb.printf("Spell : '%s'\n\r", spell_name(aff->type()));
+		if(aff->mana_cost())
 		{
-		case APPLY_NONE:
-		    break;
-
-		case APPLY_IMMUNE:
-		case APPLY_SUSC:
-		case APPLY_M_IMMUNE:
-		    sprintbit(aff->modifier, immunity_names, buf2);
-		    sb.printf("     %s to %s\n\r",
-			      apply_types[(int) aff->location], buf2);
-		    break;
-		    
-		default:
-		    sb.printf("     Modifies %s by %ld points\n\r",
-			      apply_types[(int) aff->location], aff->modifier);
-		    break;
-		}
-		if(aff->bitvector)
-		{
-		    sb.append("     Bits Set: ");
-		    sprintbit(aff->bitvector,affected_bits,buf);
-		    sb.append(buf);
-		    sb.append("\n\r");
-		}
-		if(aff->mana_cost)
-		{
-		    struct char_data* caster = FindChar(aff->caster);
+		    struct char_data* caster = aff->caster();
 		    sb.printf("     Mana: %d  Caster: %s\n\r",
-			      aff->mana_cost,
+			      aff->mana_cost(),
 			      caster ? GET_NAME(caster) : "disconnected...");
 		}
-		if(aff->duration)
+		if(aff->duration())
 		{
-		    sb.printf("     Expires in %d hours\n\r", aff->duration);
+		    sb.printf("     Expires in %d hours\n\r", aff->duration());
 		}
-		sb.printf("     Save Bonus: %d\n\r", aff->save_bonus);
+//		sb.printf("     Save Bonus: %d\n\r", aff->save_bonus);
+		for(i = 0 ; i < aff->count() ; ++i)
+		{
+		    switch(aff->location(i))
+		    {
+		    case APPLY_NONE:
+			break;
+
+		    case APPLY_IMMUNE:
+		    case APPLY_SUSC:
+		    case APPLY_M_IMMUNE:
+			sprintbit(aff->modifier(i), immunity_names, buf2);
+			sb.printf("     %s to %s\n\r",
+				  apply_types[(int) aff->location(i)], buf2);
+			break;
+		    
+		    default:
+			sb.printf("     Modifies %s by %ld points\n\r",
+				  apply_types[aff->location(i)], aff->modifier(i));
+			break;
+		    }
+		    if(aff->bitvector(i))
+		    {
+			sb.append("     Bits Set: ");
+			sprintbit(aff->bitvector(i),affected_bits,buf);
+			sb.append(buf);
+			sb.append("\n\r");
+		    }
+		}
 	    }
 	}
     }
@@ -2049,84 +2045,103 @@ void do_shutdow(struct char_data *ch, char *argument, int cmd)
 	send_to_char("If you want to shut something down - say so!\n\r", ch);
 }
 
+class shutdown_event_t*	shutdown_event = 0;
 
-void shutdown_func(event_t* theEvent, long now)
+class shutdown_event_t : public event_t
 {
-    char buf[100];
-    int when, next_time;
-    struct descriptor_data *d;
+public:
+    shutdown_event_t(long when)
+	: event_t("shutdown %s", ctime(&when))
+    {
+	m_when = when;
+	shutdown_event = this;
+    }
+    ~shutdown_event_t(void)
+    {
+	if(shutdown_event == this)
+	    shutdown_event = 0;
+    }
 
-    sprintf(buf, "\n\r\aThe game will autoreboot in %d minute%s.\n\r\n\r",
-	    shutdown_time, shutdown_time == 1 ? "" : "s");
+    int		when(void) const	{ return m_when; }
 
-    if (shutdown_time > 10)
+    void	process(int now)
     {
-	next_time = shutdown_time - 10;
-	shutdown_time = 10;
-    }
-    else if (shutdown_time > 5)
-    {
-	next_time = shutdown_time - 5;
-	shutdown_time = 5;
-    }
-    else if (shutdown_time > 1)
-    {
-	next_time = shutdown_time - 1;
-	shutdown_time = 1;
-    }
-    else if (shutdown_time > 0)
-    {
-	next_time = shutdown_time;
-	shutdown_time = 0;
-    }
-    else if (shutdown_time == 0)
-    {
-	shutdown_time = -1;
+	char buf[100];
+	struct descriptor_data *d;
+	int delta;
+	int next_time;
 
-	EACH_DESCRIPTOR(d_iter, d)
+	now /= 60;	// convert to minutes
+	delta = m_when - now;
+
+	sprintf(buf, "\n\r\aThe game will autoreboot in %d minute%s.\n\r\n\r",
+		delta, delta == 1 ? "" : "s");
+
+	if (delta > 10)
 	{
-	    if (!d->connected && d->character)
-	    {
-		send_to_char("The demi-lich has forced you to 'wake'.\n\r",
-			     d->character);
-		do_wake(d->character, "", 46);
-		send_to_char("The tangle tree has forced you to 'stand'.\n\r",
-			     d->character);
-		do_stand(d->character, "", 42);
-		send_to_char("The avatar of Lue Chi Woe has forced you to 'return'.\n\r",
-			     d->character);
-		do_return(d->character, "", 204);
-		send_to_char("The Purple Spotted Snorklewacker has forced you to 'save'.\n\r",
-			     d->character);
-		do_save(d->character, "", 69);
-	    }
+	    next_time = delta - 10;
+	    delta = 10;
 	}
-	END_ITER(d_iter);
+	else if (delta > 5)
+	{
+	    next_time = delta - 5;
+	    delta = 5;
+	}
+	else if (delta > 1)
+	{
+	    next_time = delta - 1;
+	    delta = 1;
+	}
+	else if (delta > 0)
+	{
+	    next_time = delta;
+	    delta = 0;
+	}
+	else if (delta == 0)
+	{
+	    delta = -1;
 
-	send_to_all_regardless("\n\rThe world explodes, scattering bits of humanity across the universe.\n\r\n\r");
-	shutdown_event = event_queue_pulse(theEvent, pulse + 1, shutdown_func,
-					   "auto shutdown");
-	return;
+	    EACH_DESCRIPTOR(d_iter, d) {
+		if (!d->connected && d->character)
+		{
+		    send_to_char("The demi-lich has forced you to 'wake'.\n\r",
+				 d->character);
+		    do_wake(d->character, "", 46);
+		    send_to_char("The tangle tree has forced you to 'stand'.\n\r",
+				 d->character);
+		    do_stand(d->character, "", 42);
+		    send_to_char("The avatar of Lue Chi Woe has forced you to 'return'.\n\r",
+				 d->character);
+		    do_return(d->character, "", 204);
+		    send_to_char("The Purple Spotted Snorklewacker has forced you to 'save'.\n\r",
+				 d->character);
+		    do_save(d->character, "", 69);
+		}
+	    }
+	    END_ITER(d_iter);
+
+	    send_to_all_regardless("\n\rThe world explodes, scattering bits of humanity across the universe.\n\r\n\r");
+
+	    queue(next_pulse(1), TRUE);
+	    return;
+   	}
+	else
+	{
+	    return;
+	}
+
+	send_to_all_regardless(buf);
+	queue(now + 60 * next_time, FALSE);
     }
-    else
-    {
-	goaway = -1;
-	return;
-    }
 
-    send_to_all_regardless(buf);
-    when = pulse + 60 * next_time * PULSE_PER_REAL_SEC;
-    shutdown_event = event_queue_pulse(theEvent, when, shutdown_func,
-				      "auto shutdown");
-
-    return;
-}
-
+private:
+    long	m_when;
+};
 
 void do_shutdown(struct char_data *ch, char *argument, int cmd)
 {
     char buf[MAX_INPUT_LENGTH], arg[MAX_INPUT_LENGTH];
-    int tm;
+    int tm = 0;
 
     if (IS_NPC(ch))
 	return;
@@ -2158,10 +2173,9 @@ void do_shutdown(struct char_data *ch, char *argument, int cmd)
 		send_to_char("No shutdown is scheduled.\n\r", ch);
 	    else
 	    {
-		tm = shutdown_event->when - pulse;
+		tm = shutdown_event->when() - time(0);
 		print_ch(ch, "Shutdown will occur in %.1f minutes.\n\r",
-			 (float) tm / (60 * PULSE_PER_REAL_SEC) +
-			 (float) shutdown_time);
+			 (float) tm / 60.);
 	    }
 	}
 	else if ((tm = atoi(arg)) > 0)
@@ -2174,30 +2188,25 @@ void do_shutdown(struct char_data *ch, char *argument, int cmd)
 		return;
 	    }
 
-	    shutdown_time = tm;
+	    new shutdown_event_t(tm);
 
 	    send_to_char("Okay.\n\r", ch);
 	    sprintf(buf, "Automatic shutdown started by %s for %d minutes.",
 		    GET_NAME(ch), tm);
 	    slog(buf);
 	    WriteToImmort(buf, GET_INVIS_LEV(ch));
-
-	    shutdown_func(NULL, pulse);
 	}
 	else
 	    send_to_char(
 		"If you want to shutdown now, just use \"shutdown\".\n\r", ch);
     }
-
     else if (!str_cmp(arg, "cancel"))
     {
 	if (!shutdown_event)
 	    send_to_char("No shutdown had been scheduled.\n\r", ch);
 	else
 	{
-	    event_cancel(shutdown_event, 1);
-	    shutdown_event = NULL;
-
+	    delete shutdown_event;
 	    send_to_char("Okay.\n\r", ch);
 	    send_to_all("Automatic shutdown has been canceled.\n\r");
 	    sprintf(buf, "Shutdown canceled by %s.", GET_NAME(ch));
@@ -3686,50 +3695,56 @@ void do_show(char_data *ch, char *argument, int cmd)
     sb.page_string(ch);
 }
 
-struct pulse_timer
-{
-    event_t		timer;
-    struct timeval	start;
-    long		pulse;
-    CHARACTER		who;
-};
-
 extern struct time_record	busy_times[];
 extern int			busy_count;
 
-static int pulse_timer_event(struct pulse_timer* timer, long now)
+class pulse_timer : public event_t
 {
-    struct char_data*	ch;
-    struct timeval	end;
-    
-    if((ch = FindChar(timer->who)))
+public:
+    pulse_timer(char_data* who, int pulse)
+	: event_t("Pulse Timer")
     {
-	double elapsed;
-	
-	gettimeofday(&end, NULL);
-	
-	send_to_char("Pulse Timer fired\n\r", ch);
-	
-	end = timediff(end, timer->start);
-	elapsed = tv_double(end);
-	print_ch(ch, "Real Time:  %12.6f\r\n", elapsed);
-	
-	timer->pulse = pulse - timer->pulse;
-	while(timer->pulse < 0)
-	    timer->pulse += PULSE_PER_MUD_HOUR;
-	print_ch(ch, "Tick Time:  %5ld\r\n", timer->pulse);
-	
-	elapsed = elapsed / (double) timer->pulse;
-	print_ch(ch, "Avg. Time:  %12.6f\r\n", elapsed);
-	
-	tr_dump_char(ch, busy_times, busy_count);
+	m_who = who->myIdent;
+	m_pulse = pulse;
+	gettimeofday(&m_start, NULL);
     }
-    
-    FREE(timer);
-    
-    return 1;
-}
 
+    void process(int now)
+    {
+	struct char_data* ch;
+	struct timeval	end;
+    
+	if((ch = FindChar(m_who)))
+	{
+	    double elapsed;
+	
+	    gettimeofday(&end, NULL);
+	
+	    send_to_char("Pulse Timer fired\n\r", ch);
+	
+	    end = timediff(end, m_start);
+	    elapsed = tv_double(end);
+	    print_ch(ch, "Real Time:  %12.6f\r\n", elapsed);
+	
+	    m_pulse = now - m_pulse;
+	    while(m_pulse < 0)
+		m_pulse += PULSE_PER_MUD_HOUR;
+	    print_ch(ch, "Tick Time:  %5ld\r\n", m_pulse);
+	
+	    elapsed = elapsed / (double) m_pulse;
+	    print_ch(ch, "Avg. Time:  %12.6f\r\n", elapsed);
+	
+	    tr_dump_char(ch, busy_times, busy_count);
+	}
+    
+	delete this;
+    }
+
+private:
+    struct timeval	m_start;
+    long		m_pulse;
+    CHARACTER		m_who;
+};
 
 void do_debug(struct char_data *ch, char *argument, int cmd)
 {
@@ -3777,26 +3792,11 @@ void do_debug(struct char_data *ch, char *argument, int cmd)
 	break;
 	
     case 3:
-	{
-	    struct pulse_timer	*timer;
-	    int			i;
-	    
-	    CREATE(timer, struct pulse_timer, 1);
-	    timer->pulse = pulse;
-	    timer->who = ch->myIdent;
-	    gettimeofday(&timer->start, NULL);
-	    
-	    for(i = 0 ; i < busy_count ; ++i)
-		tr_reset(busy_times + i, NULL);
-	    send_to_char("Busy Times reset\n\r", ch);
-	    
-	    event_queue_pulse((event_t*) timer,
-			      next_pulse(PULSE_PER_MUD_HOUR),
-			      (event_func) pulse_timer_event,
-			      "pulse timer");
-	    
-	    send_to_char("Pulse Timer Started\n\r", ch);
-	}
+	for(int i = 0 ; i < busy_count ; ++i)
+	    tr_reset(busy_times + i, NULL);
+	send_to_char("Busy Times reset\n\r", ch);
+	new pulse_timer(ch, pulse);
+	send_to_char("Pulse Timer Started\n\r", ch);
 	break;
 	
     case 4:
@@ -3805,12 +3805,8 @@ void do_debug(struct char_data *ch, char *argument, int cmd)
 	break;
 	
     case 5:
-	{
-	    int	i;
-	    for(i = 0 ; i < busy_count ; ++i)
-		tr_reset(busy_times + i, NULL);
-	    send_to_char("Busy Times reset\n\r", ch);
-	}
+	for(int i = 0 ; i < busy_count ; ++i)
+	    tr_reset(busy_times + i, NULL);
 	break;
     }
 }

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:16 $
-*  $Revision: 1.4 $
+*  $Date: 1997/03/26 22:12:59 $
+*  $Revision: 1.5 $
 */
 
 #include "config.h"
@@ -33,7 +33,7 @@ void string_block::empty(void)
     if(data)
 	FREE(data);
 
-    size = 50;
+    size = 1024;
     CREATE(data, char, size);
     *data = '\0';
     cur = 0;
@@ -48,8 +48,8 @@ void string_block::append(const char *str)
 
     if (len > size)
     {
-	if (len > (size*=2))
-	    size = len;
+	if (len > (size += 1024))
+	    size = (len + 1023) & 1023;
 	RECREATE(data, char, size);
     }
 

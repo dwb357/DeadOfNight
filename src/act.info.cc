@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/05/13 19:56:32 $
-*  $Revision: 1.81 $
+*  $Date: 1997/05/19 04:57:36 $
+*  $Revision: 1.82 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2794,105 +2794,97 @@ void do_world(struct char_data *ch, char *argument, int cmd)
 
 void do_attribute(struct char_data *ch, char *argument, int cmd)
 {
-  char buf[MAX_STRING_LENGTH];
-  struct affected_type *aff;
-  int type;
+    char buf[MAX_STRING_LENGTH];
+    affected_type *aff;
   
-  print_ch(ch,
-	   "You are %d years and %d months, %d cms, and you weigh %d lbs.\n\r",
-	   GET_AGE(ch), age(ch).month,
-	   ch->height,
-	   ch->weight);
+    print_ch(ch, "You are %d years and %d months\n\r", 
+	     GET_AGE(ch), age(ch).month);
+    print_ch(ch, "You stand %d cms and you weigh %d lbs.\n\r",
+	     ch->height, ch->weight);
 
+    print_ch(ch, "You are carrying %d lbs of equipment.  ", IS_CARRYING_W(ch));
+
+    if((GET_MAX_LEVEL(ch) <= 2) && !IS_GOD(ch))
+	return;
+
+    print_ch(ch, "Your alignment is %d (-1000 to 1000).\n\r",
+	     GET_ALIGNMENT(ch));
+
+    if((GET_MAX_LEVEL(ch) <= 5) && !IS_GOD(ch))
+	return;
   
-  print_ch(ch, "You are carrying %d lbs of equipment.  ", IS_CARRYING_W(ch));
+    print_ch(ch,"Your armor is %d (-200 to 200).\n\r",MAX(-200, MIN(200, ch->armor)));
 
-  if((GET_MAX_LEVEL(ch) <= 2) && !IS_GOD(ch))
-    return;
-
-  print_ch(ch, "Your alignment is %d (-1000 to 1000).\n\r",
-	  GET_ALIGNMENT(ch));
-
-  if((GET_MAX_LEVEL(ch) <= 5) && !IS_GOD(ch))
-    return;
+    if((GET_MAX_LEVEL(ch) <= 8) && !IS_GOD(ch))
+	return;
   
-  print_ch(ch,"Your armor is %d (-200 to 200).\n\r",MAX(-200, MIN(200, ch->armor)));
+    print_ch(ch, "You can carry a maximum of %d lbs.\n\r", CAN_CARRY_W(ch));
 
-  if((GET_MAX_LEVEL(ch) <= 8) && !IS_GOD(ch))
-    return;
+    print_ch(ch,"You have %d STR, %d INT, %d WIS, %d DEX, %d CON.\n\r",
+	     GET_STR(ch), GET_INT(ch), GET_WIS(ch), GET_DEX(ch), GET_CON(ch));
+
+    if((GET_MAX_LEVEL(ch) <= 11) && !IS_GOD(ch))
+	return;
   
-  print_ch(ch, "You can carry a maximum of %d lbs.\n\r", CAN_CARRY_W(ch));
+    print_ch(ch,
+	     "Your bare hand damage is %dd%d."
+	     "  Your maximum weapon weight is: %d pounds.\n\r",
+	     ch->damnodice, ch->damsizedice,
+	     str_app[GET_STR(ch)].wield_w);
+    print_ch(ch, "Your hitroll and damroll are %d and %d respectively (including strength).\n\r\n\r",
+	     GET_HITROLL(ch)+str_app[GET_STR(ch)].tohit, 
+	     GET_DAMROLL(ch)+str_app[GET_STR(ch)].todam);
 
-  print_ch(ch,"You have %d STR, %d INT, %d WIS, %d DEX, %d CON.\n\r",
-	  GET_STR(ch), GET_INT(ch), GET_WIS(ch), GET_DEX(ch), GET_CON(ch));
-
-  if((GET_MAX_LEVEL(ch) <= 11) && !IS_GOD(ch))
-    return;
+    if((GET_MAX_LEVEL(ch) <= 14) && !IS_GOD(ch))
+	return;
   
-  print_ch(ch,
-	  "Your bare hand damage is %dd%d."
-	  "  Your maximum weapon weight is: %d pounds.\n\r",
-	  ch->damnodice, ch->damsizedice,
-	  str_app[GET_STR(ch)].wield_w);
-  print_ch(ch, "Your hitroll and damroll are %d and %d respectively (including strength).\n\r\n\r",
-	  GET_HITROLL(ch)+str_app[GET_STR(ch)].tohit, 
-          GET_DAMROLL(ch)+str_app[GET_STR(ch)].todam);
-
-  if((GET_MAX_LEVEL(ch) <= 14) && !IS_GOD(ch))
-    return;
-  
-  print_ch(ch,"Apply to saving throws:  [%d against paralyzation]    [%d against rod]\n\r",
-	  ch->apply_saving_throw[0],
-	  ch->apply_saving_throw[1]);
-  print_ch(ch,"-----------------------  [%d against petrification]   [%d against breath]\n\r",
-	  ch->apply_saving_throw[2],
-	  ch->apply_saving_throw[3]);
-  print_ch(ch,"                         [%d against spell]\n\r\n\r",
-	  ch->apply_saving_throw[4]);
+    print_ch(ch,"Apply to saving throws:  [%d against paralyzation]    [%d against rod]\n\r",
+	     ch->apply_saving_throw[0],
+	     ch->apply_saving_throw[1]);
+    print_ch(ch,"-----------------------  [%d against petrification]   [%d against breath]\n\r",
+	     ch->apply_saving_throw[2],
+	     ch->apply_saving_throw[3]);
+    print_ch(ch,"                         [%d against spell]\n\r\n\r",
+	     ch->apply_saving_throw[4]);
       
-  if (ch->affected)
-  {
-    send_to_char("\n\rAffecting Spells/Skills:\n\r------------------------\n\r", ch);
-    type = 0;
-    for(aff = ch->affected; aff; aff = aff->next)
+    if (ch->affected)
     {
-      if(aff->type != type)
-      {
-	if (IS_SET(spell_by_number(aff->type)->targets, TAR_SKILL))
-	  print_ch(ch, "Skill : '%s'\n\r", spell_name(aff->type));
-	else
-	  print_ch(ch, "Spell : '%s'\n\r", spell_name(aff->type));
-	type = aff->type;
-      }
+	send_to_char("\n\rAffecting Spells/Skills:\n\r------------------------\n\r", ch);
+	for(aff = ch->affected; aff; aff = aff->next())
+	{
+	    if (IS_SET(spell_by_number(aff->type())->targets, TAR_SKILL))
+		print_ch(ch, "Skill : '%s'\n\r", spell_name(aff->type()));
+	    else
+		print_ch(ch, "Spell : '%s'\n\r", spell_name(aff->type()));
+	}
     }
-  }
 
-  if (ch->affected_by)
-  {
-    send_to_char("\n\rAffects Summary:\n\r----------------\n\r", ch);
-    sprintbit(ch->affected_by & ~(AFF_SNEAK | AFF_HIDE),affected_bits,buf);
-    strcat(buf,"\n\r");
-    send_to_char(buf, ch);
-  }
+    if (ch->affected_by)
+    {
+	send_to_char("\n\rAffects Summary:\n\r----------------\n\r", ch);
+	sprintbit(ch->affected_by & ~(AFF_SNEAK | AFF_HIDE),affected_bits,buf);
+	strcat(buf,"\n\r");
+	send_to_char(buf, ch);
+    }
 
-  if((GET_MAX_LEVEL(ch) <= 19) && !IS_GOD(ch))
-    return;
+    if((GET_MAX_LEVEL(ch) <= 19) && !IS_GOD(ch))
+	return;
   
-  /* immunities */
-  send_to_char("\n\rYou are immune to:  ",ch); 
-  sprintbit(ch->M_immune, immunity_names, buf);
-  strcat(buf,".\n\r");
-  send_to_char(buf,ch);
-  /* resistances */
-  send_to_char("You are resistant to:  ",ch); 
-  sprintbit(ch->immune, immunity_names, buf);
-  strcat(buf,".\n\r");
-  send_to_char(buf,ch);
-  /* Susceptible */
-  send_to_char("You are susceptible to:  ",ch); 
-  sprintbit(ch->susc, immunity_names, buf);
-  strcat(buf,".\n\r");
-  send_to_char(buf,ch);
+    /* immunities */
+    send_to_char("\n\rYou are immune to:  ",ch); 
+    sprintbit(ch->M_immune, immunity_names, buf);
+    strcat(buf,".\n\r");
+    send_to_char(buf,ch);
+    /* resistances */
+    send_to_char("You are resistant to:  ",ch); 
+    sprintbit(ch->immune, immunity_names, buf);
+    strcat(buf,".\n\r");
+    send_to_char(buf,ch);
+    /* Susceptible */
+    send_to_char("You are susceptible to:  ",ch); 
+    sprintbit(ch->susc, immunity_names, buf);
+    strcat(buf,".\n\r");
+    send_to_char(buf,ch);
 }
 
 /* change a character's "short name"  the one that appears

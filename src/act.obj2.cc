@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/03/31 06:10:17 $
-*  $Revision: 1.25 $
+*  $Date: 1997/05/13 20:34:14 $
+*  $Revision: 1.26 $
 ************************************************************************* */
 
 #include "config.h"
@@ -184,9 +184,8 @@ void do_drink(struct char_data *ch, char *argument, int cmd)
 	      TRUE,ch,0,0,TO_ROOM);
 
 	  MakeAffect(NULL, ch, SPELL_TYPE_POTION,
-		     SPELL_POISON, 0, APPLY_NONE, AFF_POISON,
-		     amount * 3, 0, FALSE, FALSE, FALSE,
-		     NULL, NULL);
+		     SPELL_POISON, amount * 3, 0,
+		     APPLY_NONE, 0, AFF_POISON, APPLY_LAST);
 	}
       
       /* empty the container, and no longer poison. */
@@ -273,10 +272,8 @@ void do_eat(struct char_data *ch, char *argument, int cmd)
 	    FALSE,ch,0,0,TO_ROOM);
 
 	MakeAffect(NULL, ch, SPELL_TYPE_POTION,
-		   SPELL_POISON, 0, APPLY_NONE, AFF_POISON,
-		   temp->value[0] * 2, 0,
-		   FALSE, FALSE, FALSE,
-		   NULL, NULL);
+		   SPELL_POISON, temp->value[0] * 2, 0,
+		   APPLY_NONE, 0, AFF_POISON, APPLY_LAST);
     }
 
     extract_obj(temp);
@@ -456,10 +453,8 @@ void do_sip(struct char_data *ch, char *argument, int cmd)
       act("But it also had a strange taste!",FALSE,ch,0,0,TO_CHAR);
       
       MakeAffect(NULL, ch, SPELL_TYPE_POTION,
-		 SPELL_POISON, 0, APPLY_NONE, AFF_POISON,
-		 3, 0,
-		 TRUE, FALSE, FALSE,
-		 NULL, NULL);
+		 SPELL_POISON, 3, 0,
+		 APPLY_NONE, 0, AFF_POISON, APPLY_LAST);
     }
   
   if(!IS_SET(temp->value[3],DRINK_PERM))
@@ -516,10 +511,8 @@ void do_taste(struct char_data *ch, char *argument, int cmd)
 	act("Ooups, it did not taste good at all!",FALSE,ch,0,0,TO_CHAR);
       
 	MakeAffect(NULL, ch, SPELL_TYPE_POTION,
-		   SPELL_POISON, 0, APPLY_NONE, AFF_POISON,
-		   2, 0,
-		   TRUE, FALSE, FALSE,
-		   NULL, NULL);
+		   SPELL_POISON, 2, 0,
+		   APPLY_NONE, 0, AFF_POISON, APPLY_LAST);
     }
   
     temp->value[0]--;

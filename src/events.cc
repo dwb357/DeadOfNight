@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/06/12 02:11:33 $
-*  $Revision: 1.13 $
+*  $Date: 1996/11/30 06:02:08 $
+*  $Revision: 1.14 $
  */
 
 #include "config.h"
@@ -13,8 +13,10 @@
 #include <stdlib.h>
 #endif
 #include <time.h>
+#include <stdarg.h>
 
 #include "structs.h"
+#include "utils.h"
 #include "events.h"
 #include "comm.h"
 #include "utility.h"
@@ -22,177 +24,180 @@
 #include "ringlog.h"
 #include "util_mem.h"
 #include "find.h"
-#include "utils.h"
+#include "sblock.h"
+
+#include <deque>
 
 /* global variables */
-int			pulse_hash;
-static list_head*	pulse_events;
+static deque<event_t*>*	real_events;
+static int		pulse_hash;
+static deque<event_t*>*	pulse_events;
 
-/* forward declarations */
-static event_t* queue_event(list_head* head, event_t* theEvent,
-			long when, event_func proc, char* tag);
-static int time_sorter(event_t* eventA, event_t* eventB);
-
-/* external routines */
-void event_init(void)
+/* external static routines */
+void event_t::init(void)
 {
     int i;
     
     pulse_hash = PULSE_PER_MUD_HOUR * 4;
     
-    CREATE(pulse_events, list_head, pulse_hash);
-    
-    for(i = 0 ; i < pulse_hash ; ++i)
-	list_init(&pulse_events[i], (list_sort_func) time_sorter);
+    real_events = new deque<event_t*>;
+    pulse_events = new deque<event_t*>[pulse_hash];
 }
 
-void event_kill(void)
+void event_t::kill(void)
 {
-    int i;
-
-    for(i = 0 ; i < pulse_hash ; ++i)
-	list_kill(&pulse_events[i]);
-
-    FREE(pulse_events);
+    delete[] pulse_events;
+    delete   real_events;
 }       
 
-event_t* event_queue_pulse(event_t* theEvent, long when,
-			 event_func proc, char* tag)
+event_t::event_t(const char* t, ...)
 {
-  while(when <= 0) when += PULSE_PER_MUD_HOUR;
+    va_list	args;
 
-  return queue_event(&pulse_events[when % pulse_hash],
-		     theEvent, when, proc, tag);
+    m_when = 0;
+    m_pulse = TRUE;
+    m_queue = 0;
+    m_tag = 0;
+
+    va_start(args, t);
+    tag(t, args);
+    va_end(args);
 }
 
-void event_cancel(event_t* theEvent, int do_free)
+event_t::~event_t(void)
 {
-    if(!theEvent)
-	return;
-  
-    if(theEvent->list.list)
-	list_delete(theEvent->list.list, &theEvent->list);
-    
-    if(do_free)
-	event_free(theEvent);
+    cancel();
+    tag(0);
 }
 
-void event_free(event_t* theEvent)
+void event_t::process_all(long when, bool pulse)
 {
-    if(theEvent->tag)	FREE(theEvent->tag);
-    FREE(theEvent);
-}
+    deque<event_t*>*	list;
 
-void event_process(int pulse)
-{
-    list_head*	list;
-    event_t*	event;
-    event_t*	last = 0;
-    
-    ring_log(0, "event_process(%d)\n", pulse);
+    if(pulse)
+	list = &pulse_events[when % pulse_hash];
+    else
+	list = real_events;
 
-    list = &pulse_events[pulse % pulse_hash];
-    while((event = (event_t*) list_pop(list)) != NULL)
+    while(!list->empty())
     {
-	__debug_check(event, __FILE__, __LINE__);
-
-	if(event == last)
-	{
-	    ring_log(0, "Repeated event\n");
-	    break;
-	}
+	event_t*	event = *list->begin();
 	
-	if(event->when > pulse)
-	{
-	    list_push(list, &event->list);
+	if(event->m_when > when)
 	    break;
+
+	list->pop_front();
+	event->m_queue = 0;
+	event->process(when);
+    }
+}
+
+void event_t::queue(long when, bool pulse)
+{
+    deque<event_t*>*	list;
+
+    if(pulse)
+	list = &pulse_events[when % pulse_hash];
+    else
+	list = real_events;
+
+    deque<event_t*>::iterator i;
+
+    if(list->end() == list->begin())
+	list->push_back(this);
+    else if(list->end()[-1]->m_when <= when)
+	list->push_back(this);
+    else
+    {
+	for(i = list->begin() ; i != list->end() ; ++i)
+	{
+	    if((*i)->m_when > when)
+		break;
 	}
-	
-	ring_log(0, "handle event: %lx %s\n",
-		 (long) event, event->tag ? event->tag : "no tag");
-    
-	(event->proc)(event, pulse);
 
-	ring_log(0, "handle event: done\n");
-
-	last = event;
+	list->insert(i, this);
     }
 
-    ring_log(0, "event_process done\n");
+    m_queue = list;
+    m_pulse = pulse;
+    m_when = when;
 }
 
-void event_display(struct char_data* ch)
+void event_t::cancel(void)
 {
-}
-
-/* internal routines */
-static event_t* queue_event(list_head* head, event_t* theEvent,
-			  long when, event_func proc, char* tag)
-{
-    if(!theEvent)
-	CREATE(theEvent, event_t, 1);
-
-    theEvent->when = when;
-    theEvent->proc = proc;
-    if(tag)
-	theEvent->tag = str_dup(tag);
-    
-    list_insert(head, &theEvent->list);
-
-    return theEvent;
-}
-
-static int time_sorter(event_t* eventA, event_t* eventB)
-{
-    void __debug_check(void* ptr, const char* file, int line);
-    __debug_check(eventB, __FILE__, __LINE__);
-    __debug_check(eventA, __FILE__, __LINE__);
-    return eventB->when - eventA->when;
-}
-
-typedef struct
-{
-  struct char_data* ch;
-  char* mask;
-  int mask_len;
-} de_info;
-
-static int display_event(event_t* event, de_info* info)
-{
-    if(!info->mask_len ||
-       (event->tag && !strncmp(info->mask, event->tag, info->mask_len)))
+    if(m_queue)
     {
-	print_ch(info->ch, "%08lx %10.10ld %s\n\r",
-	      (long) event, event->when, event->tag ? event->tag : "no tag");
-    }
+	deque<event_t*>::iterator it;
 
-    return 1;
+	for(it = m_queue->begin() ; it < m_queue->end() ; it++)
+	    if(*it == this)
+	    {
+		m_queue->erase(it);
+		m_queue = 0;
+		break;
+	    }
+    }
 }
 
+void event_t::describe(char* buf, int max) const
+{
+    snprintf(buf, max, "%08lx %10.10ld %s\n\r",
+	      (long) this, m_when, m_tag ? m_tag : "no tag");
+}
+
+void event_t::tag(const char* fmt, ...)
+{
+    va_list	args;
+
+    va_start(args, fmt);
+    tag(fmt, args);
+    va_end(args);
+}
+
+void event_t::tag(const char* fmt, va_list args)
+{
+    char	buf[60];
+    if(m_tag)
+	FREE(m_tag);
+
+    vsnprintf(buf, sizeof(buf), fmt, args);
+
+    m_tag = str_dup(buf);
+}
+    
 void do_events(struct char_data* ch, char* argument, int cmd)
 {
     int i;
     char	type[256];
     char	mask[256];
-    de_info	info;
+    char	line[256];
+    int		mask_len;
+    string_block sb;
 
     argument = one_argument(argument, type);
     argument = one_argument(argument, mask);
-	
-    info.ch = ch;
-    info.mask = mask;
-    info.mask_len = strlen(mask);
-    
+    mask_len = strlen(mask);
+
     if(is_abbrev(type, "pulse"))
     {
 	print_ch(ch, "Pulse Events: (%d)\n\r", pulse);
 
 	for(i = 0 ; i < pulse_hash ; ++i)
 	{
-	    list_find(&pulse_events[i],
-		      (list_find_func) display_event,
-		      (void*) &info);
+	    deque<event_t*>* list = &pulse_events[i];
+	    for(deque<event_t*>::iterator it = list->begin() ;
+		it < list->end() ; it++)
+	    {
+		event_t*	ev = *it;
+		if(!strncmp(ev->tag(), mask, mask_len))
+		{
+		    ev->describe(line, sizeof(line));
+		    sb.append(line);
+		}
+	    }
 	}
+
+	sb.page_string(ch);
     }
     else if(is_abbrev(type, "mob"))
     {
@@ -212,11 +217,12 @@ void do_events(struct char_data* ch, char* argument, int cmd)
 	    
 	    if((event = mob->timers[i]) != NULL)
 	    {
-		print_ch(ch, "%08lx %10.10ld %s\n\r",
-			 (long) event, event->when,
-			 event->tag ? event->tag : "no tag");
+		event->describe(line, sizeof(line));
+		sb.append(line);
 	    }
 	}
+
+	sb.page_string(ch);
     }
     else
 	send_to_char("events pulse [mask]\n\r", ch);
@@ -224,7 +230,9 @@ void do_events(struct char_data* ch, char* argument, int cmd)
 
 int next_pulse(int delta)
 {
-    while(delta < 0)
+    if(delta == 0)
+	printf("oops... next_pulse(0)\n");
+    while(delta <= 0)
 	delta += PULSE_PER_MUD_HOUR;
     return pulse + delta;
 }

@@ -2,7 +2,7 @@
   Various utilities for handling traps
 *
 *  $Author: egreen $
-*  $Date: 1996/03/26 05:10:07 $
+*  $Date: 1996/05/17 20:34:24 $
 *  $Revision: 1.8 $
 */
 
@@ -271,9 +271,9 @@ void TrapSleep(struct char_data *v)
 {
   if ( !saves_spell(v, SAVING_SPELL, IMM_SLEEP) )  {
       MakeAffect(NULL, v, SPELL_TYPE_POTION,
-		 SPELL_SLEEP, 0, APPLY_NONE, AFF_SLEEP,
-		 12, 0, FALSE, FALSE, FALSE,
-		 NULL, NULL);
+		 SPELL_SLEEP, 12, 0,
+		 APPLY_NONE, 0, AFF_SLEEP,
+		 APPLY_LAST);
 
     if (GET_POS(v)>POSITION_SLEEPING)    {
       act("You feel very sleepy ..... zzzzzz",FALSE,v,0,0,TO_CHAR);

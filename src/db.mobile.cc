@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/12/15 08:00:27 $
-*  $Revision: 1.40 $
+*  $Date: 1996/12/17 03:21:07 $
+*  $Revision: 1.41 $
  */
 
 #include "config.h"
@@ -1151,7 +1151,7 @@ char_data::~char_data(void)
 	    extract_obj(obj);
 
     while((aff = affected) != 0)
-	affect_remove(this, aff);
+	delete aff;
 
     /* kill the tracking information */
     if(hunt_info)	path_kill(hunt_info);
@@ -1164,7 +1164,7 @@ char_data::~char_data(void)
     for(i = 0 ; i < MAX_CHAR_TIMERS ; ++i)
 	if(timers[i])
 	{
-	    event_cancel(timers[i], 1);
+	    delete timers[i];
 	    timers[i] = 0;
 	}
     

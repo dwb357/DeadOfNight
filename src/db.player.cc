@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/04/24 04:46:28 $
-*  $Revision: 1.58 $
+*  $Date: 1997/04/29 22:52:58 $
+*  $Revision: 1.59 $
  */
 
 
@@ -39,7 +39,7 @@
 #include "timers.h"
 #include "periodic.h"
 
-#define PLAYER_VERSION		8
+#define PLAYER_VERSION		9
 #define TANNED_GEAR_WEAPON      6648
 
 static long file_version;
@@ -553,29 +553,39 @@ int getskills(struct char_data* ch, FILE* fp)
     return 0;
 }
 
-int putaffects(struct affected_type *aff, FILE* fp)
+int putaffects(affected_type *aff, FILE* fp)
 {
-    for(; aff ; aff = aff->next)
+    for(; aff ; aff = aff->next())
     {
-	if(aff->mana_cost)		/* don't save mana costing spells */
+	if(aff->mana_cost())		/* don't save mana costing spells */
 	    continue;
 	
 	if(putbyte(1, fp) ||
-	   putword(aff->type, fp) ||
-	   putword(aff->duration, fp) ||
-	   putdword(aff->modifier, fp) ||
-	   putbyte(aff->location, fp) ||
-	   putdword(aff->bitvector, fp))
+	   putword(aff->type(), fp) ||
+	   putword(aff->duration(), fp) ||
+	   putbyte(aff->count(), fp))
 	    return 1;
+
+	for(int i = 0 ; i < aff->count() ; ++i)
+	{
+	    if(putdword(aff->modifier(i), fp) ||
+	       putbyte(aff->location(i), fp) ||
+	       putdword(aff->bitvector(i), fp))
+		return 1;
+	}
     }
     return putbyte(0, fp);
 }
 
 int getaffects(struct char_data* ch, FILE* fp)
 {
-    struct affected_type	aff;
+    affected_type::raw_affect	*affs, *aff;
     ubyte valid;
-    
+    word type;
+    word duration;
+    byte count = 1;
+    int i;
+
     while(1)
     {
 	if(getbyte(&valid, fp))
@@ -584,19 +594,31 @@ int getaffects(struct char_data* ch, FILE* fp)
 	if(!valid)
 	    return 0;
 
-	if(getword(&aff.type, fp) ||
-	   getword(&aff.duration, fp) ||
-	   getdword(&aff.modifier, fp) ||
-	   getbyte(&aff.location, fp) ||
-	   getdword(&aff.bitvector, fp))
+	if(getword(&type, fp) ||
+	   getword(&duration, fp))
 	    return 1;
 
-	aff.mana_cost = 0;
-	aff.caster = 0;
-	aff.save_bonus = 0;
-	aff.expire_proc_pointer = 0;
-	
-	affect_to_char(ch, &aff, NULL);
+	if(file_version < 9)
+	    count = 1;
+	else if(getbyte(&count, fp))
+		return 1;
+
+	affs = new affected_type::raw_affect[count];
+
+	for(i = 0, aff = affs ; i < count ; ++i, ++aff)
+	    if(getdword(&aff->m_modifier, fp) ||
+	       getbyte(&aff->m_location, fp) ||
+	       getdword(&aff->m_bitvector, fp))
+	    {
+		delete[] affs;
+		return 1;
+	    }
+
+	new affected_type(ch, NULL, SPELL_TYPE_SPELL,
+			  type, duration, 0,
+			  count, affs);
+
+	delete[] affs;
     }
 }
 
@@ -891,8 +913,8 @@ int write_player(struct char_data* ch, FILE* fp)
 
     /* likewise, remove all spell affects */
     /* subtract effect of the spell or the effect will be doubled */
-    for(af = ch->affected ; af ; af = af->next)
-	affect_modify(ch, af->location, af->modifier, af->bitvector, FALSE);
+    for(af = ch->affected ; af ; af = af->next())
+	af->unaffect();
 
     status = 0;
     
@@ -976,8 +998,8 @@ int write_player(struct char_data* ch, FILE* fp)
 
  wrapup:
     /* restore the affects */
-    for(af = ch->affected ; af ; af = af->next)
-	affect_modify(ch, af->location, af->modifier, af->bitvector, TRUE);
+    for(af = ch->affected ; af ; af = af->next())
+	af->affect();
 
     /* and the equipment */
     for(i=0; i<MAX_WEAR; i++)
