@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/30 23:42:04 $
-*  $Revision: 1.27 $
+*  $Date: 1999/02/16 06:45:29 $
+*  $Revision: 1.28 $
 */
 #include "config.h"
 
@@ -143,7 +143,7 @@ static craft_stage consecrate_stages[] =
 static craft_stage desecrate_stages[] = 
 {
     {
-	PULSE_VIOLENCE,		0,			10,
+	PULSE_VIOLENCE,		-1,			10,
 
 	"You spread foul incense around the room.\n\r",
 	"$n begins to spread foul incense around the room.",
@@ -155,7 +155,7 @@ static craft_stage desecrate_stages[] =
 	},
     
     {
-	PULSE_VIOLENCE,		0,			10,
+	PULSE_VIOLENCE,		-1,			10,
 
 	"You defecate on everything in sight.\n\r",
 	"$n defecates on everything in sight.",
