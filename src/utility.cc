@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/12/30 08:00:38 $						  *
-*  $Revision: 1.123 $							  *
+*  $Date: 1998/12/31 05:09:51 $						  *
+*  $Revision: 1.124 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2951,6 +2951,9 @@ void do_blacklist(char_data* ch, char* args, int cmd)
 		col = 0;
 	    }
 	}
+
+	if(col != 0)
+	    sb.printf("\n\r");
 
 	sb.page_string(ch);
     }
