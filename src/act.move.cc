@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/12/28 09:45:49 $
-*  $Revision: 1.85 $
+*  $Author: dwb $
+*  $Date: 2003/04/10 10:58:12 $
+*  $Revision: 1.86 $
  ************************************************************************* */
 
 #include "system.h"
@@ -154,7 +154,10 @@ bool RawMove(char_data *ch, int dir)
 
     if(IS_SET(ch->mob_act, ACT_IMMOBILE))
     {
-	ring_log(NULL, "~RawMove(%s, %d): IMMOBILE\n", GET_NAME(ch).c_str(), dir);
+	ring_log(NULL, "~RawMove(%s, %d): IMMOBILE\n",
+		 GET_NAME(ch).c_str(), dir);
+	send_to_char("You're IMMOBILE, can't have you wandering around\n\r",
+		     ch);
         return false;
     }
 
