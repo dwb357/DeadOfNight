@@ -164,6 +164,61 @@ use~
 E
 desk oak large~
 This large oak desk is smooth and polished by years of use. Its opt is cluttered with small nick-knacks and mementos as well as lots of projects still needing to be done.~
+#371
+dove pax~
+the dove of pax~
+A small white statue with a dove on top sits here.
+~
+use~
+4 99 16384 0
+1 195 7 7
+1 100000 100000
+L
+1
+#372
+eye devil~
+the devil's eye~
+An eyeball lays in the dust all dried out.
+~
+use~
+4 67 16384 0
+1 12 5 5
+1 10000 10000
+L
+1
+#373
+staff sanctuary~
+the holy staff~
+A staff stands here perfectly on its end.
+~
+use~
+4 107 16384 0
+1 36 6 6
+2 100000 100000
+L
+1
+#374
+stick malice~
+Malice's stick~
+A branch of a tree from Asgard is hanging on the wall.
+~
+use~
+4 115 16384 0
+1 9 1 1
+0 0 0
+L
+1
+#375
+rod blinking~
+a blinking rod~
+A rod sits here going in and out of existence.
+~
+use~
+4 115 16384 0
+1 139 6 6
+4 10000 10000
+L
+1
 #ROOMS
 #357
 Malice's Office~
@@ -375,6 +430,38 @@ D1
 ~
 0 0 365
 S
+#368
+The Artifact room~
+Many artifacts lay around this room.  This is where the immortals come to
+get them when it is quest time.
+~
+0 16962 0
+D3
+~
+~
+0 0 369
+S
+#369
+Valasar's Room~
+This is the living quarters of Valasar.  In the corner is a bed that
+hasn't been made for a while.  There is also a big desk across from it. 
+There are blue prints and plans laying everywhere.  A few bags of
+Doritoes are laying on the ground as well.
+~
+0 1311296 0
+D1
+~
+~
+0 0 368
+D5
+~
+~
+0 0 3703
+D4
+~
+~
+0 0 7158
+S
 #ZONE
 #200
 Mortal/Immortal Dwellings~
@@ -393,4 +480,14 @@ X 0     369     365          remove board
 O 0     369     20     365    calibos and katelynns dry-erase board
 X 0     370     365          remove desk
 O 0     370     1     365    c & k desk
+O 0     375     5     368    blinking rod quest item
+X 0     375     5          blinking rod quest item
+X 0     374     5          Malice's Stick quest item
+O 0     374     5     368    Malice's Stick quest item
+X 0     373     5          Sanc staff quest item
+O 0     373     5     368    Sanc staff quest item
+X 0     372     5          devil eye quest item
+O 0     372     5     368    devil eye quest item
+X 0     371     5          pax dove quest item
+O 0     371     5     368    pax dove quest item
 S
