@@ -1,7 +1,7 @@
 #MOBILES
 #15750
 sidhe hound annwn~
-sidhe hound~
+a Sidhe hound~
 A pure white hound with white ears stares at you.
 ~
 This animal is obviously of supernatural origin.  It has thick, pure
@@ -20,7 +20,7 @@ F
 ~
 #15751
 sidhe stag annwn~
-sidhe stag~
+a Sidhe stag~
 A pure white stag with white ears stares at you.
 ~
 This animal is obviously of supernatural origin.  It has thick, pure
@@ -40,7 +40,7 @@ F
 ~
 #15752
 sidhe bear annwn~
-sidhe bear~
+a Sidhe bear~
 A pure white bear with red ears stares at you.
 ~
 This animal is obviously of supernatural origin.  It has thick, pure
@@ -60,13 +60,13 @@ F
 ~
 #15753
 sidhe warrior elf annwn~
-sidhe warrior~
-You see a proud elf-like being sneering at you.
+a Sidhe warrior~
+You see a proud, elf-like being sneering at you.
 ~
 This slim warrior moves gracefully and quickly through the forest.  He
 seems almost magical the way he moves so effortlessly and easily.  The
 energetic yet calm smile on his face tells you that nothing or no one
-could ever hope to tire him out--he has limitless energy.  He looks you
+could ever hope to tire him out - he has limitless energy.  He looks you
 over and decides to ignore you.  You just do not worth his time nor
 effort.
 ~
@@ -84,8 +84,8 @@ F
 ~
 #15754
 sidhe ranger elf annwn~
-sidhe ranger~
-You see a proud elf-like being ignoring you and talking with the animals.
+a Sidhe ranger~
+You see a proud, elf-like being ignoring you and talking with the animals.
 ~
 This slim ranger moves gracefully and quickly through the forest.  He
 seems almost magical the way he moves so effortlessly and easily.  The
@@ -108,7 +108,7 @@ F
 ~
 #15755
 black raven~
-black raven~
+a black raven~
 You see a mean-looking raven high up in a tree.
 ~
 This black raven glares at you with cold, cruel eyes.  He looks you over
@@ -127,7 +127,7 @@ F
 ~
 #15756
 weasel~
-weasel~
+a weasel~
 You see a weasel sneaking around in the undergrowth.
 ~
 This is a sneaky little weasel.  It is a Sidhe animal, with bright red
@@ -145,7 +145,7 @@ F
 ~
 #15757
 sidhe tree-tender~
-sidhe tree-tender~
+a Sidhe tree-tender~
 You see an elf-like creature tending the trees
 ~
 This is a slim, tidy, intelligent-looking elf.  He goes from tree to
@@ -164,7 +164,7 @@ F
 ~
 #15758
 squirrel~
-squirrel~
+a squirrel~
 A little white squirrel is gathering nuts.
 ~
 You see a little white squirrel, with bright red ears.  This is
@@ -182,7 +182,7 @@ F
 ~
 #ROOMS
 #15750
-A Path Through the Oak Trees~
+A Path through the Oak Trees~
   You are on a path that leads through an eerie forest.  A dense mist
 covers the ground, obscuring your view.  Everything is green and
 beautiful, but it just does not feel right.  Tall oak trees spread their
@@ -199,7 +199,7 @@ the path leads east ~
 0 0 15751
 S
 #15751
-A Path Through the Oak and Cedar Trees~
+A Path through the Oak and Cedar Trees~
   You are on a path that leads through an eerie forest.  A dense mist
 covers the ground, obscuring your view.  Everything is green and
 beautiful, but it just does not feel right.  Tall oak trees spread their
@@ -216,11 +216,11 @@ the path leads east ~
 0 0 15752
 D0
 this path leads you to a cedar grove.~
-entrance to cedarsq~
+entrance to cedars~
 0 0 15760
 S
 #15752
-A Path Through the Oak and Pine Trees~
+A Path through the Oak and Pine Trees~
   You are on a path that leads through an eerie forest.  A dense mist
 covers the ground, obscuring your view.  Everything is green and
 beautiful, but it just does not feel right.  Tall oak trees spread their
@@ -241,7 +241,7 @@ D0
 0 0 15770
 S
 #15753
-A Path Through the Oak and Willow Trees~
+A Path through the Oak and Willow Trees~
   You are on a path that leads through an eerie forest.  A dense mist
 covers the ground, obscuring your view.  Everything is green and
 beautiful, but it just does not feel right.  Tall oak trees spread their
@@ -263,7 +263,7 @@ D0
 0 0 15780
 S
 #15754
-A Path Through the Oak and Birch Trees~
+A Path through the Oak and Birch Trees~
   You are on a path that leads through an eerie forest.  A dense mist
 covers the ground, obscuring your view.  Everything is green and
 beautiful, but it just does not feel right.  Tall oak trees spread their
@@ -285,7 +285,7 @@ D0
 0 0 15790
 S
 #15755
-A Path Through the Oak and Fir Trees~
+A Path through the Oak and Fir Trees~
   You are on a path that leads through an eerie forest.  A dense mist
 covers the ground, obscuring your view.  Everything is green and
 beautiful, but it just does not feel right.  Tall oak trees spread their
@@ -307,7 +307,7 @@ the path leads north~
 0 0 15800
 S
 #15756
-A Path Through the Oak and Aspen Trees~
+A Path through the Oak and Aspen Trees~
   You are on a path that leads through an eerie forest.  A dense mist
 covers the ground, obscuring your view.  Everything is green and
 beautiful, but it just does not feel right.  Tall oak trees spread their
@@ -329,7 +329,7 @@ the path heads north into the aspens~
 0 0 15810
 S
 #15757
-A Path Through the Oak and Maple Trees~
+A Path through the Oak and Maple Trees~
   You are on a path that leads through an eerie forest.  A dense mist
 covers the ground, obscuring your view.  Everything is green and
 beautiful, but it just does not feel right.  Tall oak trees spread their
@@ -351,7 +351,7 @@ the path leads north~
 0 0 15820
 S
 #15758
-A Path Through the Oak and Ash Trees~
+A Path through the Oak and Ash Trees~
   You are on a path that leads through an eerie forest.  A dense mist
 covers the ground, obscuring your view.  Everything is green and
 beautiful, but it just does not feel right.  Tall oak trees spread their
@@ -372,7 +372,7 @@ D0
 0 0 15830
 S
 #15759
-A Path Through the Oak and Poplar Trees~
+A Path through the Oak and Poplar Trees~
   You are on a path that leads through an eerie forest.  A dense mist
 covers the ground, obscuring your view.  Everything is green and
 beautiful, but it just does not feel right.  Tall oak trees spread their
@@ -394,7 +394,7 @@ D0
 S
 #15760
 Cedar Trees~
-  Towering, magestic cedar trees loom overhead.  Their branches creak and
+  Towering, majestic cedar trees loom overhead.  Their branches creak and
 groan in the breeze.  The air is full of the fresh, fragrant scent of
 cedar wood. 
 ~
@@ -410,7 +410,7 @@ the path leads south~
 S
 #15761
 Cedar and Oak Trees~
-  Towering, magestic cedar trees loom overhead.  Their branches creak and
+  Towering, majestic cedar trees loom overhead.  Their branches creak and
 groan in the breeze.  The air is full of the fresh, fragrant scent of
 cedar wood.  An occasional oak tree stands among the cedars.
 ~
@@ -426,7 +426,7 @@ the path leads south~
 S
 #15762
 Cedar and Pine Trees~
-  Towering, magestic cedar trees loom overhead.  Their branches creak and
+  Towering, majestic cedar trees loom overhead.  Their branches creak and
 groan in the breeze.  The air is full of the fresh, fragrant scent of
 cedar wood.  An occasional pine tree drops a pine cone on your head.
 ~
@@ -442,7 +442,7 @@ the path leads south~
 S
 #15763
 Cedar and Willow Trees~
-  Towering, magestic cedar trees loom overhead.  Their branches creak and
+  Towering, majestic cedar trees loom overhead.  Their branches creak and
 groan in the breeze.  The air is full of the fresh, fragrant scent of
 cedar wood.  A few weeping willow trees stand together surrounded by the
 cedars, their branches bow low, almost as if they were sad.
@@ -459,7 +459,7 @@ the path leads south~
 S
 #15764
 Cedar and Birch Trees~
-  Towering, magestic cedar trees loom overhead.  Their branches creak and
+  Towering, majestic cedar trees loom overhead.  Their branches creak and
 groan in the breeze.  The air is full of the fresh, fragrant scent of
 cedar wood.  A few birches stand among the cedars, tall, white, and
 covered with thin, paper-like bark.
@@ -476,7 +476,7 @@ the path leads south~
 S
 #15765
 Cedar and Fir Trees~
-  Towering, magestic cedar trees loom overhead.  Their branches creak and
+  Towering, majestic cedar trees loom overhead.  Their branches creak and
 groan in the breeze.  The air is full of the fresh, fragrant scent of
 cedar wood.  An occasional fir tree sprouts up among the cedars.
 ~
@@ -492,7 +492,7 @@ the path leads south~
 S
 #15766
 Cedar and Aspen Trees~
-  Towering, magestic cedar trees loom overhead.  Their branches creak and
+  Towering, majestic cedar trees loom overhead.  Their branches creak and
 groan in the breeze.  The air is full of the fresh, fragrant scent of
 cedar wood.  A few quaking aspens are scattered among the cedars, their
 tiny leaves add to the green canopy of the cedars.
@@ -509,10 +509,10 @@ the path leads south~
 S
 #15767
 Cedar and Maple Trees~
-  Towering, magestic cedar trees loom overhead.  Their branches creak and
+  Towering, majestic cedar trees loom overhead.  Their branches creak and
 groan in the breeze.  The air is full of the fresh, fragrant scent of
-cedar wood.   A couple of maple trees are also standing here.  You can
-see the sap coming from one as you realize it is a sugar maple.
+cedar wood.  A couple of maple trees are also standing here.  You can see
+the sap coming from one as you realize it is a sugar maple.
 ~
 0 0 3
 D0
@@ -526,7 +526,7 @@ the path leads south~
 S
 #15768
 Cedar and Ash Trees~
-  Towering, magestic cedar trees loom overhead.  Their branches creak and
+  Towering, majestic cedar trees loom overhead.  Their branches creak and
 groan in the breeze.  The air is full of the fresh, fragrant scent of
 cedar wood.  The occasional ash tree stands by itself, surrounded by the
 massive cedars.
@@ -543,7 +543,7 @@ the path leads south~
 S
 #15769
 Cedar and Poplar Trees~
-  Towering, magestic cedar trees loom overhead.  Their branches creak and
+  Towering, majestic cedar trees loom overhead.  Their branches creak and
 groan in the breeze.  The air is full of the fresh, fragrant scent of
 cedar wood.  You can occasionally see a poplar tree or two as well.
 ~
@@ -913,8 +913,8 @@ Willows, Pines, and Oaks~
   Thin, delicate willow branches form a finely-woven canopy above your
 head.  Enough sunlight filters through their silvery branches to let you
 see clearly in the daytime, but you see very few stars through their
-branches at night. Several dark-green pine trees are also growing here,
-and the ground is covered with a thick mattress of pine needles.   A few
+branches at night.  Several dark-green pine trees are also growing here,
+and the ground is covered with a thick mattress of pine needles.  A few
 large oaks poke up through the canopy of willow branches.  Here and there
 you see little clouds of mist rising up from the ground.  For some
 unexplainable reason there is a frightening atmosphere surrounding here.  
@@ -1180,7 +1180,7 @@ S
 Fir and Birch Trees~
   Bright-green fir trees stand straight and tall on both sides of the
 path.  There are a few tall, thin, pure white birch trees growing in this
-part of the forest also.  They have a golden tinge.    Sometimes you can
+part of the forest also.  They have a golden tinge.  Sometimes you can
 see a raven high up in the tree, looking down at you as if you were a
 tasty morsel.  It caws threateningly.
 ~
@@ -1198,7 +1198,7 @@ S
 Fir, Cedar, and Birch Trees~
   Bright-green fir trees stand straight and tall on both sides of the
 path.  There are a few tall, thin, pure white birch trees growing in this
-part of the forest also.  They have a golden tinge. You can smell the
+part of the forest also.  They have a golden tinge.  You can smell the
 wonderful scent of cedar, and you can see a few small cedar trees nearby.
 Sometimes you can see a raven high up in the tree, looking down at you as
 if you were a tasty morsel.  It caws threateningly.
@@ -1276,7 +1276,7 @@ S
 Fir, Oak, and Willow Trees~
   Bright-green fir trees stand straight and tall on both sides of the
 path.  A few yellow-green weeping willows hang their heads low over the
-path, making the canopy above your head even thicker.   Several large,
+path, making the canopy above your head even thicker.  Several large,
 majestic oak trees are also growing here, tall, thick, and proud. 
 Sometimes you can see a raven high up in the tree, looking down at you as
 if you were a tasty morsel.  It caws threateningly.
@@ -1465,7 +1465,7 @@ Aspen, Birch, and Willow Trees~
   The small, round leaves of the quaking aspens rattle in the breeze. 
 The aspens grow so closely together that you have no hope of walking
 through the forest.  There are a few tall, thin, pure white birch trees
-growing in this part of the forest also.  They have a golden tinge.   A
+growing in this part of the forest also.  They have a golden tinge.  A
 few yellow-green weeping willows hang their heads low over the path,
 making the canopy above your head even thicker.  You can occasionally see
 animals, even large animals, navigating through the dense forest with no
@@ -1613,7 +1613,7 @@ see sugar maples that something or someone has tapped for syrup.  Small
 saplings and mature trees all grow together here.  There are a few tall,
 thin, pure white birch trees growing in this part of the forest also. 
 They have a golden tinge.  You can also smell the wonderful scent of
-cedar, and you can see a few small cedar trees nearby.  You Something is
+cedar and you can see a few small cedar trees nearby.  You Something is
 moving nearby, disturbing the tranquility of this place.
 ~
 0 0 3
@@ -1633,7 +1633,7 @@ see sugar maples that something or someone has tapped for syrup.  There
 are a few tall, thin, pure white birch trees growing in this part of the
 forest also.  They have a golden tinge.  Small saplings and mature trees
 all grow together here.  The ground is covered with a thick, spongy
-mattress of pine needles, and you can see several dark-green pine trees
+mattress of pine needles and you can see several dark-green pine trees
 mixed in with the other trees.  Something is moving nearby, disturbing
 the tranquility of this place.
 ~
@@ -1716,7 +1716,7 @@ Ash, Pine, and Cedar Trees~
   Massive ash trees tower over your head.  Squirrels run along the
 branches overhead.  You can smell the wonderful scent of cedar, as there
 are a few small cedar trees nearby.  The ground is covered with a thick,
-spongy mattress of pine needles, and you can see several dark-green pine
+spongy mattress of pine needles and you can see several dark-green pine
 trees mixed in with the other trees. 
 ~
 0 0 3
@@ -1886,7 +1886,7 @@ with thick, dense walls of trees on either side.  Some birds' nests are
 high up in the trees, supported by the thick, strong branches of the
 poplars.  You can smell the wonderful scent of cedar, as there are a few
 small cedar trees nearby.  The ground is covered with a thick, spongy
-mattress of pine needles, and you can see several dark-green pine trees
+mattress of pine needles and you can see several dark-green pine trees
 mixed in with the other trees.
 ~
 0 0 3
@@ -2128,7 +2128,7 @@ Back to the grove.~
 0 0 15750
 S
 #15858
-A Path Through the Forest~
+A Path through the Forest~
   The path takes a slight turn, leading you either southward or eastward
 toward a beautiful forest containing various types of trees, all towering
 above in their splendor.  A thin mist begins to cover the ground, and
@@ -2146,7 +2146,7 @@ D1
 0 0 15750
 S
 #15859
-A Path Through the Forest~
+A Path through the Forest~
   The path winds its way north and south through light forest.  Local
 wildlife scuttles around in the leaves, as there is hardly any
 undergrowth, and make no effort to stifle the racket.  They are quite
@@ -2164,10 +2164,10 @@ D2
 0 0 15860
 S
 #15860
-A Path Through the Forest~
+A Path through the Forest~
   This faint path meets a road just to the south, and leads into a
 hospitable-looking forest to the northeast.  Fairly every kind of tree
-known to man fills the forests, and their endless variety is fascinating.
+known to man fills the forests and their endless variety is fascinating.
 The path appears unused for quite some time.  Apparently it has gone
 unnoticed by the passers-by on the road.
 ~

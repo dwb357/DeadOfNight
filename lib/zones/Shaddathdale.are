@@ -174,7 +174,7 @@ F
 ~
 #15884
 dog cooshee~
-a coohsee dog~
+a cooshee dog~
 A large spotted dog is scanning the area in search of intruders.
 ~
 This is one of the rare dogs bred and raised by elves.  It has a greenish
@@ -531,7 +531,7 @@ a Gatekeep Guard~
 A tall guard watches over the gate to the Shaddathdale Keep.
 ~
 The Lords of Shaddathdale have chosen only the finest warriors in their
-behalf, and these are no exception.  Seasoned and battle scarred, they
+behalf and these are no exception.  Seasoned and battle scarred, they
 look as though they fear nothing in the world.
 ~
 2 0 800 A 5
@@ -1630,6 +1630,10 @@ A longsword with a flaming red blade lies here.
 10 300000 70000
 A
 30 5
+A
+57 1
+A
+57 29
 L
 50
 #15911
@@ -1799,7 +1803,7 @@ L
 #15875
 Shadow Gap~
   The rough spires that stretch to the sky before you dominate your field
-of vision.  They and the surrounding hills cast deep shadows over your
+of vision.  They, and the surrounding hills, cast deep shadows over your
 vantage point, especially in the late afternoon.  The road you have been
 traveling continues to the south and to the north, splitting the age-old
 mountains and disappearing into the shadows and into the heart of the
@@ -4126,7 +4130,7 @@ D2
 S
 #15991
 Kitchen~
-  The kitchen is no different from the great feasthall, as everything in
+  The kitchen is no different from the great feast-hall, as everything in
 here is of the latest style and finest quality.  Huge cast-iron pots hang
 from giant hooks over a large cutting block.  There are two large
 fireplaces, as well as two brick ovens.  A nice big pot of stew boils in
@@ -4164,7 +4168,7 @@ Tea Room~
   This is Lord Garros's favorite place to sit with guests and brag about
 his minotaur-slaying days.  The chairs here are comfortable, and upon
 close inspection you see that a few have tea stains on them.  To the
-north is the great feasthall, to the west is a storeroom, and a sign
+north is the great feast-hall, to the west is a storeroom, and a sign
 hangs above the doorway to the east.
 ~
 0 524812 0

@@ -39,12 +39,12 @@ F
 
 ~
 #16102
-blackwater moss treant~
+blackwater moss treant ball~
 a mammoth ball of moss~
 An odd ball of green and brown moss rolls around.
 ~
 Thick, dense masses of green and brown moss, rolled into a ball and
-animiated, would be the best way to describe this bizarre creature.  Its
+animated, would be the best way to describe this bizarre creature.  Its
 size is difficult to determine, since it seems to pull itself up to see
 things in the distance, then squashes itself down to the ground to
 travel.
@@ -60,8 +60,8 @@ F
 
 ~
 #16103
-blackwater will-o-wisp~
-an odd glowing ball of light~
+blackwater will-o-wisp wisp ball~
+an odd, glowing ball of light~
 An odd ball of yellow light hovers silently.
 ~
 At first glance, this creature appears to be nothing more than a ball of
@@ -81,7 +81,7 @@ F
 
 ~
 #16104
-blackwater vine treant~
+blackwater vine treant vines~
 a tangled mass of vines~
 A tangled mass of vines shambles toward you.
 ~
@@ -102,7 +102,7 @@ F
 
 ~
 #16105
-blackwater green slime~
+blackwater green slime puddle~
 blackwater green slime~
 A disgusting puddle of green slime oozes by slowly.
 ~
@@ -122,7 +122,7 @@ F
 
 ~
 #16106
-blackwater purple ooze~
+blackwater purple ooze puddle~
 blackwater purple ooze~
 A disgusting puddle of purple ooze slimes by.
 ~
@@ -156,8 +156,8 @@ A
 L
 50
 #16101
-sasafrass tea blackwater~
-a cup of sasafrass tea~
+sassafras tea blackwater~
+a cup of sassafras tea~
 A cup of herb tea rests on the ground.  It smells wonderful!
 ~
 ~
@@ -165,12 +165,13 @@ A cup of herb tea rests on the ground.  It smells wonderful!
 30 85 15 35
 1 0 0
 E
-cup herb tea sasafrass~
-This is a small cup made of some type of dark, heavy wood.  The wood is
-carved very thin, almost as thin as paper.  A fresh, lemony scent wafts up
-out of the cup.  The cup is so thin that if you take a sip you will probably 
-destroy the cup, although the contents appear tasty enough to be worth
-smashing the cup.~
+cup herb tea sassafras~
+  This is a small cup made of some type of dark, heavy wood.  The wood is
+carved very thin, almost as thin as paper.  A fresh, lemony scent wafts
+up out of the cup.  The cup is so thin that if you take a sip you will
+probably  destroy the cup, although the contents appear tasty enough to
+be worth it.
+~
 L
 30
 #ROOMS
@@ -214,7 +215,7 @@ D3
 S
 #16102
 Green Moss~
-   The ground is muddy and smells of death.  Thin, scraggly trees poke up
+  The ground is muddy and smells of death.  Thin, scraggly trees poke up
 out of the ground all around you.  These sickly, scraggly trees are
 covered with green moss.  The moss appears to have choked the life out of
 the trees, leaving only a lifeless frame for the moss.  Even the moss
@@ -419,7 +420,7 @@ D0
 S
 #16112
 Green Moss~
-  The stench of death assults your poor nose.  Thin, scraggly trees poke
+  The stench of death assaults your poor nose.  Thin, scraggly trees poke
 up out of the ground all around you.  These sickly, scraggly trees are
 covered with green moss.  The moss appears to have choked the life out of
 the trees, leaving only a lifeless frame for the moss.  Even the moss
@@ -598,7 +599,7 @@ S
 #16119
 Brown Moss~
   Not even dead trees break the monotony of the thick, mossy-like growth
-that surrounds you.  This strange brown moss that grows as tall as prarie
+that surrounds you.  This strange brown moss that grows as tall as prairie
 grass has a strange, stinking, death-like aroma.
 ~
 0 0 2
@@ -662,7 +663,7 @@ D0
 S
 #16122
 Green Moss and Thick Vines~
-  The stench of death assults your poor nose.  Thin, scraggly trees poke
+  The stench of death assaults your poor nose.  Thin, scraggly trees poke
 up out of the ground all around you.  These sickly, scraggly trees are
 covered with green moss and thick, green vines...  The moss appears to
 have choked the life out of the trees, leaving only a lifeless frame for
@@ -862,7 +863,7 @@ D0
 0 0 16119
 S
 #16130
-Sasafrass Trees~
+Sassafras Trees~
   Curious trees with three different kinds of leaves on the same tree
 grow all around you.  They have a very pleasant, vaguely lemony scent. 
 The smell is very refreshing after the dead smell that hovers over most
@@ -883,7 +884,7 @@ D0
 0 0 16120
 S
 #16131
-Sasafrass Trees~
+Sassafras Trees~
   A pleasant, vaguely lemony aroma fills the air.  You are surrounded by
 green. leafy trees that on closer inspection have three different types
 of leaves on the same tree!  The pleasant aroma comes from these trees. 
@@ -908,10 +909,10 @@ D0
 0 0 16121
 S
 #16132
-Sasafrass Trees~
+Sassafras Trees~
   Green trees sprout up all around you, and the air is filled with a
 fresh scent that smells a little bit like lemon.  The undergrowth is not
-very dense here.  Many medium-sized sasafrass trees are growing here.
+very dense here.  Many medium-sized sassafras trees are growing here.
 ~
 0 0 2
 D2
@@ -932,8 +933,8 @@ D0
 0 0 16122
 S
 #16133
-Sasafrass Trees~
-  Healthy, green sasafrass trees extend to your east and west.  These
+Sassafras Trees~
+  Healthy, green sassafras trees extend to your east and west.  These
 trees fill the air with a fresh, lemony scent.
 ~
 0 0 2
@@ -955,8 +956,8 @@ D0
 0 0 16123
 S
 #16134
-Sasafrass Trees~
-  The fresh lemony scent of sasafrass fills the air.  The leaves of this
+Sassafras Trees~
+  The fresh lemony scent of sassafras fills the air.  The leaves of this
 tree would probably make a very tasty, healthy herb tea!  Maybe someone
 has already made some--it might be worth looking around for some.
 ~
@@ -1097,7 +1098,7 @@ D0
 0 0 16129
 S
 #16140
-Sasafrass Trees~
+Sassafras Trees~
   Curious trees with three different kinds of leaves on the same tree
 grow all around you.  They have a very pleasant, vaguely lemony scent. 
 The smell is very refreshing after the dead smell that hovers over most
@@ -1120,7 +1121,7 @@ D0
 0 0 16130
 S
 #16141
-Sasafrass Trees~
+Sassafras Trees~
   A pleasant, vaguely lemony aroma fills the air.  You are surrounded by
 green. leafy trees that on closer inspection have three different types
 of leaves on the same tree!  The pleasant aroma comes from these trees. 
@@ -1148,10 +1149,10 @@ D0
 0 0 16131
 S
 #16142
-Sasafrass Trees~
+Sassafras Trees~
   Green trees sprout up all around you, and the air is filled with a
 fresh scent that smells a little bit like lemon.  The undergrowth is not
-very dense here.  Many medium-sized sasafrass trees are growing here. 
+very dense here.  Many medium-sized sassafras trees are growing here. 
 These trees' leaves or roots would make a wonderful cup of tea.  It's
 definitely worth seeing if someone has a cup of this tea around here
 somewhere.
@@ -1175,8 +1176,8 @@ D0
 0 0 16132
 S
 #16143
-Sasafrass Trees~
-  Healthy, green sasafrass trees extend to your east and west.  These
+Sassafras Trees~
+  Healthy, green sassafras trees extend to your east and west.  These
 trees fill the air with a fresh, lemony scent.  These trees' leaves or
 roots would make a wonderful cup of tea.  It's definitely worth seeing if
 someone has a cup of this tea around here somewhere.
@@ -1200,8 +1201,8 @@ D0
 0 0 16133
 S
 #16144
-Sasafrass Trees~
-  The fresh lemony scent of sasafrass fills the air.  The leaves of this
+Sassafras Trees~
+  The fresh lemony scent of sassafras fills the air.  The leaves of this
 tree would probably make a very tasty, healthy herb tea!  Maybe someone
 has already made some--it might be worth looking around for some.
 ~
@@ -1392,10 +1393,10 @@ D0
 0 0 16141
 S
 #16152
-Sasafrass Trees~
+Sassafras Trees~
   The air is filled with a fresh scent that smells a little bit like
 lemon.  The undergrowth is not very dense here.  Many medium-sized
-sasafrass trees are growing here.  These trees' leaves or roots would
+sassafras trees are growing here.  These trees' leaves or roots would
 make a wonderful cup of tea.  It's definitely worth seeing if someone has
 a cup of this tea around here somewhere.
 ~
@@ -1418,8 +1419,8 @@ D0
 0 0 16142
 S
 #16153
-Sasafrass Trees~
-  Healthy, green sasafrass trees extend to your east and west.  These
+Sassafras Trees~
+  Healthy, green sassafras trees extend to your east and west.  These
 trees fill the air with a fresh, lemony scent.  These trees are odd,
 because they have three different shapes of leaves on the same tree.  
 ~
@@ -1442,11 +1443,11 @@ D0
 0 0 16143
 S
 #16154
-Sasafrass Trees~
-  The fresh lemony scent of sasafrass fills the air.  Small to
-medium-sized sasafrass trees grow up out of the mud of the swamp.  The
+Sassafras Trees~
+  The fresh lemony scent of sassafras fills the air.  Small to
+medium-sized sassafras trees grow up out of the mud of the swamp.  The
 mud and muck of the swamp, combined with the air, somehow turns into
-these healthy green sasafrass trees.
+these healthy green sassafras trees.
 ~
 0 0 2
 D2
@@ -1620,8 +1621,8 @@ D0
 0 0 16152
 S
 #16163
-Sasafrass Trees Sprout up from the Mud~
-  Healthy, green sasafrass trees extend to your east and west.  These
+Sassafras Trees Sprout up from the Mud~
+  Healthy, green sassafras trees extend to your east and west.  These
 trees fill the air with a fresh, lemony scent.  These trees are odd,
 because they have three different shapes of leaves on the same tree. 
 What makes this all the more amazing is that these trees can grow in this
@@ -1647,7 +1648,7 @@ D0
 S
 #16164
 Foul-Smelling Mud~
-  The fresh scent of sassafrass coming from the west is almost undectable
+  The fresh scent of sassafras coming from the west is almost undectable
 now, and the rotten, foul-smelling mud sears your nose with an
 overwhelming dead stench.  
 ~
@@ -1663,8 +1664,8 @@ D0
 S
 #16165
 A Path through a Foul-Smelling Forest~
-  The forest appears even more dead now than earlier.  Massive trunks lie
-rotting on the ground, and enormous stumps covered with massive fungi
+  The forest appears even deader now than earlier.  Massive trunks lie
+rotting on the ground and enormous stumps covered with massive fungi
 testify to the truly great oaks that once grew here.
 ~
 0 0 2
@@ -1726,11 +1727,13 @@ D2
 0 0 2358
 E
 sign~
-This forest was once housed the Druid Circle for this part of the realm.
-Forces of unrepentant evil drained the life from all that was holy and green.
-Now it is a home for death and all that is foul and disgusting.  Enter at your own risk.  
-
-The High Council of Druids~
+  This forest was once housed the Druid Circle for this part of the
+realm. Forces of unrepentant evil drained the life from all that was holy
+and green. Now it is a home for death and all that is foul and
+disgusting.  Enter at your own risk.   
+  
+The High Council of Druids
+~
 S
 #LAYOUT
 16100 1 100 100 150 150
