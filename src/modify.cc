@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2003/03/29 05:24:57 $
-*  $Revision: 1.34 $
+*  $Author: dwb $
+*  $Date: 2003/04/10 11:02:31 $
+*  $Revision: 1.35 $
 ************************************************************************ */
 
 #include "system.h"
@@ -40,6 +40,7 @@
 #include "interp.h"
 #include "util_mem.h"
 #include "utils.h"
+#include "board.h"
 
 #define TP_MOB    0
 #define TP_OBJ	   1
@@ -163,6 +164,9 @@ void string_add(descriptor_data *d, char *str) {
 
     if (terminator)
     {
+        char_data* tmp_char = FindChar(d->character);
+	if(NULL != tmp_char && NULL != tmp_char->board)
+	    tmp_char->board->done();
         d->sstr = 0;
 	d->input_fun = 0;
     }
