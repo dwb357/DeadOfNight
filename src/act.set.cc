@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/23 05:58:39 $
-*  $Revision: 1.57 $
+*  $Date: 2002/10/23 11:19:47 $
+*  $Revision: 1.58 $
 */
 
 #include "system.h"
@@ -630,14 +630,16 @@ static int var_name(char_data* ch,
 
     if(std::string::npos != index)
     {
-	sstring_t		repl(real_character(ch)->name.capitalize());
+	sstring_t		repl(real_character(vict)->name.capitalize());
 
 	if(GET_TRUST(ch) < TRUST_GOD)
 	{
 	    if(index > 0 && name[index - 1] != ' ')
 		repl.replace(0, 0, " ");
 
-	    if(index < (name.size() - 3) && name[index + 2] != ' ')
+	    std::string::size_type	end = index + 2;
+
+	    if(end < name.size() && name[end] != ' ')
 		repl += ' ';
 	}
 
