@@ -2,8 +2,8 @@
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/23 06:35:39 $
-*  $Revision: 1.53 $
+*  $Date: 2002/10/23 06:41:05 $
+*  $Revision: 1.54 $
 */
 
 #include "system.h"
@@ -185,8 +185,10 @@ void Channel::Use(char_data *ch, const char *argument, int cmd) {
 
             if(IS_SET(ch->channels, mFlag))
                 Toggle(ch);
-
-            if(*argument == ':')
+                
+            if (*argument == '\\') 
+                TellAll(ch, argument + 1);
+            else if(*argument == ':')
                 EmoteAll(ch, argument + 1);
             else if(*argument == '@')
                 ActionAll(ch, argument + 1);
