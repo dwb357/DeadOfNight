@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/14 06:20:34 $
-*  $Revision: 1.61 $
+*  $Date: 2002/01/18 15:54:47 $
+*  $Revision: 1.62 $
  */
 
 #include "config.h"
@@ -607,6 +607,8 @@ void reset_zone(int zone, int init) {
                     print_log("Problem loading object %d",
                               virt_object((*cmd).arg1));
                 } else {
+                    if (obj->cost_per_day!=-1&&obj_index[(*cmd).arg1].limit==1) 
+                        print_log("Item %s, has load limit 1 and is rentable",OBJ_NAME(obj));
                     obj_to_room(obj, (*cmd).arg3);
                     (*cmd).succ = 1;
                 }
