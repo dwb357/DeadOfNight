@@ -202,6 +202,8 @@ void CGuild::DoEject(char_data* ch, char* argument)
 	send_to_char("You can't find them\n\r", ch);
     else if(!IsMember(vict))
 	send_to_char("They're not in it\n\r", ch);
+    else if(ch->guild_level <= vict->guild_level)
+	send_to_char("They're more important than you are.\n\r", ch);
     else
     {
 	print_log("%s ejects %s from %s",
