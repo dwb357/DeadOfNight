@@ -2310,7 +2310,7 @@ E 3     4181     0     9    ;metal gauntlets
 E 4     4175     0     6    ;crown
 E 5     4171     0     1    ;silver ring
 E 6     4164     0     5    ;field plate
-E 7     4177     0     11    ;buckler
+E 7     4177     0     17    ;buckler
 E 8     4168     0     16    ;sword speed
 M 0     4163     2     4157    ;guard female
 E 1     4183     0     7    ;metal leggings
@@ -2319,7 +2319,7 @@ E 3     4181     0     9    ;metal gauntlets
 E 4     4182     0     6    ;metal helm
 E 5     4171     0     1    ;silver ring
 E 6     4164     0     5    ;field plate
-E 7     4177     0     11    ;buckler
+E 7     4177     0     17    ;buckler
 E 8     4168     0     16    ;sword speed
 M 0     4164     2     4157    ;guard male
 E 1     4183     0     7    ;metal leggings
@@ -2328,7 +2328,7 @@ E 3     4181     0     9    ;metal gauntlets
 E 4     4182     0     6    ;metal helm
 E 5     4171     0     1    ;silver ring
 E 6     4164     0     5    ;field plate
-E 7     4177     0     11    ;buckler
+E 7     4177     0     17    ;buckler
 E 8     4176     0     16    ;saber
 M 0     4164     2     4157    ;guard male
 E 1     4183     0     7    ;metal leggings
@@ -2337,7 +2337,7 @@ E 3     4181     0     9    ;metal gauntlets
 E 4     4175     0     6    ;crown from medusa
 E 5     4171     0     1    ;silver ring
 E 6     4164     0     5    ;field plate
-E 7     4177     0     11    ;buckler
+E 7     4177     0     17    ;buckler
 E 8     4176     0     16    ;saber
 M 0     4160     2     4155    ;thug male
 E 1     4161     0     7    ;plate leggings

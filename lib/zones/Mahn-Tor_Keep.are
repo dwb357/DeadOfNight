@@ -3958,7 +3958,7 @@ M 0     5873     5     5943    Harem Girl
 M 0     5873     5     5943    Harem Girl
 M 0     5874     1     5945    Minotaur Butler
 M 0     5875     1     5937    Minotaur Key Holder
-E 1     5931     0     17    Huge Spiked Seste
+E 1     5931     0     16    Huge Spiked Seste
 E 1     5933     0     16    Huge Maul
 E 3     5932     1     3    Multi-Colored Key Ring
 P 1     5901     1     5932    Red Key
@@ -3979,13 +3979,13 @@ M 0     5877     1     5923    Darkoth (Minotaur Anti-Paladin)
 E 1     5855     0     12    Pitch Black Cloak
 E 2     5856     0     4    Black Plate Neckguard
 E 3     5857     0     9    Spiked Gauntlets
-E 4     5858     0     11    Shadow Shield
+E 4     5858     0     17    Shadow Shield
 E 5     5859     0     16    NightBringer
 M 0     5878     1     5924    Tyrgoth (Minotaur Paladin)
 E 1     5860     0     6    Gold Helm and Visor
 E 2     5861     0     5    Gilded Gold Breast Plate
 E 3     5862     0     4    Billowing White Cape
-E 4     5863     0     11    Huge Tower Shield
+E 4     5863     0     17    Huge Tower Shield
 E 5     5864     0     16    DawnBringer
 M 0     5879     1     5941    Amyrok (Minotaur Mage)
 E 1     5865     0     21    Gold Rimmed Specs
