@@ -119,7 +119,7 @@ F
 #6415
 centaur champion xanth~
 the centaur champion~
-The centaur champions are here, engaged in battle.
+The centaur champion is here, engaged in battle.
 ~
 This a very dangerous looking centaur.  You are impressed by his elegant
 fighting moves.
@@ -167,8 +167,8 @@ slatherer xanth~
 a slatherer~
 A slatherer hisses at you as you walk into the room.
 ~
-This reptilian creature oozes acid from the pores of its pinkish skin. He
-looks extremely dangerous and weighs about 600 pounds.
+This reptilian creature oozes acid from the pores of his pinkish skin. 
+He looks extremely dangerous and weighs about 600 pounds.
 ~
 96 0 -900 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -287,8 +287,8 @@ the Purple Spotted Snorklewacker~
 A huge grotesque beast is enraged by your presence!
 ~
 This beast has dark purple skin with a scaly texture; large yellow spots
-of many different sizes cover its flesh.  It has four huge eyes at the
-center of its head making you unable to hide from it.
+of many different sizes cover his flesh.  He has four huge eyes at the
+center of his head making you unable to hide from him.
 ~
 32807 1073741952 -1000 L 4
 50 -20 -20 50d8+1721 5d8+28
@@ -431,7 +431,7 @@ L
 #6418
 key hypnogourd~
 a black metallic key~
-A key dark black key lies shimmering in the dirt.
+A dark black key lies shimmering in the dirt.
 ~
 ~
 18 0 16385 0
@@ -573,8 +573,8 @@ S
 #6434
 Strange Path~
   You are walking between odd-looking trees, you see the beach off to
-your south.  A weird glow is coming directly north of you and you hear a
-strange humming sound. 
+your south.  A weird glow is coming from directly north of you and you
+hear a strange humming sound. 
 ~
 51 0 0
 D0
@@ -598,7 +598,7 @@ D0
 You see a crack in the barrier just big enough to get through.
 ~
 sleep~
-37 6417 6436
+39 6417 6436
 D1
 ~
 ~
@@ -631,7 +631,7 @@ D1
 0 -1 6440
 D2
 The wind blows in gusts that nearly make you fall, it is desolate for
-miles around. Strange bee-like creatures BUZZ! your ears in sounds
+miles around.  Strange bee-like creatures BUZZ! your ears in sounds
 that you swear sound like BEWARE!?
 ~
 ~
@@ -769,7 +769,7 @@ D3
 D5
 ~
 Rip in the Fabric~
-37 6418 6495
+39 6418 6495
 S
 #6443
 Nearing the Grove~
@@ -874,8 +874,8 @@ S
 #6448
 Through the Trees~
   You are making your way through some very LARGE trees.  They seem to be
-moving or maybe its your imagination?  You could even swear you heard one
-of them speak. 
+moving or maybe it's your imagination?  You could even swear you heard
+one of them speak. 
 ~
 49 516 2
 D0
@@ -896,7 +896,7 @@ Middle of a Grove~
   You are standing in a small grove of trees.  These towering feats of
 nature make you aware of just how mortal you really are.  You hear weird
 noises all about and try to make them out, but they are not audible
-enough for you distinguish the sounds. 
+enough for you to distinguish the sounds. 
 ~
 49 512 2
 D0
@@ -1140,7 +1140,7 @@ D5
 S
 #6461
 Northern Edge of Acid Hill~
-  You are at the northern most point of Acid Hill, everything within
+  You are at the northernmost point of Acid Hill, everything within
 twenty feet of this place is dead and blackened. 
 ~
 49 512 2
@@ -1151,7 +1151,7 @@ D2
 S
 #6462
 Southern Edge of Acid Hill~
-  You are at the southern most point of Acid Hill, this place smells of
+  You are at the southernmost point of Acid Hill, this place smells of
 sulfur and the air makes you want to cough.  To the south you can make
 out the outline of what looks like a castle. 
 ~
@@ -1252,7 +1252,7 @@ S
 #6468
 The Grove~
   You are in a part of the grove that inclines slightly to the north.  It
-is very peaceful here... not too cold, not to hot, everything seems
+is very peaceful here... not too cold, not too hot, everything seems
 perfect.  Maybe things seem a little too perfect perhaps? 
 ~
 49 512 2
@@ -1343,9 +1343,9 @@ S
 #6472
 Behind the Waterfall~
   You are behind a spectacular waterfall; it roars with power.  A small
-man is here sitting on a rock playing a flute.  He stops playing a second
-and winks at you as if he knows something you don't, then he continues  a
-song that gives you a sense of peace inside. 
+man is here sitting on a rock playing a flute.  He stops playing for a
+second and winks at you as if he knows something you don't, then he
+continues a song that gives you a sense of peace inside. 
 ~
 49 512 2
 D3
@@ -1395,9 +1395,9 @@ The Top of the Tree!~
   You are at the top and completely exhausted from the climb.  At this
 height you can't see the ground because it is obscured by clouds.  You
 feel very lightheaded and it is extremely hard to get a good breath of
-air.  You are frightened to death and your smartest move would to climb
-down as soon as possible or, if you choose, you can hop to that nearby
-cloud.  It does look like an easy jump up for you.
+air.  You are frightened to death and your smartest move would be to
+climb down as soon as possible or, if you choose, you can hop to that
+nearby cloud.  It does look like an easy jump up for you.
  
 ~
 49 512 2
@@ -1522,9 +1522,10 @@ D3
 S
 #6483
 Northwest Corner of the Grove~
-  You are the northwestern part of this lush grove.  A cool breeze blows
-by you.  This looks like a good place to relax and maybe set up camp for
-the night... but who knows what dangers may lie when the sun goes down. 
+  You are in the northwestern part of this lush grove.  A cool breeze
+blows by you.  This looks like a good place to relax and maybe set up
+camp for the night... but who knows what dangers may lie when the sun
+goes down. 
 ~
 49 512 2
 D2
@@ -1534,10 +1535,10 @@ D2
 S
 #6484
 Mustering Ground~
-  This is an area where the centaurs compete for fillies and to prove
-their strength to the chief, who selects the strongest warriors to be a
-part of his army.  He calls on the forces of good to help him with his
-plight but this small grove is the only thing left of the old rule. 
+  This is an area where the centaurs compete for fillies and prove their
+strength to the chief, who selects the strongest warriors to be a part of
+his army.  He calls on the forces of good to help him with his plight but
+this small grove is the only thing left of the old rule. 
 ~
 49 512 2
 D1
@@ -1717,7 +1718,7 @@ D4
 0 -1 6446
 S
 #6494
-Rock Troll's lair~
+Rock Troll's Lair~
   You are in the cave of a troll who is not very polite to unexpected
 guests.  He loves to feast on human flesh and by the scattered bones that
 clutter the cave he would have no qualms about adding you to the menu. 
@@ -1742,7 +1743,7 @@ cold inside.
 D4
 ~
 ~
-4 -1 6442
+6 -1 6442
 D5
 ~
 ~

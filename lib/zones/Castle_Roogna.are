@@ -109,8 +109,8 @@ the executioner's servant~
 A member of the executioner's militia is here tending to the corpses.
 ~
 This person was once an adventurer such as you, yet his weak will was
-overcome by the power of evil.  They now serve the forces of evil
-relentlessly and never halt from their duties.
+overcome by the power of evil.  He now serves the forces of evil
+relentlessly and never halts from his duties.
 ~
 34 0 -900 L 1
 20 1 1 20d8+241 2d8+11
@@ -385,7 +385,7 @@ you have the courage to find out?
 D1
 ~
 Drawbridge to the Castle~
-37 6401 6499
+39 6401 6499
 D3
 ~
 ~
@@ -407,11 +407,11 @@ D1
 D3
 ~
 ~
-4 -1 6498
+6 -1 6498
 S
 #6500
 Ruined Courtyard~
-  You are standing in what looks like was once a majestic courtyard;
+  You are standing in what looks like it was once a majestic courtyard;
 there are human skeletal remains burned to a crisp yet still standing in
 battle positions.  It is as if the great war that once was waged here
 still haunts the battlefield even to this day.
@@ -437,8 +437,8 @@ S
 #6501
 The Entrance to the Keep~
   You are before what is left of this castle's strongest tower.  The
-mighty structure has been toppled to the ground.  It look as if some huge
-bird swooped down and took the top part of the keep off.  There is a
+mighty structure has been toppled to the ground.  It looks as if some
+huge bird swooped down and took the top part of the keep off.  There is a
 strong scent of burned substances, and a hint of sulfur.  Strange shadows
 swirl around what is left of these once grand towers. 
 ~
@@ -521,7 +521,7 @@ here and it almost blinds you to raise your eyes towards it.
 D0
 ~
 door~
-37 6431 6506
+39 6431 6506
 D4
 ~
 ~
@@ -543,7 +543,7 @@ and the family shield is here engraved in the solid brick.
 D2
 ~
 door~
-37 6431 6505
+39 6431 6505
 E
 painting~
   The king looks like a very handsome man, young and full of spirit.  His
@@ -634,8 +634,8 @@ S
 Base of Southwest Tower~
   The watchtower, though completely gutted by flames, casts an eerie
 shadow over the courtyard.  The tower is barely standing because of large
-potions of stone missing from its foundation.  It looks as if the wiggles
-have paid their visits to the castle. 
+portions of stone missing from its foundation.  It looks as if the
+wiggles have paid their visits to the castle. 
 ~
 50 576 3
 D0
@@ -733,7 +733,7 @@ S
 Northeast Corner~
   This area so overcome by chaos that it is horrifying, enough to scar
 the average person for life.  Yet you have not even seen the source of
-this destruction you have not seen the master of all these servants of
+this destruction; you have not seen the master of all these servants of
 evil. 
 ~
 50 584 0
@@ -786,9 +786,9 @@ D3
 S
 #6519
 Destroyed Courtyard~
-  This looks as if at one time was a majestic place, but now it lies in
-ruins.  Human skeletons are strewn about here, frozen in time in the last
-place they were before they died.  You feel sorrow for the wrongful
+  This looks as if it at one time was a majestic place, but now it lies
+in ruins.  Human skeletons are strewn about here, frozen in time in the
+last place they were before they died.  You feel sorrow for the wrongful
 deaths that took place here and feel a fire in your heart erupt. 
 ~
 50 576 2
@@ -899,14 +899,15 @@ S
 Iron Door~
   You are standing in front of a huge door forged from raw iron ore, it
 pulsates with energy.  A cold draft comes from under the door in a fine
-mist.  You here dark laughing coming from behind the door, it makes you
+mist.  You hear dark laughing coming from behind the door, it makes you
 feel very intimidated. 
 ~
 50 585 0
 D0
+
 ~
-Iron~
-37 6433 6526
+iron~
+39 6433 6526
 D2
 ~
 ~
@@ -929,7 +930,7 @@ threatened everything he stands for.
 D2
 ~
 Iron~
-37 6433 6525
+39 6433 6525
 S
 #6527
 Ante Room~
@@ -1065,7 +1066,7 @@ D3
 D4
 ~
 hole~
-1 -1 6535
+3 -1 6535
 S
 #6535
 The Balcony~
@@ -1080,7 +1081,7 @@ all.
 D5
 ~
 hole~
-1 -1 6534
+3 -1 6534
 S
 #6536
 Sloping Hallway~
@@ -1150,7 +1151,7 @@ D3
 D5
 ~
 ~
-0 -1 6540
+2 -1 6540
 S
 #6540
 Dungeon Entrance~
@@ -1166,7 +1167,7 @@ D3
 D4
 ~
 ~
-0 -1 6539
+2 -1 6539
 S
 #6541
 Dark Hallway~
@@ -1219,7 +1220,7 @@ D0
 D1
 ~
 cell~
-37 6432 6545
+39 6432 6545
 D2
 ~
 ~
@@ -1227,7 +1228,7 @@ D2
 D3
 ~
 cell~
-37 6432 6544
+39 6432 6544
 S
 #6544
 Small Cell~
@@ -1240,7 +1241,7 @@ the Evil One.
 D1
 ~
 cell~
-37 6432 6543
+39 6432 6543
 S
 #6545
 Small Cell~
@@ -1253,7 +1254,7 @@ One.
 D3
 ~
 cell~
-37 6432 6543
+39 6432 6543
 S
 #6546
 Narrow Hallway~
@@ -1265,7 +1266,7 @@ and your stomach turn over.
 D1
 ~
 cell~
-37 6432 6548
+39 6432 6548
 D2
 ~
 ~
@@ -1273,7 +1274,7 @@ D2
 D3
 ~
 cell~
-37 6432 6547
+39 6432 6547
 S
 #6547
 Small Cell~
@@ -1286,7 +1287,7 @@ their wits.
 D1
 ~
 cell~
-37 6432 6546
+39 6432 6546
 S
 #6548
 Small Cell~
@@ -1299,7 +1300,7 @@ inflicted upon them.
 D3
 ~
 cell~
-37 6432 6546
+39 6432 6546
 S
 #6549
 The Furnace Room~
@@ -1384,7 +1385,7 @@ S
 Floating on the Ocean~
   A long time has passed since you have last seen land, the weather and
 salt air is exhausting and the reflection of the light off the water may
-have cause you some partial blindness.  How much longer can you survive
+have caused you some partial blindness.  How much longer can you survive
 under these conditions?
 ~
 50 4 -1 60 6557 1 6
@@ -1393,7 +1394,7 @@ S
 Floating on the Ocean~
   A long time has passed since you have last seen land, the weather and
 salt air is exhausting and the reflection of the light off the water may
-have cause you some partial blindness.  How much longer can you survive
+have caused you some partial blindness.  How much longer can you survive
 under these conditions?
 ~
 50 580 -1 60 6558 1 6

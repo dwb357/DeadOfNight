@@ -4,9 +4,9 @@ dragon baby~
 the dragon hatchling~
 A dragon hatchling is here, chewing on a bone.
 ~
-This small dragon hisses at you as you enter the room.  Although it is
-only a few feet long, its sharp teeth make you think twice about petting
-it.
+This small dragon hisses at you as you enter the room.  Although he is
+only a few feet long, his sharp teeth make you think twice about petting
+him.
 ~
 2 32768 -900 A 0
 5 16 16 20 1d8+1
@@ -139,8 +139,8 @@ bodyguard draconian~
 a bodyguard~
 A bodyguard is here, staring at you menacingly.
 ~
-This creature has devoted its life to defending the king.  Your intrusion
-has not pleased it.
+This creature has devoted his life to defending the king.  Your intrusion
+has not pleased him.
 ~
 38 32768 -800 A 1
 20 1 1 20d8+241 2d8+11
@@ -224,7 +224,7 @@ the great white dragon~
 A white dragon is here, waiting for you.
 ~
 This dragon towers over you.  Recalling your previous experiences with
-white dragons, you are not afraid.  It smiles at you and says "I think
+white dragons, you are not afraid.  He smiles at you and says "I think
 you will find me a greater challenge than my offspring."
 ~
 4194342 32768 -1000 A 2
@@ -244,7 +244,7 @@ dragon gold~
 the gold dragon~
 A gold dragon is sleeping here.
 ~
-This once proud dragon looks very weak from all the time it has spent in
+This once proud dragon looks very weak from all the time he has spent in
 captivity.
 ~
 4194434 32768 1000 A 0
@@ -265,7 +265,7 @@ the ancient green dragon~
 A green dragon is here, looking distraught.
 ~
 This huge beast appears to be the most directly related to the
-draconians. It looks at you with sorrow in its eyes and says "You have
+draconians. He looks at you with sorrow in his eyes and says "You have
 slaughtered my children.  Prepare to die."
 ~
 4194342 32768 -1000 A 2
@@ -286,7 +286,7 @@ a large hydra~
 A large hydra is here, blocking the doorway.
 ~
 A hydra is here, guarding the entrance to a sealed vault.  You have the
-feeling it isn't happy to see you.
+feeling she isn't happy to see you.
 ~
 4194342 32768 -800 A 1
 20 1 1 20d8+241 2d8+11
@@ -415,7 +415,7 @@ A silver dagger is lying here.
 #4802
 knife tooth dragon~
 a dragon's tooth knife~
-A dangerous looking knife made from a dragon's tooth has been left
+A dangerous looking knife made from a dragon's tooth has been left.
 here.
 ~
 ~
@@ -890,7 +890,7 @@ D0
 You see a large steel gate.  Beyond is the Foyer of the Tower.
 ~
 gate steel~
-5 4815 4802
+7 4815 4802
 D2
 ~
 ~
@@ -926,7 +926,7 @@ D2
 You see the gate.
 ~
 gate steel~
-5 4815 4801
+7 4815 4801
 E
 painting~
   This painting depicts the grisly death of a foolish human.  Better hope
@@ -964,7 +964,7 @@ D1
 You see a door.  You notice a sign.
 ~
 door~
-1 -1 4805
+3 -1 4805
 D2
 The hall continues.
 ~
@@ -974,7 +974,7 @@ D3
 You see an oak door.  There is an inscription on it.
 ~
 oak~
-1 -1 4806
+3 -1 4806
 E
 inscription~
   It says "STORAGE"
@@ -995,12 +995,12 @@ D1
 You see a large stone door.
 ~
 door stone~
-37 4818 4822
+39 4818 4822
 D3
 You see the hallway.
 ~
 door~
-1 -1 4804
+3 -1 4804
 S
 #4806
 Storage Room~
@@ -1012,7 +1012,7 @@ D1
 You see the hallway.
 ~
 oak~
-1 -1 4804
+3 -1 4804
 S
 #4807
 End of the Hallway~
@@ -1045,7 +1045,7 @@ D2
 A large grey door.
 ~
 door grey~
-5 4817 4809
+7 4817 4809
 S
 #4809
 The Treasure Room~
@@ -1058,12 +1058,12 @@ D0
 You see nothing special.
 ~
 door grey~
-37 4817 4808
+39 4817 4808
 D3
 You see a ruby door!
 ~
 door ruby~
-37 4816 4817
+39 4816 4817
 S
 #4810
 The Second Floor~
@@ -1130,7 +1130,7 @@ D1
 You see a black door.
 ~
 door black~
-5 4819 4814
+7 4819 4814
 D2
 You see the court.
 ~
@@ -1147,7 +1147,7 @@ D3
 You see the court.
 ~
 door black~
-5 4819 4813
+7 4819 4813
 S
 #4815
 The Court Ends~
@@ -1186,7 +1186,7 @@ D1
 You see the Treasure Vault.
 ~
 door ruby~
-37 4816 4809
+39 4816 4809
 D3
 You see the Crypt.
 ~
@@ -1204,7 +1204,7 @@ D0
 You see a door.
 ~
 door~
-1 -1 4819
+3 -1 4819
 D1
 You see the entrance.
 ~
@@ -1214,7 +1214,7 @@ D2
 You see a door.
 ~
 door~
-1 -1 4820
+3 -1 4820
 D3
 You see nothing special.
 ~
@@ -1231,7 +1231,7 @@ D2
 You see the Crypt.
 ~
 door~
-1 -1 4818
+3 -1 4818
 S
 #4820
 A Lair~
@@ -1243,7 +1243,7 @@ D0
 You see the Crypt.
 ~
 door~
-1 -1 4818
+3 -1 4818
 S
 #4821
 The Crypt Ends~
@@ -1275,7 +1275,7 @@ D3
 You see the Nursery.
 ~
 door stone~
-37 4818 4805
+39 4818 4805
 S
 #4823
 The Great Hall~
@@ -1331,7 +1331,7 @@ D5
 You see a trap door.
 ~
 door trap trapdoor~
-1 -1 4826
+3 -1 4826
 S
 #4826
 Underground Tunnel~
@@ -1348,7 +1348,7 @@ D4
 You see the red dragon's lair.
 ~
 door trap trapdoor~
-1 -1 4825
+3 -1 4825
 S
 #4827
 Underground Tunnel~
@@ -1365,7 +1365,7 @@ D4
 You see a trap door.
 ~
 door trap trapdoor~
-1 -1 31119
+3 -1 31119
 S
 #4828
 Crossroads~
@@ -1462,7 +1462,7 @@ draconians) but far too small for a dragon to leave.
 D1
 ~
 secret~
-1 -1 4833
+3 -1 4833
 D2
 A Corridor.
 ~
@@ -1481,7 +1481,7 @@ D3
 The Prison.
 ~
 secret~
-1 -1 4832
+3 -1 4832
 S
 #4834
 A Corridor~
@@ -1524,7 +1524,7 @@ D1
 You see a great golden door.
 ~
 door great golden~
-37 4841 4837
+39 4841 4837
 D3
 You see the hall.~
 ~
@@ -1540,7 +1540,7 @@ D3
 You see a great golden door.
 ~
 door golden great~
-37 4841 4836
+39 4841 4836
 D4
 ~
 ~
@@ -1570,7 +1570,7 @@ door at the bottom of the stairs.  What could be behind it?
 D1
 ~
 door platinum great~
-37 4820 4840
+39 4820 4840
 D5
 ~
 ~
@@ -1584,9 +1584,10 @@ fresh and old, and bones and armor litter the room.
 ~
 11 8 2
 D3
+
 ~
 door platinum great~
-37 4820 4839
+39 4820 4839
 S
 #LAYOUT
 4801 1 1500 300 1550 350

@@ -4,7 +4,7 @@ dragon xanth~
 a dragon~
 A dragon stands here, ready to engage in battle.
 ~
-The dragon's scales reflect the sunlight, making a rainbow of colors.  It
+The dragon's scales reflect the sunlight, making a rainbow of colors.  He
 hisses at you with a forked tongue.
 ~
 4194306 128 -1000 A 3
@@ -44,8 +44,8 @@ giant ogre xanth~
 a giant ogre~
 An extremely large ogre stands here, towering above you.
 ~
-This ogre is dressed in leather battle gear.  It looks like a
-bloodthirsty opponent.  It wields a blade made of pure duritium.
+This ogre is dressed in leather battle gear.  He looks like a
+bloodthirsty opponent.  He wields a blade made of pure duritium.
 ~
 101 0 -1000 A 3
 35 -14 -14 35d8+816 4d8+17
@@ -62,7 +62,7 @@ F
 #6403
 ogre lord xanth~
 the Ogre Lord~
-The ogre Lord looks at you hungrily.
+The Ogre Lord looks at you hungrily.
 ~
 The prime ruler of all ogres looks at you with a glint of evil in his
 eyes.  His bloodline is that of the eldest ogres known to exist, from
@@ -94,7 +94,7 @@ victories!!
 4194343 33554432 -750 A 4
 50 -20 -20 50d8+1721 5d8+28
 -1 10000 500000 16
--1 -1 1
+-1 -1 0
 P
 generic_druid
 S
@@ -153,7 +153,7 @@ a nicklepede~
 A long scaly rope is lying here.
 ~
 You see a 5-foot long, scaly creature with literally thousands of feet. 
-It had two long pincers and that's about all you can see before it
+He has two long pincers and that's about all you can see before he
 attacks you.
 ~
 96 0 0 A 0
@@ -711,7 +711,7 @@ Wetlands~
 quite a stench!  You notice a huge castle dominating the eastern skies,
 it looks very run down.  You can still see where this was once a majestic
 area but some sort of dark force must have taken hold.  Large holes are
-all over, like huge boring creatures have made this there home. 
+all over, like huge boring creatures have made this their home. 
 ~
 50 512 2
 D0
@@ -874,10 +874,10 @@ D3
 S
 #6430
 Dusty Trail~
-  You are on the road toward Castle Roogna, which looks as if it has been
-rampaged.  It lies in ruins amongst a field of dead grass, the earth
-still looks somewhat scorched.  What sort of violence must have taken
-place here, what sort of wrath was unleashed?
+  You are on the road leading toward Castle Roogna, which looks as if it
+has been rampaged.  It lies in ruins amongst a field of dead grass, the
+earth still looks somewhat scorched.  What sort of violence must have
+taken place here, what sort of wrath was unleashed?
 ~
 50 512 2
 D1
@@ -1014,4 +1014,3 @@ M 0     6407     10     6431    ; nicklepede
 M 0     6407     10     6431    ; nicklepede
 M 0     6401     9     6431    ; a wiggle
 S
-

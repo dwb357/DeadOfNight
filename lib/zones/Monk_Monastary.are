@@ -24,7 +24,7 @@ fire beetle~
 a fire beetle~
 A fire beetle stands here.
 ~
-It is small, and has glowing red spots on its abdomen.
+He is small, and has glowing red spots on his abdomen.
 ~
 128 0 0 A 0
 1 20 20 1d4 1d3
@@ -41,7 +41,7 @@ lemure~
 a lemure~
 A lemure stands here.
 ~
-It is mindless and looks pretty gross too!
+She is mindless and looks pretty gross too!
 ~
 128 0 0 A 0
 1 20 20 1d4 1d3
@@ -116,7 +116,7 @@ tick giant~
 a giant tick~
 A giant tick sits here.
 ~
-It looks like a nasty bloodsucker.  Get many of them in the same room,
+He looks like a nasty bloodsucker.  Get many of them in the same room,
 and they will form a government.
 ~
 160 0 -100 A 0
@@ -192,7 +192,7 @@ spider giant~
 a giant spider~
 A giant spider scurries about.
 ~
-It is about eight legs across - new measurement... not feet.
+He is about eight legs across - new measurement... not feet.
 ~
 32 0 0 A 0
 2 19 19 2d5 1d4
@@ -211,7 +211,7 @@ jackalwere~
 a jackalwere~
 A jackalwere looks at you.  You feel sleepy.
 ~
-It is a jackal-like creature, that has partially taken the shape of a
+He is a jackal-like creature, that has partially taken the shape of a
 man.
 ~
 96 32772 -400 A 0
@@ -321,7 +321,7 @@ monk human layman~
 the human monk~
 A human monk is here going about his daily duties.
 ~
->From the way that this monk walks and carries himself you can tell that
+From the way that this monk walks and carries himself you can tell that
 he is fairly new to being a monk - he seems too much like a normal person
 (except for the monk robes he is wearing).
 ~
@@ -397,9 +397,9 @@ the human monk~
 A human monk is here cleaning up the monastery.
 ~
 This poor guy gets the unenviable job of cleaning the monastery.  Not
-only does he have to clean the floors and walls, but he has to pick all
-of the loose trash and stuff that the occasional adventurer leaves lying
-around.
+only does he have to clean the floors and walls, but he has to pick up
+all of the loose trash and stuff that the occasional adventurer leaves
+lying around.
 ~
 196 0 0 A 0
 5 16 16 20 1d8+1
@@ -435,7 +435,7 @@ monk dwarf dwarven immaculate~
 the dwarven monk~
 A dwarven monk is here going about his daily duties.
 ~
->From the way that this monk walks and acts, you can tell that he is still
+From the way that this monk walks and acts, you can tell that he is still
 fairly new as he grumbles as much as most dwarves when looked at.
 ~
 64 32768 0 A 0
@@ -472,7 +472,7 @@ monk human master~
 the human monk~
 A human monk is here going about his daily duties.
 ~
->From the way that this monk walks and acts, you get the impression that
+From the way that this monk walks and acts, you get the impression that
 he is quite confident in his abilities to handle any problems that might
 come his way.
 ~
@@ -888,7 +888,7 @@ A deep-green potion lies here.
 10 85 -1 -1
 1 5000 950
 #6926
-potion waterbreath glowing red~
+potion waterbreath glowing~
 a glowing red potion~
 A glowing red potion lies here.
 ~
@@ -1104,6 +1104,7 @@ with a little bit of privacy when they are in their rooms.
 ~
 10 8 0
 D0
+
 ~
 curtain north n~
 1 0 6915
@@ -1124,7 +1125,7 @@ S
 Turn in the Small Hallway~
   The small hallway turns west down the corridor and south towards
 the training grounds.  Monk cells are to the north and east and you
-faintly hear to sounds of unarmed combat towards the south. 
+faintly hear the sounds of unarmed combat towards the south. 
 ~
 10 8 0
 D0
@@ -1158,7 +1159,7 @@ D0
 D1
 ~
 curtain east e~
-1 0 6920
+3 0 6920
 D2
 ~
 ~
@@ -1266,14 +1267,14 @@ a small cot upon which the monk sleeps.
 D3
 ~
 curtain west w~
-1 0 6912
+3 0 6912
 S
 #6921
 Working Section of Library~
   This Library is either very well stocked or these busy monks have been
 copying a few texts and scrolls very industriously!  Bookshelves are to
 the north and south and the only exit is to the east.  Several tables and
-chairs are about this section and a desk in on the far wall. 
+chairs are about this section and a desk is on the far wall. 
 ~
 10 8 0
 D0
@@ -1291,7 +1292,7 @@ D2
 E
 table tables~
   The tables are stained with ink and covered with some blank paper.  You
-decide that the paper would be far to heavy if you were to take any for
+decide that the paper would be far too heavy if you were to take any for
 sale back in town. (Besides, do you really want to make the monks upset?)
 ~
 E
@@ -1329,7 +1330,7 @@ Sanctum of the Monastery~
   The monks gather here to pray to the gods at various times of the day,
 though at any given time there is almost guaranteed to be a few monks
 here chanting, praying, or humming.  The monastery entrance is to the
-north and to the east seems to be the dining hall were the monks eat. 
+north and to the east seems to be the dining hall where the monks eat. 
 ~
 10 8 0
 D0
@@ -1383,7 +1384,7 @@ The Kitchen~
   The cook prepares most of the monastery's food here despite the odd
 hours that certain monks keep.  You see various cooking utensils, a fire
 pit, and a trapdoor that leads down to the cellar.  You also notice a
-sign on the trapdoor that catches you eye. 
+sign on the trapdoor that catches your eye. 
 ~
 10 0 0
 D3
@@ -1422,6 +1423,7 @@ D2
 ~
 0 0 6929
 D4
+
 ~
 trapdoor door trap kitchen~
 1 0 6927
@@ -1583,8 +1585,8 @@ D3
 S
 #6938
 Red Glowing Passage~
-  This passage is fairly well lit by what seems to be some sort of 
-trange fungus.  This particular strain of fungi emits a bright red glow. 
+  This passage is fairly well lit by what seems to be some sort of
+strange fungus.  This particular strain of fungi emits a bright red glow. 
 You can see a chamber to the south that seems to be covered in this
 fungus. 
 ~
@@ -1718,7 +1720,7 @@ D3
 S
 #6946
 The Glowing Red Chamber~
-  You can hardly believe the amount of Red glowing fungus growing on the
+  You can hardly believe the amount of red glowing fungus growing on the
 walls of this rather large chamber.  In fact, the fungus is so abundant,
 you could probably read by the light it gives off. 
 ~

@@ -215,7 +215,7 @@ F
 ~
 #17161
 crazy asylum woman~
-A crazy woman~
+a crazy woman~
 This poor woman is singing lullabies to a broken pot.
 ~
 The pottery appears as a small child to this poor woman.  It seems she
@@ -263,8 +263,6 @@ A
 5 1
 A
 3 -1
-A
-4 -1
 L
 20
 #17152
@@ -444,10 +442,9 @@ D5
 ~
 0 0 17154
 D1
-
 ~
-the wndow~
-0 0 17174
+the courtyard~
+0 0 17151
 S
 #17156
 Abandoned Shrine~
@@ -471,6 +468,8 @@ sign~
 another man's treasure, or so the saying goes.  Don't try to swindle us. 
 If you do, you will burn in the wrath of the King behind the Throne.
 ~
+P
+pawnshop
 S
 #17157
 Darkened Hallway~
@@ -562,7 +561,7 @@ It emits a faint humming sound as you sit here in the room, wondering
 what to do.  The ground shifts beneath you and your soul is wrenched
 through some form of dimensional gateway!
 ~
-0 17100 -1 30 17162 3 30 0
+0 17096 -1 30 17162 3 30 0
 S
 #17162
 Floating through the Walls?!?~
@@ -721,51 +720,35 @@ D0
 ~
 7 17155 17171
 S
-#17174
-Outside the Window~
-  Well, you're now in midair with the ground rushing towards you. The
-courtyard gets bigger and bigger and bigger......
-~
-0 580 -1 32 17175 1 0
-S
-#17175
-A Sickening Crunch!~
-  You hit the surface of the courtyard with a sickening crunch and slowly
-get your wits back.  Looking about, you see....
-~
-0 580 -1 20 17151 1 0
-S
 #LAYOUT
-17150 1 511 352 561 402
-17151 1 448 353 498 403
-17152 1 377 351 427 401
-17153 1 314 356 364 406
-17154 1 312 252 362 302
-17155 1 146 238 196 288
-17156 1 238 356 288 406
-17157 1 311 430 361 480
-17158 1 310 504 360 554
-17159 1 377 505 427 556
-17160 1 450 507 500 557
-17161 1 450 586 500 636
-17162 1 452 660 502 710
-17163 1 376 656 426 706
-17164 1 308 659 358 709
-17165 1 309 730 359 780
-17166 1 379 730 429 780
-17167 1 240 430 290 480
-17168 1 386 427 436 477
-17169 1 378 250 428 300
-17170 1 379 168 429 218
-17171 1 381 101 431 151
-17172 1 314 100 364 150
-17173 1 442 102 492 152
-17174 1 100 348 150 398
-17175 1 177 320 227 370
+17150 1 448 352 498 402
+17151 1 385 353 435 403
+17152 1 314 351 364 401
+17153 1 251 356 301 406
+17154 1 249 252 299 302
+17155 1 100 257 150 307
+17156 1 175 356 225 406
+17157 1 248 430 298 480
+17158 1 247 504 297 554
+17159 1 314 505 364 556
+17160 1 387 507 437 557
+17161 1 387 586 437 636
+17162 1 389 660 439 710
+17163 1 313 656 363 706
+17164 1 245 659 295 709
+17165 1 246 730 296 780
+17166 1 316 730 366 780
+17167 1 177 430 227 480
+17168 1 323 427 373 477
+17169 1 315 250 365 300
+17170 1 316 168 366 218
+17171 1 318 101 368 151
+17172 1 251 100 301 150
+17173 1 379 102 429 152
 ~
 #ZONE
 #17150
-The Forgotten Monastery~
+The forgotten monastery~
 17199 45 2
 * AUTHOR: Bhaal
 *                      Normal door lines added
@@ -795,12 +778,12 @@ M 0     17155     4     17153    normal castle guards
 M 0     17155     4     17154    normal castle guards
 M 0     17152     1     17156    wirt loads in his pawn shop
 M 0     17151     1     17160    the arch bishop
-E 1     17154     10     17    the bishop's staff
+E 1     17154     15     17    the bishop's staff
 M 0     17150     1     17160    black king
-E 1     17150     10     6    circlet on king
+E 1     17150     15     6    circlet on king
 O 0     17152     1     17166    leopard-skin boots on ground
 X 0     17153     17154          remove old tome
 O 0     17153     99     17154    Tome hints of secret room
 M 0     17158     1     17155    blood ghost
-E 1     17151     12     19    blood earring on ghost
+E 1     17151     30     19    blood earring on ghost
 S
