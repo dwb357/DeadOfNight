@@ -3700,7 +3700,7 @@ S
 6
 22
 #ZONE
-#370
+#3700
 Pangaea~
 3849 60 2
 M 0     3700     1     3805    mage guildmaster
@@ -3839,6 +3839,9 @@ M 0     452     3     3707    Hunter
 M 0     453     3     3707    Hunter
 M 0     454     3     3707    Hunter
 M 0     455     3     3707    Hunter
+M 0     456     3     3707    Hunter
+M 0     457     3     3707    Hunter
+M 0     458     3     3707    Hunter
 M 0     3745     2     3822    Builder Guard
 M 0     3745     2     3822    Builder Guard
 S

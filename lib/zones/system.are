@@ -1,9 +1,8 @@
-#ROOMS
 #MOBILES
 #400
 elemental fire conjure_spell~
 a fire elemental~
-A elemental fire burns fiercely here.
+A elemental fire burns fiercly here.
 ~
 It is a searing mass of animated flame.  The fire elemental burns like
 an inferno as it moves about.
@@ -208,7 +207,7 @@ animated flesh of some luckless being.
 ~
 2 0 0 A 0
 2 20 20 1 1d2+5
--1 0 0 25
+-1 0 0 10
 8 8 0
 #416
 goblin monsum_spell~
@@ -557,6 +556,7 @@ sprite~
 a glowing sprite~
 A glowing sprite lights up the room.
 ~
+
 ~
 2 33589248 0 A 4
 1 20 -20 1d8 1d2
@@ -564,6 +564,12 @@ A glowing sprite lights up the room.
 7 7 5 0 281600 0
 P
 sugar_plum
+S
+
+~
+F
+
+~
 #446
 bounty hunter pkill 10~
 a bounty hunter~
@@ -572,13 +578,19 @@ A disreputable bounty hunter is here, scanning faces all around him.
 What do you expect?  He's battle scarred and war torn.
 ~
 1 128 500 A 0
-10 12 12 80 2d2+6
+10 11 11 10d8+41 1d8+6
 2000 5000
-8 8 1
+-1 -1 1
 P
 bounty_hunter
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #447
 bounty hunter pkill 20~
 a bounty hunter~
@@ -587,13 +599,19 @@ A bounty hunter is here, scanning faces all around him.
 What do you expect?  He's battle scarred and war torn.
 ~
 1 128 500 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 4000 55000
-8 8 1
+-1 -1 1
 P
 bounty_hunter
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #448
 bounty hunter pkill 30~
 a bounty hunter~
@@ -602,13 +620,19 @@ A veteran bounty hunter is here, scanning faces all around him.
 What do you expect?  He's battle scarred and war torn.
 ~
 1 128 500 A 2
-30 -4 -4 720 4d4+18
+30 -9 -9 30d8+588 3d8+17
 6000 110000
-8 8 1
+-1 -1 1
 P
 bounty_hunter
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #449
 bounty hunter pkill 40~
 a bounty hunter~
@@ -616,14 +640,20 @@ A reputable bounty hunter is here, scanning faces all around him.
 ~
 What do you expect?  He's battle scarred and war torn.
 ~
-1 128 500 A 2
-40 -12 -12 1280 5d5+24
+1 128 500 A 3
+40 -19 -19 40d8+1081 4d8+22
 8000 220000
-8 8 1
+-1 -1 1
 P
 bounty_hunter
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #450
 bounty hunter pkill 50~
 a bounty hunter~
@@ -631,91 +661,188 @@ A famous bounty hunter is here, scanning faces all around him.
 ~
 What do you expect?  He's battle scarred and war torn.
 ~
-1 128 500 A 3
-50 -20 -20 2000 6d6+30
+1 128 500 A 4
+50 -20 -20 50d8+1721 5d8+28
 10000 500000
-8 8 1
+-1 -1 1
 P
 bounty_hunter
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #451
 bounty hunter pkill 60~
 a bounty hunter~
 A bounty hunter is here scanning faces.
 ~
-He looks like he's fought and won many battles.
+What do you expect?  He's battle scarred and war torn.
 ~
-1 128 1000 A 3
-60 -39 -39 60d8+2507 6d8+33
+1 128 1000 A 5
+60 -20 -20 60d8+2507 6d8+33
 3410 0
 7 7 1
 P
 bounty_hunter
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #452
 bounty hunter pkill 70~
 a bounty hunter~
 A large bounty hunter looks intently at you.
 ~
-As you look at him you realize he is comparing your face against others
-that only he knows.  You hope he doesn't recognize you.
+What do you expect?  He's battle scarred and war torn.
 ~
 1 128 1000 A 6
-70 -49 -49 70d8+3439 7d8+39
+70 -20 -20 70d8+3439 7d8+39
 8933 600000
 7 7 1
 P
 bounty_hunter
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #453
 bounty hunter pkill 80~
 a bounty hunter~
-A bounty hunter glares at you.~
-You look at a large man with scars on his face and hands.  He's obviously
-fought some difficult battles
+A bounty hunter glares at you.
+~
+What do you expect?  He's battle scarred and war torn.
 ~
 1 128 1000 A 6
-80 -69 -69 90d8+5743 9d8+50
+80 -20 -20 80d8+4518 8d8+44
 12000 0
 7 7 1
 P
 bounty_hunter
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #454
 bounty hunter pkill 90~
 a bounty hunter~
 A very successful bounty hunter stands here.
 ~
-Now this guy looks like he gets the job done.  You're sure glad he's not
-after you.
+What do you expect?  He's battle scarred and war torn.
 ~
-1 128 1000 A 6
-90 -69 -69 90d8+5743 9d8+50
+1 128 1000 A 7
+90 -20 -20 90d8+5743 9d8+50
 12984 0
 7 7 1
 P
 bounty_hunter
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #455
 bounty hunter pkill 100~
 a bounty hunter~
-The master hunter looks around for traces of the wanted.~
-This is the best of the best.  It's rumored that he has never failed to
-get the one he's hunted.
+The master hunter looks around for traces of the wanted.
 ~
-1 128 1000 A 6
-100 -79 -79 100d8+7115 10d8+55
+What do you expect?  He's battle scarred and war torn.
+~
+1 128 1000 A 7
+100 -20 -20 100d8+7115 10d8+55
 15000 0
 7 7 1
 P
 bounty_hunter
 P
 generic_warrior
+S
+
+~
+F
+
+~
+#456
+bounty hunter pkill 110~
+a bounty hunter~
+The master hunter looks around for traces of the wanted.
+~
+What do you expect?  He's battle scarred and war torn.
+~
+1 128 1000 A 8
+110 -20 -20 110d8+8633 11d8+61
+15000 0
+7 7 1
+P
+bounty_hunter
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#457
+bounty hunter pkill 120~
+a bounty hunter~
+The master hunter looks around for traces of the wanted.
+~
+What do you expect?  He's battle scarred and war torn.
+~
+1 128 1000 A 8
+120 -20 -20 120d8+10297 12d8+66
+15000 0
+7 7 1
+P
+bounty_hunter
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#458
+bounty hunter pkill 127~
+a bounty hunter~
+The master hunter looks around for traces of the wanted.
+~
+You see a small elf, and wonder what he could possibly do to you.
+~
+1 128 1000 A 9
+127 -20 -20 150d8+11550 13d8+69
+-1 15000 0 1
+7 7 4 0 3072 0
+P
+bounty_hunter
+P
+generic_mage
+S
+
+~
+F
+
+~
 #OBJECTS
 #400
 board bulletin imp~
@@ -1695,5 +1822,3 @@ use~
 12 0 16385 0
 0 0 0 0
 0 0 0
-#ZONE
-#SHOPS

@@ -230,6 +230,10 @@ D3
 ~
 ~
 0 -1 31111
+D2
+~
+~
+0 0 10500
 S
 #31113
 A path on the island~
@@ -245,6 +249,10 @@ D3
 ~
 ~
 0 -1 31112
+D0
+~
+~
+0 0 10415
 S
 #31114
 On the path~
@@ -2103,11 +2111,8 @@ D3
 ~
 0 -1 31149
 S
-#MOBILES
-#OBJECTS
 #ZONE
 #311
 Southern Roads~
 33150 0 0
 S
-#SHOPS

@@ -28,6 +28,10 @@ D3
 ~
 ~
 0 0 30726
+D0
+~
+~
+0 0 10450
 S
 #31003
 Inland Sea Road~
@@ -1240,11 +1244,8 @@ D3
 ~
 0 0 31055
 S
-#MOBILES
-#OBJECTS
 #ZONE
 #310
 Northern Roads~
 31099 0 0
 S
-#SHOPS
