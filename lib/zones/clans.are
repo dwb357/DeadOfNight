@@ -477,7 +477,7 @@ The Devil's Brew~
   You've entered the local tavern.  Grab a stool and have a draft while
 you await your fellow clansmen.  To the west is Zifnab's office.
 ~
-0 33368 0
+0 33352 0
 D1
 ~
 ~
@@ -803,7 +803,7 @@ you could buy a spell from him.  There is a large sign to his customers
 on the wall.
 
 ~
-0 33368 0
+0 33352 0
 D0
 ~
 ~
@@ -1984,7 +1984,7 @@ skull on it to help himself around the room.
 2 134217728 -1000 A 4
 50 -29 -29 50d8+1721 5d8+28
 5400 65003
-7 7 4 0 2048 0
+7 7 1
 P
 caster_for_hire
 P
@@ -2015,7 +2015,7 @@ The Baker Stands here baking.~
 2 0 -1000 A 0
 10 11 11 10d8+41 1d8+6
 1832 56000
-7 7 4 0 2048 0
+7 7 1
 P
 shop_keeper
 #7609
@@ -2289,7 +2289,7 @@ A man stands here, melded with his surroundings.
 A man dressed in forest green garbs gazes over you, judging you.  He
 looks to have been well trained in the ways of war.
 ~
-33619978 8650760 350 A 5
+33619978 8650752 350 A 5
 70 -49 -49 70d8+3439 7d8+39
 22500 6000000
 7 7 1
@@ -2334,7 +2334,7 @@ grins madly, and challenges you to a race.~
 2 0 -345 A 4
 30 -19 -19 40d8+1081 4d8+22
 -1 6000 150000 5
-7 7 4 2 3072 524557
+7 7 4 2 0 524557
 S
 T.H.U.G.S. Forever!~
 F
