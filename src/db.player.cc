@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwbx $
-*  $Date: 1998/07/24 00:18:50 $
-*  $Revision: 1.86 $
+*  $Date: 1998/07/24 00:20:43 $
+*  $Revision: 1.87 $
  */
 
 
@@ -1746,12 +1746,18 @@ void SetRacialAttribs ( struct char_data *ch)
 	SET_BIT(ch->M_immune, IMM_POISON);
 	SET_BIT(ch->susc, IMM_SLEEP);
 	break;
+    case RACE_GHOST:
+	ch->weight = number(1, 5);
+	SET_BIT(ch->immune, IMM_SLASH);
+	SET_BIT(ch->immune, IMM_PIERCE);
+	// NOTE: Fall through
     case RACE_UNDEAD:
 	SET_BIT(ch->M_immune, IMM_DRAIN);
 	SET_BIT(ch->M_immune, IMM_SLEEP);
 	SET_BIT(ch->M_immune, IMM_HOLD);
 	SET_BIT(ch->M_immune, IMM_CHARM);
 	SET_BIT(ch->M_immune, IMM_SHIFT);
+	SET_BIT(ch->M_immune, IMM_SONIC);
 	SET_BIT(ch->immune, IMM_NONMAG);
 	SET_BIT(ch->affected_by, AFF_SENSE_LIFE);
 	SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
@@ -1766,16 +1772,6 @@ void SetRacialAttribs ( struct char_data *ch)
 	SET_BIT(ch->M_immune, IMM_DRAIN);
 	SET_BIT(ch->immune, IMM_SHIFT);
 	SET_BIT(ch->immune, IMM_PLUS1);
-	break;
-    case RACE_GHOST:
-	SET_BIT(ch->M_immune, IMM_NONMAG);
-	SET_BIT(ch->M_immune, IMM_DRAIN);
-	SET_BIT(ch->M_immune, IMM_PLUS1);
-	SET_BIT(ch->M_immune, IMM_CHARM);
-	SET_BIT(ch->M_immune, IMM_SHIFT);
-	SET_BIT(ch->immune, IMM_SLASH);
-	SET_BIT(ch->immune, IMM_PIERCE);
-	ch->weight = number(1, 5);
 	break;
     case RACE_DROW:
 	SET_BIT(ch->affected_by, AFF_INFRAVISION);
