@@ -1,8 +1,8 @@
 /*
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/10/16 19:10:58 $						  *
-*  $Revision: 1.26 $							  *
+*  $Date: 1998/11/05 01:33:47 $						  *
+*  $Revision: 1.27 $							  *
 */
 
 #include "config.h"
@@ -597,7 +597,7 @@ int wildcmp(const char *s1, const char *s2)
 	    if(s1[1] == '.')	/* look for more tokens */
 	    {
 		s1++;		/* skip the * */
-		while(s2 && (*s2 != '.')) /* skip the source chars */
+		while(*s2 && (*s2 != '.')) /* skip the source chars */
 		    s2++;
 	    }
 	}
