@@ -35,11 +35,11 @@ D2
 S
 #3703
 Temple Antechamber~
-  This holy place feels you with peace and serenity while you rest and
+  This sanctuary fills you with peace and serenity while you rest and
 compose your thoughts as to your next course of action.  The healer
 glances towards you with concern and you accept his restorative gift with
 a simple prayer of thanks.  You listen to the echo of your heart beating
-as it rings out against the high ceilings of this vast place.
+as it rings out against the high ceilings of this vast place. 
 ~
 100 821368 0
 D0
@@ -61,9 +61,10 @@ The Estate of Dr. and Mrs. Kippler~
 Gleaming mahogany wood envelops you in it's warmth and from the moment
 you step inside you at once feel like a member of the family.  Peering
 into the parlor you notice the family cat asleep in the crooked paws of
-Hamish the Kipler's old Retriever.  The fire crackles and dances it's
+Hamish, the Kippler's old Retriever.  The fire crackles and dances it's
 light around the room as you make your way across to the Settee to enjoy
 an evening of friendly conversation and hospitality.
+
 ~
 100 524296 0
 D2
@@ -146,7 +147,8 @@ Intersection of Brock and Cartier~
   You have arrived at the intersection of Brock Street and Cartier
 Boulevard.  Continuing west will bring you to the town's city hall.  A
 residential area lies to the north.  The south strikes you as being less
-clearly defined.  
+clearly defined as you watch Cartier bend and twist towards the harbor.
+ 
 ~
 100 524288 1
 D0
@@ -168,11 +170,11 @@ D3
 S
 #3710
 Before the Holy Temple of Pangaea~
-to all that is holy.
   As you continue your stroll down Brock street your eyes lift up to
 catch a glimpse of the towering Temple of Pangaea.  Huge marble steps
 wind thier way up to the grand Oak doors of this tribute to all that is
-holy.
+holy.  To the south the lies Tyrany Road, extending all the way down to
+the Dockyards.
 ~
 100 524288 1
 D0
@@ -195,9 +197,10 @@ S
 #3711
 Intersection of Brock and Amundsen~
   You have arrived at the corners of Brock and Amunsden.  North from here
-you catch a glimpse of the Holy Temple of Pangaea.  Amunsden trails south
-towards Fisherman's Warf.  You press on anxious to explore this town more
-fully.
+you catch a glimpse of the magnificent entry gates that beckon travellers
+to explore Pangaea.  Amunsden trails south towards Fisherman's Warf.  You
+press on anxious to learn the secrets of this town.
+.
 ~
 100 524288 1
 D0
@@ -237,8 +240,12 @@ D3
 0 -1 3711
 S
 #3713
-Street~
-This description is yet unfinished...
+Brock Street~
+  Looking around you realize you have wandered towards a more residential
+district.  Grand mansions meet your gaze and leave you pondering the
+inhabitants and the lives they must lead.  Straining to hear you listen
+to the faint sounds of children laughing to the west and you recollect
+the directions to Rambler's Haven, the local parkland.  
 ~
 100 524288 1
 D0
@@ -255,8 +262,13 @@ D3
 0 -1 3712
 S
 #3714
-Intersection~
-This description is yet unfinished...
+Intersection of Brock and Barnardo~
+  Glancing to the west you see the huge park that many of the townsfolk
+have directed you towards.  You peer down Baranardo Street pondering
+whether or not you are up to exploring some of the nastier sections of
+town that lie further to the south near Achren Road.  For the time being
+the tall trees and peaceful tranquility of this residential area brings
+you comfort.  
 ~
 100 524288 1
 D0
@@ -378,8 +390,12 @@ D2
 S
 #3720
 Mage Guildhall~
-This description is yet unfinished...
-~
+  You glance about the room as young mages wait in anxious anticipation
+to practice and train within the walls of the Mage's Library to the west. 
+Huge leatherbound books lie on the tables around the room begging to be
+read.  The most motivated of you, may in fact become wizards one day. 
+How you practice and train now will set forth the course for your destiny 
+as a Mage.~
 100 524296 0
 D1
 ~
@@ -391,8 +407,12 @@ D3
 0 0 3805
 S
 #3721
-Street~
-This description is yet unfinished...
+Cartier Boulevard~
+  Wandering down Cartier Boulevard, you discover a series of curious
+looking structures.  To the west you realize is the training area for all
+young mages to go and refine their skill.  Glancing east you spot the
+guild for Psionists.  You ponder whether or not further investigation is
+needed.  Perhaps you should just continue on your way.
 ~
 100 524288 1
 D0
@@ -414,7 +434,12 @@ D3
 S
 #3722
 Psionist Guildhall~
-This description is yet unfinished...
+  You instantly feel your mind begin to hum as you enter this sacred
+training ground for the Psionists.  While you are not yet a master of
+mind control, you realize the importance of daily practicing to refine
+the skills you have.  You wait patiently for your turn with your master. 
+He is in the library to the east with one of his more promising students.
+Soon you will make him proud.
 ~
 100 524296 0
 D1
@@ -448,7 +473,13 @@ D2
 S
 #3725
 Weaponsmith~
-This description is yet unfinished...
+  Looking around the room your eyes fixate on the most enormous man you
+have every seen.  Eteff, the local weaponsmith, glances menacingly at you
+as he finishes sharpening his newest jewelled dagger. Weapons of all
+kinds hang from the walls and are shown off in the various display cases
+around the room.  You know intinctively that this man could pummel you
+with one blow, so you decide to purchase what you came for quickly and
+continue on your way.
 ~
 100 524440 0
 D2
@@ -473,8 +504,13 @@ D1
 0 -1 3727
 S
 #3727
-Intersection~
-This description is yet unfinished...
+Intersection of Hopewell and Farrier's Lane~
+  While this area of town is not particularily affluent it is not without
+its sense of peace and harmony.  To the west you can see the Orphange of
+Pangaea where many children are protected from the trials of life without
+a family.  Hopewell stretches far to the east eventually ending at
+Rambler's Haven, while Farrier's Lane unites this residential pocket of
+the community.
 ~
 100 524288 1
 D0
@@ -495,8 +531,9 @@ D3
 0 -1 3726
 S
 #3728
-Intersection~
-This description is yet unfinished...
+Intersection of Cartier and Hopewell ~
+  Cartier Boulevard extends in a north south direction from here while
+Hopewell flows to the east and west.
 ~
 100 524288 1
 D0
@@ -535,8 +572,13 @@ D3
 0 -1 3728
 S
 #3730
-Intersection~
-This description is yet unfinished...
+Intersection of Hopewell and Tyrany ~
+  Tyrany Road extends south to the Dockyards crossing through a fairly
+rough part of town.  You glance east and west down Hopewell to try to
+make sense of your bearings.  The main shopping district is not far from
+here to the east.  Busy people bustle by you in an anxious effort to meet
+their destination.  As you are a mere visitor to this city, time does not
+have the same hold on you as it's inhabitants.
 ~
 100 524288 1
 D0
@@ -801,7 +843,7 @@ D0
 D2
 ~
 ~
-0 0 3803
+0 0 3816
 S
 #3744
 Armory~
@@ -1400,7 +1442,7 @@ D2
 0 -1 3783
 S
 #3776
-Warehouse~
+Boat Maker~
 This description is yet unfinished...
 ~
 100 524296 0
@@ -1851,7 +1893,7 @@ D3
 0 0 3749
 S
 #3802
-Another Store...~
+Pet Shop~
 description
 ~
 0 156 0
@@ -1861,14 +1903,10 @@ D0
 0 0 3766
 S
 #3803
-Warrior Training Ground~
-description
+Pet Shop Storeroom~
+  Any critters in here can be bought as pets.
 ~
-0 524296 0
-D0
-~
-~
-0 0 3743
+0 156 0
 S
 #3804
 Psionist Library~
@@ -1996,6 +2034,16 @@ D1
 ~
 ~
 0 0 3748
+S
+#3816
+Warrior Training Ground~
+description
+~
+0 524296 0
+D0
+~
+~
+0 0 3743
 S
 #MOBILES
 #3700
@@ -2513,6 +2561,65 @@ P
 cityguard
 P
 generic_warrior
+#3740
+pet shop owner~
+the pet shop owner~
+The pet shop owner stands here, waiting for you to buy one of her pets.
+~
+The pet shop owner is old and grey.  Her last resort for income was to open
+this pet shop.  She smiles at you, hoping that you will relieve her of one
+of her many pets for sale.
+~
+2 0 900 A 1
+20 4 4 320 3d3+12
+4000 55000
+8 8 2
+#3741
+beagle~
+a beagle~
+A small, quick, loyal beagle is here.
+~
+The beagle looks like a fierce little fighter.
+~
+2 0 400 A 0
+1 19 20 1 1d1+1
+-1 0 100 13
+8 8 1
+#3742
+rottweiler~
+a rottweiler~
+A large, loyal rottweiler is here.
+~
+The rottweiler looks like a strong, fierce fighter.
+~
+2 0 400 A 0
+3 17 18 8 1d1+2
+-1 0 300 13
+8 8 1
+#3743
+wolf~
+a wolf~
+A large, trained wolf is here.
+~
+The wolf looks like a strong, fearless fighter.
+~
+2 0 0 A 0
+5 16 16 20 1d1+3
+-1 0 500 13
+8 8 1
+#3744
+captain~
+the captain~
+A retired captain stands here, telling old sea tales.
+~
+This captain has eaten more sharks than you have killed peas.
+~
+3 0 900 A 2
+35 -8 -8 980 4d4+21
+7000 160000
+8 8 1
+P
+shop_keeper
 #OBJECTS
 #3700
 potion invisibility~
@@ -2843,7 +2950,7 @@ map~
         |       |       |       |   |   |                     |
         |       |       |       |   S7  |                     |
         |       |       |       |       |                     |
-    W   |   W   |   W   |   W   |   W   |   W                 Z
+    W   |   W   |   S8  |   W   |   W   |   W                 Z
     |   |   |   |   |   |   |   |   |   |   |
  X--A---R---A---R---A---R---A---R---A---R---A
     |       |       |       |       |       |
@@ -2857,20 +2964,38 @@ S3--Weapons     G3--Ranger                      N Inn
 S4--Armor       G4--Druid                       I Ivory Tower
 S5--Leather     G5--Warrior                     W Warehouse
 S6--Grocer      G6--Thief                       D Dock
-S7--Store       G7--Paladin (in temple)         P Park
-                G8--Cleric (in temple)          E Gate
+S7--Pet Store   G7--Paladin (in temple)         P Park
+S8--Boat Maker  G8--Cleric (in temple)          E Gate
                 G9--Shifter (in ivory tower)    Z Zoo
                                                 B City Hall
                                                 X Dump
 
 ~
+#3728
+raft~
+a raft~
+A raft has been left here.
+~
+~
+22 0 1 0
+0 0 0 0
+100 400 50
+#3729
+canoe~
+a canoe~
+A canoe has been left here.
+~
+~
+22 0 1 0
+0 0 0 0
+32 1000 125
 #ZONE
 #370
 Pangaea~
 3849 20 2
 M 0 3700 1 3805		mage guildmaster
 M 0 3701 1 3807		cleric guildmaster
-M 0 3702 1 3803		warrior guildmaster
+M 0 3702 1 3816		warrior guildmaster
 M 0 3703 1 3810		thief guildmaster
 M 0 3704 1 3809		paladin guildmaster
 M 0 3705 1 3811		druid guildmaster
@@ -2925,8 +3050,8 @@ M 0 3731 1 3702
 M 0 3732 1 3757		Bartender at Thieves guild
 G 1 3725 9999 3732
 M 0 3733 1 3815		Receptionist
-O 0 404  3 3799		Mortal Board
-O 0 401  2 3813		PC Board
+O 0 404 3 3799		Mortal Board
+O 0 401 2 3813		PC Board
 M 0 3734 1 3780		Beggar at dump
 M 0 3735 2 3783		Beggar near docks
 M 0 3735 2 3767		Beggar in market sq
@@ -2984,6 +3109,13 @@ M 0 3739 6 3708		Guard at gate
 E 1 3726 9999 16		Equip a pike
 E 2 3710 9999 6			Equip bronze helm
 E 3 3711 9999 5			Equip bronze plate
+M 0 3740 1 3803		Pet Shop Owner
+M 0 3741 1 3804		Beagle
+M 0 3742 1 3804		Rottweiler
+M 0 3743 1 3804		Wolf
+M 0 3744 1 3776		Captain
+G 1 3728 9999 3744		Raft
+G 2 3729 9999 3744		Canoe
 S
 #SHOPS
 #3719
@@ -3218,3 +3350,32 @@ S
 24
 0
 0
+#3744
+3728
+3729
+-1
+-1
+-1
+1.2
+0.9
+22
+0
+0
+0
+0
+%s Sorry pal, I have not got that kind of ship.~
+%s Ok, but let me see it first.~
+%s I only trade ships.~
+%s I can't afford such a nice ship.~
+%s This ship is too expensive for you.~
+%s Here is your ship, I'll take %d gold coins.~
+%s What a fine deal, you get %d gold coins.~
+0
+0
+3744
+0
+3776
+6
+22
+6
+22
