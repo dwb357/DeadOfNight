@@ -125,7 +125,7 @@ F
 #390
 spaht gargoyle~
 Spaht~
-A small, red-colored stone gargoyle fans its stone wings by the fire.
+A small, red stone gargoyle fans its wings and idly licks one stone paw.
 ~
 This tiny gargoyle has a short, cobby body and a flat face, and its stone
 body is carved to resemble long fur.  In fact, it looks a little like a
@@ -134,7 +134,7 @@ Persian cat, except for the wings.
 2 1074594338 0 A 9
 100 -20 -20 127d8+11550 13d8+69
 -1 0 0 35
-7 7 4 0 278008 0
+7 7 4 0 1318255 0
 S
 
 ~
@@ -153,7 +153,7 @@ sort of resembles a pug dog.
 2 1074596352 0 A 9
 110 -20 -20 127d8+11550 13d8+69
 -1 0 0 35
-7 7 5 0 16248 0
+7 7 5 0 1056103 0
 S
 
 ~
@@ -750,10 +750,11 @@ Above the fireplace a blackened steel greatsword is hung, and on the
 mantle rests a strange helm.
 ~
 0 1084012 0
-D2
-
+D3
+  Through the doorway, you can catch a brief glimpse of a person or two
+scurrying about industriously.
 ~
-~
+door west doorway~
 8 0 29000
 D5
 
@@ -874,6 +875,20 @@ goblet silver~
   The goblet is wrought of beaten silver, and engraved upon it is the
 stylized letter K.
 ~
+E
+hardwood floor~
+  The floor is made of some rich, dark, reddish wood, and has been
+polished to a mirror sheen
+~
+E
+sword greatsword blackened steel~
+  You can clearly see an inscription in silver against the dark metal of
+the well-used blade.
+~
+E
+inscription~
+The inscription reads, 'Intra Umbra Sempre Vivi'.
+~
 S
 #LAYOUT
 357 1 250 300 300 350
@@ -935,4 +950,3 @@ M 0     389     1     389    pet snake Penthesilea
 M 0     390     1     391    pet gargoyle Spaht
 M 0     391     1     391    pet gargoyle Luhsi
 S
-

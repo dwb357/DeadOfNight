@@ -1,8 +1,8 @@
 #MOBILES
 #2528
 viking youth~
-a viking youth~
-A viking youth is walking around trying here.
+a Viking youth~
+A Viking youth is walking around trying here.
 ~
 This is a spirited young person.  It looks as though he is just beginning
 to learn the art of fighting.
@@ -19,8 +19,8 @@ F
 ~
 #2529
 viking female~
-a viking female~
-A viking female is scurrying around getting items for the boat.
+a Viking female~
+A Viking female is scurrying around getting items for the boat.
 ~
 This woman seems to be distracted with her work, so she doesn't even
 recognize the fact that you stand before her.  You see that she is
@@ -39,8 +39,8 @@ F
 ~
 #2530
 viking warrior~
-a viking warrior~
-A large man with a beard stands before you ordering the women around.
+a Viking warrior~
+A large man with a beard stands before you, ordering the women around.
 ~
 This man looks like he has seen many battles over the years.  Scars are
 apparent over his entire body.  He also looks prepared for battle with
@@ -61,13 +61,12 @@ F
 ~
 #2531
 viking blacksmith~
-the viking blacksmith~
+the Viking blacksmith~
 A huge, strong weaponsmith stands before you.
 ~
 This man looks incredibly powerful.  He has huge muscles and is quite
 tall.  The sweat running over his body due to the heat of the forge
-glistens off his muscles to emphasize them even more.  This man is
-someone that you do not want to mess with.
+glistens off his muscles to emphasize them even more. 
 ~
 7 0 0 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -83,7 +82,7 @@ F
 ~
 #2532
 viking shopkeeper~
-the viking shopkeeper~
+the Viking shopkeeper~
 An elderly gentleman sits behind the counter.
 ~
 This man looks as though he has seen many great battles over his many
@@ -103,7 +102,7 @@ F
 ~
 #2533
 viking butcher~
-the viking butcher~
+the Viking butcher~
 An elderly gentleman is cutting away the fat on a piece of meat.
 ~
 This man seems to have been watching you walk in, but once you are
@@ -123,13 +122,13 @@ F
 ~
 #2534
 viking healer~
-the viking healer~
+the Viking healer~
 A beautiful woman is crouched over a sick person in the corner.
 ~
 This woman looks quite beautiful.  She has long red hair, and a smile
 that could put anyone in a trance.  She approaches you as if trying to
 help you with your injuries, and she doesn't seem to see that you are not
-a viking.
+a Viking.
 ~
 7 0 500 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -150,7 +149,7 @@ A huge man stands here guarding the door.
 ~
 This man is quite large and looks very mean.  He is not too happy with
 your presence before him.  He is so angered with you trying to get to the
-leader behind the door that he attacks shouting, 'Get out of here!'.
+leader behind the door that he attacks shouting, 'Get out of here!'
 ~
 39 0 -500 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -166,13 +165,13 @@ F
 ~
 #2536
 viking leader~
-the viking leader~
+the Viking leader~
 A large man with greying hair stands before you.
 ~
 This man looks well traveled, and he also looks as though he has seen his
 share of difficult battles.  He seems almost regal in nature, and appears
-to command the respect of all the vikings of the village.  Appearing
-strong enough to defeat the biggest viking of the village, he would give
+to command the respect of all the Vikings of the village.  Appearing
+strong enough to defeat the biggest Viking of the village, he may give
 you quite the battle.
 ~
 7 0 0 A 3
@@ -192,9 +191,7 @@ gunther reptile~
 Gunther~
 You are able to make out the faint outline of a reptile in the water.
 ~
-This is a huge snakelike creature that likes to swim in the water.  This
-creature strikes fear in your heart with its appearance, and you sense
-that it could put up quite a battle against you.
+This is a huge snakelike creature that likes to swim in the water.  
 ~
 34 1081344 -500 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -230,7 +227,7 @@ F
 #2528
 key quarters~
 a small key~
-A key with some scandinavian writing is lying in the dirt here.
+A key with some Scandinavian writing is lying in the dirt here.
 ~
 ~
 18 0 16385 0
@@ -357,9 +354,8 @@ S
 The Narrow Trail~
   This trail seems to be the most narrow walkway you have ever traveled
 on.  The cliff wall is imposing in on your right, and on your left you
-notice that there is quite a drop to the water below.  You are not
-feeling too comfortable in this spot, but it is the only way to get to
-your destination. 
+notice that there is quite a drop to the water below.  This is not a very
+comfortable spot, but it is the only way to get to your destination. 
 ~
 17 576 5
 D1
@@ -416,9 +412,9 @@ D3
 S
 #2532
 A Small Hut~
-  This appears to be the basic living quarters for a viking.  Some hides
+  This appears to be the basic living quarters for a Viking.  Some hides
 are piled up in a corner which appears to make up the bed.  There is a
-firepit in the center of the room for cooking.  This place looks as
+fire pit in the center of the room for cooking.  This place looks as
 though everything has been put moved out except the basic necessities. 
 ~
 17 588 0
@@ -545,8 +541,7 @@ S
 The Healer's Hut~
   There is very little light getting into this room, and a musty smell
 overwhelms you as you enter.  You here a beautiful voice coming from a
-darkened corner saying 'How may I help you?'  You are intrigued into
-finding out who is behind this voice. 
+darkened corner saying 'How may I help you?'
 ~
 17 712 0
 D1
@@ -556,9 +551,9 @@ door~
 S
 #2540
 A Small Hut~
-  This appears to be the basic living quarters for a viking.  Some hides
+  This appears to be the basic living quarters for a Viking.  Some hides
 are piled up in a corner which appears to make up the bed.  There is a
-firepit in the center of the room for cooking.  This place looks as
+fire pit in the center of the room for cooking.  This place looks as
 though everything has been put moved out except the basic necessities. 
 ~
 17 584 0
@@ -597,7 +592,7 @@ The Butcher's Shop~
   Here you see some fish and deer meat lying in a tub of ice in the
 corner.  There is an elderly man standing behind the counter cutting the
 blubber away from some walrus meat.  To the west is the entrance to the
-Necessities shop. 
+necessities shop. 
 ~
 17 712 0
 D1
@@ -648,7 +643,7 @@ S
 #2545
 The Cooking Area~
   There are fewer people moving about in this part of the longhouse. 
-Here lies a huge firepit for cooking, and benches line the walls as a
+Here lies a huge fire pit for cooking, and benches line the walls as a
 place for the people to eat.  To the east you see a door. 
 ~
 17 584 0
@@ -689,9 +684,9 @@ Below The Leader's Quarters~
   A feeling of doom rushes through your veins as you enter this room. 
 You can see that it is a small cave with a hole in the wall to the north
 that lets the water from the fjord in.  In the middle of the cave is a
-small island, and you can see that there is a chest resting there.  You
-know that the treasure of the village must be in the chest, and you want
-it, but you do not know what might be guarding it. 
+small island, and you can see that there is a chest resting there.  The
+treasure of the village must be in the chest - but what might be guarding
+it? 
 ~
 17 649 0
 D4
@@ -775,7 +770,7 @@ On Board the Boat~
   This is where the action is.  The Vikings are preparing for a pillaging
 expedition, and you have walked into the middle of the activity.  There
 is a large mast here, and on each side of the boat are rows of seats
-where the vikings sit to row the boat.  You can tell by the expressions
+where the Vikings sit to row the boat.  You can tell by the expressions
 on the men's faces that they are not pleased to see you. 
 ~
 17 576 1
@@ -857,9 +852,9 @@ D3
 S
 #2557
 A Small Hut~
-  This appears to be the basic living quarters for a viking.  Some hides
+  This appears to be the basic living quarters for a Viking.  Some hides
 are piled up in a corner which appears to make up the bed.  There is a
-firepit in the center of the room for cooking.  This place looks as
+fire pit in the center of the room for cooking.  This place looks as
 though everything has been put moved out except the basic necessities. 
 ~
 17 588 0
@@ -921,11 +916,10 @@ D2
 S
 #2561
 The End Of The Road~
-  Bushes have overgrown the road here which prevents you from walking any
-further down the road.  You are not sure if there is anything at the
+  Bushes have overgrown the road here, which prevents you from walking
+any further down the road.  You are not sure if there is anything at the
 mouth of the fjord, and it looks as though you won't be able to find out.
-There are bars blocking the entrance to a small cave to the south, but
-other than this you can only turn back. 
+There are bars blocking the entrance to a small cave to the south.
 ~
 17 580 1
 D2
@@ -956,10 +950,9 @@ S
 #2563
 A Very Small Tunnel~
   You are beginning to sense that the walls are closing in on you.  PANIC
-is setting in, and you have to make a quick decision.  Continue to the
-east or follow the branch to the south, you must decide now or possibly
-be crushed.  If you could run you would like to, this is not the place to
-get caught in a cave in. 
+is setting in, and you have to make a quick decision.  Go the east, to
+the west or follow the branch to the south, you must decide now or
+possibly be crushed.  This is not the place to get caught in a cave in. 
 ~
 17 589 5
 D1
@@ -1006,9 +999,9 @@ S
 #2566
 A Very Small Tunnel~
   You are sensing that a little more room has come back to your
-surroundings.  Guess it was not such a bad decision after all.  You have
-no time to sit and gloat about your choice now, this place could still
-come down.  The tunnel continues to the east. 
+surroundings.  You have no time to sit and gloat about your choice now,
+though, this place could still come down.  The tunnel is accessible both
+to the east and to the west.
 ~
 17 589 5
 D1
@@ -1022,11 +1015,9 @@ D3
 S
 #2567
 A Very Small Tunnel~
-  You are sensing that even more room has come back to your surroundings.
-You are pretty sure the exit is coming up, even though you can not see
-it.  This was the worst pathway for anyone to travel, but you are coming
-close to the exit, so you are pleased that you are finished with this
-area. 
+  This part of the tunnel is small, but still much roomier than that to
+the west.  From the north you can catch a faint whiff of fresh air and
+growing things.
 ~
 17 589 5
 D0
@@ -1040,10 +1031,10 @@ D3
 S
 #2568
 The End of the Tunnel~
-  Finally, this annoying little tunnel has come to an end.  When you look
-around, you notice that the only other exit than the one you just came
-from is blocked by bars.  Upon closer inspection however you see that
-these bars are old, and the sea air has corroded them. 
+  You are standing inside the entrance to a cave tunnel.  When you look
+around, you can see that the path to the outside is blocked by bars. 
+Upon closer inspection however you see that these bars are old, and the
+sea air has corroded them.  A narrow tunnel continues to the south.
 ~
 17 589 5
 D0
