@@ -276,9 +276,9 @@ a snake headed whip~
 A whip with two snakes heads lies here.
 ~
 slash~
-5 65 24577 0
+5 65 8193 0
 0 2 12 2
-5 1750 600
+20 1750 600
 A
 18 1
 A
@@ -289,9 +289,9 @@ a snake headed whip~
 A whip with three snake heads has been left here
 ~
 slash~
-5 65 24577 0
+5 65 8193 0
 0 3 12 2
-5 3000 1500
+26 3000 1500
 A
 40 2
 #2194
@@ -300,9 +300,9 @@ a snake headed whip~
 A whip with four snake heads has been left here
 ~
 slash~
-5 65 24577 0
+5 65 8193 0
 0 4 12 2
-5 10250 6400
+28 10250 6400
 A
 40 2
 #2195
@@ -317,14 +317,14 @@ slash~
 A
 40 3
 #2196
-whip snake fiveheaded five~
+whip snake fiveheaded~
 a snake headed whip~
 A whip with 5 snake heads is lying here
 ~
 slash~
-5 65 24577 2147483648
+5 65 8193 2147483648
 0 5 12 2
-5 18000 9000
+31 18000 9000
 A
 1 -1
 A
@@ -335,9 +335,9 @@ a snake headed whip~
 A whip with six snake heads has been dropped here
 ~
 slash~
-5 65 24577 2147483648
+5 65 8193 2147483648
 0 6 12 2
-5 15000 5000
+33 15000 5000
 A
 1 -2
 A
