@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/11 02:15:44 $
-*  $Revision: 1.39 $
+*  $Date: 1996/04/12 02:50:41 $
+*  $Revision: 1.40 $
 */
 
 #include "config.h"
@@ -3040,7 +3040,9 @@ int possession_mob (struct char_data* targ, struct char_data *ch,
 	    tempch && !vict;
 	    tempch = tempch->next_in_room)
 	{
-	    if(CAN_SEE(targ, tempch) && tempch->race == RACE_UNDEAD)
+	    if(targ != tempch && 
+	       CAN_SEE(targ, tempch) && 
+	       tempch->race == RACE_UNDEAD)
 	    {
 		vict = tempch;
 		break;
