@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/02 13:42:10 $
-*  $Revision: 1.48 $
+*  $Date: 2001/12/09 14:23:25 $
+*  $Revision: 1.49 $
  */
 
 #include "config.h"
@@ -361,7 +361,7 @@ void char_from_room(char_data *ch)
 	    OccurToObj(obj, ch, occurHaveLeft, 0, NULL);
 	END;
 
-	OccurToMob(ch, NULL, occurLeft, 0, NULL);
+	OccurToMob(ch, NULL, occurHaveLeft, 0, NULL);
     }
     else
 	REMOVE_BIT(ch->mob_act, ACT_LURKER);
