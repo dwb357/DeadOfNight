@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:14 $
-*  $Revision: 1.54 $
+*  $Date: 1999/12/13 21:56:19 $
+*  $Revision: 1.55 $
 */
 
 #include "config.h"
@@ -391,37 +391,6 @@ int ObjVnum(obj_data *o)
 }
 
 /* Extract an object from the world */
-void count_spirit(obj_data* obj)
-{
-    if(obj->type_flag == ITEM_CONTAINER &&
-       obj->value[3] &&
-       !strncmp(obj->name, "corpse ", 7) &&
-       obj->char_vnum)
-    {
-	int			rm = room_of_object(obj);
-	room_data*	rp = real_roomp(rm);
-	mob_death*		md;
-	
-	if(rp)
-	{
-	    for(md = rp->deaths ; md ; md = md->next)
-		if(md->mob == obj->char_vnum)
-		    break;
-	    
-	    if(!md)
-	    {
-		CREATE(md, mob_death, 1);
-		md->next = rp->deaths;
-		rp->deaths = md;
-		md->mob = obj->char_vnum;
-		md->count = 1;
-	    }
-	    else
-		md->count++;
-	}
-    }
-}
-
 void extract_obj(obj_data *obj)
 {
     count_spirit(obj);

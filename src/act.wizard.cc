@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/13 23:59:41 $
-*  $Revision: 1.165.2.1 $
+*  $Date: 1999/12/17 02:35:07 $
+*  $Revision: 1.166 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1095,16 +1095,16 @@ void do_stat(COMMAND_ARGS)
 	    END;
 	}
 	
-	if(rm->deaths)
+	if(rm->deaths.size())
 	{
-	    mob_death*		md;
+	    vector<mob_death>::iterator md;
 	    
 	    sb.append("\n\r------ Spirits Present ------\n\r");
-	    for(md = rm->deaths ; md ; md = md->next)
+	    for(md = rm->deaths.begin() ; md != rm->deaths.end() ; ++md)
 	    {
-		const char*	name = mob_index[real_mobile(md->mob)].name;
+		const char*	name = mob_index[real_mobile((*md).mob)].name;
 		
-		sb.printf("%2d - %5ld - %s\n\r", md->count, md->mob, name);
+		sb.printf("%2d - %5ld - %s\n\r", (*md).count, (*md).mob, name);
 	    }
 	}
 	

@@ -8,8 +8,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/01 18:20:42 $
-*  $Revision: 1.75.2.2 $
+*  $Date: 1999/12/08 08:57:19 $
+*  $Revision: 1.76 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -269,7 +269,11 @@ struct room_direction_data
 
 struct mob_death
 {
-    mob_death*	next;
+    mob_death(dword mob) {
+	this->mob = mob; 
+	this->count = 1;
+    }
+
     dword	mob;
     int		count;
 };
@@ -320,7 +324,7 @@ public:
     char_list lurkers;		// list of mobs that will be back in the
 				// room come nightfall
 
-    mob_death* deaths;		// record of who's died here lately
+    vector<mob_death> deaths;	// record of who's died here lately
 };
 /* ======================================================================== */
 

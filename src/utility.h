@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/13 21:33:58 $
-*  $Revision: 1.44 $
+*  $Date: 1999/12/13 22:58:30 $
+*  $Revision: 1.45 $
 */
 
 void slog(const char* str);
@@ -194,4 +194,9 @@ inline bool is_stealthy(char_data* looker, char_data* lookee)
 	    GET_TRUST(lookee) > GET_TRUST(looker));
 }
 	
+void	CreateUndead(int room, int vnum);
+void	RaiseUndead(void);
+void	SettleUndead(void);
+void	count_spirit(obj_data* obj);
+
 #endif

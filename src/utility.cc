@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2000/01/05 00:09:42 $						  *
-*  $Revision: 1.139.4.4 $							  *
+*  $Date: 2000/01/14 18:50:00 $						  *
+*  $Revision: 1.140 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -3145,3 +3145,188 @@ void SET_POS(char_data* ch, int pos)
     if(pos < POSITION_RESTING)
 	abort_craft(ch);
 }
+
+vector<dword> death_rooms;
+
+void count_spirit(obj_data* obj)
+{
+    if(obj->type_flag == ITEM_CONTAINER &&
+       obj->value[3] &&
+       !strncmp(obj->name, "corpse ", 7) &&
+       obj->char_vnum)
+    {
+	int		rm = room_of_object(obj);
+	room_data*	rp = real_roomp(rm);
+	vector<mob_death>::iterator md;
+	
+	if(rp)
+	{
+	    if(rp->deaths.size() == 0)
+		death_rooms.push_back(rm);
+
+	    for(md = rp->deaths.begin() ; md != rp->deaths.end() ; ++md)
+		if((*md).mob == obj->char_vnum)
+		    break;
+	    
+	    if(md == rp->deaths.end())
+		rp->deaths.push_back(mob_death(obj->char_vnum));
+	    else
+		(*md).count++;
+	}
+    }
+}
+
+#define	UNDEAD_SCALE	3 / 4
+
+void	CreateUndead(int room, int vnum)
+{
+    char		buf[256];
+    struct char_data*	mob = make_mobile(vnum, VIRTUAL);
+    
+    if(!mob)
+    {
+	print_log("Problem creating mob vnum %d for CreateUndead", vnum);
+	return;
+    }
+    
+    struct char_data*	zombie = make_mobile(MOB_UNDEAD, VIRTUAL);
+    if(!zombie)
+    {
+	print_log("Can't make zombies!");
+	extract_char(mob);
+	return;
+    }
+    
+    if((zombie->mult_att = mob->mult_att - 1) < 1)
+	zombie->mult_att = 1;
+    
+    // fix up the strings
+    snprintf(buf, sizeof(buf), "The corpse of %s", mob->short_descr.data());
+    zombie->short_descr = buf;
+    
+    strncat(buf, " is here, slowly animating\n\r", sizeof(buf));
+    zombie->long_descr = buf;
+    
+    snprintf(buf, sizeof(buf), "corpse zombie %s", mob->name.data());
+    zombie->name = buf;
+
+    // now tone 'em down a bit
+    for(int i = 0 ; i < MAX_LEVEL_IND ; ++i)
+    {
+	int	l = mob->level[i] * UNDEAD_SCALE;
+	if(mob->level[i] && (l < 1))
+	    l = 1;
+	if(l > zombie->level[i])
+	    zombie->level[i] = l;
+    }
+    SET_MAX_LEVEL(zombie);
+    SET_MOB_LEVEL(zombie);
+    
+    zombie->armor = (mob->armor - 200) * UNDEAD_SCALE + 200;
+    zombie->hitroll = mob->hitroll * UNDEAD_SCALE;
+    zombie->damroll = mob->damroll * UNDEAD_SCALE;
+    if((zombie->damnodice = mob->damnodice * UNDEAD_SCALE) < 1)
+	zombie->damnodice = 1;
+    if((zombie->damsizedice = mob->damsizedice * UNDEAD_SCALE) < 1)
+	zombie->damsizedice = 1;
+
+    if((zombie->max_hit = mob->max_hit * UNDEAD_SCALE) < 1)
+       zombie->max_hit = 1;
+    zombie->hit = GET_MAX_HIT(mob);
+
+    zombie->exp = mob->exp * UNDEAD_SCALE;
+    zombie->gold = 0;
+
+    char_lurk_room(zombie, room);
+
+    extract_char(mob);
+}
+
+void	RaiseUndead(void)
+{
+    int		chance;
+    int		corpses = 0, raised = 0;
+    char_data*	mob;
+
+    if(moontype <= 16)
+	chance = 5 + 2 * moontype;
+    else
+	chance = 5 + 2 * (32 - moontype);
+    
+    vector<dword>::iterator rn;
+
+    print_log("Creating undead in %d rooms", death_rooms.size());
+
+    for(rn = death_rooms.begin() ; rn != death_rooms.end() ; rn++)
+    {
+	struct room_data*	rp = real_roomp(*rn);
+	
+	if(rp)
+	{
+	    if(!IS_SET(rp->room_flags, SACRED) &&
+	       !IS_SET(rp->room_flags, CIVILIZED)) 
+	    {
+		vector<mob_death>::iterator	md;
+		
+		for(md = rp->deaths.begin() ; md != rp->deaths.end() ; md++)
+		{
+		    for(int j = 0 ; j < (*md).count ; ++j)
+		    {
+			if(number(1, 100) < chance)
+			{
+			    CreateUndead(*rn, (*md).mob);
+			    raised++;
+			}
+		    }
+		    corpses += (*md).count;
+		}
+	    }
+
+	    rp->deaths.erase(rp->deaths.begin(), rp->deaths.end());
+	}
+    }
+
+    print_log("Created %d zombies from %d deaths (%d%%/%d%%)",
+	      raised, corpses, raised * 100 / corpses, chance);
+
+    death_rooms.erase(death_rooms.begin(), death_rooms.end());
+
+    raised = 0;
+
+    EACH_CHARACTER(mob) {
+	if(IS_SET(mob->mob_act, ACT_LURKER))
+	{
+	    int	room = mob->in_room;
+
+	    char_from_room(mob);
+	    char_to_room(mob, room);
+	    act("With a fearsome groan $n emerges from the ground.\n",
+		FALSE, mob, NULL, NULL, TO_ROOM);
+	    raised++;
+	}
+    } END;
+
+    print_log("%d zombies raised from the earth", raised);
+}
+
+void	SettleUndead(void)
+{
+    int retreated = 0;
+    char_data* mob;
+
+    EACH_CHARACTER(mob) {
+	if(MobVnum(mob) == MOB_UNDEAD)
+	{
+	    int room = mob->in_room;
+
+	    act("With a mind-numbing shriek $n sinks into the ground.",
+		FALSE, mob, NULL, NULL, ACT_TO_ROOM);
+	    char_from_room(mob);
+	    char_lurk_room(mob, room);
+	    retreated++;
+	}
+    } END;
+
+    print_log("%d zombies retreated to the earth", retreated);
+}
+

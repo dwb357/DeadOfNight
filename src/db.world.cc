@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/01/05 03:36:54 $
-*  $Revision: 1.56.4.1 $
+*  $Date: 2000/01/14 18:49:28 $
+*  $Revision: 1.57 $
  */
 
 #include "config.h"
@@ -86,7 +86,6 @@ void completely_cleanout_room(room_data *rp)
 {
     char_data	*ch;
     obj_data	*obj;
-    mob_death*		md;
     
     while(!rp->people.empty())
     {
@@ -105,12 +104,6 @@ void completely_cleanout_room(room_data *rp)
 	extract_char(ch);
     }
 
-    while((md = rp->deaths) != NULL)
-    {
-	rp->deaths = md->next;
-	FREE(md);
-    }
-    
     while(!rp->contents.empty())
     {
 	obj = rp->contents.back();
@@ -1113,8 +1106,6 @@ room_data::room_data(bool stack)
     mob_count = 0;
     pcs_in_room = 0;
     
-    deaths = NULL;
-
     room_count++;
 }
 
@@ -1122,7 +1113,6 @@ room_data::room_data(bool stack)
 room_data::~room_data(void)
 {
     int i;
-    mob_death *md;
 
     if(tele_event)
 	delete tele_event;
@@ -1147,13 +1137,6 @@ room_data::~room_data(void)
 	lurkers.pop_back();
     }
 
-    /* death records */
-    while((md = deaths) != NULL)
-    {
-	deaths = md->next;
-	FREE(md);
-    }
-    
     /* free up memory */
     if(specials)
     {
@@ -1166,12 +1149,6 @@ room_data::~room_data(void)
     {
 	specials = proc->next;
 	delete proc;
-    }
-
-    while((md = deaths) != NULL)
-    {
-	deaths = md->next;
-	FREE(md);
     }
 
     room_count--;
