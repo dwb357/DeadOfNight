@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/06/07 19:58:59 $
+*  $Revision: 1.262.2.4 $
 */
 
 #include "system.h"
@@ -3771,40 +3771,23 @@ char_data *FindAnAttacker(char_data *ch) {
     return(vict);
 }
 
-void player_attack(char_data* ch, char_data* vict) {
-    if(IS_PC(vict) && !(IS_SET(vict->mob_act, ACT_PATTACK) ||
-                        IS_SET(vict->flags, PLR_PKILLER) ||
-                        IS_SET(vict->flags, PLR_LOSER) ||
-                        IS_SET(vict->flags, PLR_THIEF))) {
+void player_attack(char_data* ch, char_data* vict, char_data* bad_guy) {
+    room_data* rp = real_roomp(ch->in_room);
+    
+    if (rp && IS_SET(rp->room_flags, CIVILIZED) && (IS_PC(vict)||IS_PC(ch))) {
         char_data* master;
-
-        if(IS_PC(ch))
-            SET_BIT(ch->mob_act, ACT_PATTACK);
-        else if((master = FindChar(ch->master)) && IS_PC(master))
-            SET_BIT(master->mob_act, ACT_PATTACK);
+        char_data* real_bad_guy;
+        if (IS_PC(bad_guy)&&!IS_AFFECTED(bad_guy, AFF_CHARM))
+            real_bad_guy=bad_guy;
+        else if((master = FindChar(bad_guy->master)) && IS_PC(master))
+            real_bad_guy=master;
+        else
+            return;
+        if (!IS_PC(vict)&& real_bad_guy==ch)
+            return;
+        if (!IS_PC(ch)&& real_bad_guy==vict)
+            return;
+        new attack_data(ch->Ident(), vict->Ident(), real_bad_guy->Ident(), real_bad_guy->GetName());
     }
-}
-
-void player_kill(char_data* vict, char_data* killer) {
-    room_data*	rp = real_roomp(vict->in_room);
-
-    // who cares if the room isn't civilized
-    if(!IS_SET(rp->room_flags, CIVILIZED))
-            return;
-
-    // criminals don't got no rights
-    if(vict->flags & (PLR_PKILLER | PLR_LOSER | PLR_THIEF))
-            return;
-
-    // victim started it?
-    if(IS_SET(vict->mob_act, ACT_PATTACK))
-            return;
-
-    char_data* master;
-
-    if(IS_PC(killer))
-        SET_BIT(killer->flags, PLR_PKILLER);
-    else if((master = FindChar(killer->master)) && IS_PC(master))
-        SET_BIT(master->flags, PLR_PKILLER);
 }
 

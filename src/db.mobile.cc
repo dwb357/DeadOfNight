@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/06/07 19:58:58 $
+*  $Revision: 1.86.2.3 $
  */
 
 #include "system.h"
