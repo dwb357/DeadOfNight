@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/08/10 09:58:31 $
-*  $Revision: 1.17 $
+*  $Date: 2002/08/23 05:21:12 $
+*  $Revision: 1.17.2.1 $
 ************************************************************************* */
 
 #include "system.h"
@@ -43,7 +43,7 @@ void checkpointing(int signo);
 #define signal_intr(signo, func)	signal(signo, func)
 #else
 Sigfunc *signal_intr(int signo, Sigfunc * func) {
-    sigaction act, oact;
+    struct sigaction act, oact;
 
     act.sa_handler = func;
     sigemptyset(&act.sa_mask);
