@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1998/07/06 23:56:10 $
-#  $Revision: 1.60 $
+#  $Date: 1998/08/02 21:12:14 $
+#  $Revision: 1.61 $
 #
 
 #
@@ -276,16 +276,10 @@ system.h :  $(SYS_HEADER)
 	rm -f system.h
 	ln -s $(SYS_HEADER) system.h
 
-spell_glue.cc: MakeSpellGlue spell_list
-	/bin/sed -e '/^\/\* MACHINE GENERATED STARTS HERE \*\//,$$d' \
-		spell_glue.cc > spell_glue.tmp
-	echo '/* MACHINE GENERATED STARTS HERE */' >> spell_glue.tmp
-	echo '' >> spell_glue.tmp
-	./MakeSpellGlue spell_list >> spell_glue.tmp
-	mv spell_glue.cc spell_glue.bak
-	mv spell_glue.tmp spell_glue.cc
+spell_glue.inc: MakeSpellGlue spell_list
+	./MakeSpellGlue spell_list >> spell_glue.inc
 
-.precious: spell_glue.cc
+spell_glue.o: spell_glue.cc spell_glue.inc
 
 %.o: %.cc system.h
 	$(CXX) -c $(CPPFLAGS) $(CXXFLAGS) $< -o $@
