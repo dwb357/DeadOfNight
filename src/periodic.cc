@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/05/12 04:22:42 $
-*  $Revision: 1.77 $
+*  $Date: 2002/05/12 05:35:29 $
+*  $Revision: 1.78 $
 */
 
 #include "config.h"
@@ -389,7 +389,7 @@ public:
     int		rate(void) const	{
         return m_rate*PULSE_PER_MUD_HOUR+m_carry_rate;
     }
-    void	rate(int)		{
+    void	rate(int r)		{
         m_rate = r/PULSE_PER_MUD_HOUR;
         m_carry_rate = r%PULSE_PER_MUD_HOUR;
     }
@@ -472,13 +472,13 @@ void update_one_regen(struct char_data* ch, int index,
         regen_event*	event;
         if(gain) {
             gain=(PULSE_PER_MUD_HOUR + (gain/2)) * PULSE_PER_MUD_HOUR / gain;
-            gain = bound(PULSE_PER_MUD_HOUR, scaledgain, PULSE_PER_MUD_HOUR*PULSE_PER_MUD_HOUR);
+            gain = bound(PULSE_PER_MUD_HOUR, gain, PULSE_PER_MUD_HOUR*PULSE_PER_MUD_HOUR);
         } else
             gain = PULSE_PER_MUD_HOUR;
 
         if(!(event = (regen_event*) ch->timers[index])) {			// not yet healing, queue new event
             event = new regen_event(ch, index, gain);
-            event->queue(next_pulse(gain), TRUE);
+            event->queue(next_pulse(gain/PULSE_PER_MUD_HOUR), TRUE);
         } else if(event->rate() != gain) {			// already healing, update when
             int next = (gain - event->rate())/PULSE_PER_MUD_HOUR - (pulse - event->when());
 
