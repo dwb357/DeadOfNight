@@ -5,8 +5,8 @@
  * Copyright 1995-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:07:33 $
-*  $Revision: 1.56 $
+*  $Date: 2002/10/22 01:17:20 $
+*  $Revision: 1.57 $
 ************************************************************************* */
 
 // max level (this really should be set to 127)
@@ -446,7 +446,7 @@
 #define APPLY_DRUNK	       55
 #define APPLY_LIGHT            56
 #define APPLY_RACIAL_WEAPON    57
-#define APPLY_BIGGEST          APPLY_LIGHT
+#define APPLY_BIGGEST          APPLY_RACIAL_WEAPON
 
 /* 'class' for PC's */
 #define CLASS_MAGIC_USER		((FLAGS) 1)
