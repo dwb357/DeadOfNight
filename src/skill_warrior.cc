@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:14 $
-*  $Revision: 1.36 $
+*  $Date: 1999/06/06 20:36:07 $
+*  $Revision: 1.37 $
 */
 #include "config.h"
 
@@ -545,7 +545,14 @@ void do_disarm(struct char_data *ch, char *argument, int cmd)
 	GET_ITEM_TYPE(ch->equipment[WEAR_ONHAND]) != ITEM_WEAPON)
 	mods += 4;
 
-    if(NewSkillSave(ch, victim, SKILL_DISARM, mods, 0))
+    if(!victim->equipment[WEAR_ONHAND])
+    {
+	send_to_char("They don't have a weapon you fool!\n\r", ch);
+	return;
+    }
+
+    if(NewSkillSave(ch, victim, SKILL_DISARM, mods, 0) ||
+       IS_SET(victim->equipment[WEAR_ONHAND]->extra_flags, ITEM_NODROP))
     {
 	use_move(ch, 5);
 	act("You try to disarm $N, but fail miserably.",
@@ -558,27 +565,17 @@ void do_disarm(struct char_data *ch, char *argument, int cmd)
     else
     {
 	use_move(ch, 10);
-	if (victim->equipment[WEAR_ONHAND]) 
+	w = unequip_char(victim, WEAR_ONHAND);
+	act("$n makes an impressive fighting move.", 
+	    TRUE, ch, 0, 0, TO_ROOM);
+	act("You send $p flying from $N's grasp.", 
+	    TRUE, ch, w, victim, TO_CHAR);
+	act("$p flies from your grasp.", TRUE, ch, w, victim, TO_VICT);
+	obj_to_room(w, victim->in_room);
+	if (victim->equipment[LOADED]) 
 	{
-	    w = unequip_char(victim, WEAR_ONHAND);
-	    act("$n makes an impressive fighting move.", 
-		TRUE, ch, 0, 0, TO_ROOM);
-	    act("You send $p flying from $N's grasp.", 
-		TRUE, ch, w, victim, TO_CHAR);
-	    act("$p flies from your grasp.", TRUE, ch, w, victim, TO_VICT);
+	    w = unequip_char(victim, LOADED);
 	    obj_to_room(w, victim->in_room);
-	    if (victim->equipment[LOADED]) 
-	    {
-		w = unequip_char(victim, LOADED);
-		obj_to_room(w, victim->in_room);
-	    }
-	} 
-	else 
-	{
-	    act("You try to disarm $N, but $E doesn't have a weapon.",
-		TRUE, ch, 0, victim, TO_CHAR);
-	    act("$n makes an impressive fighting move, but does little more.",
-		TRUE, ch, 0, 0, TO_ROOM);
 	}
     } 
 
