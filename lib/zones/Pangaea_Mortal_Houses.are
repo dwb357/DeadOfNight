@@ -3,9 +3,9 @@
 The Kitchen~
 You can't help but smell and want all the sweet cakes,
 pies, jams, candies, cookies, and chocolates. That Lovely
-Lady Lavendar has cooked for quen to eat and enjoy. You
+Aviendah has cooked for Nhan to eat and enjoy. You
 peek in the pantry's and see all your favorite foods.
-Lavendar see's you and say's. "Oh please go ahead and
+Aviendah see's you and say's. "Oh please go ahead and
 have some." She hands you a plate and some silver wear
 and you sit down to eat.
 ~
@@ -22,7 +22,7 @@ S
 #7947
 The Garden~
 You walk outside and see a beautiful garden. Here lies's
-Lavendar's favorite part of the house. She takes joy in
+Aviendah's favorite part of the house. She takes joy in
 tending to her garden. You see the most beautiful roses
 in your life. There are also some daisy's, tulips, and
 Lily's. You hear a small stream of water that leads to a
@@ -664,9 +664,9 @@ D3
 S
 #7977
 The Luxurious Livingroom~
-You have entered the House of Lovely Lady Lavendar
-and Sir Quen. You look around and stop right at a
-beautiful picture of Lavendar and Quen on there
+You have entered the House of Lovely Lady Aviendah
+and Sir Nhan. You look around and stop right at a
+beautiful picture of Aviendah and Nhan on there
 wedding day. You then notice a glamorous fireplace,
 and furniture fit for a king. You can't help but to
 sit down.
@@ -953,7 +953,7 @@ The Bedroom~
 You step in the room and automatically see a Huge window
 you look out it and see a beautiful view of the sun set.
 Then you turn and see a elegant bed, dresser, and a
-vanity set with a huge mirror, on it lays lavendar's
+vanity set with a huge mirror, on it lays Aviendah's
 perfume, makeup, and jewelry.
 ~
 0 524872 0
@@ -962,9 +962,9 @@ D3
 ~
 0 0 7977
 P
-house -limited=50 -normal=18 lavendar
+house -limited=50 -normal=18 aviendah
 P
-house -limited=50 -normal=18 quen
+house -limited=50 -normal=18 nhan
 S
 #7997
 A bedroom~
@@ -1151,7 +1151,7 @@ use~
 0 0 0 0
 1 200000 1
 #7966
-quen lavendar mortal key 2159~
+nhan aviendah mortal key 2159~
 a Pangaean key~
 A key of Pangaean make lies here.
 ~
