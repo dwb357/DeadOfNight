@@ -3,6 +3,7 @@ create CGuild
 	name	"Immortals"
 	master	"Malice"
 	sponsor	"Malice"
+	max	7
 end
 create CGuild
 	number 	2
@@ -10,6 +11,7 @@ create CGuild
 	master	"Mbuna"
 	sponsor	"Mbuna"
 	abbrev	"BLDR"
+	max	7
 end
 create CGuild
 	number	3
