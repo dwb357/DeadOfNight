@@ -965,7 +965,7 @@ Commands mainly for social interaction:
  burp       | fondle    | ignore   | purr    | spit     | yuck  
  cackle     | french    | insult   | putz e  | squeeze  | scratch  
  caress     | frown     | jump     | puzzle  | stare    | anvil 
- chuckle    | froth     | kiss     | recoil  | steam    |  
+ chuckle    | froth     | kiss     | recoil  | massage  | rock
  clap       | fume      | laugh    | roll    | startle  | slurp 
  comfort    | gasp      | lick     | ruffle  | strut    | strip
  cough      | gibber    | love     | scream  | sulk     | sad
@@ -974,7 +974,7 @@ Commands mainly for social interaction:
  cry        | grimace   | nod      | shrug   | tackle   | comb
  cuddle     | bum       | nudge    | sigh    | taunt    | sit
  accuse     | tickle    | whistle  | flirt   | yodel    | pose
- curse      | glare     | massage  | rock
+ curse      | glare
 
   All of these social commands DO work, if you notice any typo's or
 errors please notify your nearest God ASAP!
