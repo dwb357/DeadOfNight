@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/17 04:25:23 $
-*  $Revision: 1.38 $
+*  $Date: 1999/11/22 21:38:15 $
+*  $Revision: 1.39 $
 */
 #include "config.h"
 
@@ -54,17 +54,17 @@
 REGISTER_SKILL(name, skill, targets, 0, 0, 0, 0, 0, 0, 0, 0, 0, level)
 BARD_SKILL(sing, SKILL_SING, 0, 1);
 BARD_SKILL(play, SKILL_PLAY, 0, 1);
-BARD_SKILL(juggle, SKILL_JUGGLE, 0, 5);
-BARD_SKILL(swindle, SKILL_SWINDLE, 0, 6);
-BARD_SKILL(riddle, SKILL_RIDDLE, 0, 12);
+// BARD_SKILL(juggle, SKILL_JUGGLE, 0, 5);
+// BARD_SKILL(swindle, SKILL_SWINDLE, 0, 6);
+// BARD_SKILL(riddle, SKILL_RIDDLE, 0, 12);
 BARD_SKILL(tune, SKILL_TUNE, 0, 15);
 BARD_SKILL(instrument, SKILL_INSTRUMENT, 0, 15);
 BARD_SKILL(lore, SKILL_LORE, 0, 15);
-BARD_SKILL(taunt, SKILL_TAUNT, 0, 18);
-BARD_SKILL(harmony, SKILL_HARMONY, 0, 19);
+// BARD_SKILL(taunt, SKILL_TAUNT, 0, 18);
+// BARD_SKILL(harmony, SKILL_HARMONY, 0, 19);
 BARD_SKILL(acappella, SKILL_ACAPPELLA, 0, 30);
-BARD_SKILL(dance, SKILL_DANCE, 0, 20);
-BARD_SKILL(return, SKILL_RETURN, 0, 25);
+// BARD_SKILL(dance, SKILL_DANCE, 0, 20);
+// BARD_SKILL(return, SKILL_RETURN, 0, 25);
 
 
 // prototypes
@@ -1247,6 +1247,27 @@ class SPELL_CLASS(wabbit) : public SongInfo
     }
 };
 REGISTER_SONG(wabbit, 5);
+
+
+class SPELL_CLASS(off_to_war) : public SongInfo
+{
+    static byte levels[NCLASS];
+
+ public:
+    SPELL_CLASS(off_to_war)(void)
+	: SongInfo("off to war", SONG_WAR, 10, TAR_AREA, levels) {
+    }
+
+    virtual void spell(byte level, char_data *ch,
+		       int type, char_data *victim,
+		       obj_data *tar_obj) {
+	add_song_affect(ch, victim, duration, skill,
+			APPLY_AC, -10 - level, 0,
+			APPLY_LAST);
+    }
+};
+REGISTER_SONG(off_to_war, 2);
+
 
 class instrument : public craft_event
 {
