@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/21 07:22:20 $
-*  $Revision: 1.114 $
+*  $Date: 1998/12/27 09:02:28 $
+*  $Revision: 1.115 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2305,43 +2305,46 @@ void spell_nature_walk(byte level, char_data *ch, int type,
 void spell_teleport(byte level, char_data *ch, int type,
                     char_data *victim, obj_data *obj)
 {
-  int to_room;
-  struct room_data *room;
+    int to_room;
+    struct room_data *room;
 
-  assert(ch && victim);
+    assert(ch && victim);
 
-  if (victim != ch) {
-    if (saves_spell(victim,SAVING_SPELL, IMM_HOLD) || IS_IMMORTAL(victim)) {
-      send_to_char("Your spell has no effect.\n\r",ch);
-      return;
+    if (victim != ch) 
+    {
+	if (saves_spell(victim,SAVING_SPELL, IMM_HOLD) || IS_IMMORTAL(victim)) 
+	{
+	    send_to_char("Your spell has no effect.\n\r",ch);
+	    return;
+	}
+	else
+	    send_to_char("You feel momentarily disoriented.\n\r",victim);
     } else
-      send_to_char("You feel momentarily disoriented.\n\r",victim);
-  } else
-    victim=ch;			/* the caster is the actual target then */
+	victim = ch;		/* the caster is the actual target then */
 
-  if(!(room = real_roomp(ch->in_room)) ||
-     IS_SET(room->room_flags, NO_TRAVEL_OUT))
-  {
-    send_to_char("Nothing happens.\n", ch);
-    return;
-  }
+    if(!(room = real_roomp(ch->in_room)) ||
+       IS_SET(room->room_flags, NO_TRAVEL_OUT))
+    {
+	send_to_char("Nothing happens.\n", ch);
+	return;
+    }
   
-  /*** find a non-private room to dump them in ***/
-  do {
-    to_room = number(0, top_of_world);
-    room = real_roomp(to_room);
-  } while (!room || IS_SET(room->room_flags, NO_TRAVEL_IN));
+    /*** find a non-private room to dump them in ***/
+    do {
+	to_room = number(0, top_of_world);
+	room = real_roomp(to_room);
+    } while (!room || IS_SET(room->room_flags, NO_TRAVEL_IN));
 
-  act("$n slowly fades out of existence.", TRUE, victim,0,0,TO_ROOM);
-  char_from_room(victim);
-  char_to_room(victim, to_room);
+    act("$n slowly fades out of existence.", TRUE, victim,0,0,TO_ROOM);
+    char_from_room(victim);
+    char_to_room(victim, to_room);
 
-  act("$n slowly fades in to existence.", TRUE, victim,0,0,TO_ROOM);
-  do_look(victim, "", 0);
+    act("$n slowly fades in to existence.", TRUE, victim,0,0,TO_ROOM);
+    do_look(victim, "", 0);
 
-  if (IS_SET(real_roomp(to_room)->room_flags, DEATH) &&
-      !IS_IMMORTAL(victim))
-    do_death_trap(victim);
+    if (IS_SET(real_roomp(to_room)->room_flags, DEATH) &&
+	!IS_IMMORTAL(victim))
+	do_death_trap(victim);
 }
 
 void spell_summon(byte level, char_data *ch, int type,
