@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/03/13 23:25:15 $
-*  $Revision: 1.121 $
+*  $Date: 1998/03/24 02:46:13 $
+*  $Revision: 1.122 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1226,10 +1226,21 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 		  GET_ALIGNMENT(k),
 		  GET_CHOSEN_ALIGNMENT(k), k->spells_to_learn);
 
-	sb.printf("Birth : [%ld]secs, Logon[%ld]secs, Played[%ld]secs\n\r", 
-		  k->birth,
-		  k->logon,
-		  k->played);
+	sb.printf("Birth:  %s\r", ctime(&k->birth));
+	sb.printf("Logon:  %s\r", ctime(&k->logon));
+#define SECSPERMIN	60
+#define SECSPERHOUR	(60 * SECSPERMIN)
+#define	SECSPERDAY	(24 * SECSPERHOUR)
+	if(k->played > SECSPERDAY)
+	    sb.printf("Played: %d days, %d:%02d hours\n\r",
+		      k->played / SECSPERDAY, 
+		      k->played % SECSPERDAY / SECSPERHOUR,
+		      k->played % SECSPERHOUR / SECSPERMIN);
+	else
+	    sb.printf("Played: %d days, %d:%02d hours\n\r",
+		      k->played / SECSPERDAY, 
+		      k->played % SECSPERDAY / SECSPERHOUR,
+		      k->played % SECSPERHOUR / SECSPERMIN);
       
 	sb.printf("Age: %d Years,  %d Months,  %d Days,  %d Hours\n\r",
 		  age(k).year, age(k).month, age(k).day, age(k).hours);
