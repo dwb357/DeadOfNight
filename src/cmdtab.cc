@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 03:36:53 $
-*  $Revision: 1.84.2.1 $
+*  $Date: 2000/10/18 23:16:50 $
+*  $Revision: 1.85 $
  */
 
 #include "config.h"
@@ -427,7 +427,7 @@ struct command_info cmd_list[] = {
    { "slurp", 357, WHILE_RESTING | whMounted | whBusy, do_action, 0, 0 },
    { "strip", 358, WHILE_RESTING | whMounted | whBusy, do_action, 0, 0 },
    { "sad", 359, WHILE_RESTING | whMounted | whBusy, do_action, 0, 0 },
-   { "hunt", 360, WHILE_STANDING | whMounted, do_hunt, 1, 0 },
+/*   { "hunt", 360, WHILE_STANDING | whMounted, do_hunt, 1, 0 }, */
    { "thrust", 361, WHILE_STANDING | whFighting, do_thrust, 1, 0 },
    { "ration", 362, WHILE_STANDING | whBusy, do_ration, 1, 0 },
    { "stun", 363, WHILE_STANDING | whFighting, do_stun, 1, 0 },

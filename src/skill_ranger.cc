@@ -38,96 +38,6 @@
 
 /*** ranger skills ***/ 
  
-void do_hunt (COMMAND_ARGS)
-{
-  char name[MAX_INPUT_LENGTH];
-  int dist;
- 
-  if(NOTRACK)
-  {
-      send_to_char("Sorry, tracking is disabled. Try again after reboot.\n\r",
-		   ch);
-      return;
-  }
-
-  if (!can_do(ch, SKILL_HUNT, FALSE))
-    return;
-
-  only_argument(argument, name);
-  if(!get_char_vis(ch, name)) {
-    send_to_char("You are unable to find traces of one.\n\r", ch);
-    return;
-  }
- 
-  if (!IS_LIGHT(ch->in_room) && !IS_AFFECTED(ch, AFF_TRUE_SIGHT) && !IS_AFFECTED(ch, AFF_GREAT_SIGHT))
-  {
-      ClearHunt(ch);
-      send_to_char("It's too dark in here to track...\n\r",ch);
-      return;
-  }
-
-  if(number(1,101) > ch->skills[SKILL_HUNT].learned && IS_PC(ch)) {
-    send_to_char("You are unable to find traces of one.\n\r",ch);
-  }
-
-  if (IS_IMMORTAL(ch))
-    dist = MAX_ROOMS;
-  else
-  {
-      dist = ch->level[RANGER_LEVEL_IND]*15;
- 
-      switch(GET_RACE(ch))
-      {
-      case RACE_HALFELF:
-	  dist = dist * 3 / 2;
-	  break;
-      case RACE_ELF:
-	  dist *= 2;		/* even better */
-	  break;
-      case RACE_UNDERWORLD:
-	  dist = MAX_ROOMS;	/* as good as can be */
-	  break;
-      default:
-	  break;
-      }
-  } 
-
-  if(OUTSIDE(ch) && weather_info.sky >=SKY_RAINING && IS_PC(ch)) {
-    switch(weather_info.sky) {
-      case SKY_RAINING:
-        dist /= 5;
-        break;
-      case SKY_LIGHTNING:
-        dist /= 10;
-        break;
-      default:
-        break;
-      }
-      send_to_char("The horrible weather blurs the marks on the ground.\n\r", ch);
-   } 
-
-  ClearHunt(ch);
-
-  ch->hunt_info =
-      path_to_name(ch->in_room, name, dist, HUNT_THRU_DOORS | HUNT_GLOBAL);
-  
-  WAIT_STATE(ch, PULSE_VIOLENCE*1);
-
-  if (ch->hunt_info && IS_AFFECTED(ch->hunt_info->victim, AFF_SNEAK) &&
-     !IS_IMMORTAL(ch))
-      ClearHunt(ch);
- 
-  if(!ch->hunt_info)
-  {
-    send_to_char("You are unable to find traces of one.\n\r", ch);
-  }
-  else
-  {
-      print_ch(ch, "You see traces of your quarry to the %s\n\r",
-	       dirs[path_dir(ch->in_room, ch->hunt_info)]);
-  }
-}
- 
 void do_thrust (COMMAND_ARGS)
 {
     struct char_data *target;
@@ -678,7 +588,7 @@ void do_animal_friendship(COMMAND_ARGS)
 void do_track(COMMAND_ARGS)
 {
     char name[MAX_INPUT_LENGTH];
-    int dist;
+    int dist = 0;
     int flags;
     
     if(NOTRACK)
@@ -704,26 +614,24 @@ void do_track(COMMAND_ARGS)
     if (IS_IMMORTAL(ch))
 	dist = MAX_ROOMS;
     else if (affected_by_spell(ch, SPELL_MINOR_TRACK))
-	dist = GET_MAX_LEVEL(ch) * 50;
+	dist = GET_MAX_LEVEL(ch) * 5;
     else if (affected_by_spell(ch, SPELL_MAJOR_TRACK))
-	dist = GET_MAX_LEVEL(ch) * 100;
+	dist = GET_MAX_LEVEL(ch) * 20;
     else if(!can_do(ch, SKILL_HUNT, false))
 	return;
     else
     {
-	dist = 100;
-
-	if (IS_SET(ch->clss, CLASS_THIEF))
-	    dist *= 3;
-	else if (IS_SET(ch->clss, CLASS_RANGER))
-	    dist *= 10;
+	if (IS_SET(ch->clss, CLASS_RANGER))
+	    dist = 10 * GET_LEVEL(ch, RANGER_LEVEL_IND);
+	else if (IS_SET(ch->clss, CLASS_THIEF))
+	    dist = 3 * GET_LEVEL(ch, THIEF_LEVEL_IND);
 	else if (IS_SET(ch->clss, CLASS_WARRIOR))
-	    dist *= 2;
-	else if (IS_SET(ch->clss, CLASS_MAGIC_USER))
-	    dist += GET_LEVEL(ch, MAGE_LEVEL_IND);
+	    dist = 2 * GET_LEVEL(ch, WARRIOR_LEVEL_IND);
 	else if (IS_SET(ch->clss, CLASS_DRUID))
-	    dist *= 2;
-	
+	    dist = 2 * GET_LEVEL(ch, DRUID_LEVEL_IND);
+	else
+	    dist = 0;
+
 	switch(GET_RACE(ch)){
 	case RACE_HALFELF:
 	    dist = dist * 3 / 2;
@@ -751,17 +659,18 @@ void do_track(COMMAND_ARGS)
       default:
         break;
       }
-      send_to_char("The horrible weather blurs the marks on the ground.\n\r", ch);
+      send_to_char("The horrible weather blurs the marks on the ground.\n\r",
+		   ch);
     } 
 
-    flags = ((GET_MAX_LEVEL(ch) >= MIN_GLOB_TRACK_LEV) ||
-	     affected_by_spell(ch, SPELL_MINOR_TRACK) ||
-	     affected_by_spell(ch, SPELL_MAJOR_TRACK)) & HUNT_GLOBAL;
+    flags = HUNT_THRU_DOORS;
+    if((GET_MAX_LEVEL(ch) >= MIN_GLOB_TRACK_LEV) ||
+       affected_by_spell(ch, SPELL_MAJOR_TRACK))
+	flags |= HUNT_GLOBAL;
     
     ClearHunt(ch);
 
-    ch->hunt_info =
-	path_to_name(ch->in_room, name, dist, flags | HUNT_THRU_DOORS);
+    ch->hunt_info = path_to_name(ch->in_room, name, dist, flags);
 
     if(ch->hunt_info && IS_AFFECTED(ch->hunt_info->victim, AFF_SNEAK) &&
        !IS_IMMORTAL(ch))

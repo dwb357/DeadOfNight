@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/22 23:01:51 $
-*  $Revision: 1.45 $
+*  $Date: 2000/07/30 22:55:39 $
+*  $Revision: 1.46 $
 */
 
 int shifter_form_test(int position);
@@ -136,7 +136,6 @@ ADD_COMMAND(highfive);
 ADD_COMMAND(hit);
 ADD_COMMAND(holy_warcry);
 ADD_COMMAND(home);
-ADD_COMMAND(hunt);
 ADD_COMMAND(hypnosis);
 ADD_COMMAND(idea);
 ADD_COMMAND(illusionary_shroud);
