@@ -1,31 +1,31 @@
 create CGuild
-	number		1
-	name		"Immortals"
-	master		"Malice"
+	number	1
+	name	"Immortals"
+	master	"Malice"
 end
 create CGuild
-	number		2
-	name		"Black Furies"
-	master		"Mo"
-	entry		10
+	number	2
+	name	"Black Furies"
+	master	"Mo"
+	entry	10
 end
 create CGuild
-	number		3
-	name		"SOLARIAN"
-	master		"Henry"
-	entry		15
+	number	3
+	name	"SOLARIAN"
+	master	"Henry"
+	entry	15
 end
 create CGuild
-	number		4
-	name		"Mystic"
-	master		"Torich"
-	entry		16
+	number	4
+	name	"Mystic"
+	master	"Torich"
+	entry	16
 end
 create CGuild
-	number		6
-	name		"Crusaders"
-	master		"Sagedon"
-	entry		15
+	number	6
+	name	"Crusaders"
+	master	"Sagedon"
+	entry	15
 end
 create CGuild
 	number	10
@@ -41,7 +41,7 @@ end
 create CGuild
 	number	13
 	name	"Black Hand"
-	master	"Sensi"
+	master	"Vincent"
 	max	7
 	entry	20
 end
@@ -52,37 +52,37 @@ create CGuild
 	entry 	15
 end
 create CGuild
-	number		17
-	name		"Watchers"
-	master		"Tivao"
-	entry		15
+	number	17
+	name	"Watchers"
+	master	"Tivao"
+	entry	15
 end
 create CGuild
-	number		18
-	name		"Defenders"
-	master		"Gionatello"
-	entry		35
+	number	18
+	name	"Defenders"
+	master	"Gionatello"
+	entry	35
 end
 create CGuild
-	number		19
-	name		"Wanderers"
-	master		"Valasar"
-	entry		15
+	number	19
+	name	"Wanderers"
+	master	"Valasar"
+	entry	15
 end
 create CGuild
-	number		20
-	name		"Natural Order"
-	master		"Hellion"
-	entry		15
+	number	20
+	name	"Natural Order"
+	master	"Hellion"
+	entry	15
 end
 create CGuild
-	number		22
-	name		"Five Rings"
-	master		"Devoid"
-	entry		20
+	number	22
+	name	"Five Rings"
+	master	"Devoid"
+	entry	20
 end
 create CGuild
-	number		23
-	name		"Inner Sanctum"
-	master		"Rizzen"
+	number	23
+	name	"Inner Sanctum"
+	master	"Rizzen"
 end
