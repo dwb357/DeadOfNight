@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/20 21:46:32 $
-*  $Revision: 1.236 $
+*  $Author: smith $
+*  $Date: 2002/12/09 16:59:28 $
+*  $Revision: 1.237 $
 ************************************************************************* */
 
 #include "system.h"
@@ -774,8 +774,10 @@ void do_echo(COMMAND_ARGS)
         if (*buf != '\0') {
             snprintf(buf,sizeof(buf),"%s\n\r", argument);
             echo_expand(buf,outbuf,sizeof(outbuf));
-            sendthing.send(outbuf);
-            send_to_char("Ok.\n\r", ch);
+            if (sendthing.send(outbuf))
+                send_to_char("Ok.\n\r", ch);
+            else
+                send_to_char("No valid targets.\n\r", ch);
         } else {
             send_to_char("secho who??\n\r", ch);
         }
