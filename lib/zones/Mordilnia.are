@@ -6,7 +6,7 @@ near the front of the room.  Light shines in through stain glass
 windows. Stoutly clad warrior's reverantly mill about whispering to
 themselves and beating their breasts.  This is a most holy place. 
 ~
-71 620 0
+71 524908 0
 D2
 ~
 ~
@@ -24,7 +24,7 @@ the front of the area.  He is here to teach all mid level paladin's
 the ways of their class.  He looks very skilled and I wouldn't suggest
 messing with him! 
 ~
-71 620 0
+71 524908 0
 D5
 Stairs down to paladin guild entrance.
 ~
@@ -37,7 +37,7 @@ Entrance to Ranger's Guild~
 area. Here, people of the wood may rest and to the south may also
 train. 
 ~
-71 612 3
+71 524900 3
 D0
 ~
 ~
@@ -54,7 +54,7 @@ of the woods.  There is a large man by an oak tree, showing several
 other people how to properly string a bow.  He must be Albruin, the
 guildmaster for this area. 
 ~
-71 612 3
+71 524900 3
 D0
 The entrance to the ranger guild is this way.
 ~
@@ -72,7 +72,7 @@ Entrance to Druid's Guild~
 simple attire standing here.  He smiles, Welcome to the druid's circle.
 Here, people of the wood may rest and train. 
 ~
-71 612 3
+71 524900 3
 D0
 ~
 ~
@@ -90,7 +90,7 @@ hear chanting throughout this area.  It seems like a low thunder.
 A figure wearing an Elk head is in the center of the circle holding
 a knife to a small rabbit's neck! 
 ~
-71 612 3
+71 524900 3
 D5
 Entrance to the druid's guild is this way.
 ~
@@ -103,7 +103,7 @@ Entrance to Psionist's Guild~
 middle of room reciting mantras of power.  There are strange mosaics
 covering all of the walls in this area. 
 ~
-71 620 0
+71 524908 0
 D0
 ~
 ~
@@ -118,7 +118,7 @@ Library of the psionist guildmaster~
   Everybody in this room is sitting Lotus style.  Objects and people
 are floating about the room!!!  The room is dark and complemtative. 
 ~
-71 556 0
+71 524844 0
 D4
 This way leads to the entrance to the guild.
 ~
@@ -152,7 +152,7 @@ its dull, cobbled surface visually muted by the windblown dust which
 forms a thin line over its flat surface.  Eastward, you see the Temple
 of Mordilnia, in all its modest and holy splendor. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -182,7 +182,7 @@ casting a multitude of tiny daggers of reflected light into your
 eyes. Through the arched portal to the west, one can venture to Temple
 Road, and the Midwest Gate, leading far out through the wilderlands. 
 ~
-71 8 0
+71 524296 0
 D3
 ~
 ~
@@ -197,7 +197,7 @@ exit. Southeast of here, you spy a humble temple.  To the northeast,
 however, a grand, majestic oak towers above the buildings of the
 city. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -218,7 +218,7 @@ like a talisman of ultimate nature grasped cruelly in the stony talons
 of society.  The road continues from here, both to the north and the
 south. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -240,7 +240,7 @@ lies to the northeast, while you see a great oak to the southeast,
 filling the sky with its beautiful greenery.  You marvel at its size
 and its solidity, within the walls of an almost defoliated city. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -259,7 +259,7 @@ southern end.  East of here, you see the entryway to a small shop,
 which specializes in the selling of basic equipment for adventuring
 needs. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -279,7 +279,7 @@ Inside the Northwest Tower of Mordilnia~
 south along Temple Road, and east through Opal Court and Diamond
 Street.  A set of large stone stairs lead to the top of the tower. 
 ~
-71 0 1
+71 524288 1
 D1
 ~
 ~
@@ -299,7 +299,7 @@ Atop the Northwest Tower of Mordilnia~
 to the southeast and the Hoan-Dor forest extending as far as the eye
 can see northward. 
 ~
-71 0 1
+71 524288 1
 D5
 ~
 ~
@@ -316,7 +316,7 @@ deafening reverberations of the hammer as it meets the anvil, sending
 a ringing sound through the streets, a sound not unlike that of heavy
 weaponry clashing furiously in battle. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -341,7 +341,7 @@ stone street here is shadowed by the building above it, the stones
 have an almost supernatural polished gleam to them, as if advertising
 the wares bought and sold daily just atop the stair 
 ~
-71 0 1
+71 524288 1
 D2
 ~
 ~
@@ -360,7 +360,7 @@ scent of incense floats lazily about the room, calming the mind and
 relaxing the muscles.  It, and the glittering gemstones, are the only
 things of serenity in the room. 
 ~
-71 8 0
+71 524296 0
 D5
 ~
 ~
@@ -374,7 +374,7 @@ covered in soot and ash, and the sounds of a forge can be heard, both
 coming from the blacksmith to the south.  A cleaner section of the
 street can be found eastward. 
 ~
-71 0 1
+71 524288 1
 D1
 ~
 ~
@@ -398,7 +398,7 @@ A large assortment of armours and weapons hang from the walls here,
 and a giant cauldron of cool, steel-quenching water lies in the center
 of the room, waiting to extinguish the metal's heat. 
 ~
-71 8 0
+71 524296 0
 D0
 ~
 ~
@@ -412,7 +412,7 @@ in this section of the street are so clean that they seem to have
 been polished with great care, but to the west the street is filthy
 with ashes and soot.  To the east, you see the town square. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -436,7 +436,7 @@ streets. Diamond Street leads west from here, Blackraven Avenue leads
 east, and Phantom Road leads south.  To the north, Wizard Way leads
 to the North Gate, and beyond. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -461,7 +461,7 @@ of friendliness and good cheer fills the air.  The cobblestone road
 runs north, into the town square, and southward.  To the east, the
 sign of a small tavern catches your eye. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -490,7 +490,7 @@ by many small candles hanging from oaken pillars, giving the room
 a warm, cheery glow. Many tables are sitting around the room, and a
 long, oaken bar sits against the far wall. 
 ~
-71 8 0
+71 524296 0
 D3
 ~
 ~
@@ -507,7 +507,7 @@ pleasant, and somewhat familiar smell.  The sconces holding the
 candles which illuminate the room are crafted from fine pewter, and
 the mahogany staircase leading down to the Bar looks well cared for. 
 ~
-71 588 0
+71 524876 0
 D5
 ~
 ~
@@ -521,7 +521,7 @@ have spells of a beneficial sort cast to restore health and vigor.
 Northeast from here, you see Der Ratskeller's Bar and Grille, while
 The Executioner's Block lies to the southwest. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -548,7 +548,7 @@ front of the shop, for that is the true purpose of this otherwise
 saintly abode, sits a small, mahogany desk scarred by many years of
 loving use by quill and scroll. 
 ~
-71 8 1
+71 524296 1
 D1
 ~
 ~
@@ -560,7 +560,7 @@ Phantom Road~
 The Executioner's Block lies west of here, and you see an Apothecary
 Shop to the northwest. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -583,7 +583,7 @@ bucket below.  East of here, you see Phantom Road.  East Avenue runs
 south into South Street from here, and oddly enough, you see an oak
 tree shading the grass of the Town Common to the west. 
 ~
-71 0 1
+71 524288 1
 D1
 ~
 ~
@@ -610,7 +610,7 @@ and providing an adequate place of slumber.  The only irony to these
 sights is the existence of the sadistic tool of death just east of
 here, a great chopping block for those of unruly nature. 
 ~
-71 0 2
+71 524288 2
 D1
 ~
 ~
@@ -634,7 +634,7 @@ perhaps a Druidic ritual, has forbade it.  The Town Common lies east
 of here, shaded by the branches of the oak, while the Temple Road is
 to the west. 
 ~
-71 0 3
+71 524288 3
 D1
 ~
 ~
@@ -653,7 +653,7 @@ uncomfortably at the thought of your neck under the blade.  To the
 southeast, you see a sign claiming that the door beneath it leads to
 the Bank of Mordilnia. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -669,7 +669,7 @@ East Avenue~
 you can see a guillotine at its end, and southward to South Street.
 Glancing to the east, you see the reputable Bank of Mordilnia. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -693,7 +693,7 @@ suggest wealth and prosperity.  A single, barred window lies to the
 east, behind which the bank teller makes note of and executes all
 transactions.  Through the door to the west, you see East Avenue. 
 ~
-71 8 0
+71 524296 0
 D3
 ~
 ~
@@ -707,7 +707,7 @@ East Avenue~
 to lack any prominent features...  at least any worth mention.
 The roadway continues north and south from this point. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -726,7 +726,7 @@ runs both west and east.  Along the westernmost section of the street,
 you see a few shops and other buildings, while eastward the road
 abruptly ends, meandering to the south, onto the Guild Roads. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -747,7 +747,7 @@ west some distance until merging with Temple Road.  Northwest of here
 lies East Avenue, and to the south you see the famous Guild Roads -
 so named for the almost central concentration of the guilds. 
 ~
-71 0 1
+71 524288 1
 D2
 ~
 ~
@@ -763,7 +763,7 @@ South Street~
 is less travelled than the others.  It continues both to the east
 and west, turning north to the immediate east onto East Avenue. 
 ~
-71 0 1
+71 524288 1
 D1
 ~
 ~
@@ -779,7 +779,7 @@ South Street~
 from here.  The cobbled stones of this street seem to be less worn, as
 this area is not as often travelled as the other streets in the city. 
 ~
-71 0 1
+71 524288 1
 D1
 ~
 ~
@@ -795,7 +795,7 @@ South Street~
 here. To the north, Temple Road continues in that direction, with no
 end in sight. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -812,7 +812,7 @@ cobbled surface extends far to the north, and suddenly ends south of
 here, turning eastward on South Street.  To the northeast, you see
 the Temple of Mordilnia, just opposite the Midwest gate. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -830,7 +830,7 @@ to clean their boots.  Shelves line the walls here, lined and neatly
 packed with a great multitude of adventuring equipment; from bags to
 torches, and beyond. 
 ~
-71 8 0
+71 524296 0
 D3
 ~
 ~
@@ -846,7 +846,7 @@ sense of peaceful splendor.  The fresh-cut lawn and exotic flowers show
 you that the owner of this place has much wealth.  Northward, through
 the marble support columns, is a large double door. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 gate~
@@ -862,7 +862,7 @@ Wizard Way~
 goings-on of the inhabitants.  The cobblestone road leads north,
 eventually out of town, and south, into the Town Square and beyond. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -879,7 +879,7 @@ sounds of the wilderness, mixed in with the more familiar bustling
 of civilization.  To the north, a gate leads out of town, into the
 wilderness, and southward, the road continues. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -895,7 +895,7 @@ Inside the North Gate of Mordilnia~
 north, and Wizard Way leading southward.  The walls look strong and
 new, but are much weaker than those surrounding Midgaard. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -930,7 +930,7 @@ street and lifting off again with the changes in the wind.  To the
 northwest, you see an alchemy shop.  The faint scent of sulphur and
 exotic spices wrestle with your sense of smell. 
 ~
-71 0 1
+71 524288 1
 D1
 ~
 ~
@@ -954,7 +954,7 @@ carrying your weight with only their sheer size in numbers.  Then a
 fresh wind tugs at your face and through your hair, and all is normal
 in the world once again. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -978,7 +978,7 @@ of these gases seems to be a ventilation pipe leading from the roof
 of the establishment.  Here, it is dead calm.  There is a small house
 to the south of you. 
 ~
-71 0 1
+71 524288 1
 D2
 ~
 ~
@@ -1001,7 +1001,7 @@ liquids and jarred powders.  A large, stone-carved counter lies in the
 center of the room, with neatly stacked papers and other secretarial
 paraphernalia lining its top.  To the south, you see the street. 
 ~
-71 8 0
+71 524296 0
 D2
 ~
 ~
@@ -1015,7 +1015,7 @@ every profession.  The odd construction of these roads has never
 been full understood...  as if some deranged architect were put to
 the task of designing a trap of knowledge for the unwary. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -1036,7 +1036,7 @@ through your hair, you notice a lone Knight standing before a majestic
 oaken door to the south.  The road leads east and west, but stops in
 either direction.  You feel boxed in for some unspecified reason... 
 ~
-71 0 1
+71 524288 1
 D1
 ~
 ~
@@ -1058,7 +1058,7 @@ as one, with the various guilds lining it, instead of its current
 configuration.  The road continues both to the west and the south,
 and you see the entrance to the Warrior's Guild to the southwest. 
 ~
-71 0 1
+71 524288 1
 D2
 ~
 ~
@@ -1076,7 +1076,7 @@ ends, but turns to the west.  Southward, the road continues into an
 entryway of some sort, but turns eastward.  West of here, you see
 the entrance to the guild of Warrior's. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -1100,7 +1100,7 @@ you ever saw one...  South of here is the Entryway to the Guild of
 Cleric's, while to the northwest you see the Entryway to the Warrior's
 Guild. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -1122,7 +1122,7 @@ heads east and west from here, ending in both directions but turning
 northward to the west and turning southward toward the east.  You hear
 cries of anger and frustration from somewhere on the roads... 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -1144,7 +1144,7 @@ The southern stretch ends with the town wall, but turns westward
 once again, while just south of here lies the Southeast gate, the
 only eastern gate in all of Mordilnia. 
 ~
-71 0 1
+71 524288 1
 D2
 ~
 ~
@@ -1164,7 +1164,7 @@ several places, as if someone from the inside were trying to get out.
 The Guild Roads continue north and south of here, the northern stretch
 turning westward as does the southern end. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -1186,7 +1186,7 @@ The northern stretch ends with the town wall, but turns westward
 once again, while just north of here lies the Southeast gate, the
 only eastern gate in all of Mordilnia. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -1208,7 +1208,7 @@ heads east and west from here, ending in both directions but turning
 northward to the east and turning southward toward the west.  You hear
 cries of anger and frustration from somewhere on the roads... 
 ~
-71 0 1
+71 524288 1
 D1
 ~
 ~
@@ -1228,7 +1228,7 @@ you ever saw one...  North of here is the Entryway to the Guild of
 Cleric's, while to the southwest you see the Entryway to the Guild
 of Thieves. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -1250,7 +1250,7 @@ ends, but turns to the west.  Northward, the road continues into an
 entryway of some sort, but turns eastward.  West of here, you see
 the entrance to the guild of Thieves. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -1272,7 +1272,7 @@ as one, with the various guilds lining it, instead of its current
 configuration.  The road continues both to the west and the north,
 and you see the entrance to the Thieves' Guild to the northwest. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -1295,7 +1295,7 @@ exquisite marble columns as big around as an average sized tree hold
 up the ceiling above your head, so beautiful and yet so stonily strong
 and cold. 
 ~
-71 588 0
+71 524876 0
 D0
 ~
 ~
@@ -1321,7 +1321,7 @@ ends, but turns to the west.  Southward, the road continues into an
 entryway of some sort, but turns westward.  East of here, you see
 the entrance to the guild of Warrior's. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -1345,7 +1345,7 @@ the south.  An odd configuration of streets, if you ever saw one...
 South of here is the Entryway to the Guild of Mage's, while to the
 northeast you see the Entryway to the Warrior's Guild. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -1367,7 +1367,7 @@ heads east and west from here, ending in both directions but turning
 northward to the east and turning southward toward the west.  You hear
 cries of anger and frustration from somewhere on the roads... 
 ~
-71 0 1
+71 524288 1
 D1
 ~
 ~
@@ -1389,7 +1389,7 @@ The southern stretch ends with the town wall, but turns both east
 and west, the western stretch leading to the Southwest Tower of
 Mordilnia. 
 ~
-71 0 1
+71 524288 1
 D1
 ~
 ~
@@ -1407,7 +1407,7 @@ eastern side in that there is no gate here, another testament to the
 strangeness of the Roads' creator.  You can go north and south from
 here. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -1426,7 +1426,7 @@ East of here, the road continues, but turns southward, while to
 the immediate west, the road makes a sharp turn southward, to the
 Southwest Tower of Mordilnia. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -1446,7 +1446,7 @@ The Guild Roads~
 leads back to the east, turning northward to the immediate east.
 South of here, you see the Southwest Tower of Mordilnia. 
 ~
-71 0 1
+71 524288 1
 D1
 ~
 ~
@@ -1461,7 +1461,7 @@ Inside the Southwest Tower of Mordilnia~
   There is a stairway leading up and a wooden arch to the south.
 To the north the guild roads continue. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -1482,7 +1482,7 @@ Atop the Southwest Tower of Mordilnia~
 south and west and a awe inspiring picture of the grand city to the
 northeast. 
 ~
-71 0 0
+71 524288 0
 D5
 ~
 ~
@@ -1502,7 +1502,7 @@ the door, exquisite marble columns as big around as an average sized
 tree hold up the ceiling above your head, so beautiful and yet so
 stonily strong and cold. 
 ~
-71 588 0
+71 524876 0
 D0
 ~
 ~
@@ -1524,7 +1524,7 @@ heads east and west from here, ending in both directions but turning
 northward to the west and turning southward toward the east.  You hear
 cries of anger and frustration from somewhere on the roads... 
 ~
-71 0 1
+71 524288 1
 D1
 ~
 ~
@@ -1544,7 +1544,7 @@ if you ever saw one...  North of here is the Entryway to the Guild
 of Magic-Users, while to the southeast you see the Entryway to the
 Thieves' Guild. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -1565,7 +1565,7 @@ west from here, both directions meeting with the wall and turning
 northward.  To the north, you can see the Entryway to The Guild of
 Thieves, while south of here is the South Gate of Mordilnia. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -1591,7 +1591,7 @@ as one, with the various guilds lining it, instead of its current
 configuration.  The road continues both to the east and the north,
 and you see the entrance to the Thieves' Guild to the northeast. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -1609,7 +1609,7 @@ ends, but turns to the east.  Northward, the road continues into an
 entryway of some sort, but turns westward.  East of here, you see
 the entrance to the guild of Thieves. 
 ~
-71 0 1
+71 524288 1
 D0
 ~
 ~
@@ -1635,7 +1635,7 @@ gleaming shine.  On either side of the door, exquisite marble columns
 as big around as an average sized tree hold up the ceiling above your
 head, so beautiful and yet so stonily strong and cold. 
 ~
-71 589 0
+71 524877 0
 D0
 ~
 ~
@@ -1664,7 +1664,7 @@ the walls and rest upon tables throughout the room, but you can tell
 they are not of high-quality; mere toys for trainees.  All is quiet
 here, as is the way of the silent and sure thief. 
 ~
-71 589 0
+71 524877 0
 D2
 ~
 ~
@@ -1680,7 +1680,7 @@ pentacle lie undisturbed, a circle of summoning.  Large portraits of
 past mages unleashing powerful incantations upon their foes hang on
 the walls, as do strange words of advice for powerful spells. 
 ~
-71 588 0
+71 524876 0
 D1
 ~
 ~
@@ -1699,7 +1699,7 @@ as some that have been put up on display.  The room is strangely clean,
 though that is due to the fact that if it were not, weapons and armor
 both would go to ruin in a dry heap of crimson rust and corrosion. 
 ~
-71 588 0
+71 524876 0
 D0
 ~
 ~
@@ -1718,7 +1718,7 @@ On either side of the door, exquisite marble columns as big around
 as an average sized tree hold up the ceiling above your head, so
 beautiful and yet so stonily strong and cold. 
 ~
-71 588 0
+71 524876 0
 D0
 ~
 ~
@@ -1742,7 +1742,7 @@ creed and social class kneel before the precious oracle, heads bowed
 in silent prayer, awaiting their magical reward for fulfilling their
 religious duties. 
 ~
-71 588 0
+71 524876 0
 D3
 ~
 ~
@@ -1753,7 +1753,7 @@ Inside the Southern Gate of Mordilnia~
   You are in the southern gate of Mordilnia, may you enjoy Darkenelf's
 little area. 
 ~
-71 0 0
+71 524288 0
 D0
 ~
 ~
@@ -1804,7 +1804,7 @@ lethal of all the dragons, and the ceiling shows the head looking right
 at you.  You also notice that the guard standing in front of you is
 wearing a motley colored tunic and is also looking right at you. 
 ~
-21 588 1
+21 524876 1
 D0
 ~
 ~
@@ -1820,7 +1820,7 @@ Shapeshifter Guildmaster's Room~
 You realize that the man in front of you could shift into anything
 he chose by just thinking about the monster. 
 ~
-21 588 1
+21 524876 1
 D1
 ~
 ~
@@ -2885,12 +2885,12 @@ E 1 1482 1 17          holds dark metal key
 M 0 1484 1 1543                         Eldor - shifter guildmaster
 S
 #SHOPS
-#1458~
--1
--1
--1
--1
--1
+#1458
+0
+0
+0
+0
+0
 1.5
 0.7
 10
@@ -2914,7 +2914,7 @@ S
 28
 0
 0
-#1459~
+#1459
 1472
 1476
 1475
@@ -2923,6 +2923,9 @@ S
 1.5
 0.5
 8
+0
+0
+0
 0
 %s Haven't got that on storage - try list!~
 %s I'd love to, but show me your goods first.~
@@ -2940,7 +2943,7 @@ S
 28
 0
 0
-#1460~
+#1460
 1456
 1465
 1466
@@ -2969,13 +2972,13 @@ S
 28
 0
 0
-#1461~
+#1461
 1480
 1461
 1459
 1462
 1460
-1.0
+1
 0.5
 9
 0
@@ -2998,14 +3001,14 @@ S
 28
 0
 0
-#1472~
+#1472
 1468
 1455
 1454
 1467
 1469
 1.1
-1.0
+1
 0
 0
 0
