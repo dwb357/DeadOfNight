@@ -2,8 +2,8 @@
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 03:36:54 $
-*  $Revision: 1.36.2.1 $
+*  $Date: 2000/10/18 23:16:50 $
+*  $Revision: 1.37 $
  */
 
 #include "config.h"
@@ -78,7 +78,7 @@ public:
     }
     ~mob_sound_proc(void)
     {
-	struct char_data* ch = mob();
+	char_data* ch = mob();
 	if(ch)
 	    ch->timers[SOUND_TIMER] = 0;
     }
@@ -86,7 +86,7 @@ public:
     void process(int)
     {
 	char buffer[256];
-	struct char_data* ch = mob();
+	char_data* ch = mob();
     
 	if(!number(0, 5))
 	{
@@ -140,7 +140,7 @@ public:
 
     void process(int when)
     {
-	struct char_data*	m = mob();
+	char_data*	m = mob();
 	char		died[256];
     
 	strcpy(died, GET_NAME(m));
@@ -178,7 +178,7 @@ public:
 
     void process(int)
     {
-	struct obj_data* j = obj();
+	obj_data* j = obj();
 	int room;
     
 	if(!j)
@@ -210,12 +210,12 @@ public:
 
     void requeue(void)
     {
-	struct obj_data* j = obj();
+	obj_data* j = obj();
 	queue(next_pulse(j->value[0]), TRUE);
     }
 };
 
-void obj_to_world(struct obj_data* obj)
+void obj_to_world(obj_data* obj)
 {
     object_list.push_front(obj);
 
@@ -233,7 +233,7 @@ void obj_to_world(struct obj_data* obj)
     OccurToObj(obj, 0, occurCreate, 0, NULL);
 }
 
-void obj_from_world(struct obj_data* obj)
+void obj_from_world(obj_data* obj)
 {
     OccurToObj(obj, 0, occurDelete, 0, NULL);
     
@@ -251,14 +251,14 @@ void obj_from_world(struct obj_data* obj)
 	obj_index[obj->item_number].number--;
 }
 
-struct char_data*	FindChar(CHARACTER id)
+char_data*	FindChar(CHARACTER id)
 {
     return mob_hash.find(id);
 }
 
 void purge_mobiles(void)
 {
-    struct char_data*	ch;
+    char_data*	ch;
     
     EACH_CHARACTER(ch)
     {
@@ -275,7 +275,7 @@ void purge_mobiles(void)
 }
 
 
-void char_to_world(struct char_data* ch)
+void char_to_world(char_data* ch)
 {
     if(ch->nr >= 0)
     {
@@ -304,7 +304,7 @@ void char_to_world(struct char_data* ch)
     OccurToMob(ch, 0, occurCreate, 0, NULL);
 }
 
-void char_from_world(struct char_data* ch)
+void char_from_world(char_data* ch)
 {
     OccurToMob(ch, 0, occurDelete, 0, NULL);
     
@@ -331,7 +331,7 @@ void char_from_world(struct char_data* ch)
 
 void purge_objects(void)
 {
-    struct obj_data*	obj;
+    obj_data*	obj;
     
     EACH_OBJECT(obj)
     {
@@ -344,9 +344,9 @@ void purge_objects(void)
 }
 
 /*search the entire world for an object number, and return a pointer  */
-struct obj_data *get_obj_num(int nr)
+obj_data *get_obj_num(int nr)
 {
-    struct obj_data *i;
+    obj_data *i;
 
     EACH_OBJECT(i)
     {
@@ -358,16 +358,16 @@ struct obj_data *get_obj_num(int nr)
     return 0;
 }
 
-struct obj_data*	FindObject(OBJECT id)
+obj_data*	FindObject(OBJECT id)
 {
     return obj_hash.find(id);
 }
 
 #define MOBILE_TIME	(PULSE_MOBILE * TICK_WRAP_COUNT)
 
-int next_mobile_activity(struct char_data* mob)
+int next_mobile_activity(char_data* mob)
 {
-    struct room_data*	rp;
+    room_data*	rp;
     long		flags = 0;
     
     /* if we're hunting, make it quicker... */
@@ -393,7 +393,7 @@ int next_mobile_activity(struct char_data* mob)
 		       (ACT_AFRAID | ACT_HATEFUL | ACT_GUARDIAN |
 			ACT_META_AGG | ACT_AGGRESSIVE))))
     {
-	struct char_data*	targ;
+	char_data*	targ;
 	
 	/* if we're just AGG then we gotta have a pc in the
 	   room, otherwise anybody will do, AFRAID, HATEFUL,
@@ -424,7 +424,7 @@ int next_mobile_activity(struct char_data* mob)
 
 
 
-void queue_mobile_activity(struct char_data* mob)
+void queue_mobile_activity(char_data* mob)
 {
     long       	when;
     
@@ -454,7 +454,7 @@ void queue_mobile_activity(struct char_data* mob)
 	mob->timers[ACTIVITY_TIMER]->queue(next_pulse(when), TRUE);
 }
 
-void cancel_mobile_activity(struct char_data* mobile)
+void cancel_mobile_activity(char_data* mobile)
 {
     if(mobile->timers[ACTIVITY_TIMER])
 	delete mobile->timers[ACTIVITY_TIMER];
@@ -471,10 +471,10 @@ public:
     
     void	process(int when)
     {
-	struct room_data*	rp;
-	struct room_data*	dest;
-	struct obj_data* obj;
-	struct char_data* ch;
+	room_data*	rp;
+	room_data*	dest;
+	obj_data* obj;
+	char_data* ch;
     
 	if(!(rp = real_roomp(m_room)))
 	{
@@ -540,14 +540,15 @@ public:
 
     void	process(int when)
     {
-	struct room_data*	rp;
+	room_data*	rp;
 	int			rd;
 	char			buf[256];
-	struct char_data*	ch;
-	struct char_data*	c;
-	struct obj_data*	obj;
+	char_data*	ch;
+	char_data*	c;
+	obj_data*	obj;
 	int			targ;
-    
+	room_direction_data*	exitp = 0;
+
 	if(!(rp = real_roomp(m_room)) ||
 	   ((rp->sector_type != SECT_WATER_NOSWIM) &&
 	    (rp->sector_type != SECT_UNDERWATER)) ||
@@ -564,33 +565,35 @@ public:
 	    goto kill_event;
 	}
     
-	if(!rp->dir_option[rd])
+	if(0 == (exitp = rp->dir_option[rd]))
 	{
 	    print_log("ILLEGAL RIVER (%d): no exit %d",
 		      m_room, rp->river_dir);
 	    goto clear_river;
 	}
 
-	if(!real_roomp(targ = rp->dir_option[rd]->to_room))
+	if(!real_roomp(targ = exitp->to_room))
 	{
 	    print_log("ILLEGAL RIVER (%d): no destination %d",
 		      m_room, targ);
 	    goto clear_river;
 	}
 
-	while(!rp->contents.empty())
+	if(!IS_SET(exitp->exit_info, CONT_CLOSED))
 	{
-	    obj = rp->contents.back();
-	    obj_from_room(obj);
-	    obj_to_room(obj, targ);
-	}
+	    while(!rp->contents.empty())
+	    {
+		obj = rp->contents.back();
+		obj_from_room(obj);
+		obj_to_room(obj, targ);
+	    }
 
-	snprintf(buf, sizeof(buf),  "You drift %s\n\r", dirs[rd]);
+	    snprintf(buf, sizeof(buf),  "You drift %s\n\r", dirs[rd]);
     
-	CHAR_IN_LIST(ch, rp->people)
-	    if(MOUNTED(ch) ||	/* wait for mount */
-	       IS_AFFECTED(ch, AFF_FLYING)) /* flyers don't drift */
-		continue;
+	    CHAR_IN_LIST(ch, rp->people)
+		if(MOUNTED(ch) ||	/* wait for mount */
+		   IS_AFFECTED(ch, AFF_FLYING)) /* flyers don't drift */
+		    continue;
 
 	    for(c = ch ; c ; c = RIDDEN(c))
 	    {
@@ -603,7 +606,8 @@ public:
 		char_to_room(c, targ);
 		do_look(c, "", 15);
 	    }
-	END;
+	    END;
+	}
 
 	if(!rp->people.empty())	/* if anybody still in room resched */
 	    queue(next_pulse(rp->river_speed), TRUE);
