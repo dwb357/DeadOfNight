@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: sedmonds $
-*  $Date: 2001/10/06 08:38:55 $
-*  $Revision: 1.69 $
+*  $Date: 2001/10/06 10:19:14 $
+*  $Revision: 1.70 $
 */
 
 #include "config.h"
@@ -130,36 +130,34 @@ int hit_gain(struct char_data *ch)
     else
     {
 	gain = graf(age(ch).year, 2,5,10,18,6,4,2);
-
-	/* Class/Level calculations */
-    
-	/* Skill/Spell calculations */
-	gain += ch->regen_hit;
-	
-	/* Position calculations    */
-
     }
+  
+    /* Skill/Spell calculations */
+    gain += ch->regen_hit;
 
-
+    /* Position calculations    */
     switch (GET_POS(ch)) {
-      case POSITION_SLEEPING:
-        gain = gain * 2;
-        break;
-      case POSITION_RESTING:
-        gain = gain * 3 / 2;
-        break;
-      case POSITION_SITTING:
-        gain = gain * 5 / 4;
-        break;
+    case POSITION_SLEEPING:
+	gain = gain * 2;
+	break;
+    case POSITION_RESTING:
+	gain = gain * 3 / 2;
+	break;
+    case POSITION_SITTING:
+	gain = gain * 5 / 4;
+	break;
     }
-
+    
     if (GET_RACE(ch) == RACE_DWARF)
 	gain += 3;
   
-    if (IS_AFFECTED(ch,AFF_POISON))  {
+    if (IS_AFFECTED(ch,AFF_POISON))
 	gain /= 4;
-    }
   
+    // cocoon gives a little extra regen
+    if( MobVnum( ch ) == MOB_COCOON )
+	gain = gain * 3 / 2;
+
     /* if PC is either hungry, thirsty, or IT, shorten regen */
     if(IsStarved(ch) || IsParched(ch) || IS_SET(ch->mob_act, ACT_IT))
 	gain /= 4;
