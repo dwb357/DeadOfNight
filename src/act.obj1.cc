@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/08/04 05:01:59 $
-*  $Revision: 1.34 $
+*  $Author: smith $
+*  $Date: 2001/04/15 05:23:29 $
+*  $Revision: 1.35 $
 ************************************************************************* */
 
 #include "config.h"
@@ -932,7 +932,7 @@ void do_give(COMMAND_ARGS)
 	    
 	    SaveChar(NULL, ch, AUTO_RENT, 0);
 
-	    if ((GET_GOLD(vict) > 500000) &&
+	    if ((GET_GOLD(vict) >= 500000) &&
 		(amount > 100000) &&
 		(GET_TRUST(ch) < TRUST_IMP))
 	    {
