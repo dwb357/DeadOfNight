@@ -4896,7 +4896,7 @@ which legends are made.
 #
 "WINGS"
 Class:    shapeshifter
-Level:    7
+Level:    6
 Mana:     5+2/hr
 Syntax:   wings
 Duration: type "wings" again to return to normal
