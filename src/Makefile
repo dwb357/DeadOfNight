@@ -1,9 +1,9 @@
 #
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
-#  $Author: smith $
-#  $Date: 2001/09/07 11:51:55 $
-#  $Revision: 1.100 $
+#  $Author: dwb $
+#  $Date: 2002/05/19 07:49:15 $
+#  $Revision: 1.101 $
 #
 
 # options to be set either by uncommenting or on the command line
@@ -37,7 +37,7 @@ LIBRARIES	= -lcrypt
 
 ## for PC running RedHat Linux 5.0 (with glibc2)
 ifeq ($(UNAME), linux)
-OTHER_CFLAGS	+= -m486 
+OTHER_CFLAGS	+= -mcpu=i586
 LIBRARIES	+= -lgdbm
 endif
 
@@ -71,6 +71,7 @@ endif
 ifeq ($(gcc3), true)
 CC		= gcc3
 CXX		= g++3
+OBJDIR		:= $(OBJDIR)_3
 endif
  
 #
