@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/04/16 03:15:50 $
-*  $Revision: 1.143 $
+*  $Author: smith $
+*  $Date: 2001/04/16 09:01:43 $
+*  $Revision: 1.144 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2518,6 +2518,9 @@ void spell_animate_dead(byte level, char_data *ch, int type,
     SET_MOB_LEVEL(mob);
     mob->exp = 0;
 
+    // Level Dependence so recheck.
+    SetRacialAttribs(mob);
+
     GET_RACE(mob) = RACE_UNDEAD;
     mob->sex = 0;
 
@@ -2594,6 +2597,9 @@ void spell_possession(byte level, char_data *ch, int type,
     mob->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
     mob->max_level = GET_MAX_LEVEL(ch);
     mob->exp = 0;
+
+    // level dependence so redone.
+    SetRacialAttribs(mob);
   
     GET_RACE(mob) = RACE_UNDEAD;
     mob->sex = 0;
