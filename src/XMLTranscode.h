@@ -43,4 +43,4 @@ private:
     mutable XMLCh*	xmlstr;
 };
 
-#endif __XMLTranscode__
+#endif

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/03 00:31:20 $
+*  $Revision: 1.65 $
  */
 
 #include "system.h"
@@ -166,7 +166,6 @@ void obj_from_room(obj_data *object) {
 
 void raw_equip(char_data* ch, obj_data* obj, int pos) 
 {
-    int j;
     room_data* rp;
 
     if (pos != LOADED && !can_wear_pos(obj,pos))
@@ -179,7 +178,7 @@ void raw_equip(char_data* ch, obj_data* obj, int pos)
 
     ch->armor -= apply_ac(obj);
 
-    for(j=0; j<obj->affected.size(); j++)
+    for(unsigned int j=0; j<obj->affected.size(); j++)
 	ch->affect_modify(obj->affected[j].location,
 			  obj->affected[j].modifier, 0, TRUE);
 
