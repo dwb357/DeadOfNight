@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/24 12:21:33 $
-*  $Revision: 1.278 $
+*  $Date: 2002/10/24 13:57:50 $
+*  $Revision: 1.279 $
 */
 
 #include "system.h"
@@ -2157,7 +2157,7 @@ int GetWeaponType(char_data *ch, obj_data **wielded, bool offhand)
 
     if(NULL == item)
     {
-        if(ch->attack_type > TYPE_HIT)
+        if(ch->attack_type >= FIRST_WEAPON_DAMAGE)
             w_type = ch->attack_type;
         else
             w_type = RacialAttackType(ch);
