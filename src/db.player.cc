@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: egreen $
-*  $Date: 1996/05/23 01:53:51 $
-*  $Revision: 1.45 $
+*  $Date: 1996/05/24 04:40:56 $
+*  $Revision: 1.46 $
  */
 
 
@@ -1469,7 +1469,7 @@ void advance_level(struct char_data *ch, int clss)
 
 	ch->max_hit += MAX(1, add_hp);
 
-	if (ch->spells_to_learn < 110)
+	if (ch->spells_to_learn < 240)
 	    ch->spells_to_learn += MAX(2, wis_app[GET_WIS(ch)].bonus);
   
     }
