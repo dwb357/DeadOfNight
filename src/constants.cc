@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/16 04:09:28 $
-*  $Revision: 1.64 $
+*  $Date: 1998/08/23 22:25:02 $
+*  $Revision: 1.65 $
 ************************************************************************* */
 
 #include "config.h"
@@ -747,7 +747,7 @@ const char *affected_bits[] =
     "DODGE",
     "SNEAK",
     "HIDE",
-    "FEAR",
+    "SILENCE",
     "CHARM",
     "ANIMAL-INVIS",
     "MASQUERADE",
