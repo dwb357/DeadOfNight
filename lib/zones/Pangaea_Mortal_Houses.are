@@ -18,7 +18,7 @@ use~
 0 0 0 0
 1 200000 1
 #7952
-mortal key 2145~
+kilik mortal key 2145~
 a Pangaean key~
 A key of Pangaean make lies here.
 ~
@@ -272,14 +272,14 @@ D2
 S
 #7954
 2145 Vilas Road~
-  This meager home contains few accessories.  There is a small
-kitchen, equipped with a small iron pot-belly stove.  A small window
-reveals the pleasant scene of Vilas Road, and the house across the
-street.  The living area contains only a few wooden chairs, all
-looking rather old, and none too safe.  Beside each chair is a rickety
-table, which looks as though it barely holds itself up.  To the south,
-an oaken door glows with a dim light.  The northern wall has an oak
-door, which leads to the single bedroom of the abode.
+  This meager home contains few accessories.  There is a small kitchen,
+equipped with a small iron pot-belly stove.  A small window reveals the
+pleasant scene of Vilas Road, and the house across the street.  The
+living area contains only a few wooden chairs, all looking rather old,
+and none too safe.  Beside each chair is a rickety table, which looks as
+though it barely holds itself up.  To the south, an oaken door glows with
+a dim light.  The northern wall has an oak door, which leads to the
+single bedroom of the abode.
 ~
 0 524872 0
 D0
@@ -893,6 +893,8 @@ D2
 ~
 ~
 3 0 7954
+P
+house -limited=45 kilik
 S
 #7983
 A bedroom~
