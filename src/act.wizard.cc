@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:12 $
-*  $Revision: 1.163 $
+*  $Date: 1999/12/13 21:56:18 $
+*  $Revision: 1.164 $
 ************************************************************************* */
 
 #include "config.h"
@@ -926,28 +926,18 @@ void do_goto(COMMAND_ARGS)
 	return;
     }
   
-    if (IS_SET(ch->flags, PLR_STEALTH) && (GET_INVIS_LEV(ch) < TRUST_DEMIGOD)) {
+    if(IS_SET(ch->flags, PLR_STEALTH))
+    {
 	CHAR_IN_LIST(v, real_roomp(ch->in_room)->people)
-	    if ((ch != v) && (GET_TRUST(v) >= GET_INVIS_LEV(ch))) {
-#if 0
-		if (IS_SET(ch->pmask, BIT_POOF_OUT) &&
-		    ch->poofout)
-		    act(ch->poofout, FALSE, ch, 0, v, TO_VICT);
-		else
-#endif
-		    act("$n steps into the shadows.", 
-			FALSE, ch, 0, v, TO_VICT);
+	    if((ch != v) && !is_stealthy(v, ch))
+	    {
+		act("$n steps into the shadows.", FALSE, ch, 0, v, TO_VICT);
 	    }
 	END;
-    } else if (GET_INVIS_LEV(ch) < TRUST_DEMIGOD) {
-#if 0
-	if (IS_SET(ch->pmask, BIT_POOF_OUT) &&
-	    ch->poofout)
-	    act(ch->poofout, FALSE, ch, 0, 0, TO_ROOM);
-	else
-#endif
-	    act("$n steps into the shadows.", 
-		FALSE, ch, 0, 0, TO_ROOM);
+    }
+    else
+    {
+	act("$n steps into the shadows.", FALSE, ch, 0, 0, TO_ROOM);
     }
   
     if (ch->fighting)
@@ -962,29 +952,20 @@ void do_goto(COMMAND_ARGS)
     char_from_room(ch);
     char_to_room(ch, location);
   
-    if (IS_SET(ch->flags, PLR_STEALTH) && (GET_INVIS_LEV(ch) < TRUST_DEMIGOD)) {
+    if(IS_SET(ch->flags, PLR_STEALTH))
+    {
 	CHAR_IN_LIST(v, real_roomp(ch->in_room)->people)
-	    if ((ch != v) && IS_GOD(v)) {
-#if 0
-		if (IS_SET(ch->pmask, BIT_POOF_IN) &&
-		    ch->poofin)
-		    act(ch->poofin, FALSE, ch, 0, v, TO_VICT);
-		else
-#endif
-		    act("$n slowly fades into existence.", 
-			TRUE, ch, 0,v,TO_VICT);	
+	    if((ch != v) && !is_stealthy(v, ch))
+	    {
+		act("$n slowly fades into existence.", TRUE, ch, 0,v,TO_VICT);
 	    }
 	END;
-    } else if (GET_INVIS_LEV(ch) < TRUST_DEMIGOD) {
-#if 0
-	if (IS_SET(ch->pmask, BIT_POOF_IN) ||
-	    ch->poofin)
-	    act(ch->poofin, FALSE, ch, 0, v, TO_ROOM);
-	else
-#endif
-	    act("$n slowly fades into existence.", 
-		TRUE, ch, 0, 0, TO_ROOM);	
     }
+    else
+    {
+	act("$n slowly fades into existence.", TRUE, ch, 0, 0, TO_ROOM);
+    }
+
     do_look(ch, "",15);
 }
 

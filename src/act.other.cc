@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:12 $
-*  $Revision: 1.69 $
+*  $Date: 1999/12/13 21:56:18 $
+*  $Revision: 1.70 $
 ************************************************************************* */
 
 #include "config.h"
@@ -389,7 +389,6 @@ void do_afk(COMMAND_ARGS)
 {
     char message[80] = "";
     char_data *v;
-    int stealth;
     
     if(!IS_PC(ch))
     {
@@ -397,28 +396,23 @@ void do_afk(COMMAND_ARGS)
 	return;
     }
 
-    if (IS_SET(ch->flags, PLR_STEALTH))
-        stealth = 1;
-    else
-        stealth = 0;
-    
     if(!IS_AFK(ch))
     {
         send_to_char("You are now AFK.\n\r", ch);
         SET_BIT(ch->flags, PLR_AFK);
         strcpy(message, "$n steps away from the keyboard.");
-    } else {
+    }
+    else 
+    {
         send_to_char("You return to the keyboard.\n\r", ch);
         REMOVE_BIT(ch->flags, PLR_AFK);
         strcpy(message, "$n returns to the keyboard.");
     }   
         
     CHAR_IN_LIST(v, real_roomp(ch->in_room)->people)
-        if (ch == v)
+        if(ch == v)
             continue;
-        else if (stealth && (GET_TRUST(v) < ch->invis_level))
-            continue;
-        else
+        else if(!is_stealthy(v, ch))
             act(message, FALSE, ch, 0, v, TO_VICT);
     END;
 }       

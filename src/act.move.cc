@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/13 21:33:52 $
-*  $Revision: 1.55 $
+*  $Date: 1999/12/13 21:56:18 $
+*  $Revision: 1.56 $
  ************************************************************************* */
 
 #include "config.h"
@@ -607,7 +607,8 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total)
     CHAR_IN_LIST(tmp_ch, real_roomp(was_in)->people)
 	if (ch!=tmp_ch && AWAKE(tmp_ch) &&
 	    (CAN_SEE(tmp_ch, ch) || (mount && CAN_SEE(tmp_ch, mount))) &&
-	    (!IS_AFFECTED(ch, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)))
+	    (!IS_AFFECTED(ch, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)) &&
+	    !is_stealthy(tmp_ch, ch))
 	{
 	    int	mesg;
 	    
@@ -640,7 +641,8 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total)
     CHAR_IN_LIST(tmp_ch, real_roomp(ch->in_room)->people)
 	if (ch!=tmp_ch && AWAKE(tmp_ch) &&
 	    (CAN_SEE(tmp_ch, ch) || (mount && CAN_SEE(tmp_ch, mount))) &&
-	    (!IS_AFFECTED(ch, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)))
+	    (!IS_AFFECTED(ch, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)) &&
+	    !is_stealthy(tmp_ch, ch))
 	{
 	    int	mesg;
 	    

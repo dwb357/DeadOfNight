@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:20 $
-*  $Revision: 1.43 $
+*  $Date: 1999/12/13 21:33:58 $
+*  $Revision: 1.44 $
 */
 
 void slog(const char* str);
@@ -188,4 +188,10 @@ inline bool IsDrunk(char_data* ch) {
 
 int get_raw_con(char_data* ch);
 
+inline bool is_stealthy(char_data* looker, char_data* lookee)
+{
+    return (IS_SET(lookee->flags, PLR_STEALTH) && 
+	    GET_TRUST(lookee) > GET_TRUST(looker));
+}
+	
 #endif
