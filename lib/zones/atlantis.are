@@ -549,7 +549,7 @@ A bottle of tulime wine rests here.
 ~
 17 16 1 0
 2 2 2 0
-2 8000 0
+3 8000 0
 E
 bottle tulime wine~
   Creation of the Atlantean Vineyards, vintage 257.
@@ -564,7 +564,7 @@ A bottle of cherry flavored saltwater lies here.
 ~
 17 0 1 0
 2 1 14 0
-2 900 0
+3 900 0
 L
 30
 #9078

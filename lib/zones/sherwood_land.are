@@ -3615,7 +3615,7 @@ A bottle of Pop's Corn Whiskey is laying here.
 ~
 17 16 16385 0
 3 3 3 0
-1 30 0
+4 30 0
 L
 1
 #11156
@@ -3657,7 +3657,7 @@ A bottle of Ma's Grape Wine rests here.
 ~
 17 16 16385 0
 3 3 3 0
-1 4500 100
+4 4500 100
 L
 1
 #11159
@@ -4039,7 +4039,7 @@ ground.
 ~
 17 0 16385 0
 48 48 0 0
-20 50 25
+49 50 25
 L
 1
 #11185
@@ -4165,7 +4165,7 @@ A tin cup lies here partially buried in the mud.
 ~
 17 132 16385 0
 3 3 3 0
-1 10 0
+4 10 0
 A
 9 -15
 L

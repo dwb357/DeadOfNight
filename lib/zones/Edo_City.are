@@ -652,7 +652,7 @@ A coffee cup rests here, freshly brewed.
 ~
 17 0 1 0
 2 2 12 0
-1 15 10
+3 15 10
 L
 1
 #16227
@@ -707,7 +707,7 @@ A large jar of Sake sits here.
 ~
 17 0 1 0
 24 24 8 0
-5 500 50
+25 500 50
 L
 1
 #16232
@@ -718,7 +718,7 @@ A can of beer with an oriental unicorn on it looks good and cold.
 ~
 17 0 1 0
 4 4 1 0
-1 50 50
+5 50 50
 L
 1
 #16233
@@ -974,7 +974,7 @@ A cup of green tea steams here.
 ~
 17 0 1 0
 3 3 11 0
-0 15 150
+4 15 150
 #16255
 star arrow~
 the star arrow~

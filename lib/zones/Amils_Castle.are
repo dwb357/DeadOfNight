@@ -1771,7 +1771,7 @@ A waterskin with an "A" on it lays here.
 ~
 17 0 2049 0
 16 16 0 0
-2 750 375
+17 750 375
 E
 waterskin~
   A waterskin made from animal bladder distinctly the size of yours!
@@ -1829,7 +1829,7 @@ Dottie's Dragon's Blood is here for your culinary delight.
 ~
 17 0 16385 0
 5 5 13 0
-1 100 0
+6 100 0
 A
 1 -12
 A
@@ -1844,7 +1844,7 @@ Dottie's Special Brew lays here.
 ~
 17 0 16385 0
 3 3 3 0
-1 10 0
+4 10 0
 #9037
 dotties ale~
 a bottle of Dottie's Ale~
@@ -1853,7 +1853,7 @@ A bottle of Dottie's Ale lays here.
 ~
 17 0 16385 0
 2 2 5 0
-1 10 0
+3 10 0
 #9038
 dotties soup~
 a bowl of Dottie's Soup~

@@ -317,7 +317,7 @@ A barrel of water is here.
 ~
 17 0 1 0
 48 48 0 0
-20 100 1
+49 100 1
 L
 1
 #10187
@@ -337,7 +337,7 @@ You see a mug of dark beer.
 ~
 17 16 1 0
 2 2 1 0
-2 100 5
+3 100 5
 E
 pint guinness~
   It has a smooth white head on it.  You take a moment to carve a smiley
@@ -351,7 +351,7 @@ A barrel of beer is here.
 ~
 17 0 1 0
 48 48 1 0
-20 100 1
+49 100 1
 L
 1
 #10190

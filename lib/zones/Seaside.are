@@ -824,7 +824,7 @@ A clay mug sits here.
 ~
 17 65544 16385 0
 4 4 3 0
-2 25 25
+5 25 25
 L
 1
 #12005
@@ -940,7 +940,7 @@ A glass of rotgut whiskey gently steams on the ground.
 ~
 17 8 1 0
 24 24 7 1
-2 50 50
+25 50 50
 L
 20
 #12015
@@ -951,7 +951,7 @@ A bottle of clear mineral water sits here.
 ~
 17 8 1 0
 4 4 0 2
-1 30 30
+5 30 30
 L
 10
 #12016
@@ -973,7 +973,7 @@ A bottle of beer sits here, the label is rather exotic.
 ~
 17 8 1 0
 4 4 3 0
-1 20 20
+5 20 20
 L
 10
 #12018
