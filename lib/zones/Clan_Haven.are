@@ -90,7 +90,7 @@ haven board~
 The clan board~
 A large scroll, attached to an elaborate carving.
 ~
-use~
+~
 24 0 0 0
 0 0 0 0
 10000 0 0
@@ -101,7 +101,7 @@ fountain~
 the fountain~
 A fountain sprays clear water into the air.
 ~
-use~
+~
 17 24 0 0
 24 24 0 2
 10000 0 0
@@ -114,7 +114,7 @@ atm~
 the ATM~
 An ATM lurks here.
 ~
-use~
+~
 13 4 0 0
 0 0 0 0
 10000 0 0
@@ -125,7 +125,7 @@ backpack~
 the backpack~
 A large sack with a strap lies here.
 ~
-use~
+~
 15 16 131073 0
 50 0 0 0
 8 2 1
@@ -136,7 +136,7 @@ lantern~
 the lantern~
 A lantern lights the way.
 ~
-use~
+~
 1 4 16385 0
 0 0 0 0
 1 150 75
@@ -147,7 +147,7 @@ cookie sandwich~
 a sandwich cookie~
 Two chocolate cookies with icing between them lies here.
 ~
-use~
+~
 19 16 1 0
 2 0 0 0
 1 10 0
@@ -158,7 +158,7 @@ blue potion heal~
 a blue potion~
 A blue potion lays on its side.
 ~
-use~
+~
 10 16 1 0
 20 28 0 0
 1 8000 950
@@ -169,7 +169,7 @@ translucent potion refresh~
 a translucent potion~
 A translucent potion rests here on the ground.
 ~
-use~
+~
 10 16 1 0
 20 85 0 0
 1 6500 0
@@ -180,7 +180,7 @@ recall scroll~
 a recall scroll~
 A scroll with tiny writing on it lies here.
 ~
-use~
+~
 2 16 1 0
 12 42 0 0
 1 3200 1600
@@ -191,7 +191,7 @@ haven charter~
 a golden scroll of knowledge~
 A golden scroll of knowledge lies here.
 ~
-use~
+~
 12 0 1 0
 0 0 0 0
 0 0 0
