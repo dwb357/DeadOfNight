@@ -5969,6 +5969,16 @@ Syntax:  sing gift
   This song substantially increases the bards ability to resist magic
 and other harmful effects.
 #
+"DANCE ALL NIGHT" "DANCING"
+Type:    song
+Class:   bard
+Level:   39
+Syntax:  sing dancing
+
+  This song makes the mobs or characters not grouped with the bard
+stop whatever they are doing and dance.  The dance is so vigorous that
+any victims will quickly tire.  
+#
 "RIDDLE"
 Type:    riddle
 Class:   bard

@@ -1,6 +1,6 @@
 
 
-			   BARD (12/22/99)
+			   BARD (12/25/99)
 
 
 				 TBD
@@ -8,8 +8,7 @@
 1.   Place guildmasters (Alicia)
 2.   Make sure all instruments are available somewhere (Alicia)
 3.   juggle
-4.   dancing song
-5.   Go through db and mark appropriate items !BARD.
+4.   Go through db and mark appropriate items !BARD.
 
 
 
@@ -37,7 +36,7 @@
 [33]   pick lock		utility
 [35]   swindle			income
 [37]   lore			utility
-[39]  *dancing			stun (w/MOVE drain)
+[39]   dancing			stun (w/MOVE drain)
 [41]   search			utility
 [43]   track			utility
 [45]   lumberjack		debuff (-dex, -speed)
@@ -449,7 +448,7 @@ Duration: Interupptible or abort
   A Refresh spell to be sung over and over until they are refreshed.
 
              
-Dancing Song -- TBD
+Dancing Song
 Class : Bard
 level : 27
 Syntax: Sing Dancing
@@ -478,9 +477,10 @@ others similarly affected will continue to dance and lose moves.
             Why all at once my heart took flight
             I only know when he began to dance with me
             I could have danced, danced, danced
-            All night.Drink with Me
+            All night.
 
 
+Drink with Me
 Level 29
 Syntax: sing drink
 cost : 40 mana

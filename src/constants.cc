@@ -5,8 +5,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/13 23:58:35 $
-*  $Revision: 1.78.4.1 $
+*  $Date: 1999/12/27 06:20:29 $
+*  $Revision: 1.79.4.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -256,7 +256,7 @@ const char *spell_wear_off_msg[MAX_SKILLS] =
     "BANSHEE",
     "BRAIN_DAMAGE",
     "You realize you've been manipulated!",		// 235
-    "DANCING",
+    "You stop dancing.",
     };
 
 
@@ -742,7 +742,7 @@ const char *affected_bits[] =
     "FREEACTION",
     "MEDITATE",
     "GREAT-SIGHT",
-    "UNUSED31",
+    "DANCING",
     "\n"
     };
 

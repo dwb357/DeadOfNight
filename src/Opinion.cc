@@ -3,8 +3,8 @@
   * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:10 $
-*  $Revision: 1.11 $
+*  $Date: 1999/12/27 06:18:49 $
+*  $Revision: 1.12.2.1 $
 */
 
 #include "config.h"
@@ -95,7 +95,7 @@ int AddHated(char_data *ch, char_data *pud)
     SET_BIT(ch->mob_act, ACT_HATEFUL);
     SET_BIT(ch->hatefield, HATE_CHAR);
     if (IS_IMMORTAL(pud)) 
-	send_to_char("---Someone hates you.\n\r",pud);
+	print_ch(pud, "---%s hates you.\n\r", GET_NAME(ch));
 
     return TRUE;
 }
@@ -111,7 +111,8 @@ int AddFeared(char_data *ch, char_data *pud)
     SET_BIT(ch->fearfield, FEAR_CHAR);
 
     if (IS_IMMORTAL(pud)) 
-	send_to_char("---Someone fears you, as well they should\n\r",pud);
+	print_ch(pud, "---%s fears you, as well they should\n\r", 
+		 GET_NAME(ch));
 
     return TRUE;
 }

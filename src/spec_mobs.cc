@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/13 21:56:20 $
-*  $Revision: 1.109 $
+*  $Date: 1999/12/27 06:20:49 $
+*  $Revision: 1.110.2.1 $
 */
 
 #include "config.h"
@@ -3879,15 +3879,15 @@ int punching_bag(char_data* targ, char_data *ch,
 	switch(cmd)
 	{
 	case updateHP:	
-	    snprintf(buf, sizeof(buf), "I used hp %d-%d/%d",
+	    snprintf(buf, sizeof(buf), "I used %d hp now %d/%d",
 		     (int) arg, GET_HIT(targ), GET_MAX_HIT(targ));
 	    break;
 	case updateMana:
-	    snprintf(buf, sizeof(buf), "I used mana %d-%d/%d",
+	    snprintf(buf, sizeof(buf), "I used %d mana now %d/%d",
 		     (int) arg, GET_MANA(targ), GET_MAX_MANA(targ));
 	    break;
 	case updateMove:
-	    snprintf(buf, sizeof(buf), "I used move %d-%d/%d",
+	    snprintf(buf, sizeof(buf), "I used %d move now %d/%d",
 		     (int) arg, GET_MOVE(targ), GET_MAX_MOVE(targ));
 	    break;
 	}

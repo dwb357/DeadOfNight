@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/13 20:59:38 $
-*  $Revision: 1.213 $
+*  $Date: 1999/12/27 06:20:44 $
+*  $Revision: 1.214.2.1 $
 */
 
 #include "config.h"
@@ -633,6 +633,11 @@ void set_fighting(char_data *ch, char_data *vict)
       REMOVE_BIT(ch->affected_by, AFF_HIDE);
       send_to_char("You come out of hiding...\n\r", ch);
       act("$n comes out of hiding...",TRUE,ch,0,0,TO_ROOM);
+    }
+
+    if(affected_by_spell(vict, SONG_DANCING)) {
+	REMOVE_BIT(vict->affected_by, AFF_DANCING);
+	act("$n stops dancing.", TRUE, vict, 0, 0, TO_ROOM);
     }
 
     if(IS_AFFECTED(vict, AFF_HIDE)) {

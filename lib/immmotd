@@ -1,13 +1,10 @@
 			 ** IMMORTAL MOTD **
 			     22 Dec 1999
 				   
-Reminder, if you're seeing this it's changed, so READ it.
-
-+  New Skill: riddle
++  New Skills:  dance, taunt, swindle, riddle
++  New Songs:  Gift of the Bards, Wail of the Banshee, Dance with Me
 +  Bards can read recall and identify scrolls now.
 +  Skill progression has been reordered.
-+  New Songs:  Gift of the Bards, Wail of the Banshee.
-+  New Skills:  dance, taunt, swindle.
 +  New Instruments:  Sandman(string), Masquerade(woodwind).
 +  Restrict singing to humanoids only.
 +  Fix bug that showed immortals names when they were invisible and

@@ -2,8 +2,8 @@
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1999/12/10 17:34:32 $
-#  $Revision: 1.95 $
+#  $Date: 1999/12/27 06:20:44 $
+#  $Revision: 1.96.4.1 $
 #
 
 # options to be set either by uncommenting or on the command line
@@ -367,7 +367,7 @@ $(MUDJAVA_zip):	$(MUDJAVA_java)
 $(CLASSDIR)/%.class: %.java
 	javac -d . -classpath .:$(CLASSES_zip) $<
 	guavac -d . -M -classpath .:$(CLASSES_zip) $< > $(OBJDIR)/$*.d
-	
+
 com_greenwing_mud_%.h:	$(CLASSDIR)/%.class
 	kaffeh -jni -classpath .:/usr/local/share/kaffe/Klasses.jar $(<:.class=)
 

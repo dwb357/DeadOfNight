@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/10 00:20:40 $
-*  $Revision: 1.42.4.1 $
+*  $Date: 1999/12/27 06:19:16 $
+*  $Revision: 1.43.4.1 $
 ************************************************************************* */
 
 #ifndef __VALUES_H
@@ -378,7 +378,7 @@
 #define AFF_FREEACTION	      0x10000000
 #define AFF_MEDITATE          0x20000000
 #define AFF_GREAT_SIGHT       0x40000000
-#define AFF_BLADE_BARRIER     0x80000000	// UNUSED
+#define AFF_DANCING	      0x80000000
 
 /* modifiers to char's abilities */
 
@@ -470,6 +470,7 @@
 #define POSITION_STANDING	7
 
  // only used for command bit masks
+#define PS_POSITION_DANCING    28
 #define	PS_POSITION_ACTING     29
 #define PS_POSITION_MOUNTED    30
 #define PS_POSITION_FIGHTING   31
@@ -680,6 +681,7 @@
 #define whSitting	(1 << POSITION_SITTING)
 #define whStanding	(1 << POSITION_STANDING)
 
+#define whDancing	(1 << PS_POSITION_DANCING)
 #define whActing	(1 << PS_POSITION_ACTING)
 #define whMounted	(1 << PS_POSITION_MOUNTED)
 #define	whFighting	(1 << PS_POSITION_FIGHTING)
@@ -687,7 +689,7 @@
 /* define a few common abbreviations */
 #define WHILE_DEAD	(~whActing)
 #define WHILE_AWAKE	(whResting | whSitting | whStanding | \
-			 whMounted | whFighting)
+			 whMounted | whFighting | whDancing)
 #define WHILE_SLEEPING	(whSleeping | whResting | whSitting | whStanding)
 #define WHILE_RESTING	(whResting | whSitting | whStanding)
 #define WHILE_SITTING	(whSitting | whStanding)
@@ -701,7 +703,6 @@
 #define SPELL_TYPE_SCROLL  4
 #define SPELL_TYPE_SKILL   5
 #define SPELL_TYPE_SONG	   6
-
 
 
 #endif

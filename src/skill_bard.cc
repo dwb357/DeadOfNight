@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/22 21:36:41 $
-*  $Revision: 1.47.2.4 $
+*  $Date: 1999/12/27 06:20:48 $
+*  $Revision: 1.48.2.1 $
 */
 #include "config.h"
 
@@ -589,6 +589,9 @@ song_affect::song_affect(char_data* bard, char_data* victim,
     : affected_type(victim, bard, SPELL_TYPE_SONG, skill,
 		    duration, 0, APPLY_LAST)
 {
+    tag("song: %s v(%s) b(%s)",
+	spell_name(skill), GET_NAME(victim), GET_NAME(bard));
+
     va_list	args;
     va_start(args, skill);
     set_affects(args);
@@ -1320,6 +1323,88 @@ class SPELL_CLASS(gift) : public SongInfo
 };
 REGISTER_SONG(gift, 25);
 
+
+class dancing_affect : public song_affect
+{
+public:
+    dancing_affect(char_data* bard, char_data* victim, int duration) :
+	song_affect(bard, victim, duration, SONG_DANCING,
+		    APPLY_NONE, 0, AFF_DANCING,
+		    APPLY_LAST) {
+    }
+
+    ~dancing_affect(void) {
+    }
+
+    virtual void do_expire(void) {
+	char_data*	victim = holder();
+	char_data*	bard = caster();
+
+	stop_fighting(victim);
+
+	if(victim->in_room == bard->in_room)
+	{
+	    do_say(victim, "You foul, lying scum!  You'll die for that!", 0);
+	    StartFight(victim, bard, false, false);
+	}
+	else
+	{
+	    do_say(victim, "I'll moiderize the bum!", 0);
+	    AddHated(victim, bard);
+	}
+    }
+};
+
+class SPELL_CLASS(dancing) : public SongInfo
+{
+    static byte levels[NCLASS];
+
+ public:
+    SPELL_CLASS(dancing)(void)
+	: SongInfo("dancing", SONG_DANCING, 10,
+		   TAR_AREA + TAR_VIOLENT, levels) {
+    }
+
+    virtual void spell(byte level, char_data* ch, int type,
+		      char_data* victim, obj_data* tar_obj) {
+	// give mob a saving throw
+	if(NewSkillSave(ch, victim, SONG_DANCING, 0, IMM_SONIC))
+	    return;
+
+	if(!IS_AFFECTED(victim, AFF_DANCING))
+	{
+	    act("$N begins to dance to your merry tune.",
+		FALSE, ch, NULL, victim, TO_CHAR);
+	    act("$N begins to dance to $n's merry tune.",
+		FALSE, ch, NULL, victim, TO_ROOM);
+	    act("You begin to dance to $n's merry tune.",
+		FALSE, ch, NULL, victim, TO_VICT);
+	}
+
+	if(FIGHTING(victim))
+	    stop_fighting(victim);
+
+	if(FIGHTING(ch))
+	    stop_fighting(ch);
+
+	use_move(victim, GET_LEVEL(ch, BARD_LEVEL_IND));
+
+	affected_type*	afp;
+ 
+	// first see if we're just updating an existing affect
+	for (afp = victim->affected; afp; afp = afp->next())
+	    if (afp->type() == SONG_DANCING)
+	    {
+		// that's it, just reschedule expiration
+		afp->requeue();
+
+		return;
+	    }
+
+	(new dancing_affect(ch, victim, duration))->requeue();
+    }
+};
+REGISTER_SONG(dancing, 39);
 
 class instrument : public craft_event
 {

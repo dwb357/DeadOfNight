@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:13 $
-*  $Revision: 1.47 $
+*  $Date: 1999/12/27 06:20:01 $
+*  $Revision: 1.48.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -263,12 +263,12 @@ int init_socket(int port)
     if(!(hp = gethostbyname(hostname)))
     {
 	perror("gethostbyname");
-	exit(1);
+	sa.sin_family = AF_INET;
     }
+    else
+	sa.sin_family = hp->h_addrtype;
 
-    sa.sin_family = hp->h_addrtype;
-
-    if((s = socket(AF_INET, SOCK_STREAM, 0)) < 0)
+    if((s = socket(sa.sin_family, SOCK_STREAM, 0)) < 0)
     {
 	perror("Init-socket");
 	exit(1);
