@@ -976,7 +976,7 @@ Commands mainly for social interaction:
  accuse     | tickle    | whistle  | flirt   | yodel    | pose
  curse      | glare
 
-  All of these social commands DO work, if you notice any typo's or
+  All of these social commands DO work, if you notice any typos or
 errors please notify your nearest God ASAP!
 
 See Also: PAGE, WRITE
@@ -1032,7 +1032,7 @@ bards are at their most effective in groups.  As a side effect of
 their many travels, bards also pick up skills both from warriors and
 from thieves.
 
-See Also: PRACTICE, RESTRICTIONS, LEVELS, SONGS, SING, RULES, ATTACKS
+See Also: PRACTICE, RESTRICTIONS, LEVELS, SING, RULES, ATTACKS
 #
 "CLERIC"
 
@@ -3820,7 +3820,7 @@ Mana:   50
 Syntax: cas 'heal' <target>
 
   This spell heals 100 hitpoints of damage from the target. The
-magnitude of this heal also has the bonus affects of removing poison
+magnitude of this heal also has the bonus effects of removing poison
 and blindness from the target.
 
 See Also: CURE LIGHT, CURE SERIOUS, CURE CRITIC, EMPATHIC HEAL,
