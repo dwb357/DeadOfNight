@@ -22,4 +22,6 @@ create CGuild
 	master		"Taim"
 	entry		15
 	max		7
+	enlist		5
+	eject		5
 end
