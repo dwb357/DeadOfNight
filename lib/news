@@ -1,5 +1,8 @@
 			  Dead of Night News
-			   Updated: 3/23/98
+			   Updated: 3/30/98
+
+Changes as of 3/30/98
+1)  Channel emotes such as "rumor @smile" should now work.
 
 Changes as of 3/23/98
 1)  Fixed a bug prevent upper-case chars in passwords.

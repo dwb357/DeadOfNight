@@ -1,7 +1,7 @@
 /*
 *  $Author: dwbx $
-*  $Date: 1998/03/23 00:29:04 $
-*  $Revision: 1.17 $
+*  $Date: 1998/03/23 00:31:27 $
+*  $Revision: 1.18 $
 */
 
 #include "config.h"
@@ -311,7 +311,7 @@ void Channel::ActionAll(char_data* ch, const char* mesg)
     if(action->char_found)
     {
 	only_argument(mesg, buf);
-	if((targ = get_char_vis(ch, buf)) == NULL)
+	if((targ = get_char_vis(ch, buf)) == NULL && !action->others_no_arg)
 	{
 	    print_ch(ch, "%s\n\r", action->not_found);
 	    return;
