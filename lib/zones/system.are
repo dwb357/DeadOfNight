@@ -1,4 +1,3 @@
-#ROOMS
 #MOBILES
 #400
 elemental fire conjure_spell~
@@ -1878,5 +1877,12 @@ A great muckin' axe awaits a worthy soul.
 20 0 0
 A
 40 1
-#ZONE
-#SHOPS
+#503
+ball dark~
+a ball of darkness~
+You don't see a ball of darkness.
+~
+~
+1 65 16385 0
+0 0 -1 -100
+0 40 10
