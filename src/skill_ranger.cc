@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/07/08 03:22:17 $
-*  $Revision: 1.29 $
+*  $Date: 1997/07/13 06:39:34 $
+*  $Revision: 1.30 $
 */
 #include "config.h"
 
@@ -1016,7 +1016,8 @@ int go_direction(struct char_data *ch, int dir, int tracking)
 	do_move(ch, "", dir+1);
 	return 1;
     }
-    else if ( IsHumanoid(ch) && !IS_SET(EXIT(rp,dir)->exit_info, EX_LOCKED) )
+    else if ( IsHumanoid(ch) && !IS_SET(EXIT(rp,dir)->exit_info, EX_LOCKED) &&
+	      (tracking || !IS_SET(EXIT(rp,dir)->exit_info, EX_SECRET)))
     {
 	open_door(ch, dir);
 	return 1;
