@@ -1495,7 +1495,7 @@ reflects light like nothing you have ever seen before.
 35 -8 -8 980 4d4+21
 -1 7000 160000 14
 8 8 1
-#4627
+#6427
 druid high guildguard~
 action~
 view~
@@ -1506,7 +1506,7 @@ description~
 7 7 0
 P
 blocker
-#4628
+#6428
 druid guildmaster high~
 action~
 view~
