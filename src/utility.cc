@@ -1,0 +1,2288 @@
+/* ************************************************************************
+*  file: utility.c, Utility module.                       Part of DIKUMUD *
+*  Usage: Utility procedures                                              *
+*  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
+*									  *
+*  $Author: dwb $							  *
+*  $Date: 1996/03/31 21:19:10 $						  *
+*  $Revision: 1.50 $							  *
+************************************************************************* */
+
+#include "config.h"
+
+#include <stdio.h>
+#include <malloc.h>
+#include <string.h>
+#include <assert.h>
+#include <ctype.h>
+#include <time.h>
+#include <sys/stat.h>
+#include <stdarg.h>
+
+#include "structs.h"
+#include "spells.h"
+#include "race.h"
+#include "db.h"
+#include "opinion.h"
+#include "comm.h"
+#include "hash.h"
+#include "area.h"
+#include "multiclass.h"
+#include "handler.h"
+#include "fight.h"
+#include "constants.h"
+#include "act.h"
+#include "trap.h"
+#include "mobact.h"
+#include "sound.h"
+#include "magicutils.h"
+#include "recept.h"
+#include "spell_proc.h"
+#include "spelltab.h"
+#include "channels.h"
+#include "util_str.h"
+#include "track.h"
+#include "hero.h"
+#include "utils.h"
+#include "util_mem.h"
+#include "utility.h"
+#include "timers.h"
+#include "periodic.h"
+#include "weather.h"
+
+/* forward declarations */
+int RecCompObjNum(struct obj_data* o, int obj_num);
+
+int GetItemClassRestrictions(struct obj_data *obj)
+{
+    return obj->rest_flags & CLASS_MASK;
+}
+
+/* The following function is used for Implementor security. -Rob */
+int SecurityCheck(char *arg, char *site)
+{
+    char buf[MAX_STRING_LENGTH], buf2[MAX_STRING_LENGTH];
+    FILE *f1;
+
+    sprintf(buf, "security/%s", arg);
+    if(!(f1 = fopen(buf, "rt"))) {
+	print_log("Unable to open security file for: %s",arg);
+      return(-1);
+    }
+
+    fgets(buf2, 250, f1);
+    fclose(f1);
+
+    if (!*buf2) {
+	print_log("Security file for %s is empty.", arg);
+      return(-1);
+    }
+
+    if(buf2[strlen(buf2) -1] == '\n')
+      buf2[strlen(buf2) -1] = '\0';
+
+    if(strstr(site, buf2)) {
+      return(1);
+    }
+    print_log("Site %s & %s don't match for %s. Booting.",site,buf2,arg);
+
+      return(0);
+} 
+
+int DoesNotice (struct char_data *targ)
+{
+        
+    if ((GET_INT(targ) + GET_WIS(targ) + GET_MAX_LEVEL(targ)/10) > 25)
+      return(TRUE);
+    else
+      return(FALSE);
+}
+
+void ShifterTargetReaction (struct char_data *ch, struct char_data *targ)
+{
+    bool shifted;
+     
+    if (targ == NULL || ch == NULL) {
+      log("ShifterTargetReaction function passed a NULL pointer.");
+      return;
+    }
+
+    if (!IsHumanoid(targ))
+      return;
+
+    /* Let's see if they even notice what the hell is going on */
+    if (!DoesNotice(targ))
+      return;
+
+    if (IS_SET(ch->mob_act, ACT_SHIFTER))
+      shifted = TRUE;
+    else
+      shifted = FALSE;
+
+    /* Different reactions if the shift has happened or not, lets do it
+       all in here rather then in do_shift  */
+     
+       act("$N peers at you queerly for a moment...", TRUE,ch,0,targ,TO_CHAR);
+       act("$N peers at $n queerly for a moment...",TRUE,ch,0,targ,TO_ROOM);
+       
+    /* The super brilliant or wise know EXACTLY what is going on */
+    
+       if ((GET_INT(targ) > 22) || (GET_WIS(targ) > 22)) {
+         act("$N's eyes narrow in hatred and suddenly screams 'You bastard! You will pay for that!",TRUE,ch,0,targ,TO_CHAR);
+         act("$N's eyes narrow in hatred and suddenly screams '$n you bastard! You will pay for that!",TRUE,ch,0,targ,TO_ROOM);
+         set_fighting(targ, ch);
+         AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
+         do_shout(targ, "You vile, lycanthropic freaks must be purged from the earth!", 0);   
+         AddHated(targ, ch);
+         return;
+       }
+
+    /* Lets give the targets some intelligence based reactions. */
+       
+       if (shifted) {
+         if (GET_INT(targ) < 7) {
+           act("$N's eyes suddenly widen in terror, and they panic for their lives!",TRUE,ch,0,targ,TO_CHAR);
+           act("$N's eyes suddenly widen in terror, and they panic for their lives!",TRUE,ch,0,targ,TO_ROOM);
+           do_flee(targ,"",-1);
+           AddFeared(targ, ch);
+           return;
+	 } else if (GET_INT(targ) < 17) {
+           do_action(targ,"",115);
+           act("$N's eyes open in shock, and their jaw drops to the floor!",TRUE,ch,0,targ,TO_NOTVICT);
+           return;
+         } else if (GET_INT(targ) <= 22) {
+           do_action(targ,"",272);
+           act("$N roars in rage and attacks $n!",TRUE,ch,0,targ,TO_ROOM);
+           act("$N roars in rage at your act and attacks you!",TRUE,ch,0,targ,TO_CHAR);
+           set_fighting(targ, ch);
+           return;
+         }
+       } else if (!shifted) {
+         if (GET_INT(targ) < 7) {
+           do_action(targ,"",288);
+           act("$N says 'Why for you touch me?'",TRUE,ch,0,targ,TO_NOTVICT);
+           return;
+         } else if (GET_INT(targ) < 17) {
+           act("$N says 'Hey chief, hands off!', and slaps $n!",TRUE,ch,0,targ,TO_NOTVICT);
+	   use_hp(ch, number(1, 3));
+           return;    
+         } else if (GET_INT(targ) <=22) {
+           if (number(1,4) == 1) {
+           act("$N says 'You jackass! What the hell are you trying to do?'",TRUE,ch,0,targ,TO_NOTVICT);
+           set_fighting(targ,ch);
+           AddHated(targ, ch);
+           return;
+         } 
+           act("$N says '$n, get your hands off me or you are a dead man.'",TRUE,ch,0,targ,TO_NOTVICT);
+           return;
+	 }
+       }
+
+}
+
+void CountInvBits(struct char_data *ch, int flag, int fail, int *count)
+{
+    struct obj_data *o;
+  
+    *count = 0;
+
+    for(o=ch->carrying;o;o = o->next_content) {
+      if(IS_SET(o->extra_flags, flag))
+        *count += 1;
+    }
+      if(*count > fail)
+         *count = fail;
+}
+
+void CountEqBits(struct char_data *ch, int flag, int fail, int *count)
+{
+    int pos;
+
+    *count = 0;
+
+    for(pos = 0; pos < MAX_WEAR; pos++) {
+      if(ch->equipment[pos] && IS_SET(ch->equipment[pos]->extra_flags, flag))
+      *count +=1;
+    }
+     if(*count > fail)
+       *count = fail;
+}
+
+void CountChBits(struct char_data *ch, int flag, int fail, int *count)
+{
+    int n;
+    
+    n = 0;
+    CountEqBits(ch, flag, fail, count);
+      n = *count;
+    CountInvBits(ch, flag, fail, count);
+      n += *count;
+    
+    *count = n;
+    if(*count > fail)
+      *count = fail;
+    
+}
+
+/* Switched to general affects checker 7-11-94. For spell affect checking,
+   like camouflage, chameleon, etc., call DoesDisruptSpellAffect. For any
+   other affects, like sneak, hide, etc., call DoesDisruptAffect */
+
+int ScanAffects(struct char_data *ch, struct obj_data *o)
+{
+  int count;
+
+  count = 0;
+  DoesDisruptSpellAff(ch,o,ITEM_HUM,SKILL_CAMOUFLAGE,CAMO_NOISE_LIMIT,&count);
+  DoesDisruptSpellAff(ch,o,ITEM_GLOW,SKILL_CAMOUFLAGE,CAMO_GLOW_LIMIT,&count);
+  DoesDisruptSpellAff(ch,o,ITEM_HUM,SKILL_CHAMELEON,CHAM_NOISE_LIMIT,&count);
+  DoesDisruptSpellAff(ch,o,ITEM_GLOW,SKILL_CHAMELEON,CHAM_GLOW_LIMIT,&count);
+  DoesDisruptAffect(ch,o,&count);
+  if(count > 0)
+    return(TRUE);
+  else
+    return(FALSE);
+}
+
+void DoesDisruptAffect(struct char_data *ch, struct obj_data *obj, int *count)
+{
+    int num =0;
+
+    if(IS_AFFECTED(ch, AFF_SNEAK) && (IS_OBJ_STAT(obj, ITEM_HUM))) {
+      CountChBits(ch, ITEM_HUM, SNEAK_NOISE_LIMIT, &num);
+      if(num +1 > SNEAK_NOISE_LIMIT)
+      {
+        REMOVE_BIT(ch->affected_by, AFF_SNEAK);
+        *count +=1;
+      }
+    }
+    num =0;
+
+  /* Special check has to be made for skills that set the hide bit, else we
+     will end up removing hide before we should. */
+    if((!affected_by_spell(ch, SKILL_CAMOUFLAGE) && !affected_by_spell(ch,SKILL_CHAMELEON)) && IS_AFFECTED(ch, AFF_HIDE) && (IS_OBJ_STAT(obj, ITEM_HUM))) {
+      CountChBits(ch, ITEM_HUM, HIDE_NOISE_LIMIT, &num);
+      if(num +1 > HIDE_NOISE_LIMIT)
+      {
+        REMOVE_BIT(ch->affected_by, AFF_HIDE);
+        *count +=1;
+      }
+    }
+}
+
+void DoesDisruptSpellAff(struct char_data *ch, struct obj_data *obj, int flag, int skillnum, int limit, int *count)
+{
+    int num =0;
+
+    if(affected_by_spell(ch, skillnum) && (IS_OBJ_STAT(obj, flag))) {
+      CountChBits(ch, flag, limit, &num);
+      if(num+1 > limit)
+      {
+        affect_from_char(ch, skillnum);
+        *count +=1;
+      }
+    }
+}
+
+int CountFollowers(struct char_data *ch)
+{
+    int count=0;
+    int checknum=0;
+    struct follow_type *k;
+ 
+    for(k=ch->followers;k;k=k->next) {
+	count++;
+    }
+
+    if(ch->in_room==500)
+	checknum=9;
+    else
+	checknum=49;
+
+    if(count>checknum) {
+	send_to_char("You can not possibly have any more followers than you do now!\n\r", ch);
+	return(FALSE);
+    } else return(TRUE);
+
+}
+
+int DoPsiSaveCheck(struct char_data *vict)
+{
+    int mod=0;
+
+    switch(GET_RACE(vict)) {
+    case RACE_ELF:
+      mod = 5;
+      break;
+    case RACE_DWARF:
+    case RACE_HOBBIT:
+      mod = 10;
+      break;
+    case RACE_HALFELF:
+      mod = 2;
+      break;
+    default:
+      break;
+    }
+
+    if(number(1,101) > (GET_INT(vict)+GET_WIS(vict)+GET_MAX_LEVEL(vict)+mod))
+      return(FALSE);
+    else
+      return(TRUE);
+}
+
+/* The following function relates to the learning of skills by use -Rob */
+
+void LearnFromMistake(struct char_data *ch, int sknum, int silent)
+{
+    spell_info*	info = spell_by_number(sknum);
+    int		max = IS_SET(info->targets, TAR_SKILL) ? MaxSkill : MaxSpell;
+    
+    if (!ch->skills) return;
+
+    if (!IS_PC(ch)) return;
+
+    max -= RacialLearnModifier(ch);
+    
+    if (ch->skills[sknum].learned < max && ch->skills[sknum].learned > 0) 
+    {
+	if (number(1, 101) > (ch->skills[sknum].learned 
+                              + RacialLearnModifier(ch)))
+	{
+	    if (!silent)
+		send_to_char("You suddenly feel more insightful.\n\r",ch);
+	    if(GET_RACE(ch) == RACE_HUMAN)
+		ch->skills[sknum].learned += 2;
+	    else
+		ch->skills[sknum].learned += 1;
+	}
+	if (ch->skills[sknum].learned >= max)
+	{
+	    ch->skills[sknum].learned = max;
+	    if(!silent)
+		send_to_char("You feel that you are learned in this area!",
+			     ch);
+	}
+    }   
+}
+
+
+void GrowPlants(int nothing)
+{
+    struct obj_data *obj;
+    char buf[150];
+    struct 
+    {
+	int plant, room, chance;
+    }
+    *plant,
+    plants[] =
+    {
+	{ OBJ_FIRST_PLANT + 3,	1299,	2 }, /* goosefoot, pond */
+	{ OBJ_FIRST_PLANT + 8,	3261,	2 }, /* cockscomb, hobbit farm */
+#if 0
+	{ OBJ_FIRST_PLANT,	6021,	2 }, /* nightshade, dense forest */
+	{ OBJ_FIRST_PLANT + 1,	6019,	2 }, /* midnight, dense forest */
+	{ OBJ_FIRST_PLANT + 2,	6007,	2 }, /* ginseng, dense forest */
+	{ OBJ_FIRST_PLANT + 4,	16608,	2 }, /* reed, beach */
+	{ OBJ_FIRST_PLANT + 5,	20197,	2 }, /* hellebore, cemetary */
+	{ OBJ_FIRST_PLANT + 6,	15803,	2 }, /* mistletoe, in ancient tree */
+	{ OBJ_FIRST_PLANT + 7,	13654,	3 }, /* stoneweed, in the mountains */
+	{ OBJ_FIRST_PLANT + 9,	15300,	3 }, /* black lotus, mirkwood */
+	{ OBJ_FIRST_PLANT + 10,	4064,	3 }, /* crimson weed, moria */
+	{ OBJ_FIRST_PLANT + 11,	5036,	3 }, /* camphor, desert */
+	{ OBJ_FIRST_PLANT + 12,	6674,	4 }, /* silver rose, lair of beast */
+	{ OBJ_FIRST_PLANT + 13,	16139,	4 }, /* juniper, swamp */
+	{ OBJ_FIRST_PLANT + 14,	6202,	4 }, /* jewel weed, sinister grove */
+#endif
+	{ 0,	0,	0 }
+    };
+    
+    for(plant = plants ; plant->plant ; plant++)
+    {
+	if(number(1, plant->chance) == 1)
+	{
+	    if(!real_roomp(plant->room))
+	    {
+		print_log("growing plant(%d) in non-existent room: %d",
+			  plant->plant, plant->room);
+		continue;
+	    }
+	    if(!(obj = make_object(plant->plant, VIRTUAL)))
+	    {
+		print_log("trying to grown non-existent plant: %d",
+			plant->plant);
+		continue;
+	    }
+	    obj_to_room(obj, plant->room);
+	    sprintf(buf,"All of a sudden, %s springs up from the earth!",
+		    OBJ_SHORT(obj));
+	    send_to_room(buf, plant->room);
+	}
+    }
+}
+
+int CheckMeditating(struct char_data *s)
+{
+    int div = 2;
+
+    if(!IS_AFFECTED(s, AFF_MEDITATE))
+	return(0);
+
+    if((GET_POS(s)!=POSITION_RESTING) && (GET_POS(s)!=POSITION_SITTING))
+	return(0);
+
+    if (!s->skills)
+        return (0);
+
+    if (s->skills[SKILL_MEDITATE].learned &&
+        s->skills[SKILL_MEDITATE].learned < number(1,101))
+          div = 3;
+
+    return (GET_MAX_LEVEL(s)/div);
+}
+
+int MountEgoCheck(struct char_data *ch, struct char_data *horse)
+{
+    int ride_ego, drag_ego, align, check;
+
+    if (GET_RACE(horse) == RACE_DRAGON) {
+	if (ch->skills) {
+	    drag_ego = GET_MAX_LEVEL(horse)*2;
+	    if (IS_SET(horse->mob_act, ACT_AGGRESSIVE) ||
+		IS_SET(horse->mob_act, ACT_META_AGG)) {
+		drag_ego += GET_MAX_LEVEL(horse);
+	    }
+	    ride_ego = ch->skills[SKILL_RIDE].learned/10 +
+		GET_MAX_LEVEL(ch)/2;
+	    ride_ego += ((GET_INT(ch) + GET_WIS(ch))/2);
+	    align = GET_ALIGNMENT(ch) - GET_ALIGNMENT(horse);
+	    if (align < 0) align = -align;
+	    align/=100;
+	    align -= 5;
+	    drag_ego += align;
+	    if (GET_HIT(horse) > 0)
+		drag_ego -= GET_MAX_HIT(horse)/GET_HIT(horse);
+	    else 
+		drag_ego = 0;
+	    if (GET_HIT(ch) > 0)
+		ride_ego -= GET_MAX_HIT(ch)/GET_HIT(ch);
+	    else 
+		ride_ego = 0;
+      
+	    check = drag_ego+number(1,10)-(ride_ego+number(1,10));
+	    return(check);
+      
+	} else {
+	    return(-GET_MAX_LEVEL(horse));
+	}
+    } else {
+	if (!ch->skills) return(-GET_MAX_LEVEL(horse));
+
+	drag_ego = GET_MAX_LEVEL(horse);
+
+	if (drag_ego > 15) 
+	    drag_ego *= 2;
+
+	ride_ego = ch->skills[SKILL_RIDE].learned/10 +
+	    GET_MAX_LEVEL(ch);
+
+	ride_ego += (GET_INT(ch) + GET_WIS(ch));
+	check = drag_ego+number(1,5)-(ride_ego+number(1,10));
+	return(check);
+    }    
+} 
+
+int RideCheck( struct char_data *ch, int mod)
+{
+    if (ch->skills) {
+	if (number(1, 101) > ch->skills[SKILL_RIDE].learned+mod) {
+	    LearnFromMistake(ch, SKILL_RIDE, 0);
+	    return(FALSE);
+	}
+	return(TRUE);
+    } else {
+	return(FALSE);
+    }
+}
+
+void FallOffMount(struct char_data *ch, struct char_data *h)
+{
+    act("$n loses control and falls off of $N", FALSE, ch, 0, h, TO_NOTVICT);
+    act("$n loses control and falls off of you", FALSE, ch, 0, h, TO_VICT);
+    act("You lose control and fall off of $N", FALSE, ch, 0, h, TO_CHAR);
+}
+
+
+int CheckColor(struct char_data *s)
+{
+    return IS_SET(s->flags, PLR_COLOR);
+}
+
+int CAN_SEE_OBJ(struct char_data *ch, struct obj_data *obj)
+{
+    if (IS_IMMORTAL(ch))
+	return (TRUE);
+
+    if (IS_AFFECTED(ch, AFF_BLIND))
+	return (FALSE);
+
+    if (IS_AFFECTED(ch, AFF_GREAT_SIGHT) ||
+	IS_AFFECTED(ch, AFF_TRUE_SIGHT))
+	return (TRUE);
+
+    if (IS_SET(obj->extra_flags, ITEM_INVISIBLE) &&
+	!IS_AFFECTED(ch, AFF_DETECT_INVISIBLE))
+	return (FALSE);
+
+    if(IS_SET(obj->extra_flags, ITEM_GLOW) ||
+       (GET_ITEM_TYPE(obj) == ITEM_LIGHT && obj->value[3] > 0))
+	return TRUE;
+  
+    if (!IS_LIGHT(ch->in_room))
+	return (FALSE);
+
+    return (TRUE);
+}
+
+int CAN_SEE(struct char_data *s, struct char_data *o)
+{
+
+    if(GET_INVIS_LEV(o) > GET_TRUST(s)) /* multiple */
+	return(FALSE);			  /* levels of invis */
+
+    if (IS_IMMORTAL(s))
+	return(TRUE);
+
+    if (!o || s->in_room < 0 || o->in_room < 0)
+	return(FALSE);
+
+    if(IS_PC(o) && !o->desc)
+	return(FALSE);
+    
+    if (IS_AFFECTED(s, AFF_BLIND))
+        return (FALSE);
+
+    if (IS_AFFECTED(s, AFF_GREAT_SIGHT))
+        return(TRUE);
+ 
+    if (IS_AFFECTED(o, AFF_HIDE))
+	return(FALSE);
+
+    if (IS_AFFECTED(s, AFF_TRUE_SIGHT))
+        return(TRUE);
+
+    if (IS_AFFECTED(o, AFF_INVISIBLE) && !IS_AFFECTED(s, AFF_DETECT_INVISIBLE))
+	return(FALSE);
+
+    if(IS_AFFECTED(s, AFF_INFRAVISION))
+	return TRUE;
+    
+    if (IS_DARK(s->in_room) || IS_DARK(o->in_room))
+        return(FALSE);
+
+    return(TRUE);
+}
+
+
+int exit_ok(struct room_direction_data	*exit, struct room_data **rpp)
+{
+  struct room_data* rp = NULL;
+
+  if (exit) 
+    rp = real_roomp(exit->to_room);
+
+  if(rpp)
+    *rpp = rp;
+  
+  return rp != NULL;
+}
+
+bool CAN_GO(struct room_data* rp, int door)
+{
+    struct room_direction_data*	exit = 0;
+    
+    return rp && (exit = EXIT(rp, door)) &&
+	real_roomp(exit->to_room) && !IS_SET(exit->exit_info, EX_CLOSED);
+}
+
+bool CAN_GO_HUMAN(struct room_data* rp, int door)
+{
+    struct room_direction_data*	exit = 0;
+    
+    return rp && (exit = EXIT(rp, door)) &&
+	real_roomp(exit->to_room) && !IS_SET(exit->exit_info, EX_LOCKED);
+}
+
+int WeaponImmune(struct char_data *ch)
+{
+    if (IS_SET(IMM_NONMAG, ch->M_immune) ||
+	IS_SET(IMM_PLUS1, ch->M_immune) ||
+	IS_SET(IMM_PLUS2, ch->M_immune) ||
+	IS_SET(IMM_PLUS3, ch->M_immune) ||
+	IS_SET(IMM_PLUS4, ch->M_immune))
+	return(TRUE);
+    return(FALSE);
+
+}
+
+int IsImmune(struct char_data *ch, int bit)
+{
+    return(IS_SET(bit, ch->M_immune));
+}
+
+int IsResist(struct char_data *ch, int bit)
+{
+    return(IS_SET(bit, ch->immune));
+}
+
+int IsSusc(struct char_data *ch, int bit)
+{
+    return(IS_SET(bit, ch->susc));
+}
+
+void WriteToImmort(const char *str, int level)
+{
+    char buf[500];
+    struct descriptor_data *i;
+
+    if (str)
+	sprintf(buf,"[%s]\n\r",str);
+    EACH_DESCRIPTOR(d_iter, i)
+    {
+	if ((i->connected == CON_PLAYING) && (IS_GOD(i->character)) &&
+	    (GET_TRUST(i->character) >= level) &&
+	    (!IS_SET(i->character->channels, COM_LOG)))
+	    write_to_q(buf, &i->output);
+    }
+    END_ITER(d_iter);
+}              
+
+static	char	print_buffer[MAX_STRING_LENGTH];
+
+int print_log(const char* fmt, ...)
+{
+    va_list	args;
+    int		len;
+    
+    va_start(args, fmt);
+    len = vsnprintf(print_buffer, sizeof(print_buffer), fmt, args);
+    va_end(args);
+    
+    log(print_buffer);
+
+    return len;
+}
+
+int print_slog(const char* fmt, ...)
+{
+    va_list	args;
+    int		len;
+    
+    va_start(args, fmt);
+    len = vsnprintf(print_buffer, sizeof(print_buffer), fmt, args);
+    va_end(args);
+    
+    slog(print_buffer);
+
+    return len;
+}
+
+int print_ch(struct char_data* ch, const char* fmt, ...)
+{
+    va_list	args;
+    int		len;
+    
+    va_start(args, fmt);
+    len = vsnprintf(print_buffer, sizeof(print_buffer), fmt, args);
+    va_end(args);
+    
+    send_to_char(print_buffer, ch);
+
+    return len;
+}
+
+/* writes a string to the log */
+void log(const char *str)
+{
+    char buf[500];
+    struct descriptor_data *i;
+
+    slog(str);
+    
+    if(descriptor_list.first)
+    {
+	sprintf(buf,"[%s]\n\r",str);
+
+	EACH_DESCRIPTOR(d_iter, i)
+	{
+	    if (i->connected == CON_PLAYING &&
+		IS_GOD(i->character) &&
+		(!IS_SET(i->character->channels, COM_LOG)))
+		write_to_q(buf, &i->output);
+	}
+	END_ITER(d_iter);
+    }
+}
+
+void slog(const char *str)
+{
+    long ct;
+    struct tm *tm;
+    
+    ct = time(0);
+    tm = localtime(&ct);
+    fprintf(stderr, "%02d%02d.%02d%02d :: %s\n",
+	    tm->tm_mon + 1, tm->tm_mday, tm->tm_hour, tm->tm_min, str);
+}
+	
+/* Calculate the REAL time passed over the last t2-t1 centuries (secs) */
+struct time_info_data real_time_passed(time_t t2, time_t t1)
+{
+    long secs;
+    struct time_info_data now;
+    
+    secs = (long) (t2 - t1);
+    
+    now.hours = (secs/SECS_PER_REAL_HOUR) % 24;	/* 0..23 hours */
+    secs -= SECS_PER_REAL_HOUR*now.hours;
+    
+    now.day = (secs/SECS_PER_REAL_DAY);	/* 0..34 days  */
+    secs -= SECS_PER_REAL_DAY*now.day;
+    
+    now.month = -1;
+    now.year  = -1;
+    
+    return now;
+}
+
+/* Calculate the MUD time passed over the last t2-t1 centuries (secs) */
+struct time_info_data mud_time_passed(time_t t2, time_t t1)
+{
+    long secs;
+    struct time_info_data now;
+
+    secs = (long) (t2 - t1);
+
+    now.hours = (secs/SECS_PER_MUD_HOUR) % 24; /* 0..23 hours */
+    secs -= SECS_PER_MUD_HOUR*now.hours;
+
+    now.day = (secs/SECS_PER_MUD_DAY) % 35; /* 0..34 days  */
+    secs -= SECS_PER_MUD_DAY*now.day;
+
+    now.month = (secs/SECS_PER_MUD_MONTH) % 17; /* 0..16 months */
+    secs -= SECS_PER_MUD_MONTH*now.month;
+
+    now.year = (secs/SECS_PER_MUD_YEAR); /* 0..XX? years */
+
+    return now;
+}
+
+struct time_info_data age(struct char_data *ch)
+{
+    struct time_info_data player_age;
+
+    player_age = mud_time_passed(time(0),ch->birth);
+
+    player_age.year += 17;	/* All players start at 17 */
+
+    return(player_age);
+}
+
+char in_group ( struct char_data *ch1, struct char_data *ch2)
+{
+    /* 
+      three possibilities ->
+      1.  char is char2's master
+      2.  char2 is char's master
+      3.  char and char2 follow same.
+      
+      
+      otherwise not true.
+      
+      */
+    if (ch1 == ch2)
+	return(TRUE);
+
+    if ((!ch1) || (!ch2))
+	return(0);
+
+    if ((!ch1->master) && (!ch2->master))
+	return(0);
+
+    if (ch2->master)
+	if (!strcmp(GET_NAME(ch1),GET_NAME(ch2->master))) {
+	    return(1);
+	}
+
+    if (ch1->master)
+	if (!strcmp(GET_NAME(ch1->master),GET_NAME(ch2))) {
+	    return(1);
+	}
+
+    if ((ch2->master) && (ch1->master)) 
+	if (!strcmp(GET_NAME(ch1->master),GET_NAME(ch2->master))) {
+	    return(1);
+	}
+  
+    if (MOUNTED(ch1) == ch2 || RIDDEN(ch1) == ch2)
+	return(1);
+
+    return(0);
+
+}
+
+
+/*
+  more new procedures 
+*/
+
+int access_check(struct char_data* ch, char* file)
+{
+  if((GET_TRUST(ch) < TRUST_LORD) && index(file, '/'))
+  {
+      print_ch(ch, "Illegal file name: %s\n", file);
+    return 1;
+  }
+
+  return 0;
+}
+
+void RoomSave(struct char_data *ch, int start, int end, const char *fname)
+{
+    char temp[2048], buf[80];
+    int rstart, rend, i, j, x;
+    size_t k;
+    struct extra_descr_data *exptr;
+    FILE *fp;
+    struct room_data	*rp;
+    struct room_direction_data	*rdd;
+
+    sprintf(buf, "world/%s", fname ? fname : GET_IDENT(ch));
+   
+    if ((fp = fopen(buf,"w")) == NULL)
+    {
+	send_to_char("Can't write to disk now..try later \n\r",ch);
+	return;
+    }
+
+    rstart = start;
+    rend = end;
+
+    if (rstart <= -1 || rend <= -1)
+    {
+	send_to_char("I don't know those room #s.  make sure they are all\n\r",ch);
+	send_to_char("contiguous.\n\r",ch);
+	fclose(fp);
+	return;
+    }
+
+    send_to_char("Saving\n",ch);
+   
+    for (i=rstart;i<=rend;i++)
+    {
+	rp = real_roomp(i);
+	if (rp==NULL)
+	    continue;
+
+	/*
+	   strip ^Ms from description
+	   */
+	x = 0;
+
+	if (!rp->description)
+	    rp->description = str_dup("Empty");
+
+	for (k = 0; k <= strlen(rp->description); k++)
+	{
+	    if (rp->description[k] != 13)
+		temp[x++] = rp->description[k];
+	}
+	temp[x] = '\0';
+
+	fprintf(fp,"#%ld\n%s~\n%s~\n",rp->number,rp->name,temp);
+
+	if (!rp->tele_targ)
+	{
+	    fprintf(fp,"%d %ld %d",rp->zone, rp->room_flags, rp->sector_type);
+	}
+	else
+	{
+	    if (!IS_SET(TELE_COUNT, rp->tele_mask))
+	    {
+		fprintf(fp, "%d %ld -1 %d %d %ld %d", rp->zone, rp->room_flags,
+			rp->tele_time, rp->tele_targ, 
+			rp->tele_mask, rp->sector_type);
+	    }
+	    else
+	    {
+		fprintf(fp, "%d %ld -1 %d %d %ld %d %d", rp->zone, rp->room_flags,
+			rp->tele_time, rp->tele_targ, 
+			rp->tele_mask, rp->tele_cnt, rp->sector_type);
+	    } 
+	}
+	if ((rp->sector_type == SECT_WATER_NOSWIM) ||
+	    (rp->sector_type == SECT_UNDERWATER))
+	{
+	    fprintf(fp," %d %d",rp->river_speed,rp->river_dir);
+	} 
+
+	if (rp->room_flags & TUNNEL)
+	{
+	    fprintf(fp, " %d ", (int)rp->moblim);
+	}
+
+	fprintf(fp,"\n");     
+
+	for (j=0;j<6;j++)
+	{
+	    rdd = rp->dir_option[j];
+	    if (rdd) {
+		fprintf(fp,"D%d\n",j);
+
+		if (rdd->general_description)
+		{
+		    if (strlen(rdd->general_description) > 0)
+			x = 0;
+
+		    for (k = 0; k <= strlen(rdd->general_description); k++)
+		    {
+			if (rdd->general_description[k] != 13)
+			    temp[x++] = rdd->general_description[k];
+		    }
+		    temp[x] = '\0';
+
+		    fprintf(fp,"%s~\n", temp);
+		}
+		else
+		{
+		    fprintf(fp,"~\n");
+		}
+
+		if (rdd->keyword)
+		{
+		    if (strlen(rdd->keyword)>0)
+			fprintf(fp, "%s~\n",rdd->keyword);
+		}
+		else
+		{ 
+		    fprintf(fp, "~\n");
+		}
+
+		fprintf(fp, "%d %ld %ld\n",
+			rdd->exit_info & ~EX_CLOSED, rdd->key, rdd->to_room);
+	    }
+	}
+
+	/*
+	   extra descriptions..
+	   */
+
+	for (exptr = rp->ex_description; exptr; exptr = exptr->next)
+	{
+	    char*	desc;
+	    x = 0;
+
+	    if (exptr->description)
+	    {
+		for(desc = ss_data(exptr->description) ; *desc ; desc++)
+		    if(*desc != '\r')
+			temp[x++] = *desc;
+	    }
+	    temp[x] = '\0';
+
+	    fprintf(fp,"E\n%s~\n%s~\n", ss_data(exptr->keyword), temp);
+	}
+
+	fprintf(fp,"S\n");
+    }
+
+    fclose(fp);
+    send_to_char("\n\rDone\n\r",ch);
+}
+
+
+void RoomLoad( struct char_data *ch, int start, int end, const char *fname)
+{
+    FILE *fp;
+    int found = FALSE, x;
+    long vnum;
+    char buf[256], *ptr;
+    struct room_data *rp, dummy;
+  
+    sprintf(buf, "world/%s", fname ? fname : GET_IDENT(ch));
+    
+    if ((fp = fopen(buf,"r")) == NULL)
+    {
+      send_to_char("You don't appear to have an area...\n\r",ch);
+      return;
+    }
+  
+    send_to_char("Searching and loading rooms\n\r",ch);
+  
+    while ((!found) && ((x = feof(fp)) != TRUE)) {
+    
+	if(!(ptr = fgets(buf, sizeof(buf), fp)))
+	    break;
+
+	if(*ptr == '#')
+	{
+	    ptr++;
+	    if(!parse_number(buf, "vnum", vnum, (const char**) &ptr, &vnum))
+	    {
+		log("while looking for next room");
+		continue;
+	    }
+
+	    if ((vnum >= start) && (vnum <= end))
+	    {
+		if (vnum == end)
+		    found = TRUE;
+      
+		if ((rp=real_roomp(vnum)) == 0) { /* empty room */
+		    CREATE(rp, struct room_data, 1);
+		    room_enter(vnum, rp);
+		    send_to_char("+",ch);
+		} else {
+		    if (rp->people) {
+			act("$n reaches down and scrambles reality.",
+			    FALSE, ch, NULL, rp->people, TO_ROOM);
+		    }
+		    cleanout_room(rp);
+		    send_to_char("-",ch);
+		}
+      
+		rp->number = vnum;
+		load_one_room(fp, rp);
+      
+	    }
+	    else
+	    {
+		send_to_char(".",ch);
+		/*  read w/out loading */
+		dummy.number = vnum;
+		load_one_room(fp, &dummy);
+		cleanout_room(&dummy);
+	    }
+	}
+	else if(!strncmp(ptr, "$~", 2))
+	    break;
+	else
+	{
+	    if((ptr = strchr(buf, '\n')) != 0)
+		*ptr = 0;
+	    print_ch(ch, "after #%ld, skipping: \"%s\"\n\r", vnum, buf);
+	}
+    }
+    fclose(fp);
+  
+    if (!found) {
+	send_to_char("\n\rThe room number(s) that you specified could not all be found.\n\r",ch);
+    } else {
+	send_to_char("\n\rDone.\n\r",ch);
+    }
+  
+}    
+
+void fake_setup_dir(FILE *fl, int room, int dir)
+{
+	int tmp;
+	char buf[256], *temp;
+
+	temp = (char *)buf;
+
+	temp =	fread_string(fl); /* descr */
+	temp =	fread_string(fl); /* key */
+
+	fscanf(fl, " %d ", &tmp); 
+	fscanf(fl, " %d ", &tmp);
+	fscanf(fl, " %d ", &tmp);
+}
+
+
+int IsHumanoid( struct char_data *ch)
+{
+  /* these are all very arbitrary */
+
+  switch(GET_RACE(ch))
+  {
+  case RACE_HUMAN:
+  case RACE_ELF:
+  case RACE_DWARF:
+  case RACE_HOBBIT:
+  case RACE_GNOME:
+  case RACE_LYCANTH:
+  case RACE_HALFELF:
+  case RACE_HALFORC:
+  case RACE_OGRE:
+  case RACE_GIANT:
+  case RACE_TROLL:
+  case RACE_ORC:
+  case RACE_GOBLIN:
+  case RACE_UNDEAD:
+  case RACE_UNDERWORLD:
+  case RACE_HEAVEN:
+  case RACE_DROW:
+  case RACE_ENFAN:
+  case RACE_MINOTAUR:
+  case RACE_CYCLOPS:
+  case RACE_MINDFLAYER:
+  case RACE_SKEXIE:
+  case RACE_TROGLODYTE:
+  case RACE_GNOLL:
+  case RACE_QUICKLING:
+  case RACE_HALFBREED:
+  case RACE_KOBOLD:
+  case RACE_GITHYANKI:
+  case RACE_TREANT:
+  case RACE_HALFOGRE:
+    return(TRUE);
+    break;
+
+  default:
+    return(FALSE);
+    break;
+  }
+
+}
+
+int IsAnimal( struct char_data *ch)
+{
+
+  switch(GET_RACE(ch))
+    {
+    case RACE_REPTILE:
+    case RACE_INSECT:
+    case RACE_AVIAN:
+    case RACE_MARINE:
+    case RACE_AMPHIBIAN:
+    case RACE_CARNIVORE:
+    case RACE_HERBIVORE:
+    case RACE_OMNIVORE:
+    case RACE_RODENT:
+      return(TRUE);
+      break;
+    default:
+      return(FALSE);
+      break;
+    }
+
+}
+
+int IsLarge( struct char_data *ch)
+{
+  if(IsGiantish(ch)) 
+    return(TRUE);
+
+  switch(GET_RACE(ch)) {
+  case RACE_OGRE:
+  case RACE_TROLL:
+    return(TRUE);
+    break;
+  default:
+    return(FALSE);
+    break;
+  }
+}
+
+int IsGiantish( struct char_data *ch)
+{
+
+  switch(GET_RACE(ch)) {
+  case RACE_GIANT:
+  case RACE_DRAGON:
+  case RACE_PATRYN:
+  case RACE_TYTAN:
+  case RACE_CYCLOPS:
+  case RACE_HEAVEN:
+    return(TRUE);
+    break;
+  default:
+    return(FALSE);
+    break;
+  }
+
+}
+
+int IsUndead( struct char_data *ch)
+{
+
+  switch(GET_RACE(ch)) {
+  case RACE_GHOST:
+  case RACE_UNDEAD: 
+    return(TRUE);
+    break;
+  default:
+    return(FALSE);
+    break;
+  }
+
+}
+
+int IsOoze(struct char_data *ch)
+{
+  switch (GET_RACE(ch)) {
+  case RACE_SLIME:
+    return(TRUE);
+    break;
+  default:
+    return(FALSE);
+    break;
+  }
+
+}
+
+int IsLycanthrope( struct char_data *ch)
+{
+  switch (GET_RACE(ch)) {
+  case RACE_LYCANTH:
+    return(TRUE);
+    break;
+  default:
+    return(FALSE);
+    break;
+  }
+
+}
+
+int IsDiabolic( struct char_data *ch)
+{
+
+  switch(GET_RACE(ch))
+    {
+    case RACE_PLANAR:
+    case RACE_UNDERWORLD:
+      return(TRUE);
+      break;
+    default:
+      return(FALSE);
+      break;
+    }
+
+}
+
+int IsReptile( struct char_data *ch)
+{
+  switch(GET_RACE(ch)) {
+    case RACE_AMPHIBIAN:
+    case RACE_REPTILE:
+    case RACE_DRAGON:
+      return(TRUE);
+      break;
+    default:
+      return(FALSE);
+      break;
+    }
+}
+
+int HasHands( struct char_data *ch)
+{
+
+  if (IsHumanoid(ch))
+    return(TRUE);
+  if (IsUndead(ch)) 
+    return(TRUE);
+  if (IsLycanthrope(ch)) 
+    return(TRUE);
+  if (IsDiabolic(ch))
+    return(TRUE);
+  if (GET_RACE(ch) == RACE_GOLEM)
+    return(TRUE);
+  return(FALSE);
+}
+
+int IsPerson( struct char_data *ch)
+{
+
+  switch(GET_RACE(ch))
+    {
+    case RACE_HUMAN:
+    case RACE_ELF:
+    case RACE_DWARF:
+    case RACE_HOBBIT:
+    case RACE_GNOME:
+    case RACE_LYCANTH:
+    case RACE_HALFELF:
+    case RACE_HALFORC:
+    case RACE_OGRE:
+    case RACE_TROLL:
+    case RACE_DRAGON:
+    case RACE_HALFOGRE:
+      return(TRUE);
+      break;
+
+    default:
+      return(FALSE);
+      break;
+
+    }
+
+}
+
+int IsMindless( struct char_data *ch)
+{
+  switch(GET_RACE(ch)) {
+  case RACE_GOLEM:
+  case RACE_UNDEAD:
+  case RACE_GHOST:
+  case RACE_SLIME:
+    return(TRUE);
+    break;
+  default:
+    return(FALSE);
+    break;
+  }
+}
+
+int IsFeathered( struct char_data *ch)
+{
+  switch(GET_RACE(ch)) {
+  case RACE_SKEXIE:
+  case RACE_AVIAN:
+    return(TRUE);
+    break;
+  default:
+    return(FALSE);
+    break;
+  }
+}
+
+int IsExtraPlanar( struct char_data *ch)
+{
+  switch(GET_RACE(ch)) {
+  case RACE_PLANAR:
+  case RACE_UNDERWORLD:
+  case RACE_HEAVEN:
+  case RACE_ELEMENTAL:
+    return(TRUE);
+    break;
+  default:
+    return(FALSE);
+    break;
+  }
+}
+
+/* These modifications are designed to make mobs and players more realistic
+   with respect to their races. - Rob */
+
+int IsRacialEnviro(struct char_data *ch, struct room_data *from_here, 
+                   struct room_data *to_here, int sect)
+{
+   
+    switch(sect) {
+    case SECT_HILLS:
+    case SECT_MOUNTAIN:
+      if(GET_RACE(ch) == RACE_DWARF && from_here->sector_type == sect
+         && to_here->sector_type == sect)
+      return(TRUE);
+    case SECT_FOREST:
+      if((GET_RACE(ch) == RACE_ELF || GET_RACE(ch) == RACE_HALFELF) &&
+          from_here->sector_type == sect && to_here->sector_type == sect)
+      return(TRUE);
+    default:
+      return(FALSE);
+    }
+   return(FALSE);
+}
+
+int IsEncumbered(struct char_data *ch, int *encamt)
+{
+
+  if(IS_CARRYING_W(ch) > CAN_CARRY_W(ch)) {
+    *encamt = IS_CARRYING_W(ch) / CAN_CARRY_W(ch);
+    return(TRUE);
+  } else
+    return(FALSE);
+}
+
+void SetHunting( struct char_data *ch, struct char_data *tch)
+{
+  int dist;
+  int align;
+  
+  if(NOTRACK)
+      return;
+ 
+  if(ch->hunt_info)		/* if already hunting, ignore */
+    return;
+   
+  dist = GET_ALIGNMENT(tch) - GET_ALIGNMENT(ch);
+  if (Hates(ch, tch))
+    dist *=2;
+  if(dist < 0)
+    dist = -dist;
+  if(dist < 50)
+    dist = 50;
+  
+  ch->hunt_info =
+    path_to_char(ch->in_room, tch, dist, HUNT_THRU_DOORS | HUNT_GLOBAL);
+
+  ch->persist =  GET_MAX_LEVEL(ch);
+  align = GET_ALIGNMENT(ch);
+  if(align < 0)
+    align = -align;
+  if(align)
+    ch->persist += ch->persist * 1000 / align;
+  
+  if (ch->hunt_info && IS_GOD(tch))
+  {
+      print_ch(tch, ">>%s is hunting you from %s\n\r", 
+	    GET_NAME(ch), 
+	    (real_roomp(ch->in_room))->name);
+  }
+
+  queue_mobile_activity(ch);
+}
+
+
+void CallForGuard(struct char_data *ch, struct char_data *vict,
+		  int lev, int area)
+{
+    struct char_data *i;
+    int type1, type2;
+
+    if(!vict)
+	return;
+    
+    switch(area) {
+    case MIDGAARD:
+	type1 = real_mobile(3060);
+	type2 = real_mobile(3069);
+	break;
+    case NEWTHALOS:
+	type1 = real_mobile(3661);
+	type2 = real_mobile(3682);
+	break;
+    case TROGCAVES:
+	type1 = real_mobile(21114);
+	type2 = real_mobile(21118);
+	break;
+    case OUTPOST:
+	type1 = real_mobile(21138);
+	type2 = real_mobile(21139);
+	break;
+    default:
+	type1 = real_mobile(3060);
+	type2 = real_mobile(3069);
+	break;
+    }
+
+    CHAR_IN_ZONE(ch->in_room, i)
+    {
+	if (!IS_PC(i) && (i != ch) && !i->fighting
+	    && !i->hunt_info && number(1, 6) == 1)
+	{
+	    if (i->nr == type1)
+		SetHunting(i, vict);
+	    else if (i->nr == type2)
+		SetHunting(i, vict);
+	}
+    }
+    END_CIZ;
+}
+
+void StandUp (struct char_data *ch)
+{
+    if(GET_POS(ch) == POSITION_SITTING ||
+       GET_POS(ch) == POSITION_RESTING ||
+       GET_POS(ch) == POSITION_SLEEPING)
+    {
+	if (ch->hit > (ch->max_hit / 2))
+	    act("$n quickly stands up.", 1, ch,0,0,TO_ROOM);
+	else if (ch->hit > (ch->max_hit / 6))
+	    act("$n slowly stands up.", 1, ch,0,0,TO_ROOM);
+	else 
+	    act("$n gets to $s feet very slowly.", 1, ch,0,0,TO_ROOM);
+	send_to_char("You climb to your feet.\n\r", ch);
+	GET_POS(ch)=POSITION_STANDING;
+    }
+    else if(GET_POS(ch) == POSITION_STUNNED &&
+	    !IS_AFFECTED(ch, AFF_PARALYSIS))
+    {
+	act("$n clears his head.", 1, ch, 0, 0, TO_ROOM);
+	send_to_char("You clear your head.\n\r", ch);
+    }
+}
+
+
+void FighterMove( struct char_data *ch)
+{
+  int num;
+  struct char_data* vict = FindChar(ch->fighting);
+  
+  if (!ch->skills)
+    SpaceForSkills(ch);
+  num = number(1,4);
+  if (num == 2) {
+      if (!ch->skills[SKILL_BASH].learned)
+         ch->skills[SKILL_BASH].learned = 10 + GET_MAX_LEVEL(ch)*4;
+      do_bash(ch, GET_NAME(vict), 0);
+    } else if (num == 1) {
+      if ((!IS_SET(ch->mob_act,ACT_WIMPY)) ||
+          (number(1,15)==5)) {
+        if (!ch->skills[SKILL_BERSERK].learned)
+	   ch->skills[SKILL_BERSERK].learned = 10 + GET_MAX_LEVEL(ch)*4;
+	do_berserk(ch, "", 0);
+      }
+    } else if (num == 3) {
+      if (ch->equipment[WEAR_ONHAND]) {
+         if (!ch->skills[SKILL_DISARM].learned)
+            ch->skills[SKILL_DISARM].learned = 10 + GET_MAX_LEVEL(ch)*4;
+         do_disarm(ch, GET_NAME(vict), 0);
+       } else {
+         if (!ch->skills[SKILL_DISARM].learned)
+            ch->skills[SKILL_DISARM].learned = 60 + GET_MAX_LEVEL(ch)*4;
+         do_disarm(ch, GET_NAME(vict), 0);
+       }
+   } else {
+      if (!ch->skills[SKILL_KICK].learned)
+         ch->skills[SKILL_KICK].learned = 10 + GET_MAX_LEVEL(ch)*4;
+      do_kick(ch, GET_NAME(vict), 0);
+   }
+}
+
+
+void DevelopHatred( struct char_data *ch, struct char_data *v)
+{
+   int diff, patience, var;
+
+   if (Hates(ch, v))
+     return;
+
+  if (ch == v)
+    return;
+
+  diff = GET_ALIGNMENT(ch) - GET_ALIGNMENT(v);
+  if(diff < 0)
+     diff = -diff;
+  
+  diff /= 20;
+
+  if (GET_MAX_HIT(ch)) {
+     patience = (int) (100 * ((double) GET_HIT(ch) /
+			      (double) GET_MAX_HIT(ch)));
+  } else {
+     patience = 10;
+  }
+
+  var = number(1,40) - 20;
+
+  if (patience+var < diff)
+     AddHated(ch, v);
+
+}
+
+int HasObject( struct char_data *ch, int ob_num)
+{
+    int j, found;
+    struct obj_data *i;
+
+    /*
+	equipment too
+	    */
+
+    found = 0;
+
+    for (j=0; j<MAX_WEAR; j++)
+	if (ch->equipment[j])
+	    found += RecCompObjNum(ch->equipment[j], ob_num);
+
+    if (found > 0)
+	return(TRUE);
+
+	/* carrying */
+    for (i = ch->carrying; i; i = i->next_content)
+	found += RecCompObjNum(i, ob_num);
+
+    if (found > 0)
+	return(TRUE);
+    else
+	return(FALSE);
+}
+
+
+struct char_data *char_holding(struct obj_data *obj)
+{
+    if(obj->in_room != NOWHERE)
+	return NULL;
+    else if (obj->carried_by)
+	return obj->carried_by;
+    else if (obj->equipped_by)
+	return obj->equipped_by;
+    else if (obj->in_obj)
+	return char_holding(obj->in_obj);
+    else
+	return NULL;
+}
+
+int RecCompObjNum( struct obj_data *o, int obj_num)
+{
+
+int total=0;
+struct obj_data *i;
+
+  if(ObjVnum(o) == obj_num)
+    total = 1;
+
+  if (ITEM_TYPE(o) == ITEM_CONTAINER) {
+    for (i = o->contains; i; i = i->next_content)
+      total += RecCompObjNum( i, obj_num);
+  }
+  return(total);
+
+}
+
+void RestoreChar(struct char_data *ch)
+{
+
+  GET_MANA(ch) = GET_MAX_MANA(ch);
+  GET_HIT(ch) = GET_MAX_HIT(ch);
+  GET_MOVE(ch) = GET_MAX_MOVE(ch); 
+  update_regens(ch, updateAll);
+  if (!IS_GOD(ch)) {
+    if (GET_COND(ch,THIRST) != -1)
+      GET_COND(ch,THIRST) = 24;
+    if (GET_COND(ch,FULL) != -1)
+      GET_COND(ch,FULL) = 24;
+  } else {
+    GET_COND(ch,THIRST) = -1;
+    GET_COND(ch,FULL) = -1;
+  }
+
+}
+
+
+void RemAllAffects(struct char_data *ch)
+{
+    cast_dispel_magic(LEVEL_RESERVED, ch, 0, SPELL_TYPE_SPELL, ch, 0);
+
+    if (affected_by_spell(ch,SPELL_POISON))
+      affect_from_char(ch,SPELL_POISON);
+
+    if (affected_by_spell(ch,SPELL_PARALYSIS))
+      affect_from_char(ch,SPELL_PARALYSIS);
+
+    if (affected_by_spell(ch,SPELL_CHARM))
+      affect_from_char(ch,SPELL_CHARM);
+
+}
+
+int CheckForBlockedMove(struct char_data *ch, int cmd,
+			char *arg, int room, int dir, int clss)
+{
+  
+  char buf[256], buf2[256];
+  
+  if (cmd>6 || cmd<1)
+    return(FALSE);
+  
+  strcpy(buf,  "The guard humiliates you, and block your way.\n\r");
+  strcpy(buf2, "The guard humiliates $n, and blocks $s way.");
+  
+  if ((IS_NPC(ch) && (IS_POLICE(ch))) || (GET_TRUST(ch) >= TRUST_DEMIGOD) ||
+      (IS_AFFECTED(ch, AFF_SNEAK)))
+    return(FALSE);
+
+  if ((ch->in_room == room) && (cmd == dir+1)) {
+    if (!HasClass(ch,clss))  {
+      act(buf2, FALSE, ch, 0, 0, TO_ROOM);
+      send_to_char(buf, ch);
+      return TRUE;
+    }  
+  }
+  return FALSE;
+
+}
+
+/*
+**  Apply soundproof is for ch making noise
+*/
+int apply_soundproof(struct char_data *ch)
+{
+  struct room_data *rp;
+
+  if (IS_AFFECTED(ch, AFF_SILENCE)) {
+    send_to_char("You are silenced, you can't make a sound!\n\r", ch);
+    return(TRUE);
+  }
+
+  rp = real_roomp(ch->in_room);
+
+  if (!rp) return(FALSE);  
+
+  if (IS_SET(rp->room_flags, SILENCE)) {
+     send_to_char("You are in a silence zone, you can't make a sound!\n\r",ch);
+     return(TRUE);   /* for shouts, emotes, etc */
+  }
+  return(FALSE);
+
+}
+
+int check_nomagic(struct char_data* ch)
+{
+    struct room_data* rp;
+
+    if(IS_IMMORTAL(ch))
+	return 0;
+    
+    if(!(rp = real_roomp(ch->in_room)))
+	return 0;
+
+    if(IS_SET(rp->room_flags, NO_MAGIC))
+    {
+	send_to_room("The magic fades away.\n\r", ch->in_room);
+	return 1;
+    }
+
+    return 0;
+}
+
+/*
+**  check_soundproof is for others making noise
+*/
+int check_soundproof(struct char_data *ch)
+{
+  struct room_data *rp;
+
+  if (IS_AFFECTED(ch, AFF_SILENCE)) {
+    return(TRUE);
+  }
+
+  rp = real_roomp(ch->in_room);
+
+  if (!rp) return(FALSE);  
+
+  if (IS_SET(rp->room_flags, SILENCE)) {
+     return(TRUE);   /* for shouts, emotes, etc */
+  }
+  return(FALSE);
+}
+
+int MobCountInRoom( struct char_data *list)
+{
+  int i;
+  struct char_data *tmp;
+
+  for (i=0, tmp = list; tmp; tmp = tmp->next_in_room, i++)
+    ;
+
+  return(i);
+
+}
+
+/*
+  returns, extracts, switches etc.. anyone.
+*/
+void NailThisSucker( struct char_data *ch)
+{
+
+  struct char_data *pers;
+
+  death_cry(ch);
+    
+  if (IS_SET(ch->mob_act, ACT_POLYSELF)) {
+    /*
+     *   take char from storage, to room     
+     */
+    pers = pop_character(ch);
+
+    char_from_room(pers);
+    char_to_room(pers, ch->in_room);
+    SwitchStuff(ch, pers);
+    extract_char(ch);
+    ch = pers;
+  }
+  extract_char(ch);
+}
+
+
+
+int get_average_level(struct char_data* ch)
+{
+  int c, l, i;
+
+  for(i = c = l = 0 ; i <= MAX_LEVEL_IND ; ++i)
+  {
+    if(GET_LEVEL(ch, i))
+    {
+      c++;
+      l += GET_LEVEL(ch, i);
+    }
+  }
+
+  return c ? (l / c) : 0;
+}
+
+void do_area_attack(int level, struct char_data* ch,
+		    void (*proc)(byte level, struct char_data* ch, int type,
+				 struct char_data* victim,
+				 struct obj_data* obj), int type)
+{
+    struct char_data* victim;
+    struct char_data* next;
+    struct room_data* roomp;
+
+    if(!(roomp = real_roomp(ch->in_room)))
+    {
+	print_log("%s used area affect in non-existent room: %ld",
+		GET_NAME(ch), ch->in_room);
+    }
+    
+    for (victim = roomp->people ; victim ; victim = next)
+    {
+	next = victim->next_in_room;
+	if (!IS_IMMORTAL(victim) && !in_group(ch, victim))
+	    (*proc)(level, ch, type, victim, 0);
+    }
+}
+
+void do_area_spell(int level, struct char_data* ch,
+		   void (*proc)(byte level, struct char_data* ch, int type,
+				struct char_data* victim,
+				struct obj_data* obj), int type)
+{
+    struct char_data* victim;
+    struct char_data* next;
+    struct room_data* roomp;
+
+    if(!(roomp = real_roomp(ch->in_room)))
+    {
+	print_log("%s used area affect in non-existent room: %ld",
+		GET_NAME(ch), ch->in_room);
+    }
+    
+    for (victim = roomp->people ; victim ; victim = next)
+    {
+	next = victim->next_in_room;
+	if(victim != ch)
+	    (*proc)(level, ch, type, victim, 0);
+    }
+}
+
+
+/*** perform align test to see if char can wear this item ***/
+/*** the reason for putting this in a seperate routine instead of   ***/
+/*** inside MobScavenge() is so that spec_procs such as the janitor ***/
+/*** and my trolls :) can make use of it as well. i will submit     ***/
+/*** updated versions of their spec_procs right away. ***/
+
+int can_wear_test(struct char_data *ch, struct obj_data *obj)
+{
+    if(IS_IMMORTAL(ch))
+	return TRUE;
+    
+    if((IS_SET(obj->rest_flags, REST_ANTI_EVIL) && IS_EVIL(ch)) ||
+       (IS_SET(obj->rest_flags, REST_ANTI_GOOD) && IS_GOOD(ch)) ||
+       (IS_SET(obj->rest_flags, REST_ANTI_NEUTRAL) && IS_NEUTRAL(ch)) ||
+       (IS_SET(obj->rest_flags, REST_ANTI_MEN) && (ch->sex == SEX_MALE)) ||
+       (IS_SET(obj->rest_flags, REST_ANTI_WOMEN) && (ch->sex == SEX_FEMALE)))
+	return FALSE;
+   
+    return TRUE;
+}
+
+void push_character(struct char_data* ch, struct char_data* new_ch)
+{
+    struct char_data* god;
+
+    if(ch->desc)
+    {
+	ch->desc->character = new_ch;
+    
+	if((god = ch->desc->snoop.snoop_by) != 0)
+	    god->desc->snoop.snooping = new_ch;
+
+	if(ch->desc->snoop.snooping)
+	    ch->desc->snoop.snooping = new_ch;
+    }
+    
+    new_ch->desc = ch->desc;
+    ch->desc = 0;
+    
+    new_ch->orig = ch;
+    ch->curr = new_ch;
+}
+
+struct char_data* pop_character(struct char_data* ch)
+{
+    struct char_data* new_ch;
+    struct char_data* god;
+
+    if((new_ch = ch->orig) != 0)
+    {
+	if(ch->desc)
+	{
+	    if((god = ch->desc->snoop.snoop_by) != 0)
+		god->desc->snoop.snooping = new_ch;
+
+	    if(ch->desc->snoop.snooping)
+		ch->desc->snoop.snooping = new_ch;
+
+	    ch->desc->character = new_ch;
+	}
+	
+	new_ch->desc = ch->desc;
+	ch->desc = 0;
+	
+	ch->orig = 0;
+	new_ch->curr = 0;
+    }
+
+    return new_ch;
+}
+
+/* drop everything a character has in a room.  Typically because they
+   quit or dt'd... */
+void StuffToRoom(struct char_data* ch, int in_room)
+{
+    struct obj_data*	obj;
+    int			i;
+
+    for(i = 0 ; i < MAX_WEAR ; ++i)
+    {
+	if(ch->equipment[i])
+	    obj_to_room(unequip_char(ch, i), in_room);
+    }
+
+    while((obj = ch->carrying) != 0)
+    {
+	obj_from_char(obj);
+	obj_to_room(obj, in_room);
+    }
+}
+
+char* escape(const char* str)
+{
+    static char buf[512];
+    char* dst, *end = buf + sizeof(buf) - 2;
+    
+    for(dst = buf ; *str && (dst < end) ; str++, dst++)
+    {
+	if(*str == '$')
+	    *dst++ = '$';
+	*dst = *str;
+    }
+
+    *dst = 0;
+
+    return buf;
+}
+
+
+void ObjFromCorpse( struct obj_data *c)
+{
+  struct obj_data *jj, *next_thing;
+
+  for(jj = c->contains; jj; jj = next_thing) {
+    next_thing = jj->next_content;/* Next in inventory */
+    if (jj->in_obj) {
+      obj_from_obj(jj);
+      if (c->in_obj)
+	obj_to_obj(jj,c->in_obj);
+      else if (c->carried_by)
+	obj_to_room(jj,c->carried_by->in_room);
+      else if (c->in_room != NOWHERE)
+	obj_to_room(jj,c->in_room);
+      else
+	assert(FALSE);
+    } else {
+      /*
+       **  hmm..  it isn't in the object it says it is in.
+       **  don't extract it.
+       */
+      c->contains = 0;
+      log("Memory lost in ObjFromCorpse.");
+    }
+  }
+  extract_obj(c);
+}
+
+void gain_exp(struct char_data *ch, int gain)
+{
+  int i;
+  int maxed = 0, next, exp;
+  
+  if (!IS_IMMORTAL(ch))
+  {
+    if (gain >= 0)
+    {
+      gain = MIN(MaxExpPerKill, gain);
+  
+      if (GET_MAX_LEVEL(ch) == 1)
+	gain *= 2;
+
+      exp = GET_EXP(ch);
+      next = exp + gain;
+      
+      if(IS_PC(ch))
+      {
+	if(IS_AFFECTED(ch, AFF_GROUP))
+	{
+	    print_ch(ch, "You get your share of %d experience.\n\r", gain);
+	}
+      
+	for (i = 0; i <= MAX_LEVEL_IND; i++)
+	{
+	  int level = GET_LEVEL(ch, i);
+	  int need = EXP_TO_LEVEL(level) + EXP_TO_LEVEL(level + 1);
+	  
+	  if (level && (level < MAX_LEVEL) && (next > need))
+	  {
+	    maxed = 1;
+	    next = need - 1;
+	  }
+	}
+
+	if(maxed)
+	  send_to_char("You must go gain before you can gain any more experience.\n\r", ch);
+
+	for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)
+	{
+	  int level = GET_LEVEL(ch, i);
+	  
+	  if(level &&
+	     (exp < EXP_TO_LEVEL(level)) &&
+	     (next >= EXP_TO_LEVEL(level)))
+	  {
+	      send_to_char("You have received enough exp to level.\n\r", ch);
+	  }
+	}
+      }
+
+      GET_EXP(ch) = next;
+    }
+    else if (gain < 0)
+    {
+      GET_EXP(ch) += gain;
+      if (GET_EXP(ch) < 0)
+	GET_EXP(ch) = 0;
+    }
+  }
+  if(!IS_NPC(ch)) {
+      add_char_to_hero_list(ch);
+      equip_align_update(ch);
+    }
+}
+
+
+/* Set all carried_by to point to new owner */
+void object_list_new_owner(struct obj_data *list, struct char_data *ch)
+{
+  if (list) {
+    object_list_new_owner(list->contains, ch);
+    object_list_new_owner(list->next_content, ch);
+    list->carried_by = ch;
+  }
+}
+
+int check_convict(struct char_data* ch, struct char_data* keeper)
+{
+    if(IS_SET(ch->flags, PLR_PKILLER))
+    {
+	if(keeper)
+	{
+	    act("You look pointedly between $N and a poster on the wall.",
+		TRUE, keeper, NULL, ch, TO_CHAR);
+	    act("$n looks pointedly between you and a poster on the wall.",
+		TRUE, keeper, NULL, ch, TO_VICT);
+	    act("$n looks pointedly between $N and a poster on the wall.",
+		TRUE, keeper, NULL, ch, TO_NOTVICT);
+	}
+
+	if(number(1, 100) < 10)
+	    launch_hunter(GET_MAX_LEVEL(ch));
+	
+	return 1;
+    }
+
+    return 0;
+}
+
+void launch_hunter(int level)
+{
+    struct hunter_info
+    {
+	int		level;
+	int		vnum;
+    };
+    static struct hunter_info hunters[] = 
+    {
+	{ 10,		MOB_FIRST_HUNTER + 0 },
+	{ 20,		MOB_FIRST_HUNTER + 1 },
+	{ 30,		MOB_FIRST_HUNTER + 2 },
+	{ 40,		MOB_FIRST_HUNTER + 3 },
+	{ 50,		MOB_FIRST_HUNTER + 4 },
+	{ 0,		0 }
+    };
+    struct hunter_info* hunter;
+    struct room_data* rp;
+    struct char_data* mob;
+    
+    for(hunter = hunters ; hunter->level && hunter->level < level ; hunter++)
+	;
+
+    if(!hunter->level)
+	return;
+
+    if((rp = real_roomp(GUARD_HALL)) == NULL)
+    {
+	log("No guard hall for bounty hunters");
+	return;
+    }
+    
+    if((mob = make_mobile(hunter->vnum, VIRTUAL)) == NULL)
+    {
+	print_log("Problem loading bounty hunter: %d", hunter->vnum);
+	return;
+    }
+
+    char_to_room(mob, GUARD_HALL);
+    act("You hear a soft 'pop!'", FALSE, mob, NULL, NULL, TO_ROOM);
+
+    print_log("Launching bounty hunter %d", hunter->vnum);
+}
+
+int total_exp(int level)
+{
+    int		i, exp;
+
+    for(i = 0, exp = 0 ; i < level ; ++i)
+	exp += EXP_TO_LEVEL(level);
+
+    return exp;
+}
+
+int travel_check(struct char_data* ch, struct char_data* vict)
+{
+    struct room_data* rp;
+
+    if(!(rp = real_roomp(ch->in_room)) ||
+       IS_SET(rp->room_flags, NO_TRAVEL_OUT))
+	return 0;
+
+    if(!(rp = real_roomp(vict->in_room)) ||
+       IS_SET(rp->room_flags, NO_TRAVEL_IN) ||
+       (IS_SET(rp->room_flags, IMMORT_RM) &&
+	!IS_GOD(ch)) ||
+       (IS_SET(rp->room_flags, TUNNEL) &&
+	(MobCountInRoom(rp->people)>rp->moblim)) ||
+       (IS_SET(ch->mob_act, ACT_HUGE) &&
+	IS_SET(rp->room_flags, INDOORS)))
+	return 0;
+
+    return 1;
+}
+
+int track_to_room(struct char_data* ch, int room_nr,
+		  int depth, int flags)
+{
+    if(ch->hunt_info)
+    {
+	if(ch->hunt_info->dest == room_nr)
+	    return 0;
+	path_kill(ch->hunt_info);
+    }
+
+    ch->hunt_info = path_to_room(ch->in_room, room_nr, depth, flags);
+    ch->persist = depth;
+    
+    return 1;
+}
+
+int track_to_char(struct char_data* ch, struct char_data* vict,
+		  int depth, int flags)
+{
+  if(ch->hunt_info)
+  {
+    if(ch->hunt_info->victim == vict)
+      return 0;
+    path_kill(ch->hunt_info);
+  }
+
+  ch->hunt_info = path_to_char(ch->in_room, vict, depth, flags);
+  ch->persist = depth;
+  
+  return 1;
+}
+
+int GetRealLevel(struct char_data* ch)
+{
+  return GET_MAX_LEVEL(real_character(ch));
+}
+
+time_t file_mtime(const char* fname)
+{
+   struct stat         sbuf;
+
+   if(stat(fname, &sbuf))
+       return 0;
+
+   return sbuf.st_mtime;
+}
+
+bool is_light(struct room_data* rp)
+{
+    int		amb = 0;
+    
+    if(!IS_SET(rp->room_flags, INDOORS))
+    {
+	amb = ambient_light;
+	if(rp->sector_type == SECT_FOREST ||
+	   rp->sector_type == SECT_UNDERWATER)
+	    amb /= 2;
+    }
+    
+    return (rp->light + amb) > 0;
+}
+
+void WAIT_STATE(struct char_data* ch, int cycle)
+{
+    assert(cycle > 0);
+    
+    // if we're connected, don't decrease wait state, make
+    //	sure we move it further out if anything
+    if(ch->desc)
+    {
+	if(cycle < ch->desc->wait)
+	    cycle = ch->desc->wait;
+	else
+	    ch->desc->wait = cycle;
+    }
+    
+    // if we're in combat, just reschedule the combat proc at
+    //	the appropriate time
+    if(ch->timers[COMBAT_TIMER])
+    {
+	int	next = next_combat(ch);
+	
+	// allow for long commands
+	if(next < cycle)
+	    next = cycle;
+	
+	// fix up the command wait state if combat will happen
+	//  later than command
+	else if(ch->desc && next > cycle)
+	    ch->desc->wait = next;
+	    
+	// if queued already, unqueue it
+	if(ch->timers[COMBAT_TIMER]->list.list)
+	    event_cancel(ch->timers[COMBAT_TIMER], 0);
+	
+	// requeue it at an appropriate time
+	event_queue_pulse(ch->timers[COMBAT_TIMER], 
+			  next_pulse(next),
+			  ch->timers[COMBAT_TIMER]->proc, NULL);
+    }
+}
+
+int IS_POLICE(struct char_data* ch)
+{
+    switch(MobVnum(ch)) {
+    case 3060:
+    case 3069:
+    case 3067:
+	return true;
+    }
+    
+    return false;
+}
