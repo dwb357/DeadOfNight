@@ -3,12 +3,18 @@
 #include "MTaggedObject.h"
 #include <stdlib.h>
 
-CTaggedFile::CTaggedFile(istream* iStream, CTaggedFactory* iFactory)
+CTaggedFile::CTaggedFile(fstream* iStream, CTaggedFactory* iFactory)
 {
     stream = iStream;
     factory = iFactory;
 }
-    
+
+CTaggedFile::CTaggedFile(fstream* oStream)
+{
+    stream = oStream;
+    factory = 0;
+}
+
 MTaggedObject* CTaggedFile::ReadObject(void)
 {
     string		token;
@@ -32,7 +38,10 @@ MTaggedObject* CTaggedFile::ReadObject(void)
 		break;
 	    
 	    if(!obj->SetField(fname, this))
+	    {
 		cerr << cname << ": Illegal field: \"" << fname << "\"\n";
+		SkipLine();
+	    }
 	}
 	while(1);
 
@@ -92,21 +101,39 @@ string CTaggedFile::ReadBlock(void)
 	    break;
 	value += buf;
 	value += stream->get();
+	value += '\r';
     }
     
     return value;
 }
 
+void CTaggedFile::WriteBlock(const char* str)
+{
+    const char*		ptr;
+    
+    (*stream) << " <EOF\n";
+    while(*str && (ptr = index(str, '\r')) != 0)
+    {
+	stream->write(str, ptr - str);
+	str = ptr + 1;
+    }
+
+    if(*str)
+	(*stream) << str;
+	    
+    (*stream) << "EOF";
+}
+
 void CTaggedFile::SkipLine(void)
 {
-    while(stream->peek() != '\n')
+    while(stream->peek() != '\n' && stream->good())
 	stream->get();
     stream->get();
 }
 
 void CTaggedFile::SkipWhite(void)
 {
-    while(isspace(stream->peek()))
+    while(isspace(stream->peek()) && stream->good())
 	stream->get();
 }
 
@@ -118,4 +145,14 @@ string CTaggedFile::ReadString(void)
 int CTaggedFile::ReadNumber(void)
 {
     return atoi(ReadToken().c_str());
+}
+
+void CTaggedFile::WriteString(const char* str)
+{
+    if(index(str, '\n'))
+	WriteBlock(str);
+    else if(index(str, ' '))
+	(*stream) << '\"' << str << '\"';
+    else
+	(*stream) << str;
 }

@@ -1,13 +1,12 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/06/10 03:50:55 $
-*  $Revision: 1.29 $
+*  $Author: dwb $
+*  $Date: 1996/07/09 22:48:43 $
+*  $Revision: 1.30 $
 */
 
 #include "config.h"
 
 #include <stdio.h>
-#include <string.h>
 #include <ctype.h>
 #if USE_stdlib
 #include <stdlib.h>
@@ -42,6 +41,9 @@
 #include "utils.h"
 #include "actor.h"
 
+#include "CTaggedFile.h"
+#include "CTaggedFactory.h"
+
 /* globals */
 struct index_data *obj_index;	/* index table for object file     */
 long obj_count=0;
@@ -58,6 +60,8 @@ int obj_sound_timer(object_event* event, int now);
 
 #define ITEM_WEAR_SHIELD     512
 #define ITEM_WEAR_LIGHT	     65536
+
+DEFINE_CLASS(obj_data);
 
 void boot_objects(const char* file)
 {
@@ -621,6 +625,7 @@ void obj_data::clear(void)
 
 
 obj_data::obj_data(void)
+    : MTaggedObject("obj_data", this)
 {
     clear();
     
@@ -629,15 +634,23 @@ obj_data::obj_data(void)
 
 
 obj_data::obj_data(obj_data *obj)
+    : MTaggedObject("obj_data", this)
 {
     struct extra_descr_data* descr;
     int i;
     
     clear();
+    
+    CopyFields(obj);
 
+    obj_count++;
+}
+
+void obj_data::CopyFields(obj_data* obj)
+{
     /* copy important information */
     item_number = obj->item_number;
-    for(i = 0 ; i < 4 ; ++i)
+    for(int i = 0 ; i < 4 ; ++i)
 	value[i] = obj->value[i];
     type_flag = obj->type_flag;
     wear_flags = obj->wear_flags;
@@ -649,18 +662,24 @@ obj_data::obj_data(obj_data *obj)
     cost_per_day = obj->cost_per_day;
     timer = obj->timer;
     level = obj->level;
-    for(i = 0 ; i < MAX_OBJ_AFFECT ; ++i)
+    for(int i = 0 ; i < MAX_OBJ_AFFECT ; ++i)
 	affected[i] = obj->affected[i];
 
     /* copy strings */
+    ss_free(name);
     name = ss_share(obj->name);
+    ss_free(description);
     description = ss_share(obj->description);
+    ss_free(short_description);
     short_description = ss_share(obj->short_description);
+    ss_free(action_description);
     action_description = ss_share(obj->action_description);
+    ss_free(loader);
     loader = ss_share(obj->loader);
     
     /* fix extra descriptions, if any */
-    for(descr = obj->ex_description ; descr ; descr = descr->next)
+    for(extra_descr_data* descr = obj->ex_description ; 
+	descr ; descr = descr->next)
     {
 	struct extra_descr_data* new_descr;
 	
@@ -684,8 +703,6 @@ obj_data::obj_data(obj_data *obj)
 	dest = &n->next;
     }
     *dest = 0;
-
-    obj_count++;
 }
 
 
@@ -719,4 +736,139 @@ obj_data::~obj_data(void)
 	specials = proc->next;
 	FREE(proc);
     }
+}
+
+int obj_data::SetField(const string& iField, CTaggedFile* iFile)
+{
+    if(iField == "number")
+    {
+	int		vnum = iFile->ReadNumber();
+	obj_data*	proto = make_object(vnum, VIRTUAL);
+	
+	CopyFields(proto);
+	
+	extract_obj(proto);
+    }
+    else if(iField == "type")
+    {
+	int		type = iFile->ReadNumber();
+	if(type != type_flag)
+	{
+	    print_log("Object %s changed type\n", ss_data(name));
+	}
+	type_flag = type;
+    }
+    else if(iField == "name")
+    {
+	ss_free(name);
+	name = ss_make(iFile->ReadString().c_str());
+    }
+    else if(iField == "description")
+    {
+	ss_free(description);
+	description = ss_make(iFile->ReadString().c_str());
+    }
+    else if(iField == "short")
+    {
+	ss_free(short_description);
+	short_description = ss_make(iFile->ReadString().c_str());
+    }
+    else if(iField == "action")
+    {
+	ss_free(action_description);
+	action_description = ss_make(iFile->ReadString().c_str());
+    }
+    else if(iField == "loader")
+    {
+	ss_free(loader);
+	loader = ss_make(iFile->ReadString().c_str());
+    }
+    else if(iField == "level")	level = iFile->ReadNumber();
+    else if(iField == "wear")	wear_flags = iFile->ReadNumber();
+    else if(iField == "extra")	extra_flags = iFile->ReadNumber();
+    else if(iField == "values")	
+    {
+	for(int i = 0 ; i < 4 ; ++i)
+	    value[i] = iFile->ReadNumber();
+    }
+    else if(iField == "eq_pos")		eq_pos = iFile->ReadNumber();
+    else if(iField == "weight")		weight = iFile->ReadNumber();
+    else if(iField == "contained")	cont_weight = iFile->ReadNumber();
+    else if(iField == "cost")		cost = iFile->ReadNumber();
+    else if(iField == "rent")		cost_per_day = iFile->ReadNumber();
+    else if(iField == "timer")		timer = iFile->ReadNumber();
+    else if(iField == "restrictions")	rest_flags = iFile->ReadNumber();
+    else if(iField == "affect")
+    {
+	int	i;
+	for(i = 0 ; i < MAX_OBJ_AFFECT ; ++i)
+	    if(affected[i].location == APPLY_NONE)
+		break;
+	if(i >= MAX_OBJ_AFFECT)
+	    print_log("saved object has too many affects");
+	else
+	{
+	    affected[i].location = iFile->ReadNumber();
+	    affected[i].modifier = iFile->ReadNumber();
+	}
+    }
+    else if(iField == "special")
+    {
+	AddObjProc(this, iFile->ReadString().c_str());
+    }
+    else
+	return 0;
+    
+    return 1;
+}
+
+void obj_data::WriteFields(CTaggedFile& oFile)
+{
+    oFile << "number " << item_number;
+    oFile << "\ntype " << int(type_flag);
+    oFile << "\nname ";
+    oFile.WriteString(ss_data(name));
+    if(description && *ss_data(description))
+    {
+	oFile << "\ndescription ";
+	oFile.WriteString(ss_data(description));
+    }
+    if(short_description && *ss_data(short_description))
+    {
+	oFile << "\nshort ";
+	oFile.WriteString(ss_data(short_description));
+    }
+    if(action_description && *ss_data(action_description))
+    {
+	oFile << "\naction ";
+	oFile.WriteString(ss_data(action_description));
+    }
+    if(loader && *ss_data(loader))
+    {
+	oFile << "\nloader ";
+	oFile.WriteString(ss_data(loader));
+    }
+    oFile << "\nlevel " << int(level);
+    oFile << "\nwear " << int(wear_flags);
+    oFile << "\nextra " << int(extra_flags);
+    oFile << "\nvalues";
+    for(int i = 0 ; i < 4 ; ++i)
+	oFile << ' ' << value[i];
+    oFile << "\neq_pos " << int(eq_pos);
+    oFile << "\nweight " << weight;
+    oFile << "\ncontained " << cont_weight;
+    oFile << "\ncost " << cost;
+    oFile << "\nrent " << cost_per_day;
+    oFile << "\ntimer " << timer;
+    oFile << "\nrestrictions " << rest_flags;
+    
+    for(int i = 0 ; i < MAX_OBJ_AFFECT ; ++i)
+	if(affected[i].location != APPLY_NONE)
+	    oFile << "\naffect " << int(affected[i].location) <<
+		' ' << affected[i].modifier;
+    
+    for(SpecialProc* proc = specials ; proc ; proc = proc->next)
+	oFile << "\nspecial " << proc->name;
+    
+    oFile << '\n';
 }

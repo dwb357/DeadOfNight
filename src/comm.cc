@@ -7,8 +7,8 @@
 *  violating our copyright.                                               *
 *
 *  $Author: egreen $
-*  $Date: 1996/07/23 02:08:12 $
-*  $Revision: 1.25 $
+*  $Date: 1996/07/23 04:33:32 $
+*  $Revision: 1.26 $
 ************************************************************************* */
 
 #include "config.h"
@@ -21,7 +21,6 @@
 #include <sys/wait.h>
 #include <netinet/in.h>
 #include <netdb.h>
-#include <string.h>
 #ifdef USE_sys_file
 #include <sys/file.h>
 #else

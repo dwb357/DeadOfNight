@@ -3,15 +3,14 @@
  *  Usage : Offensive commands.                                            *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/03/26 05:10:10 $
-*  $Revision: 1.9 $
+*  $Author: dwb $
+*  $Date: 1996/04/22 00:29:04 $
+*  $Revision: 1.10 $
  ************************************************************************* */
 
 #include "config.h"
 
 #include <stdio.h>
-#include <string.h>
 
 #include "structs.h"
 #include "comm.h"

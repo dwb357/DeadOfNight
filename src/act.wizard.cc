@@ -3,16 +3,15 @@
 *  Usage : Wizard Commands.                                               *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/09/20 05:42:03 $
-*  $Revision: 1.82 $
+*  $Author: dwb $
+*  $Date: 1996/09/24 04:49:00 $
+*  $Revision: 1.83 $
 ************************************************************************* */
 
 #include "config.h"
 #include "structs.h"
 
 #include <stdio.h>
-#include <string.h>
 #include <ctype.h>
 #if USE_stdlib
 #include <stdlib.h>

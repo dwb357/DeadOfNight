@@ -1,13 +1,12 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/09/24 04:48:59 $
-*  $Revision: 1.21 $
+*  $Date: 1996/11/16 07:15:30 $
+*  $Revision: 1.22 $
 */
 
 #include "config.h"
 
 #include <stdio.h>
-#include <string.h>
 #include <ctype.h>
 #include <time.h>
 #if USE_stdlib

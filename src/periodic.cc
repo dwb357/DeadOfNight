@@ -1,6 +1,6 @@
 /*
 *  $Author: egreen $
-*  $Date: 1996/03/26 05:10:21 $
+*  $Date: 1996/05/17 20:34:35 $
 *  $Revision: 1.30 $
 */
 
@@ -8,7 +8,6 @@
 
 #include <stdio.h>
 #include <assert.h>
-#include <string.h>
 
 #include "structs.h"
 #include "utility.h"

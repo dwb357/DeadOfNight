@@ -1,9 +1,9 @@
 /*
 **  Levels:  int levels[8]
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:34 $
-*  $Revision: 1.7 $
+*  $Author: dwb $
+*  $Date: 1996/05/22 22:05:05 $
+*  $Revision: 1.8 $
 */
 
 /*
@@ -18,7 +18,6 @@
 #include "config.h"
 
 #include <stdio.h>
-#include <string.h>
 #if USE_stdlib
 #include <stdlib.h>
 #endif

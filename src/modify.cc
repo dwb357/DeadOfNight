@@ -4,15 +4,14 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: egreen $
-*  $Date: 1996/05/17 20:34:34 $
-*  $Revision: 1.8 $
+*  $Date: 1996/05/28 03:20:33 $
+*  $Revision: 1.9 $
 ************************************************************************ */
 
 #include "config.h"
 
 #include <stdio.h>
 #include <ctype.h>
-#include <string.h>
 #include <time.h>
 #if USE_stdlib
 #include <stdlib.h>

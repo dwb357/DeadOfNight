@@ -1,9 +1,9 @@
 #
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
-#  $Author: egreen $
-#  $Date: 1996/07/14 02:14:58 $
-#  $Revision: 1.39 $
+#  $Author: dwb $
+#  $Date: 1996/11/16 07:15:29 $
+#  $Revision: 1.40 $
 #
 
 C = cc
@@ -157,7 +157,8 @@ DMS_C =  \
 	whod.$C \
 	CGuild.cc \
 	CTaggedFile.cc \
-	CTaggedFactory.cc
+	CTaggedFactory.cc \
+	MTaggedObject.cc
 
 SRCS = $(DMS_C) db.stubs.$C
 
@@ -312,15 +313,5 @@ depends: $(SRCS) $(HDRS) system.h
 
 TAGS:	$(SRCS) $(HDRS) system.h
 	etags $(SRCS) $(HDRS)
-
-TAG_O=	CTaggedFile.o CTaggedFactory.o tag.o
-tag:	$(TAG_O)
-	g++ -o tag $(TAG_O)
-CTaggedFile.o:\
-	CTaggedFile.cc CTaggedFile.h CTaggedFactory.h MTaggedObject.h
-CTaggedFactory.o:\
-	CTaggedFactory.cc CTaggedFactory.h MTaggedObject.h
-tag.o:\
-	tag.cc CTaggedFile.h CTaggedFactory.h MTaggedObject.h
 
 -include Depends

@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/07/09 22:48:44 $
-*  $Revision: 1.23 $
+*  $Date: 1996/07/18 06:05:46 $
+*  $Revision: 1.24 $
  */
 
 #include "config.h"
@@ -132,6 +132,9 @@ void obj_to_room(struct obj_data *object, int room)
 
     if(!object->loader)
 	object->loader = ss_make("system");
+
+    // notify the room
+    OccurToRoom(roomp, NULL, occurDropped, 0, (char*) object);
 }
 
 
@@ -179,6 +182,9 @@ void obj_from_room(struct obj_data *object)
 	if(GET_ITEM_TYPE(object) == ITEM_LIGHT)
 	    rp->light -= object->value[3];
     }
+
+    // notify the room
+    OccurToRoom(rp, NULL, occurPicked, 0, (char*) object);
 }
 
 

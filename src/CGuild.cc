@@ -35,18 +35,17 @@ CGuild* CGuild::FindGuild(char_data* ch)
 
 void CGuild::InitGuilds(void)
 {
-    ifstream		stream("guilds");
+    fstream		stream("guilds", ios::in);
     CTaggedFile		file(&stream, CTaggedFactory::gFactory);
     MTaggedObject*	obj;
     
     while((obj = file.ReadObject()) != NULL)
     {
 	if(obj->GetClass() != "CGuild")
-	{
 	    print_log("Guild File: Bad object class: %s", 
 		      obj->GetClass().c_str());
-	}
-	CGuild::AddGuild((CGuild*) obj->GetBase());
+	else
+	    CGuild::AddGuild((CGuild*) obj->GetBase());
     }
 }
 
@@ -95,6 +94,18 @@ int CGuild::SetField(const string& iName, CTaggedFile* iFile)
     else if(iName == "max")	maxlevel = iFile->ReadNumber();
     else			return 0;
     return 1;
+}
+
+void CGuild::WriteFields(CTaggedFile& oFile)
+{
+    oFile << "number " << number;
+    oFile << "\nlevel " << level;
+    oFile << "\nenlist " << enlist;
+    oFile << "\neject " << eject;
+    oFile << "\nname " << ss_data(name);
+    oFile << "\nmaster " << ss_data(master);
+    oFile << "\nmax " << maxlevel;
+    oFile << '\n';
 }
 
 int CGuild::DoCommand(char_data* ch, char* argument, int cmd)

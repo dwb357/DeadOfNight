@@ -3,14 +3,11 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
-#include <strings.h>
 #include <ctype.h>
 
 #include "structs.h"
 #include "db.h"
 #include "utils.h"
-#include "memory.h"
 #include "comm.h"
 #include "utility.h"
 #include "util_str.h"

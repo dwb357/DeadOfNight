@@ -4,7 +4,6 @@
 #if USE_stdlib
 #include <stdlib.h>
 #endif
-#include <strings.h>
 
 #include "structs.h"
 #include "race.h"

@@ -1,0 +1,132 @@
+/*
+*  $Author: dwb $
+*  $Date: 1995/11/11 20:09:47 $
+*  $Revision: 1.2 $
+*/
+#include "config.h"
+
+#include <stdio.h>
+#if USE_stdlib
+#include <stdlib.h>
+#endif
+
+#include "structs.h"
+#include "spells.h"
+#include "spell_proc.h"
+#include "utils.h"
+#include "util_num.h"
+#include "skills.h"
+#include "spelltab.h"
+#include "utility.h"
+#include "constants.h"
+#include "comm.h"
+#include "fight.h"
+#include "util_str.h"
+
+bool SkillSave (int clss,struct char_data *ch,struct char_data *target)
+{
+  int rand,border;
+
+  if (ch->level[clss]>GET_MAX_LEVEL(target))
+     border = 70;
+  else
+    if (ch->level[clss]<GET_MAX_LEVEL(target))
+      border = 40;
+    else
+      border = 60;
+
+  if (GET_INT(ch)>GET_WIS(target))
+     border += 5;
+  else
+    if (GET_INT(ch)<GET_WIS(target))
+      border -= 10;
+
+  rand = dice (1,MAX_STAT);
+  if (rand>GET_DEX(target))
+    border += 5;
+  else
+    if (rand<GET_DEX(target))
+      border -=5;
+
+
+  if (dice(1,101)<border)
+    return (TRUE);
+  else
+    return (FALSE);
+}
+
+int can_do(struct char_data *ch, int skill, bool quiet)
+{
+    struct spell_info *ability;
+    int x, flag=FALSE;
+ 
+    if (IS_AFFECTED(ch, AFF_CHARM) && (skill != SKILL_DUAL_WIELD))
+    {
+	if(!quiet)
+	    send_to_char("You are too indecisive to do it.\n\r",ch);
+	return(FALSE);
+    }
+
+    if (!ch->skills || !ch->skills[skill].learned) {
+	if(!quiet)
+	    send_to_char("You lack the training to do it.\n\r",ch);
+	return(FALSE);
+    }
+
+    ability=spell_by_number(skill);
+    for (x=0; x<=MAX_LEVEL_IND && !flag; x++) {
+	if (GET_LEVEL(ch, x)>=ability->min_level[x])
+	    flag=TRUE;
+    }
+
+    if (!flag) {
+	if(!quiet)
+	    send_to_char("You've lost the ability to do this skill.\n\r", ch);
+	return (FALSE);
+    }
+
+    if (IS_SET(ability->targets,TAR_VIOLENT) && check_peaceful(ch,"")) {
+	if(!quiet)
+	    send_to_char("It is too peaceful here for such an action.\n\r", ch);
+	return (FALSE);
+    }
+
+    if (GET_MANA(ch) < ability->min_usesmana) {
+	if(!quiet)
+	    send_to_char("You don't have the mental strength to do it.\n\r",ch);
+	return (FALSE);
+    }
+
+    return(TRUE);
+}
+
+struct char_data *set_target(struct char_data *ch, char *arg, int skill)
+{
+  struct char_data *victim;
+  struct obj_data *obj;
+  struct spell_info *ability;
+  char name[MAX_INPUT_LENGTH];
+
+  only_argument(arg,name);
+
+  ability=spell_by_number(skill);
+  if (!spell_target(ch, ability->targets, name, &victim, &obj))
+    return (NULL);
+
+  if (victim->in_room != ch->in_room) {
+    send_to_char("Your victim is no longer here.\n\r", ch);
+    return (NULL);
+  }
+
+  return (victim);
+}
+
+void charge_mana(struct char_data *ch, int skill, int success)
+{
+  struct spell_info *ability;
+
+  ability=spell_by_number(skill);
+
+  use_mana(ch, success ? ability->min_usesmana : (ability->min_usesmana / 2));
+}
+

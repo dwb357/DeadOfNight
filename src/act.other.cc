@@ -3,15 +3,14 @@
 *  Usage : Other commands.                                                *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1996/04/10 23:24:52 $
-*  $Revision: 1.24 $
+*  $Author: egreen $
+*  $Date: 1996/06/08 22:41:59 $
+*  $Revision: 1.25 $
 ************************************************************************* */
 
 #include "config.h"
 
 #include <stdio.h>
-#include <string.h>
 #include <ctype.h>
 #include <signal.h>
 #if USE_stdlib

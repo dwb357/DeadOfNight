@@ -7,8 +7,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1996/06/04 06:56:18 $
-*  $Revision: 1.15 $
+*  $Date: 1996/09/22 09:38:27 $
+*  $Revision: 1.16 $
 */
 
 /*  structures */
@@ -239,6 +239,8 @@ int Donation(struct room_data* targ,  struct char_data *ch,
 int pawnshop(struct room_data* targ,  struct char_data* ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int womb(struct room_data* targ,  struct char_data* ch,
+	     OccurType type, int cmd, const void *arg, SpecialProc *sp);
+int room_saver(struct room_data* targ,  struct char_data* ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 /* for scripts */

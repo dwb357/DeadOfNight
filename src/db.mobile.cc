@@ -1,15 +1,14 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1996/11/16 07:15:32 $
-*  $Revision: 1.36 $
+*  $Author: egreen $
+*  $Date: 1996/11/29 03:48:31 $
+*  $Revision: 1.37 $
  */
 
 #include "config.h"
 
 #include <stdio.h>
-#include <string.h>
 #include <ctype.h>
 #include <time.h>
 #if USE_stdlib

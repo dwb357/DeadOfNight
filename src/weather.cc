@@ -6,14 +6,13 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: egreen $							  *
-*  $Date: 1996/03/26 05:10:30 $						  *
+*  $Date: 1996/05/17 20:34:42 $						  *
 *  $Revision: 1.13 $							  *
 ************************************************************************* */
 
 #include "config.h"
 
 #include <stdio.h>
-#include <string.h>
 #if USE_stdlib
 #include <stdlib.h>
 #endif

@@ -4,15 +4,14 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: egreen $
-*  $Date: 1996/07/24 04:27:12 $
-*  $Revision: 1.15 $
+*  $Date: 1996/07/24 05:08:57 $
+*  $Revision: 1.16 $
 **************************************************************************/
 
 
 #include "config.h"
 
 #include <stdio.h>
-#include <string.h>
 #include <ctype.h>
 #include <stdarg.h>
 #if USE_stdlib

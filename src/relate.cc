@@ -10,7 +10,6 @@
 #if USE_stdlib
 #include <stdlib.h>
 #endif
-#include <string.h>
 
 #include "structs.h"
 #include "db.h"

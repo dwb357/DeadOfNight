@@ -58,6 +58,6 @@ public:
 
 
 #define DEFINE_CLASS(t)\
-static CTaggedRegistration<t>	gRegistry_##t(#t);
+static CTaggedRegistration<t>	gRegistry_##t(#t)
 
 #endif

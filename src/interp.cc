@@ -1,12 +1,11 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/06/03 06:57:11 $
-*  $Revision: 1.46 $
+*  $Author: egreen $
+*  $Date: 1996/06/07 03:08:54 $
+*  $Revision: 1.47 $
 */
 
 #include "config.h"
 
-#include <string.h>
 #include <ctype.h>
 #include <stdio.h>
 #include <arpa/telnet.h>

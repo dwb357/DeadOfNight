@@ -4,14 +4,13 @@
 *  Usage: contains all the trigger functions for scripts.                 *
 *                                                                         *
 *  $Author: egreen $
-*  $Date: 1996/06/10 03:51:03 $
-*  $Revision: 1.5 $
+*  $Date: 1996/06/11 04:41:41 $
+*  $Revision: 1.6 $
 **************************************************************************/
 
 #include "config.h"
 
 #include <stdio.h>
-#include <string.h>
 #if USE_stdlib
 #include <stdlib.h>
 #endif

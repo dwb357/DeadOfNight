@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/02/22 03:28:45 $
-*  $Revision: 1.3 $
+*  $Date: 1996/05/19 06:06:02 $
+*  $Revision: 1.4 $
  */
 
 #include "config.h"
@@ -12,7 +12,6 @@
 #if USE_stdlib
 #include <stdlib.h>
 #endif
-#include <strings.h>
 
 #include "structs.h"
 #include "hash.h"

@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/06/04 21:34:53 $
-*  $Revision: 1.20 $
+*  $Date: 1996/06/07 03:02:13 $
+*  $Revision: 1.21 $
  ************************************************************************* */
 
 #include "config.h"
@@ -15,7 +15,6 @@
 #if USE_stdlib
 #include <stdlib.h>
 #endif
-#include <string.h>
     
 #include "structs.h"
 #include "comm.h"

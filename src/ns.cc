@@ -3,22 +3,20 @@
 *
 *  Usage: contains functions ns lookup and ident
 *
-*  $Author: dwb $
-*  $Date: 1996/05/01 06:54:33 $
-*  $Revision: 1.10 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:34 $
+*  $Revision: 1.9 $
 **************************************************************************/
 
 #include "config.h"
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include <sys/wait.h>
 #include <unistd.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
 #include <fcntl.h>
-#include <strings.h>
 #include <netdb.h>
 
 #include "structs.h"
@@ -26,7 +24,6 @@
 #include "ns.h"
 #include "db.h"
 #include "utils.h"
-#include "memory.h"
 #include "comm.h"
 #include "utility.h"
 #include "util_str.h"

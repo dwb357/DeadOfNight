@@ -1,14 +1,13 @@
 /*
 *									  *
 *  $Author: egreen $							  *
-*  $Date: 1996/07/20 00:41:46 $						  *
-*  $Revision: 1.13 $							  *
+*  $Date: 1996/07/23 02:08:12 $						  *
+*  $Revision: 1.14 $							  *
 */
 
 #include "config.h"
 
 #include <stdio.h>
-#include <string.h>
 #include <ctype.h>
 #if USE_stdlib
 #include <stdlib.h>

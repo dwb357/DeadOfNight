@@ -3,14 +3,13 @@
  *  Usage: Various routines for moving about objects/players               *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/05/24 04:40:56 $
-*  $Revision: 1.34 $
+*  $Author: dwb $
+*  $Date: 1996/06/08 04:34:17 $
+*  $Revision: 1.35 $
  ************************************************************************* */
 
 #include "config.h"
 
-#include <string.h>
 #include <stdio.h>
 #include <ctype.h>
 #include <assert.h>

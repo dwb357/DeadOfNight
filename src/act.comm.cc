@@ -3,15 +3,14 @@
  *  Usage : Communication.                                                 *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/03/26 05:10:07 $
-*  $Revision: 1.8 $
+*  $Author: dwb $
+*  $Date: 1996/04/02 03:13:50 $
+*  $Revision: 1.9 $
  ************************************************************************* */
 
 #include "config.h"
 
 #include <stdio.h>
-#include <string.h>
 #include <ctype.h>
 
 #include "structs.h"

@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: egreen $
-*  $Date: 1996/05/17 20:34:34 $
-*  $Revision: 1.8 $
+*  $Date: 1996/05/24 04:40:58 $
+*  $Revision: 1.9 $
  */
 
 #include <stdio.h>
@@ -11,7 +11,6 @@
 #if USE_stdlib
 #include <stdlib.h>
 #endif
-#include <strings.h>
 
 #include "config.h"
 #include "structs.h"

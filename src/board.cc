@@ -1,12 +1,11 @@
 /*
 *  $Author: egreen $
-*  $Date: 1996/03/26 08:13:45 $
-*  $Revision: 1.9 $
+*  $Date: 1996/05/17 20:34:27 $
+*  $Revision: 1.8 $
 */
 
 #include "config.h"
 
-#include <string.h>
 #include <stdio.h>
 #include <ctype.h>
 #include <time.h>

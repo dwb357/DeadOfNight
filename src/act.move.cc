@@ -3,15 +3,14 @@
  *  Usage : Movement commands, close/open & lock/unlock doors.             *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:25 $
-*  $Revision: 1.29 $
+*  $Author: dwb $
+*  $Date: 1996/05/22 05:01:39 $
+*  $Revision: 1.30 $
  ************************************************************************* */
 
 #include "config.h"
 
 #include <stdio.h>
-#include <string.h>
 
 #include "structs.h"
 #include "comm.h"

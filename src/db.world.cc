@@ -2,14 +2,13 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: egreen $
-*  $Date: 1996/05/17 20:34:31 $
-*  $Revision: 1.29 $
+*  $Date: 1996/05/28 03:20:33 $
+*  $Revision: 1.30 $
  */
 
 #include "config.h"
 
 #include <stdio.h>
-#include <string.h>
 #if USE_stdlib
 #include <stdlib.h>
 #endif

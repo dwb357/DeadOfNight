@@ -12,11 +12,13 @@ enum OccurType
     occurCommand,		// interpret commands
     occurCreate,		// created
     occurDelete,		// deleted
+    occurHuh,			// undefined command
 
+/* room specific selectors */
     occurEnter,			// somebody entered the room
     occurLeft,			// somebody left the room
-
-    occurHuh,			// undefined command
+    occurDropped,		// something dropped
+    occurPicked,		// something picked up
 
 /* mob specific selectors */
     occurIdle,			// twiddle your thumbs dood
@@ -41,11 +43,13 @@ enum InterestType
     interestCommand = 1 << occurCommand,
     interestCreate = 1 << occurCreate,
     interestDelete = 1 << occurDelete,
+    interestHuh = 1 << occurHuh,
 
+/* room specific selectors */
     interestEnter = 1 << occurEnter,
     interestLeft = 1 << occurLeft,
-
-    interestHuh = 1 << occurHuh,
+    interestDropped = 1 << occurDropped,
+    interestPicked = 1 << occurPicked,
 
 /* mob specific selectors */
     interestIdle = 1 << occurIdle,

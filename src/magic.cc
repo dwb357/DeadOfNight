@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1996/07/20 02:52:40 $
-*  $Revision: 1.48 $
+*  $Date: 1996/09/24 04:49:02 $
+*  $Revision: 1.49 $
 ************************************************************************* */
 
 #include "config.h"
@@ -14,7 +14,6 @@
 #if USE_stdlib
 #include <stdlib.h>
 #endif
-#include <strings.h>
     
 #include "structs.h"
 #include "comm.h"

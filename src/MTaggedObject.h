@@ -20,9 +20,15 @@ public:
     
     void*		GetBase(void)	{ return base; }
     string&		GetClass(void)	{ return type; }
-    
-	
+  
     virtual int		SetField(const string& iField, CTaggedFile* iFile) = 0;
+
+    virtual int		WriteObject(CTaggedFile& oFile);
+    
+protected:
+    virtual void	WriteHeader(CTaggedFile& oFile);
+    virtual void	WriteFields(CTaggedFile& oFile) = 0;
+    virtual void       	WriteTrailer(CTaggedFile& oFile);
 };
 
 #endif

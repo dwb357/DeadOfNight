@@ -52,6 +52,7 @@ public:
     
     // MTaggedObject methods
     int			SetField(const string& iName, CTaggedFile* iFile);
+    void		WriteFields(CTaggedFile& oFile);
 };
 
 #endif

@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: dwb $
-*  $Date: 1996/07/09 22:48:44 $
-*  $Revision: 1.48 $
+*  $Date: 1996/11/16 07:15:33 $
+*  $Revision: 1.49 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -23,6 +23,7 @@ typedef unsigned long	OBJECT;
 #include "sstring.h"
 #include "events.h"
 #include "values.h"
+#include "MTaggedObject.h"
 
 #define MAX_STRING_LENGTH   4096
 #define MAX_INPUT_LENGTH     160
@@ -92,7 +93,6 @@ public:
     virtual char *GetName(void) = 0;
 };
 
-
 class obj_data;
 class room_data;
 class char_data;
@@ -111,16 +111,20 @@ struct obj_affected_type
     long modifier;		/* How much it changes by              */
 };
 
-class obj_data : public game_data
+class obj_data : public game_data, virtual public MTaggedObject
 {
 public:
     obj_data(void);
     obj_data(obj_data *obj);
-    ~obj_data(void);
+    virtual ~obj_data(void);
 
-    virtual int cmd_interp(char *arg);
-    byte type(void) { return DATATYPE_OBJ; };
-    char *GetName(void) { return ss_data(name); };
+    virtual int		cmd_interp(char *arg);
+    byte		type(void)		{ return DATATYPE_OBJ; };
+    char*		GetName(void)		{ return ss_data(name); };
+    
+    void		WriteFields(CTaggedFile& oFile);
+    int			SetField(const string& iField, CTaggedFile* iFile);
+    void		CopyFields(obj_data* src);
     
     OBJECT myIdent;		// unique identifier
     dword item_number;		/* Where in data-base               */

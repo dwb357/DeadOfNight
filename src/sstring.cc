@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1995/05/02 19:39:48 $
-*  $Revision: 1.2 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:40 $
+*  $Revision: 1.3 $
  */
 
 #include "config.h"
@@ -13,7 +13,6 @@
 #endif
 
 #include "structs.h"
-#include "sstring.h"
 #include "util_str.h"
 #include "util_mem.h"
 

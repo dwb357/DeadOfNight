@@ -3,15 +3,14 @@
 *  Usage : Commands mainly moving around objects.                         *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1996/03/31 03:39:07 $
-*  $Revision: 1.14 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:25 $
+*  $Revision: 1.13 $
 ************************************************************************* */
 
 #include "config.h"
 
 #include <stdio.h>
-#include <string.h>
 #if USE_stdlib
 #include <stdlib.h>
 #endif

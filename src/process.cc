@@ -3,9 +3,9 @@
 *
 *  Usage: Contains routines to handle separate processes
 *
-*  $Author: dwb $
-*  $Date: 1996/05/02 01:45:52 $
-*  $Revision: 1.7 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:35 $
+*  $Revision: 1.6 $
 ************************************************************************ */
 
 #include "config.h"
@@ -14,9 +14,7 @@
 #include <stdlib.h>
 #include <sys/wait.h>
 #include <unistd.h>
-#include <string.h>
 #include <fcntl.h>
-#include <strings.h>
 #include <stdarg.h>
 #include <arpa/inet.h>
 #include <netinet/in.h>
@@ -24,7 +22,6 @@
 
 #include "structs.h"
 #include "process.h"
-#include "memory.h"
 #include "utils.h"
 #include "utility.h"
 #include "util_mem.h"

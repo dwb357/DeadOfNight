@@ -1,8 +1,8 @@
 /*
 *
-*  $Author: egreen $
-*  $Date: 1996/03/26 05:10:27 $
-*  $Revision: 1.18 $
+*  $Author: dwb $
+*  $Date: 1996/04/18 23:18:45 $
+*  $Revision: 1.19 $
 */
 #include "config.h"
 
@@ -10,7 +10,6 @@
 #if USE_stdlib
 #include <stdlib.h>
 #endif
-#include <string.h>
 
 #include "structs.h"
 #include "db.h"
@@ -27,6 +26,10 @@
 #include "spell_util.h"
 #include "occur.h"
 #include "vnum.h"
+#include "CTaggedFile.h"
+#include "CTaggedFactory.h"
+#include <fstream.h>
+#include "util_mem.h"
 
 /* ********************************************************************
 *  Special procedures for rooms                                       *
@@ -511,3 +514,101 @@ int pawnshop (struct room_data* rp, struct char_data *ch,
     return TRUE;
 }
 
+
+void SaveRoomObjects(room_data* rp)
+{    
+    char	buf[256];
+    
+    sprintf(buf, "rooms/%ld", rp->number);
+    
+    fstream	stream(buf, ios::out);
+    CTaggedFile	file(&stream);
+    
+    for(obj_data* obj = rp->contents ; obj ; obj = obj->next_content)
+    {
+	obj->WriteObject(file);
+    }
+}
+
+void LoadRoomObjects(room_data* rp)
+{    
+    char	buf[256];
+    MTaggedObject*	tag;
+    
+    sprintf(buf, "rooms/%ld", rp->number);
+    
+    fstream	stream(buf, ios::in);
+    CTaggedFile	file(&stream, CTaggedFactory::gFactory);
+    
+    while((tag = file.ReadObject()) != NULL)
+    {
+	if(tag->GetClass() != "obj_data")
+	    print_log("Room File: Bad object class: %s",
+		      tag->GetClass().c_str());
+	else
+	    obj_to_room((obj_data*) (tag->GetBase()), rp->number);
+    }
+}
+
+struct rs_event_t
+{
+    event_t		event;
+    dword		room;
+    SpecialProc*	proc;
+};
+
+void rs_eventproc(event_t* theEvent, long now)
+{
+    rs_event_t*		ev = (rs_event_t*) theEvent;
+    room_data*		rp = real_roomp(ev->room);
+    
+    if(rp)
+    {
+	SaveRoomObjects(rp);
+	ev->proc->extra = 0;
+    }
+}
+
+int room_saver(struct room_data* rp, struct char_data *ch,
+	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
+{
+    static int loading = 0;
+    
+    switch(type)
+    {
+    case occurDelete:
+	if(sp->extra)
+	{
+	    event_cancel((event_t*) sp->extra, TRUE);
+	    sp->extra = 0;
+	}
+	break;
+
+    case occurCreate:
+	loading++;
+	LoadRoomObjects(rp);
+	loading--;
+	break;
+	
+    case occurDropped:
+    case occurPicked:
+	if(!loading && !sp->extra)
+	{
+	    rs_event_t*	event;
+	    char		buf[256];
+	
+	    CREATE(event, rs_event_t, 1);
+	    event->room = rp->number;
+	    event->proc = sp;
+	
+	    sprintf(buf, "room_saver: %ld", rp->number);
+	    event_queue_pulse(&event->event, next_pulse(1), 
+			      rs_eventproc, buf);
+
+	    sp->extra = (dword) event;
+	}
+	return TRUE;
+    }
+
+    return FALSE;
+}

@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/03/26 05:10:24 $
-*  $Revision: 1.14 $
+*  $Author: dwb $
+*  $Date: 1996/04/18 23:18:44 $
+*  $Revision: 1.15 $
 */
 #include "config.h"
 
@@ -9,7 +9,6 @@
 #if USE_stdlib
 #include <stdlib.h>
 #endif
-#include <strings.h>
 
 #include "structs.h"
 #include "race.h"

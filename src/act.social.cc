@@ -3,15 +3,14 @@
 *  Usage : Social commands.                                               *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:26 $
-*  $Revision: 1.4 $
+*  $Author: dwb $
+*  $Date: 1996/09/24 04:48:59 $
+*  $Revision: 1.5 $
 ************************************************************************* */
 
 #include "config.h"
 
 #include <stdio.h>
-#include <string.h>
 #if USE_stdlib
 #include <stdlib.h>
 #endif
