@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/03/29 02:16:29 $
-*  $Revision: 1.57 $
+*  $Date: 1997/04/24 04:46:28 $
+*  $Revision: 1.58 $
  */
 
 
@@ -2042,7 +2042,8 @@ int RacialLearnModifier(struct char_data *ch, int skillno)
     int		i;
     spell_info*	info;
     int		mod = 100;
-    
+    int		race = GET_RACE(real_character(ch));
+
     if(!(info = spell_by_number(skillno)))
 	return 0;
     
@@ -2051,9 +2052,9 @@ int RacialLearnModifier(struct char_data *ch, int skillno)
     {
 	if(info->min_level[i] > 0 &&
 	   (GET_HIGH_LEVEL(ch, i) >= info->min_level[i]) &&
-	   race_app[i][GET_RACE(ch)] < mod)
+	   race_app[i][race] < mod)
 	{
-	    mod = race_app[i][GET_RACE(ch)];
+	    mod = race_app[i][race];
 	}
     }
     
