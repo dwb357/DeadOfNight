@@ -344,10 +344,6 @@ D1
 ~
 ~
 0 -1 4168
-D4
-~
-~
-0 -1 25505
 S
 #4168
 Narrow Tunnel~
@@ -1322,6 +1318,12 @@ You hear the flipping of pages.
 ~
 P
 generic_cleric
+S
+You see Akus Talb scribble some notes in the tome he is reading.
+~
+F
+You hear the flipping of pages.
+~
 #4169
 dragon illusion~
 a small dragon~
