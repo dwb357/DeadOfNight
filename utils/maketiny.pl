@@ -31,36 +31,38 @@ while(<>) {
     $base =~ s/[ \t].*//g;
     $base = $zones . $base;
 
-    open AREA, $base . ".are" or die $base . ".are: $!\n";
+    if($base !~ /^\#/) {
+	open AREA, $base . ".are" or die $base . ".are: $!\n";
 
-    print $base . ".are";
+	print $base . ".are";
 
-    while (<AREA>) {
-	if(/^#ROOMS$/) {
-	    &target(*OUTPUT, "$tinyworld.wld");
-        }
-	elsif(/^#MOBILES$/) {
-	    &target(*OUTPUT, "$tinyworld.mob");
-        }
-	elsif(/^#OBJECTS$/) {
-	    &target(*OUTPUT, "$tinyworld.obj");
-        }
-	elsif(/^#ZONE$/) {
-	    &target(*OUTPUT, "$tinyworld.zon");
-        }
-	elsif(/^#SHOPS$/) {
-	    &target(*OUTPUT, "$tinyworld.shp");
-        }
-	elsif(!defined(OUTPUT)) {
-	    print $_;
-	} else {
-	    print OUTPUT $_;
+	while (<AREA>) {
+	    if(/^#ROOMS$/) {
+	       &target(*OUTPUT, "$tinyworld.wld");
+	   }
+	    elsif(/^#MOBILES$/) {
+		  &target(*OUTPUT, "$tinyworld.mob");
+	      }
+	    elsif(/^#OBJECTS$/) {
+		  &target(*OUTPUT, "$tinyworld.obj");
+	      }
+	    elsif(/^#ZONE$/) {
+		  &target(*OUTPUT, "$tinyworld.zon");
+	      }
+	    elsif(/^#SHOPS$/) {
+		  &target(*OUTPUT, "$tinyworld.shp");
+	      }
+	    elsif(!defined(OUTPUT)) {
+		print $_;
+	    } else {
+		print OUTPUT $_;
+	    }
 	}
+
+	print "\n";
+
+	close AREA;
     }
-
-    print "\n";
-
-    close AREA;
 }
 
 &terminate(*OUTPUT, "$tinyworld.wld");
