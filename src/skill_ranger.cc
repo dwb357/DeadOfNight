@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/04/25 05:45:39 $
-*  $Revision: 1.22 $
+*  $Date: 1997/04/28 17:55:28 $
+*  $Revision: 1.23 $
 */
 #include "config.h"
 
@@ -938,10 +938,10 @@ void do_track(struct char_data *ch, char *argument, int cmd)
 	   print_ch(ch, "You see a faint trail of footprints leading %s\n\r",
 		dirs[path_dir(ch->in_room, ch->hunt_info)]);
        else if(IsOoze(ch->hunt_info->victim))
-	   print_ch(ch, "You notice a faint slime trail leading %s\n\r",
+	   print_ch(ch, "You see a faint slime trail leading %s\n\r",
                       dirs[path_dir(ch->in_room, ch->hunt_info)]);
        else
-           print_ch(ch, "You notice a faint trail leading %s\n\r",
+           print_ch(ch, "You see a faint trail leading %s\n\r",
                    dirs[path_dir(ch->in_room, ch->hunt_info)]);
     }
 
