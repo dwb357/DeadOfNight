@@ -66,7 +66,7 @@ patron opera woman~
 an opera patron~
 A finely dressed young lady stands here.
 ~
-Dressed in a fine ballgown, this young lady is here to enjoy her favorite
+Dressed in a fine ball gown, this young lady is here to enjoy her favorite
 opera.
 ~
 64 262144 0 A 3
@@ -131,7 +131,7 @@ noble woman~
 A noble woman~
 A finely dressed noble woman sits here, watching the opera.
 ~
-Dressed in one of the most exquisite ballgowns you have ever seen, this
+Dressed in one of the most exquisite ball gowns you have ever seen, this
 noble woman is intent on watching the opera.
 ~
 2 262144 0 A 4
@@ -345,7 +345,7 @@ D0
 S
 #16206
 The Stalls~
-  A teeming horde of people sit in rows of seats here, chattering to
+  Teeming hordes of people sit in rows of seats here, chattering to
 themselves, whilst to the north an orchestra tunes up their instruments
 in front of a huge stage.  As you stand, the lights fade in the concert
 hall and the first singers appear on stage and begin their performance.
@@ -500,7 +500,7 @@ D2
 0 0 16216
 S
 #16216
-The Pancaea Halls of Music~
+The Pancea Halls of Music~
   A vast, acoustically designed chamber greets you as you open its door,
 and at the exact center, you see a young man playing a harp.  As you walk
 towards him, he stops playing and smiles at you.  He opens his mouth and
@@ -569,3 +569,4 @@ D 0     16204     1     1
 D 0     16205     3     1
 *                      All done!
 S
+

@@ -23,8 +23,8 @@ draconian~
 the draconian~
 The draconian is standing here.
 ~
-This horrible creature is a bizarre cross between a man and a dragon. He
-has black scales and a seven foot wingspan.  He scowls at you and hefts
+This horrible creature is a bizarre cross between a man and a dragon.  He
+has black scales and a seven-foot wingspan.  He scowls at you and hefts
 his spear as you enter the room.
 ~
 100 32768 -900 A 1
@@ -59,9 +59,9 @@ mage wizard~
 a powerful mage~
 A mage is here, studying some books.
 ~
-A powerful looking mage is standing in this room studying his spells. You
-are surprised at the fact that he is human, and realize that he must be
-very powerful to have been accepted by the creatures which live here.
+A powerful looking mage is standing in this room studying his spells. 
+You are surprised at the fact that he is human, and realize that he must
+be very powerful to have been accepted by the creatures which live here.
 ~
 7 8 -900 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -157,14 +157,14 @@ tiamat dragon~
 Tiamat~
 A five headed dragon hisses angrily at you as you enter this room.
 ~
-  You see before you the mistress of this Tower, Tiamat.  She frowns
-at you as she prepares to make you pay for your insolence... in blood!
-Her heads are white, black, green, blue, and red. These colors run the
+You see before you the mistress of this tower, Tiamat.  She frowns at you
+as she prepares to make you pay for your insolence... in blood!  Her
+heads are white, black, green, blue, and red.  These colors run the
 length of her neck and into the forepart of the body as stripes,
-gradually blending to three stripes of grey, blue-green, and purple
-over her back and hind quarters, merging into a muddy dark brown tail.
-Her underbelly and legs are greenish white fading into her upper body
-colors!  She looks NASTY!
+gradually blending to three stripes of grey, blue-green, and purple over
+her back and hindquarters, merging into a muddy dark brown tail.  Her
+underbelly and legs are greenish white fading into her upper body colors! 
+She looks NASTY!
 ~
 4194342 32896 -1000 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -225,7 +225,7 @@ A white dragon is here, waiting for you.
 ~
 This dragon towers over you.  Recalling your previous experiences with
 white dragons, you are not afraid.  It smiles at you and says "I think
-you will find me a greater challenge than my offspring".
+you will find me a greater challenge than my offspring."
 ~
 4194342 32768 -1000 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -266,7 +266,7 @@ A green dragon is here, looking distraught.
 ~
 This huge beast appears to be the most directly related to the
 draconians. It looks at you with sorrow in its eyes and says "You have
-slaughtered my children.  Prepare to die".
+slaughtered my children.  Prepare to die."
 ~
 4194342 32768 -1000 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -396,7 +396,7 @@ F
 #OBJECTS
 #4800
 spear jagged~
-a Jagged Spear~
+a jagged spear~
 A barbed spear has been left here.
 ~
 ~
@@ -414,8 +414,8 @@ A silver dagger is lying here.
 10 1000 1000
 #4802
 knife tooth dragon~
-a Dragon's Tooth Knife~
-A dangerous looking knife made from a Dragon's Tooth has been left
+a dragon's tooth knife~
+A dangerous looking knife made from a dragon's tooth has been left
 here.
 ~
 ~
@@ -430,8 +430,8 @@ L
 43
 #4803
 bracelet dragon~
-a Dragon Skin Bracelet~
-A Scaly Bracelet lies on the ground.
+a dragon-skin bracelet~
+A scaly bracelet lies on the ground.
 ~
 ~
 9 65 4097 0
@@ -445,7 +445,7 @@ L
 23
 #4804
 belt silk black~
-a Black Silk Belt~
+a black silk belt~
 A black belt made of the finest silk is hanging here.
 ~
 ~
@@ -459,7 +459,7 @@ A
 #4805
 treasure coins~
 a huge pile of coins~
-A Huge Pile of Coins
+A huge pile of coins
 ~
 ~
 20 0 1 0
@@ -468,7 +468,7 @@ A Huge Pile of Coins
 #4806
 note~
 a note~
-A note
+A note flutters to the ground.
 ~
 ~
 16 0 1 0
@@ -483,7 +483,7 @@ The note reads:
 ~
 #4807
 belt silk white~
-a White Silk Belt~
+a white silk belt~
 A white belt made of the finest silk is hanging here.
 ~
 ~
@@ -496,7 +496,7 @@ A
 1 1
 #4808
 bracelet platinum~
-a Platinum Bracelet~
+a platinum bracelet~
 A tarnished platinum bracelet has been dropped here.
 ~
 ~
@@ -507,7 +507,7 @@ A
 9 15
 #4809
 golden holy medallion symbol~
-a Holy Symbol~
+a holy symbol~
 A golden, holy medallion lies here.
 ~
 ~
@@ -590,7 +590,7 @@ A
 #4815
 key steel~
 a steel key~
-A steel key.
+A steel key is here.
 ~
 ~
 18 0 1 0
@@ -599,7 +599,7 @@ A steel key.
 #4816
 key ruby~
 a ruby key~
-A ruby key.
+A ruby key is here.
 ~
 ~
 18 0 1 0
@@ -608,7 +608,7 @@ A ruby key.
 #4817
 key grey~
 a grey key~
-A grey key.
+A grey key is here.
 ~
 ~
 18 0 1 0
@@ -617,7 +617,7 @@ A grey key.
 #4818
 key stone~
 a stone key~
-A stone key.
+A stone key is here.
 ~
 ~
 18 0 1 0
@@ -626,7 +626,7 @@ A stone key.
 #4819
 key black~
 a black key~
-A black key.
+A black key is here.
 ~
 ~
 18 0 1 0
@@ -635,7 +635,7 @@ A black key.
 #4820
 key platinum~
 a platinum key~
-A platinum key.
+A platinum key is here.
 ~
 ~
 18 0 1 0
@@ -666,7 +666,7 @@ A golden wand has been dropped here.
 #4823
 wand silver~
 a silver wand~
-A silver wand.
+A silver wand gleams in the dust.
 ~
 ~
 3 1 16385 0
@@ -724,7 +724,7 @@ A magenta potion.
 #4829
 sandals old~
 some moth-eaten sandals~
-An old pair of sandals is here.
+An old pair of sandals are here.
 ~
 ~
 9 64 65 0
@@ -737,7 +737,7 @@ L
 #4830
 gauntlets spiked~
 a pair of spiked gauntlets~
-A pair of spiked gauntlets.
+A pair of spiked gauntlets are here.
 ~
 ~
 9 65 129 0
@@ -748,7 +748,7 @@ A
 #4831
 scimitar golden~
 a golden scimitar~
-A golden scimitar.
+A golden scimitar is here.
 ~
 ~
 5 0 8193 0
@@ -763,7 +763,7 @@ L
 #4832
 brooch diamond~
 a diamond brooch~
-A diamond brooch.
+A diamond brooch is here.
 ~
 ~
 9 33554496 5 570425344
@@ -778,7 +778,7 @@ L
 #4833
 gloves dragon~
 a pair of dragon skin gloves~
-A pair of dragon skin gloves is lying on the ground.
+A pair of dragon skin gloves are lying on the ground.
 ~
 ~
 9 0 129 0
@@ -815,7 +815,7 @@ A
 #4836
 leggings dragon scale~
 a pair of dragon scale leggings~
-A pair of dragon scale leggings is lying on the ground.
+A pair of dragon scale leggings are lying on the ground.
 ~
 ~
 9 0 33 0
@@ -858,8 +858,8 @@ A copper hammer is lying on the ground.
 12 10000 1000
 #4840
 cloak winged~
-a dragon winged cloak~
-A dragon winged cloak is hanging on a wall here.
+a dragon-winged cloak~
+A dragon-winged cloak is hanging on a wall here.
 ~
 ~
 9 0 1037 0
@@ -872,7 +872,7 @@ L
 #4841
 key gold tarnished~
 a tarnished gold key~
-a tarnished gold key.
+A tarnished gold key is here.
 ~
 ~
 18 0 1 0
@@ -882,8 +882,8 @@ a tarnished gold key.
 #4801
 The Tower Gates~
   You are at the entrance to a tall tower.  Lightning flashes
-periodically and it is raining.  You wonder what is waiting for you
-inside the tower.  There is a large poster on the wall here. 
+periodically and it is raining.  There is a large poster on the wall
+here. 
 ~
 11 1 1
 D0
@@ -897,25 +897,24 @@ D2
 0 -1 31119
 E
 tower~
-Even with the horrible diseased looking cracks running down the sides of the
-tower, it looks quite the bastion of evil in this part of the world.  The gate
-is north of here.
+  Even with the horrible diseased looking cracks running down the sides
+of the tower, it looks quite the bastion of evil in this part of the
+world.  The gate is north of here.
 ~
 E
 poster~
-This tower is private property!  Anyone who enters is subject to death and
-dismemberment!  You have been warned...
+  This tower is private property!  Anyone who enters is subject to death
+and dismemberment!  You have been warned...
 ~
 E
 gate~
-The gate is tall and secure.  Whoever built it must value privacy.
+  The gate is tall and secure.  Whoever built it must value privacy.
 ~
 S
 #4802
 The Foyer~
-  This is the entrance to the Tower.  The hallway continues to the
-north, leading towards a staircase.  You notice a grim painting on
-the wall, and quickly look away. 
+  This is the entrance to the tower.  The hallway continues to the north,
+leading towards a staircase.  You notice a grim painting on the wall.
 ~
 11 12 0
 D0
@@ -930,14 +929,14 @@ gate steel~
 5 4815 4801
 E
 painting~
-This painting depicts the grisly death of a foolish human.  You hope you do
-not share his fate.
+  This painting depicts the grisly death of a foolish human.  Better hope
+you do not share his fate.
 ~
 S
 #4803
 Hallway~
-  This hallway seems to stretch on forever.  You notice a stairway
-in the distance. 
+  This hallway seems to stretch on forever.  You notice a stairway in the
+distance. 
 ~
 11 8 0
 D0
@@ -953,8 +952,7 @@ You see the foyer.
 S
 #4804
 Hallway~
-  You trudge down the hallway.  You notice doors to the east and
-west. 
+  You trudge down the hallway.  You notice doors to the east and west.  
 ~
 11 8 0
 D0
@@ -979,20 +977,20 @@ oak~
 1 -1 4806
 E
 inscription~
-It says "STORAGE"
+  It says "STORAGE"
 ~
 E
 sign~
-The sign says "NURSERY" in bold letters.
+  The sign says "NURSERY" in bold letters.
 ~
 S
 #4805
 Nursery~
   It looks like a tornado has been through here.  Toys are scattered
-everywhere, and a small group of dragon hatchlings are fighting over
+everywhere, and a small group of dragon hatchlings has been fighting over
 a bone. 
 ~
-11 8 1
+11 8 0
 D1
 You see a large stone door.
 ~
@@ -1006,10 +1004,10 @@ door~
 S
 #4806
 Storage Room~
-  This room is covered with dust, it looks as if no one has been here
-in ages. 
+  This room is covered with dust, it looks as if no one has been here in
+ages. 
 ~
-11 8 1
+11 8 0
 D1
 You see the hallway.
 ~
@@ -1035,10 +1033,10 @@ The second floor.
 S
 #4808
 Guardian's Room~
-  You round the corner and find yourself face to face with a gargantuan
-hydra.  How fast can you find your way back? 
+  This is a passage in the tower, leading north.  There is a door to the
+south.
 ~
-11 8 1
+11 8 0
 D0
 ~
 ~
@@ -1051,12 +1049,11 @@ door grey~
 S
 #4809
 The Treasure Room~
-  You have made it past the hydra into the vault.  You are astounded
-by the treasure here.  Not only are you now rich, you can probably
-rest here safely.  The west wall seems to have a large door made
-entirely of ruby. 
+  You are in the tower's treasure vault.  Various astounding objects, far
+too heavy to move, line the walls and floor.  You can probably rest here
+safely.  The west wall seems to have a large door made entirely of ruby. 
 ~
-11 12 1
+11 12 0
 D0
 You see nothing special.
 ~
@@ -1070,9 +1067,8 @@ door ruby~
 S
 #4810
 The Second Floor~
-  You have made it up to the second floor.  You hear a hissing and
-see several dragon men rushing you.  You wonder how long you will be
-staying here. 
+  You are on the second floor of the draconian tower.  You hear a hissing
+sound from somewhere nearby.
 ~
 11 8 1
 D2
@@ -1088,10 +1084,9 @@ You see the first floor.
 S
 #4811
 The Court~
-  You have entered what seems to be a large court.  The people guarding
-it don't seem happy to see you... 
+  You have entered what seems to be a large court.  
 ~
-11 8 1
+11 8 0
 D0
 You see nothing special.
 ~
@@ -1110,10 +1105,10 @@ You see the court.
 S
 #4812
 Hall O' Pleasure~
-  You stop dead in your tracks as you enter this ornately decorated
-room - it is populated with the king's harem. 
+  This room is ornately decorated, and used to house the king's harem. 
+The furnishings are rich and decadent.
 ~
-11 8 1
+11 8 0
 D3
 You see the Court.
 ~
@@ -1125,7 +1120,7 @@ The Court~
   You are continuing down the hall.  To the east you notice an ornate
 door. 
 ~
-11 0 1
+11 8 0
 D0
 You see the court.
 ~
@@ -1147,7 +1142,7 @@ The Library~
   You have entered a huge room, filled with books.  The stacks stretch
 as far as you can see. 
 ~
-11 8 1
+11 8 0
 D3
 You see the court.
 ~
@@ -1156,11 +1151,10 @@ door black~
 S
 #4815
 The Court Ends~
-  You have reached the end of the court.  A huge draconian is sitting
-in a chair here.  As you enter, he motions with his hand and you are
-rushed by three of his bodyguards. 
+  You have reached the end of the court.  There is a huge chair here,
+carved with dragons.  
 ~
-11 8 1
+11 8 0
 D0
 You see the court.
 ~
@@ -1173,10 +1167,10 @@ You see a private chamber.
 0 -1 4816
 S
 #4816
-Bed Room~
-  This is the personal room of the draconian king.  It is not empty. 
+Bedroom~
+  This is the personal room of the draconian king.  
 ~
-11 8 1
+11 8 0
 D3
 You see Court.
 ~
@@ -1185,10 +1179,9 @@ You see Court.
 S
 #4817
 Entrance to the Crypt~
-  You have entered a large room which smells heavily of reptile.
-You wonder what awaits you here. 
+  You have entered a large room which smells heavily of reptile.  
 ~
-11 8 1
+11 8 0
 D1
 You see the Treasure Vault.
 ~
@@ -1202,11 +1195,11 @@ You see the Crypt.
 S
 #4818
 Crypt~
-  You are in a large room which continues to the west.  You notice
-doors to the north and south and hear heavy breathing from both
-directions. The smell of reptile is very strong here. 
+  You are in a large room which continues to the west.  You notice doors
+to the north and south and hear heavy breathing from both directions. 
+The smell of reptile is very strong here. 
 ~
-11 8 1
+11 8 0
 D0
 You see a door.
 ~
@@ -1230,10 +1223,10 @@ You see nothing special.
 S
 #4819
 The Lair~
-  You have entered a large room dominated by a great white dragon.
-It growls at you before it attacks. 
+  You have entered a large room, the lair of a great white dragon.  Bones
+and armor are strewn about the floor.
 ~
-11 8 1
+11 8 0
 D2
 You see the Crypt.
 ~
@@ -1242,10 +1235,10 @@ door~
 S
 #4820
 A Lair~
-  You have entered a large room dominated by a great black dragon.
-It looks as though it is amused by your presence. 
+  You have entered a large room, the lair of the great black dragon. 
+Bones and armor are strewn about the floor. 
 ~
-11 8 1
+11 8 0
 D0
 You see the Crypt.
 ~
@@ -1254,12 +1247,12 @@ door~
 S
 #4821
 The Crypt Ends~
-  You have come to the end of the Crypt.  It is decorated simply,
-with modest furniture.  You notice small crosses with dragon etchings
-hanging on the wall.  What kind of creature would decorate its home
-with such items? 
+  You have come to the end of the crypt.  It is decorated simply, with
+modest furniture.  You notice small crosses with dragon etchings hanging
+on the wall.  What kind of creature would decorate its home with such
+items? 
 ~
-11 8 1
+11 8 0
 D1
 You see the Crypt.
 ~
@@ -1269,10 +1262,10 @@ S
 #4822
 Entrance to the Great Hall~
   You have entered a huge hall.  It has been decorated with beautiful
-tapestries depicting a great battle between dragons and men.
-The dragons appear to be the victors. 
+tapestries depicting a great battle between dragons and men.  The dragons
+appear to be the victors. 
 ~
-11 8 1
+11 8 0
 D1
 The Hall continues.
 ~
@@ -1286,10 +1279,10 @@ door stone~
 S
 #4823
 The Great Hall~
-  You are working your way down the Hall.  To the north, you notice
-a smaller passageway, while the main hall continues to the east. 
+  You are working your way down the hall.  To the north, you notice a
+smaller passageway, while the main hall continues to the east. 
 ~
-11 8 1
+11 8 0
 D0
 You see a narrow passageway.
 ~
@@ -1308,10 +1301,10 @@ You see the Hall Entrance.
 S
 #4824
 A Narrow Passageway~
-  This Passageway branches off from the main hall and leads
-somewhere... but where? 
+  This passageway branches off from the main hall and leads somewhere...
+but where? 
 ~
-11 8 1
+11 8 0
 D0
 You see a large Lair.  It looks dangerous.
 ~
@@ -1325,11 +1318,10 @@ You see the great hall.
 S
 #4825
 Lair~
-  You have entered a large lair with bones strewn about the ground.
-You notice the source of these as you come face to face with a rather
-large red dragon.  You notice a trap door in the floor. 
+  You have entered a large lair with bones strewn about the ground. 
+There is a trapdoor in very center of the floor
 ~
-11 8 1
+11 8 0
 D2
 The narrow passageway.
 ~
@@ -1344,7 +1336,7 @@ S
 #4826
 Underground Tunnel~
   You have entered an underground tunnel.  It is dark and dirty, and
-you find yourself wishing you were back in Midgaard. 
+smells of dead things and reptiles.
 ~
 11 9 2
 D0
@@ -1360,8 +1352,8 @@ door trap trapdoor~
 S
 #4827
 Underground Tunnel~
-  This tunnel has come to an end.  You see a trapdoor above you, and
-sense that it leads to a safe place. 
+  This tunnel has come to an end.  You see a trapdoor above you, and can
+hear the sounds of the forest from that direction.
 ~
 11 13 2
 D2
@@ -1377,11 +1369,11 @@ door trap trapdoor~
 S
 #4828
 Crossroads~
-  You have reached a crossroads in the Great Hall.  The hall continues
-to the east while smaller corridors branch off to the north and
-the south.  You see a sign on the east wall. 
+  You have reached a crossroads in the great hall.  The hall continues
+to the east while smaller corridors branch off to the north and the
+south.  You see a sign on the east wall. 
 ~
-11 8 1
+11 8 0
 D0
 A corridor.
 ~
@@ -1410,11 +1402,11 @@ The rest has faded away.
 ~
 S
 #4829
-A Corridor.~
-  This corridor branches off from the main hall and stretches into
-the horizon.  You wonder just how long it really is. 
+A Corridor~
+  This corridor branches off from the main hall and stretches as far as
+the eye can see.
 ~
-11 8 1
+11 8 0
 D0
 A corridor.
 ~
@@ -1427,11 +1419,11 @@ Crossroads.
 0 -1 4828
 S
 #4830
-A Corridor.~
-  This corridor branches off from the main hall and stretches into
-the horizon.  You wonder just how long it really is. 
+A Corridor~
+  This corridor branches off from the main hall and stretches as far as
+the eye can see.
 ~
-11 8 1
+11 8 0
 D0
 A corridor.
 ~
@@ -1444,11 +1436,11 @@ A corridor.
 0 -1 4829
 S
 #4831
-A Corridor.~
-  This corridor branches off from the main hall and stretches into
-the horizon.  You wonder just how long it really is. 
+A Corridor~
+  This corridor branches off from the main hall and stretches as far as
+the eye can see.
 ~
-11 8 1
+11 8 0
 D0
 A Prison.
 ~
@@ -1462,10 +1454,11 @@ A Corridor.
 S
 #4832
 Prison~
-  You have come to a large room occupied by a weak looking gold dragon
-- and his draconian guards. 
+  You have come to a large room, used as a prison for dragons.  The entry
+is large enough for smaller creatures to pass (such as humans or
+draconians) but far too small for a dragon to leave.
 ~
-11 8 1
+11 8 0
 D1
 ~
 secret~
@@ -1477,13 +1470,13 @@ A Corridor.
 0 -1 4831
 S
 #4833
-A Secret Chamber.~
-  You have entered a large chamber.  It appears to be empty, but
-you are not certain.  You notice large paintings of dragons on the
-walls, and well made statues of dragons are on several shelves.
-The inhabitant of this room obviously has a thing for dragons. 
+A Secret Chamber~
+  You have entered a large chamber.  It appears to be empty, but it is
+difficult to be certain.  You notice large paintings of dragons on the
+walls, and well-made statues of dragons are on several shelves.  The
+inhabitant of this room obviously has a thing for dragons. 
 ~
-11 8 1
+11 8 0
 D3
 The Prison.
 ~
@@ -1491,11 +1484,11 @@ secret~
 1 -1 4832
 S
 #4834
-A corridor.~
-  This twisty corridor is very narrow.  As you maneuver down the
-hallway, you hear a hissing and wonder what awaits you. 
+A Corridor~
+  This twisty corridor is very narrow.  As you maneuver down the hallway,
+you hear a hissing in the distance.
 ~
-11 8 1
+11 8 0
 D0
 ~
 ~
@@ -1506,11 +1499,11 @@ D3
 0 -1 4835
 S
 #4835
-A corridor.~
+A Corridor~
   You are near the end of the hallway now, and the hissing is much
-louder.  You wonder what is waiting for you around the corner. 
+louder.  Whatever is causing it may be very close.
 ~
-11 8 1
+11 8 0
 D1
 ~
 ~
@@ -1521,12 +1514,12 @@ D2
 0 -1 4808
 S
 #4836
-The Great Hall Ends.~
-  You have come to the end of the great hall.  You see before you
-a huge golden door, it must be at least twenty feet tall!  It has
-beautiful etchings of dragons.  You see a sign on the door. 
+The Great Hall Ends~
+  You have come to the end of the great hall.  You see before you a huge
+golden door, it must be at least twenty feet tall!  It has beautiful
+etchings of dragons. 
 ~
-11 8 1
+11 8 0
 D1
 You see a great golden door.
 ~
@@ -1539,10 +1532,10 @@ You see the hall.~
 S
 #4837
 The Lair~
-  You have entered a huge lair, dominated by a green dragon.  A grand
-staircase leads up.  You can't make out where it leads. 
+  You have entered a huge lair, the home of the great green dragon.  A
+grand staircase leads up. 
 ~
-11 8 2
+11 8 0
 D3
 You see a great golden door.
 ~
@@ -1558,7 +1551,7 @@ Stairway~
   You are on a large staircase.  You are out of breath from climbing
 so far, yet you have only made it halfway up. 
 ~
-11 8 3
+11 8 0
 D4
 ~
 ~
@@ -1570,10 +1563,10 @@ D5
 S
 #4839
 The Door~
-  You have come to a great platinum door.  It dwarfs even the huge
-golden door you passed through earlier.  What could be behind it? 
+  You have come to a great platinum door.  It dwarfs even the huge golden
+door at the bottom of the stairs.  What could be behind it? 
 ~
-11 8 1
+11 8 0
 D1
 ~
 door platinum great~
@@ -1585,9 +1578,9 @@ D5
 S
 #4840
 The End...~
-  You have reached the final lair.  It is dominated by a huge
-five headed dragon.  You suddenly realize that you have SERIOUS
-problems... 
+  You have reached the topmost lair of the draconian tower.  It is the
+home of a huge five headed dragon.  The floor is drenched in blood both
+fresh and old, and bones and armor litter the room.
 ~
 11 8 2
 D3
