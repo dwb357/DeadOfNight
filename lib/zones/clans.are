@@ -10,10 +10,6 @@ D0
 ~
 ~
 0 0 7601
-D1
-~
-~
-0 0 7607
 D2
 ~
 ~
@@ -123,17 +119,28 @@ S
 Rose Garden~
   You stand in a beautiful rose garden.  Neatly trimmed rose bushes line
 the paths that meander through the garden.  A massive classical building
-stands to the west, it's roof is supported by corinthian columns.
+stands to the west, it's roof is supported by corinthian columns. 
+Between the columns, a marble wall has been constructed.  A sign lies at
+its foot.
 ~
 0 0 2
 D1
 ~
 ~
-3 0 31039
-D3
+3 0 7679
+D5
 ~
 ~
-0 0 7600
+11 0 7681
+E
+sign~
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<  Beware trespassers to the domain of the Solarians! >
+<     Go no further, and no action will be taken      >
+<                   against thee!                     >
+<                                                     >
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~
 S
 #7608
 The Mystic Bridge~
@@ -147,7 +154,7 @@ you...ACK!  You start to run back but Suddenly......????
 D0
 ~
 ~
-0 0 31083
+0 0 7680
 S
 #7609
 Zombie Haters Anonymous Guild Hall~
@@ -565,6 +572,10 @@ D1
 ~
 ~
 0 0 7638
+D2
+~
+~
+0 0 7678
 D3
 ~
 ~
@@ -801,11 +812,11 @@ north.
 0 584 0
 D0
 ~
-A heavy oak door~
+~
 1 0 7638
 D1
 ~
-A heavy oak door~
+~
 7 7631 7652
 D2
 ~
@@ -813,7 +824,7 @@ D2
 0 0 7654
 D3
 ~
-A heavy oak door~
+~
 7 7632 7653
 E
 emblem~
@@ -901,7 +912,7 @@ D0
 0 0 7651
 D1
 ~
-A heavy wooden door~
+~
 7 7634 7656
 D2
 ~
@@ -909,7 +920,7 @@ D2
 0 0 7657
 D3
 ~
-A heavy wooden door~
+~
 7 7633 7655
 E
 emblem~
@@ -997,8 +1008,12 @@ D0
 0 0 7654
 D2
 ~
-A heavy oak door~
+~
 7 7635 7658
+D3
+~
+~
+0 0 7682
 E
 emblem~
 You see a circle, with wavy rays radiating in all directions.
@@ -1145,7 +1160,7 @@ the entry way.
 D4
 ~
 ~
-15 7640 31052
+15 7640 7684
 D5
 ~
 ~
@@ -1187,10 +1202,6 @@ flowers grow from the vines, providing a pleasent view.  You see springs
 bubbling to the east, and a pile of used equipment to the west.
 ~
 0 576 3
-D0
-~
-~
-0 0 7669
 D1
 ~
 ~
@@ -1265,7 +1276,7 @@ D3
 0 0 7668
 S
 #7673
-Sacntuary of the Cleric~
+Sanctuary of the Cleric~
   An ancient Ewok stands here, one of the last of his kind, learned in
 the ways of the healing arts.  He leans forward, and whispers to you "
 type 'buy <spell>' and I will cast it upon you."
@@ -1277,17 +1288,20 @@ D0
 0 0 7672
 S
 #7674
-Desert Island~
-   You are standing on a small desert island.  Inface it looks exactly
-what a desert island should look like.  A small palm tree in the center
-with exactly 2 coconuts.
+Beach of a Desert Island~
+You stand on the shore of a desert island.  Facing southward, you see a
+sign, and beyond it, a coconut tree.
 ~
-0 524800 3
-D5
-Hey!  This palm tree looks like its on hinges!
+0 524800 2
+D2
 ~
-palm tree~
-11 -1 7675
+~
+0 0 7685
+E
+sign~
+WARNING!!! Due to problems with raiders, we have been forced to guard our
+domain.  Tresspassers will be attacked without warning!
+~
 S
 #7675
 Foyer~
@@ -1295,7 +1309,7 @@ Foyer~
 preoccupied with all the decorations of the room.  But a nice place to
 sit and think.
 ~
-0 0 0
+0 520 0
 D0
 ~
 ~
@@ -1312,11 +1326,196 @@ fabled that this was the very room the founders were in the day the
 moonbeam struct them and they got their vision of greatness.  You hope
 you too may be struct with that moonbeam.
 ~
-0 557576 0
+0 33288 0
 D2
 ~
 ~
 0 -1 7675
+S
+#7677
+A Brightly Lit Corridor~
+You step into a brightly lit corridor.  Light seems to eminate from the
+very air, creating no bright, or shadowed spots in the hall.  The walls
+are created from stone, expertly fitted such that no mortar, or seams can
+be seen.  The southern wall stands out, being created from loosely packed
+dirt, with some roots hanging through.
+~
+0 840 0 0
+D0
+~
+~
+0 0 7678
+D2
+Looking at the wall, you think that it might open.
+~
+dirt~
+15 7642 7680
+S
+#7678
+A Brightly Lit Corridor~
+This corridor is very brightly lit, though you can see no source of the
+light.  The walls, made of stone fitted together expertly, showing no
+mortar or cracks, narrow from north to south.
+~
+0 584 0
+D0
+~
+~
+0 0 7636
+D2
+~
+~
+0 0 7677
+S
+#7679
+Southern Road~
+You travel the Southern Road, north out of Pangaea.  A ways to the north
+you spy a dark forest.
+~
+0 0 4
+D0
+~
+~
+0 0 31035
+D2
+~
+~
+0 0 31048
+D3
+~
+~
+0 0 7607
+S
+#7680
+Wagon Trail through Lighter Forest~
+description
+~
+0 0 3
+D0
+~
+dirt~
+15 7642 7677
+D1
+~
+~
+0 0 31048
+D2
+~
+~
+0 0 7608
+D3
+~
+~
+0 0 3450
+S
+#7681
+A Deep Pit~
+The decline is much steeper than you anticipated, and you appear to be
+trapped here.  There is a small sign planted in the ground.
+~
+0 66121 0
+D4
+~
+~
+75 0 7607
+E
+sign~
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<                                       >
+<                                       >
+<  The Solarians no longer wish to be   >
+<  invaded. Enjoy your stay.            >
+<                                       >
+<                                       >
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~
+S
+#7682
+Brightly Lit Corridor~
+You continue along the corridor.  Light seems to emit from the very air,
+leaving no bright, or shadowed areas.  The stone walls are expertly
+fitted, showing no mortar, or cracks.  Shortly to the east, you can see a
+turn in the hall, which continues northward.  An oaken door lies to the
+south, an emblem engraved upon it.
+~
+0 0 0
+D1
+~
+~
+0 0 7657
+D2
+~
+~
+7 7643 7683
+E
+emblem~
+You see a circle, with wavy rays radiating outward in all directions.
+~
+S
+#7683
+Corsair's Bedroom~
+This room is ornately decorated.  A statue of a past hero lies in the
+corner, covered in dust.  The table, which is carved from fine oak, is
+strewn with maps, charts, and lists of people he knows in distant lands. 
+Judging from the many ancient artifacts around the room, you assume he
+must do a lot of exploration.
+~
+0 584 0
+D0
+~
+~
+7 7643 7682
+E
+statue~
+The carving of a long past hero is dusty and worn.  An inscription at the
+bottom reads: yrle.
+~
+P
+rent_house
+S
+#7684
+Southern Road~
+You stand on the Southern Road north of Pangaea.  Further to the north
+lies a dense forest.
+~
+0 0 0
+D0
+~
+~
+0 0 31048
+D1
+~
+~
+0 0 7903
+D2
+~
+~
+0 0 3700
+D3
+~
+~
+0 0 7500
+D5
+~
+~
+0 0 7665
+S
+#7685
+Desert Island~
+You are standing on a desert island.  Inface, it looks exactly as a
+desert island should.  There is a small palm tree in the center with
+exactly 2 coconuts on it.
+~
+0 1536 3
+D0
+~
+~
+0 0 7674
+D5
+Hey! This palm tree looks like its on hinges!
+~
+palm tree~
+11 -1 7665
 S
 #MOBILES
 #7600
@@ -1340,7 +1539,7 @@ Banfiz~
 The mage Banfiz cheerily greets you.
 ~
   This withered old man appears to be at least a hundred years old.  By
-the haunted look in his eyes you feel certain he has an evil twin
+the hauned look in his eyes you feel certain he has an evil twin
 somewhere in the realms.
 ~
 2 0 1000 A 4
@@ -1456,8 +1655,7 @@ P
 shop_keeper
 #7609
 Diablo receptionist~
-the receptionist
-~
+the receptionist~
 A tall slender woman stands here talking to the guests.
 ~
   You see a tall slender woman.
@@ -1575,6 +1773,52 @@ P
 blocker clan south mystic
 P
 generic_paladin
+#7620
+solarian guard~
+The Solarian Guard~
+A Solarian Guard stands here, carefully checking credentials.~
+  Tall, handsome, and drop-deadly, you sure don't think you want to fight
+this guy just to get out of some lousy rose garden.
+~
+65562 0 1000 A 0
+5 16 16 5d8+20 1d8+1
+0 0
+7 7 1
+P
+blocker clan up solarian
+P
+generic_paladin
+#7621
+lunarian guard psi~
+a Lunarian guard~
+A man dressed completely in grey stands here.
+~
+An intelligent looking man stands here, dressed from head to toe in a
+grey garb, indicitive of his beliefs.
+~
+65546 1610612736 0 A 4
+50 -29 -29 50d8+1721 5d8+28
+-1 0 0 1
+7 7 4 0 7168 0
+P
+generic_psi
+P
+blocker clan down lunarians
+#7622
+lunarian guard paladin~
+a Lunarian Guard~
+A man dressed completely in grey leaps to attack.~
+A muscular man of faith stands before you, bulging with muscles.  His
+armor is all a uniform grey color, symbolizing his beliefs.
+~
+65546 100925568 0 A 4
+50 -29 -29 50d8+1721 5d8+28
+-1 0 0 1
+7 7 4 0 7168 0
+P
+generic_paladin
+P
+blocker clan down lunarians
 #7661
 black hand thief guard~
 A Thief Guard~
@@ -1613,8 +1857,6 @@ grins madly, and challenges you to a race.~
 30 -19 -19 40d8+1081 4d8+22
 -1 6000 150000 5
 7 7 4 2 3072 524557
-P
-Blocker
 S
 T.H.U.G.S. Forever!~
 F
@@ -2119,14 +2361,38 @@ board~
 1000 -1 -1
 P
 board
+#7642
+solarian entrance key~
+a key of silver and gold~
+a silver and gold key rests here.
+~
+use~
+18 4 1 0
+0 0 0 0
+1 200000 1
+#7643
+corsair solarian key~
+Corsair's Key~
+This is the key to Corsair's bedroom.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
 #ZONE
 #1
 Clan Halls~
 7799 10 2
 * solarian
-D 0 7607 1 1
-M 0 7600 2 7607		solarian clan guard
-M 0 7600 2 7607		solarian clan guard
+D 0 7607 5 1		solarian fake entrance
+D 0 7681 4 1		solarian fake entrance
+D 0 7680 0 1		solarian real entrance
+D 0 7677 2 1		solarian real entrance
+D 0 7607 1 1		solarian fake entrance
+M 0 7620 2 7681		solarian fake guard
+M 0 7620 2 7681		solarian fake guard
+M 0 7600 2 7678		solarian clan guard
+M 0 7600 2 7678		solarian clan guard
 M 0 7601 1 7637		banfiz
 M 0 7602 1 7638		tavern keeper
 G 1 7605 1000 7052	ale
@@ -2136,8 +2402,10 @@ G 4 7612 1000 7052	loaf of bread
 G 5 7613 1000 7052	seed cake
 M 0 7603 1 7641		cleric
 M 0 7604 1 7639		cleric
-O 0 7601 1 7600		solarian fountain
-O 0 7602 1 7601		solarian board
+X 0 7601 7600		remove fountain
+O 0 7601 4 7600		solarian fountain
+X 0 7602 7601		remove solarian board
+O 0 7602 99 7601	solarian board
 O 0 7603 1 7601		solarian rulebook
 O 0 7604 1 7600		solarian atm machine
 D 0 7606 1 2		lock vault door
@@ -2168,8 +2436,10 @@ M 0 7609 1 7630
 M 0 7610 1 7629         ; Diablo Bartender
 G 1 7621 1000 7124      ; Diablo pint
 G 2 7622 1000 7124      ; Diablo shot
-O 0 7624 1 7635         ; Diablo player board.
-O 0 7619 1 7633         ; Diablo clan board.
+X 0 7624 7635		; remove Diablo player board
+X 0 7619 7633		; remove Diablo clan board
+O 0 7624 99 7635        ; Diablo player board.
+O 0 7619 99 7633        ; Diablo clan board.
 M 0 7618 1 7650 	; Diablo cleric.
 M 0 7611 2 7619		; Diablo Guard
 E 1 7620 1000 9
@@ -2196,17 +2466,22 @@ D 0 7659 0 1
 * thugs
 D 0 7665 4 1
 * black hand
+D 0 7684 5 2
 D 0 7661 4 1
-O 0 7639 1 7664		; board
-O 0 7601 2 7665
+X 0 7639 7664		; remove black hand board
+O 0 7639 99 7664	; black hand board
+X 0 7601 7665		; remove fountain
+O 0 7601 4 7665		; load fountain
 * Natural order
 M 0 7662 1 7673		; ewok cleric caster 
 D 0 7667 5 1
 * Lunarians
 X 0 7641 7676
 O 0 7641 100 7676	; board
-D 0 7674 5 1		; close palm tree
-D 0 7674 4 1		; close palm tree
+D 0 7675 5 1		; close palm tree
+D 0 7685 4 1		; close palm tree
+M 0 7621 1 7674		; psi guard
+M 0 7622 1 7674		; paladin guard
 * All Done, All Through
 S
 #SHOPS

@@ -11,7 +11,7 @@ on to Midgaard, New Thalos and other great adventures.
 D0
 ~
 ~
-0 0 31052
+0 0 7684
 D2
 ~
 ~
@@ -2117,7 +2117,7 @@ overwhelmed by the various selections offered here.  Everything from
 fresh chickens to hand woven rugs may be purchased at this open market.
 You find it difficult to concentrate over the hum of bleating goats,
 quacking ducks, children, merchants....the noise is simply deafening.
-You decide to make a few quick purchases and continue on your trek.
+You decide to make a few quick purchases and continue on your treck.
 ~
 0 524288 1
 D0
@@ -2376,7 +2376,7 @@ such that animals may only pass in or out with the aid of the shepherd.
 Aramith stands in the center of the pen, mysteriously tending his flock
 without moving.
 ~
-0 854576 2
+0 854704 2
 D2
 ~
 ~
@@ -3472,7 +3472,7 @@ E 2 3710 9999 6			Equip bronze helm
 E 3 3711 9999 5			Equip bronze plate
 M 0 3738 6 3785		Guard wandering
 E 1 3726 9999 16		Equip a pike
-E 2 3710 9999 6 		Equip bronze helm
+E 2 3710 9999 6			Equip bronze helm
 E 3 3711 9999 5			Equip bronze plate
 M 0 3738 6 3787		Guard wandering
 E 1 3726 9999 16		Equip a pike
@@ -3480,7 +3480,7 @@ E 2 3710 9999 6			Equip bronze helm
 E 3 3711 9999 5			Equip bronze plate
 M 0 3738 6 3789		Guard wandering
 E 1 3726 9999 16		Equip a pike
-E 2 3710 9999 6 		Equip bronze helm
+E 2 3710 9999 6			Equip bronze helm
 E 3 3711 9999 5			Equip bronze plate
 M 0 3738 6 3791		Guard wandering
 E 1 3726 9999 16		Equip a pike
@@ -3518,11 +3518,11 @@ M 0 3744 1 3776		Captain
 G 1 3728 9999 3744		Raft
 G 2 3729 9999 3744		Canoe
 M 0 446 3 1228    Hunter
-M 0 447 1 1228    Hunter
-M 0 448 1 1228    Hunter
-M 0 449 2 1228    Hunter
-M 0 450 2 1228    Hunter
-M 0 451 2 1228    Hunter
+M 0 447 3 1228    Hunter
+M 0 448 3 1228    Hunter
+M 0 449 3 1228    Hunter
+M 0 450 3 1228    Hunter
+M 0 451 3 1228    Hunter
 M 0 452 3 1228    Hunter
 M 0 453 3 1228    Hunter
 M 0 454 3 1228    Hunter
