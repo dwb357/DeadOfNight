@@ -1654,7 +1654,7 @@ Rebel's Hall~
 * AUTHOR: Alexis Sedai  -  rachelschoen@hotmail.com
 X 0     30100     30119          remove fountain
 O 0     30100     99     30119    fountain
-X 0     30101     30153          remove clan board
+X 0     30101     30152          remove clan board
 O 0     30101     99     30152    clan board
 X 0     30104     30152          remove money tree
 O 0     30104     99     30152    money tree
