@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/16 02:46:15 $
-*  $Revision: 1.32 $
+*  $Date: 1997/09/18 18:00:50 $
+*  $Revision: 1.33 $
 */
 
 #include "config.h"
@@ -63,6 +63,7 @@ rent_info_t rent_info[] =
   {	 3156,	 	 0,     26	}, // paladins
   {	 3815,	 	 0,     31	}, // pangaea
   {	 7157,		 0,	28	}, // fort kalos
+  {	 7639,		 0,	25	}, // solarian guild
   { AUTO_RENT,		 0,	50	}, // auto-rent
   {	    0,		 0,	35 	}  // default
 };
