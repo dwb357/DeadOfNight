@@ -58,7 +58,7 @@ male elf elven~
 a male elf~
 A male elf wanders the forest.
 ~
-This elf looks cheerful as it walks around the forest whistling a little
+This elf looks cheerful as he walks around the forest whistling a little
 tune as he goes.
 ~
 64 0 60 S
@@ -513,7 +513,7 @@ S
 #7808
 Main Trail~
   You walk on the main trail through the elven city.  Many other trails
-branch off this one to lead to the elves homes.  You see a large marble
+branch off this one to lead to the elves' homes.  You see a large marble
 tower rise above the trees nearby south.
 ~
 0 0 3
@@ -802,7 +802,7 @@ S
 #7826
 Bone Littered Field~
   You walk among the bones of many elves and orcs.  Occasionally you see
-the bones of a larger evil creature such as a ogre or bugbear.  Several
+the bones of a larger evil creature such as an ogre or bugbear.  Several
 of the hundreds of bodies seem to be no more than a couple weeks old. 
 All of the bodies on the ground seem to have been looted except for
 rusting weapons.
@@ -878,7 +878,7 @@ S
 #7830
 Orcish Tavern~
   You stand in a tavern full of orcs and several hobgoblins.  They look
-you over and then attack.  The bartender a large ogre jumps over the
+you over and then attack.  The bartender, a large ogre, jumps over the
 counter to join in the fun.
 ~
 0 8 0
@@ -945,7 +945,7 @@ D3
 S
 #7834
 Poor Orc's Hovel~
-  You are standing in one of the poorer orc's hovel.  Pieces of clay
+  You are standing in one of the poorer orc's hovels.  Pieces of clay
 litter the floor and rusted tools hang on the wall.  In one of the hovels
 corners is the owner of this hovel about to eat a newly slain rat.
 ~
@@ -990,8 +990,8 @@ S
 #7837
 Treasure Room~
   You are standing in the treasure room of the orc tribe.  You see before
-you a mound of gold in which the orcs have gotten from the slain elves
-and from their plundering of other cities.
+you a mound of gold which the orcs have gotten from the slain elves and
+from their plundering of other cities.
 ~
 0 8 0
 D4
@@ -1018,8 +1018,8 @@ S
 #7839
 Acolyte Camp~
   You are standing in the middle of the acolyte camp.  Many young orcs
-stand here chanting and moving there hands to complete incantations.  As
-they see you they hurl there new found spells and attack.
+stand here chanting and moving their hands to complete incantations.  As
+they see you they hurl their new found spells and attack.
 ~
 0 0 2
 D1

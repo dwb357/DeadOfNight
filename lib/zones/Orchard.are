@@ -104,7 +104,7 @@ F
 #7456
 fly black~
 the black fly~
-A black fly buzzes you.
+A black fly buzzes at you.
 ~
 A large, fat, black fly looks at you hungrily.
 ~
@@ -301,7 +301,6 @@ branches of large fruit bearing trees.
 
   ****  AAAAHHHHHHHH ****   The freshness of country surroundings.  It is
 surprising that you would find an orchard in the big city.
-
 ~
 0 0 2
 D0
@@ -473,6 +472,7 @@ creatures of the orchard.
 ~
 0 0 0
 D5
+
 ~
 ~
 0 -1 7458

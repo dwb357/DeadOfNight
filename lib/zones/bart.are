@@ -145,7 +145,7 @@ servant~
 a servant~
 A servant bustles about.
 ~
-He doesn't seem to even have time to scold you for being were you
+He doesn't seem to even have time to scold you for being where you
 shouldn't be.
 ~
 68 0 -500 A 1
@@ -163,7 +163,7 @@ maid~
 a maid~
 A maid bustles about.
 ~
-She doesn't seem to even have time to scold you for being were you
+She doesn't seem to even have time to scold you for being where you
 shouldn't be.
 ~
 68 0 -500 A 1
@@ -333,7 +333,8 @@ assume that this must be the villa wine cellar.
 ~
 60 9 0
 D4
-In the ceiling is a trap door.~
+In the ceiling is a trap door.
+~
 trapdoor up~
 1 -1 7912
 S
@@ -530,17 +531,19 @@ D4
 S
 #7912
 Pantry~
-  You are in the pantry.  You are surrounded by shelves contain a wide
+  You are in the pantry.  You are surrounded by shelves containing a wide
 variety of dried goods.  Set in the floor is a trapdoor with a large
 winch above it. 
 ~
 60 8 0
 D2
+
 ~
 door south~
 1 -1 7916
 D5
-A large trapdoor is here on the ground.~
+A large trapdoor is here on the ground.
+~
 trapdoor down~
 1 -1 7900
 S
@@ -559,15 +562,15 @@ D1
 Massive double doors block entrance into the keep.
 ~
 double door~
-1 7901 7914
+7 7901 7914
 S
 #7914
 Entry Foyer~
   A large room, well lit by a massive chandelier hanging from the
 ceiling.  The walls are hung with expensive tapestries, fine paintings,
 and various hunting trophies.  To both the north and south are large
-curving stairways leading to the second floor.  Coming from the east
-you here the faint strains of a waltz. 
+curving stairways leading to the second floor.  Coming from the east you
+hear the faint strains of a waltz. 
 ~
 60 8 0
 D0
@@ -587,7 +590,7 @@ D3
 Massive double doors block your exit.
 ~
 massive double~
-1 7901 7913
+7 7901 7913
 S
 #7915
 Grand Ballroom~
@@ -600,10 +603,12 @@ the kitchen, while the entry foyer is to the west.
 ~
 60 8 0
 D1
+
 ~
 door east kitchen~
 1 -1 7916
 D3
+
 ~
 double west door~
 1 -1 7914
@@ -618,10 +623,12 @@ ballroom you hear the soft strains of a waltz.
 ~
 60 8 0
 D0
+
 ~
 north pantry~
 1 -1 7912
 D2
+
 ~
 south locker meat~
 1 -1 7918
@@ -653,6 +660,7 @@ that would seem to be a logical conclusion.
 ~
 60 9 0
 D0
+
 ~
 door~
 1 -1 7916
@@ -725,6 +733,7 @@ west.  To both the north and south are doors.
 ~
 60 8 0
 D0
+
 ~
 north~
 1 -1 7920
@@ -821,6 +830,7 @@ judging from the fine and comfortable chairs positioned about.
 ~
 60 9 0
 D3
+
 ~
 door west~
 33 -1 7928
@@ -857,7 +867,7 @@ D1
 D2
 ~
 south~
-49 7900 7933
+55 7900 7933
 D3
 ~
 ~
@@ -889,11 +899,11 @@ the city of Pangaea below.
 D0
 ~
 north~
-49 7900 7931
+55 7900 7931
 D1
 ~
 east vault~
-57 7900 7934
+63 7900 7934
 P
 house -norent bart
 P
@@ -909,7 +919,7 @@ great worth keeps his spare belongings.
 D3
 ~
 door~
-53 7900 7933
+55 7900 7933
 S
 #7935
 Laboratory~
