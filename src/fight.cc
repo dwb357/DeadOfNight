@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2001/04/18 18:51:38 $
-*  $Revision: 1.225 $
+*  $Date: 2001/04/18 19:02:24 $
+*  $Revision: 1.226 $
 */
 
 #include "config.h"
@@ -1860,7 +1860,7 @@ void FireShieldCheck(char_data* ch, char_data* v,
 	return;
 
     default:
-	if(type < FIRST_WEAPON_DAMAGE || type > LAST_WEAPON_DAMAGE)
+	if(!IsPhysicalDamage(type))
 	    return;
 
     case SKILL_BACKSTAB:
@@ -3108,9 +3108,7 @@ int PreProcDam(char_data *ch, int type, int dam)
 	dam = IMMUNE_DAMAGE(dam);
   
     // if resist to physical damage type, they take half-damage
-    if(IsResist(ch, Our_Bit) && 
-       (type >= FIRST_WEAPON_DAMAGE) &&
-       (type <= LAST_WEAPON_DAMAGE))
+    if(IsResist(ch, Our_Bit) && IsPhysicalDamage(type))
 	return dam / 2;
 
     // otherwise they get a save for half damage
@@ -3339,7 +3337,7 @@ int WeaponCheck(char_data *ch, char_data *v,
 	return dam;
 
     // spells do full damage
-    if((type < FIRST_WEAPON_DAMAGE) || (type > LAST_WEAPON_DAMAGE))
+    if(!IsPhysicalDamage(type))
 	return dam;
 
     // npcs get to pretend they have a magic weapon, they can hit
@@ -3347,7 +3345,7 @@ int WeaponCheck(char_data *ch, char_data *v,
     // 10 levels they advance
     int total = 0;
     if(IS_NPC(ch) && ((total = GET_MAX_LEVEL(ch) / 10) >= Immunity))
-       return IMMUNE_DAMAGE(dam);
+       return dam;
 
     // no weapon, obviously it's not magic
     if(0 == wpn)
@@ -3422,7 +3420,7 @@ void DamageStuff(char_data *v, int type, int dam)
 
     default:
 	// other weapons don't scrap
-	if(type >= FIRST_WEAPON_DAMAGE && type <= LAST_WEAPON_DAMAGE)
+	if(IsPhysicalDamage(type))
 	    return;
 
 	// spells have a chance of scrapping everything
