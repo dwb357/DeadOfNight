@@ -41,6 +41,7 @@
 #define DoPlayTime	0x0080
 #define DoExperience	0x0100
 #define DoMultis	0x0200
+#define DoGuild		0x0400
 
 #define	DefaultFlags	(DoClasses|DoLevels|DoAge|DoFlags|DoRaceSex)
 
@@ -66,6 +67,7 @@ void Usage(const char* name)
 	    "	-e	display experience\n"
 	    "	-p	display playing time\n"
 	    "	-m	display multi-classed chars only\n"
+	    "   -g      display guild and level\n"
 	    "	-C <CM>	display only chars matching CM\n" 
 	    "	default flags are -claxr\n",
 	    name);
@@ -78,7 +80,7 @@ int main(int argc, char **argv)
     extern int optind;
     extern char* optarg;
     
-    while((opt = getopt(argc, argv, "d:f?claxhrvepmC:")) != EOF)
+    while((opt = getopt(argc, argv, "d:f?claxhrvepmC:g")) != EOF)
     {
 	switch(opt)
 	{
@@ -92,6 +94,7 @@ int main(int argc, char **argv)
 	case 'e':	flags |= DoExperience;		break;
 	case 'p':	flags |= DoPlayTime;		break;
 	case 'm':	flags |= DoMultis;		break;
+	case 'g':	flags |= DoGuild;		break;
 	case 'C':	ClassMask = atoi(optarg);	break;
 	    
 	default:
@@ -278,6 +281,9 @@ void list(struct char_data *ch)
 
     if(flags & DoPlayTime)
 	printf(" %3d days", ch->played / SECS_PER_REAL_DAY);
-    
+
+    if(flags & DoGuild)
+	printf(" %2d %d", ch->guild, ch->guild_level);
+
     printf("\n");
 }
