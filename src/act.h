@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/10 00:20:36 $
-*  $Revision: 1.42.4.2 $
+*  $Date: 1999/12/10 18:57:32 $
+*  $Revision: 1.43.4.1 $
 */
 
 int shifter_form_test(int position);
@@ -268,6 +268,7 @@ ADD_COMMAND(system);
 ADD_COMMAND(tag);
 ADD_COMMAND(tan);
 ADD_COMMAND(taste);
+ADD_COMMAND(taunt);
 ADD_COMMAND(tell);
 ADD_COMMAND(tell_group);
 ADD_COMMAND(terrain);

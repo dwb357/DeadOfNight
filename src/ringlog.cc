@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:36 $
-*  $Revision: 1.14.2.1 $
+*  $Date: 1999/12/10 23:29:10 $
+*  $Revision: 1.15.6.1 $
 */
 
 #include "config.h"
@@ -19,7 +19,7 @@
 
 extern "C"
 {
-    size_t write(int, void*, size_t);
+    size_t write(int, const void*, size_t);
 };
 
 static ring_log_t	*RingLog;
@@ -95,9 +95,8 @@ void rl_dump(ring_log_t* log)
 {
     char* ptr;
     int fd = fileno(stderr);
-
-#define START ">>>>> Dumping Ring Log <<<<<\n"
-#define END ">>>>> End of Ring Log <<<<<\n"
+    static const char START[] = ">>>>> Dumping Ring Log <<<<<\n";
+    static const char END[] = ">>>>> End of Ring Log <<<<<\n";
 
     if(!log)
 	log = RingLog;

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/10 03:19:36 $
-*  $Revision: 1.43.4.4 $
+*  $Date: 1999/12/10 18:57:33 $
+*  $Revision: 1.44.4.1 $
 */
 #include "config.h"
 
@@ -1610,4 +1610,76 @@ void do_swindle(COMMAND_ARGS)
 
     // delay them a bit
     WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+}
+
+void do_taunt(COMMAND_ARGS)
+{
+    char_data*	victim;
+    char	name[MAX_STRING_LENGTH];
+
+    if(!can_do(ch, SKILL_TAUNT, true))
+    {
+	do_action(ch, argument, 296);
+	return;
+    }
+
+    argument = one_argument(argument, name);
+    if(!name[0])
+    {
+	send_to_char("Taunt who?\n\r", ch);
+    }
+    else if(check_peaceful(ch, "This is a peaceful place.\n\r"))
+	;
+    else if(NULL == (victim = get_char_room_vis(ch, name)))
+    {
+	send_to_char("You can't find them.\n\r", ch);
+    }
+    else if(victim->attackers >= 5)
+    {
+	send_to_char("There isn't room there.\n\r", ch);
+    }
+    else if(GET_MANA(ch) < 15 || GET_MOVE(ch) < 5)
+    {
+	send_to_char("You don't have the energy.\n\r", ch);
+    }
+    else if(NewSkillSave(ch, victim, SKILL_TAUNT, 0, IMM_SONIC))
+    {
+	act("$E laughs at your efforts.",
+	    FALSE, ch, NULL, victim, TO_CHAR);
+	act("You laugh at $n's efforts to taunt you.",
+	    FALSE, ch, NULL, victim, TO_VICT);
+	act("$N laughs at $n's efforts to taunt $M.",
+	    FALSE, ch, NULL, victim, TO_ROOM);
+
+	LearnFromMistake(ch, SKILL_TAUNT, false);
+
+	use_mana(ch, 7);
+	use_move(ch, 2);
+    }
+    else
+    {
+	act("You taunt $N into a violent rage.",
+	    FALSE, ch, NULL, victim, TO_CHAR);
+	act("$n laughs at you and calls you names.",
+	    FALSE, ch, NULL, victim, TO_VICT);
+	act("$n taunts $N into a violent rage.",
+	    FALSE, ch, NULL, victim, TO_ROOM);
+
+	MakeAffect(ch, victim, SPELL_TYPE_SONG, SKILL_TAUNT, 1, 0,
+		   APPLY_HITNDAM, -(GET_LEVEL(ch, BARD_LEVEL_IND) + 9) / 10, 0,
+		   APPLY_AC, -GET_LEVEL(ch, BARD_LEVEL_IND), 0,
+		   APPLY_LAST);
+
+	AddHated(victim, ch);
+
+	if(victim->fighting)
+	    stop_fighting(victim);
+
+	player_attack(ch, victim);
+
+	StartFight(victim, ch, TRUE, TRUE);
+
+	use_mana(ch, 15);
+	use_move(ch, 5);
+    }
 }

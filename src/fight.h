@@ -1,8 +1,8 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:33 $
-*  $Revision: 1.17.2.1 $
+*  $Date: 1999/12/10 18:57:33 $
+*  $Revision: 1.18.6.1 $
 */
 
 #ifndef FIGHT_H
@@ -56,6 +56,7 @@ int get_speed(char_data* ch);
 int Getw_type(obj_data *wielded);
 bool IsPiercing(obj_data* weapon);
 bool IsPiercing(int dam_type);
+void player_attack(char_data* ch, char_data* vict);
 
 extern char PeacefulFlag;
 

@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/10 00:20:37 $
-*  $Revision: 1.79.4.2 $
+*  $Date: 1999/12/10 18:57:32 $
+*  $Revision: 1.80.4.1 $
  */
 
 #include "config.h"
@@ -197,7 +197,7 @@ struct command_info cmd_list[] = {
   { "ruffle", 126, WHILE_STANDING | whMounted, do_action, 0, 0 },
   { "shiver", 127, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "shrug", 128, WHILE_RESTING | whMounted, do_action, 0, 0 },
-  { "sing", 129, WHILE_RESTING | whMounted | whFighting, do_sing, 0, 0 },
+  { "asing", 129, WHILE_RESTING | whMounted | whFighting, do_action, 0, 0 },
   { "slap", 130, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "smirk", 131, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "snap", 132, WHILE_RESTING | whMounted, do_action, 0, 0 },
@@ -365,7 +365,7 @@ struct command_info cmd_list[] = {
   { "startle", 293, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "tackle", 294, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "tap", 295, WHILE_RESTING | whMounted, do_action, 0, 0 },
-  { "taunt", 296, WHILE_RESTING | whMounted, do_action, 0, 0 },
+  { "ataunt", 296, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "whine", 297, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "yuck", 298, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "compose", 299, WHILE_RESTING | whMounted, do_action, 0, 0 },
@@ -536,6 +536,8 @@ struct command_info cmd_list[] = {
   { "builder", 456, WHILE_DEAD, do_comm, 1, 0 },
   { "tune", 457, WHILE_SITTING, do_tune, 1, 0 },
   { "swindle", 457, WHILE_SITTING, do_swindle, 1, 0 },
+  { "sing", 458, WHILE_RESTING | whMounted | whFighting, do_sing, 0, 0 },
+  { "taunt", 459, WHILE_RESTING | whMounted | whFighting, do_taunt, 0, 0 },
 
   { 0 }
 };

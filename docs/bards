@@ -1,13 +1,21 @@
 
 
-			    BARD (12/8/99)
+			   BARD (12/10/99)
 
 
 				 TBD
-1.  Place guildmasters.
-2.  Make sure all instruments are available somewhere OR keep the
-craft instrument at level 2 instead of level 15.  The level 2 song "Off
-We Go To War" requires a drum.
+1.   Place guildmasters.
+2.   Make sure all instruments are available somewhere OR keep the
+     craft instrument at level 2 instead of level 15.  The level 2
+     song "Off We Go To War" requires a drum.
+3.   juggle
+4.   riddle
+5.   read lips (eliminated)
+6.   harmony (probably eliminated)
+7.   return
+8.   song of life
+9.   gift of the bard
+10.  dancing song
 
 
 			      STATISTICS
@@ -75,7 +83,7 @@ bard goes to a shopkeeper and starts juggling and goes away for the
 afternoon to come back much richer.
 
 
-Swindle -- TBD
+Swindle
 Class   :Bard
 Cost    :
 Level   :6
@@ -138,7 +146,7 @@ skill works in silence areas and enables the bard to see what other
 chars are saying.
 
 
-Taunt -- TBD
+Taunt
 Class: Bard
 Level: 18
 Cost : 15 mana 5 moves
@@ -169,7 +177,7 @@ behind this song it may very well be postponed at first for technical
 reasons.
 
 
-Dance -- TBD
+Dance
 Level 20
 Class: bard
 Cost: 0
@@ -243,7 +251,7 @@ Syntax: Sing off
                     (sung to the tune the ants go marching in)
 
 
-Wail of the Banshee -- TBD
+Wail of the Banshee
 Level: 4
 Cost : 15
 Syntax: Sing wail

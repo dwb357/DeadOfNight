@@ -5967,6 +5967,28 @@ Syntax:  abort
   This command allows the player to abort a long-running action such
 as a song which plays continuously.
 #
+"TAUNT"
+Type:    command
+Class:   bard
+Level:   18
+Syntax:  taunt <target>
+Cost:    15 mana, 5 move
+
+  Target becomes enraged, and attacks furiously, they lose hnd and ac
+depending on the level of the bard, as the words deprive them of
+reason.
+#
+"DANCE"
+Class:   bard
+Level:   20
+Syntax:  Automatic
+
+  This skill comes from the courtly dancing that the bard learns as he
+Travels and performs in court. The bard is lighter on their feet and
+can dance aside twirling and occasionally get in an extra strike with
+the hilt of their weapon. If they fail they have a chance to fall
+tripping over their own feet.
+#
 "VISIBLE"
 Type:    mortal
 Syntax:  vis

@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/10 00:20:37 $
-*  $Revision: 1.210.4.1 $
+*  $Date: 1999/12/10 23:29:08 $
+*  $Revision: 1.211.4.3 $
 */
 
 #include "config.h"
@@ -1582,10 +1582,8 @@ int SetVictFighting(char_data *ch, char_data *v)
     return(TRUE);
 }
 
-bool parry_check(char_data* attack, char_data* vict, int type)
+bool is_avoidable(int type)
 {
-    obj_data*		shield;
-
     switch(type)
     {
 	// parryable spells
@@ -1611,14 +1609,65 @@ bool parry_check(char_data* attack, char_data* vict, int type)
 	    return false;
     }
 
-    if(!can_do(vict, SKILL_PARRY, true))
-	return false;
+    return true;
+}
 
-    if(GET_POS(vict) < POSITION_STANDING)
-	return false;
+bool dance_check(char_data* attack, char_data* vict, int type)
+{
+    int mod = (dex_app[GET_DEX(vict)].reaction -
+	       dex_app[GET_DEX(attack)].reaction);
+	
+    if(!NewSkillSave(vict, attack, SKILL_DANCE, mod, 0))
+    {
+	if(!NewSkillSave(vict, attack, SKILL_DANCE, mod, 0))
+	{
+	    ring_log(NULL, "dance: %s return %s\n", GET_NAME(vict), GET_NAME(attack));
+	    act("You skillfully return $N's attack.",
+		FALSE, vict, NULL, attack, TO_CHAR);
+	    act("$n skillfully returns your attack.",
+		FALSE, vict, NULL, attack, TO_VICT);
+	    act("$n skillfully returns $N's attack.",
+		FALSE, vict, NULL, attack, TO_ROOM);
 
-    if(vict->parry > pulse)
-	return false;
+	    hit(vict, attack, TYPE_UNDEFINED);
+	}
+	else
+	{
+	    ring_log(NULL, "dance: %s dance %s\n", GET_NAME(vict), GET_NAME(attack));
+	    act("You dance away from $N's attack.",
+		FALSE, vict, NULL, attack, TO_CHAR);
+	    act("$n dances away from your attack.", 
+		FALSE, vict, NULL, attack, TO_VICT);
+	    act("$n dances away from $N's attack.",
+		FALSE, vict, NULL, attack, TO_ROOM);
+	}
+
+	return true;
+    }
+    else if(number(1, 6) == 1)
+    {
+	if(number(10, 110) > GET_SKILL(vict, SKILL_DANCE))
+	{
+	    ring_log(NULL, "dance: %s trip\n", GET_NAME(vict));
+
+	    send_to_char("You trip as you try to dance away.", vict);
+	    act("$n trips as they try to dance.",
+		FALSE, vict, NULL, attack, TO_ROOM);
+	    act("$n trips as they try to dance.",
+		FALSE, vict, NULL, attack, TO_VICT);
+
+	    vict->position = POSITION_SITTING;
+	}
+
+	LearnFromMistake(vict, SKILL_DANCE, 1);
+    }
+
+    return false;
+}
+
+bool parry_check(char_data* attack, char_data* vict, int type)
+{
+    obj_data*		shield;
 
     if(!(shield = vict->equipment[WEAR_OFFHAND]))
     {
@@ -1633,8 +1682,6 @@ bool parry_check(char_data* attack, char_data* vict, int type)
 
     int mod = dex_app[GET_DEX(vict)].reaction - dex_app[GET_DEX(attack)].reaction;
 	
-    vict->parry = next_pulse(next_combat(vict));
-
     if(!NewSkillSave(vict, attack, SKILL_PARRY, mod, 0))
     {
 	act("You parry $N's attack.", FALSE, vict, NULL, attack, TO_CHAR);
@@ -1644,6 +1691,45 @@ bool parry_check(char_data* attack, char_data* vict, int type)
     }
     else if(number(1, 6) == 1)
 	LearnFromMistake(vict, SKILL_PARRY, 1);
+
+    return false;
+}
+
+bool dance_or_parry(char_data* attack, char_data* vict, int type)
+{
+    int which = 0;
+
+    if(!is_avoidable(type))
+	return false;
+
+    if(GET_POS(vict) < POSITION_STANDING)
+	return false;
+
+    if(can_do(vict, SKILL_DANCE, true))
+	which |= 1;
+
+    if(can_do(vict, SKILL_PARRY, true))
+	which |= 2;
+
+    if(which == 0)
+	return false;
+
+    if(vict->parry > pulse)
+	return false;
+
+    vict->parry = next_pulse(next_combat(vict));
+
+    switch(which)
+    {
+    case 1:
+	return dance_check(attack, vict, type);
+    case 2:
+	return parry_check(attack, vict, type);
+    case 3:
+	return (number(0, 1) 
+		? dance_check(attack, vict, type)
+		: parry_check(attack, vict, type));
+    }
 
     return false;
 }
@@ -1665,10 +1751,8 @@ int DamageTrivia(char_data *ch, char_data *v,
     unmeditate(ch);
     appear(ch);
     unsneak(ch);
-    if(IS_AFFECTED(ch, AFF_SNEAK)) 
-	bit_affect_from_char(ch, AFF_SNEAK);
 
-    if(parry_check(ch, v, type))
+    if(dance_or_parry(ch, v, type))
 	dam = 0;
    
     if(IS_AFFECTED(v, AFF_SANCTUARY))
@@ -2170,6 +2254,9 @@ void death_cries(char_data* ch, char_data* victim)
 int damage(char_data *ch, char_data *victim,
 	          int dam, int attacktype, obj_data* wpn)
 {
+    ring_log(NULL, "damage: %s deals %d to %s\n",
+	     GET_NAME(ch), dam, GET_NAME(victim));
+
     if(DamCheckDeny(ch, victim, attacktype))
 	return(FALSE);
 
@@ -2614,6 +2701,8 @@ void hit(char_data *ch, char_data *victim, int type)
     int w_type, thaco = 0, dam;
     obj_data *wielded;	/* this is rather important. */
 
+    ring_log(NULL, "hit: %s->%s (%d)\n", GET_NAME(ch), GET_NAME(victim), type);
+
     if(HasClass(ch, CLASS_WARRIOR) || 
        HasClass(ch, CLASS_PALADIN) ||
        HasClass(ch, CLASS_RANGER))
@@ -2660,13 +2749,16 @@ void hit(char_data *ch, char_data *victim, int type)
     switch (HitOrMiss(ch, victim, thaco))
     {
     case 0:
+	ring_log(NULL, "hit: %s miss(2)\n", GET_NAME(ch));
 	MissVictim(ch, victim, type, w_type, wielded);
 	break;
 
     case 1:
+	ring_log(NULL, "hit: %s miss(1)\n", GET_NAME(ch));
 	break;
 
     default:
+	ring_log(NULL, "hit: %s hits\n", GET_NAME(ch));
 	if((dam = GetWeaponDam(ch, victim, wielded, w_type)) > 0)
 	    HitVictim(ch, victim, dam, type, w_type, wielded);
 	else 
@@ -2682,6 +2774,8 @@ void range_hit(char_data *ch, char_data *targ,
    int calc_thaco, victim_ac, dam, cdir, cdr, rng;
    char buf[MAX_STRING_LENGTH];
    
+    ring_log(NULL, "range_hit: %s->%s\n", GET_NAME(ch), GET_NAME(targ));
+
    calc_thaco = CalcThaco(ch, missile);
    calc_thaco -= GET_HITROLL(ch);
    calc_thaco += 2*range;
