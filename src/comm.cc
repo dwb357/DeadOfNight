@@ -7,8 +7,8 @@
 *  violating our copyright.                                               *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/08 03:39:17 $
-*  $Revision: 1.41 $
+*  $Date: 1998/11/09 04:20:25 $
+*  $Revision: 1.42 $
 ************************************************************************* */
 
 #include "config.h"
@@ -962,8 +962,8 @@ void act(const char *str, int hide_invisible, char_data *ch,
     {
 	if((rp = real_roomp(ch->in_room)) == NULL)
 	{
-	    act("$n acting in non-existent room",
-		TRUE, ch, NULL, NULL, TO_LOG);
+	    print_log("%s acting in non-existent room (%d)",
+		      GET_NAME(ch), ch->in_room);
 	    return;
 	}
 	CHAR_IN_LIST(to, rp->people)
