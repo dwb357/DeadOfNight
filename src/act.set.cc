@@ -32,6 +32,7 @@
 #include "legend.h"
 #include "hero.h"
 #include "CGuild.h"
+
 #define MAX_NAME_LEN	20
 
 enum VariableType

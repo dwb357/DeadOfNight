@@ -2224,11 +2224,6 @@ The building sprawls over a large amount of terrain, with incredible
 landscaping around it.
 ~
 0 524288 1
-D1
-
-~
-temple entrance~
-0 0 12051
 D0
 ~
 foss path~
@@ -2390,95 +2385,6 @@ table block~
 seen many cleavers throughout the years.  If you peer close enough, you
 can just make out where someone has carved G&F.
 ~
-S
-#12051
-Temple Entrance~
-  As you stand in the entrance to the temple, you feel peace slowly steal
-over you.  You can see a door to what looks like an indoor stable to the
-south.  Further into the building you can see pews and the corner of a
-raised dais where an altar is likely located.
-~
-0 851996 0
-D3
-~
-foss path~
-0 0 12044
-D2
-~
-temple stables~
-0 0 12052
-D1
-~
-temple chambers~
-0 0 12054
-D0
-
-~
-~
-0 0 10891
-S
-#12052
-Temple Stables~
-  There is an incredible calm quality to this place.  Steeds and pets of
-all sorts share stalls without any fear or aggression apparent in their
-actions.
-~
-0 851992 0
-D0
-~
-temple entrance~
-0 0 12051
-D3
-~
-tack room~
-0 0 12053
-S
-#12053
-Tack Room~
-  As you look over this room, you realize this is where the grooms relax.
-There is a table, of just the right size for gaming, in the middle of
-this small room.  There are signs that the grooms engage in behavior the
-temple may not approve of while in here.  Someone has been too hasty in
-cleaning up after a gaming session and a couple of bones have been left
-on the table.
-~
-0 524296 0
-D1
-~
-temple stables~
-0 0 12052
-S
-#12054
-Temple Chambers~
-  This large chamber echoes with the sound of the faithful as they
-shuffle about to worship.  The vaulted ceiling, alabaster altar, and
-massive stained glass windows, all serve to inspire feelings of awe in
-the masses.
-~
-0 885372 0
-D3
-~
-temple entrance~
-0 0 12051
-D4
-~
-priest chambers~
-8 0 12055
-S
-#12055
-Priest's Chambers~
-  How dare you violate this most sacred of places?!  This is obviously
-where the priest speaks with the Gods themselves.  While not very large a
-room, it does have all the equipment necessary for a worthy soul to seek
-enlightenment.  A small duplicate of the altar downstairs rests in a
-corner.  The pad in front of it is well worn, permanently dented by the
-knees that have rested on it for hours on end.
-~
-0 803404 0
-D5
-~
-temple chambers~
-0 0 12054
 S
 #12056
 Trinist~
@@ -2977,11 +2883,6 @@ S
 12048 1 580 1495 630 1545
 12049 1 700 700 750 750
 12050 1 700 900 750 950
-12051 1 1158 1700 1208 1750
-12052 1 1300 1700 1350 1750
-12053 1 1318 1615 1368 1665
-12054 1 1100 1900 1150 1950
-12055 2 1000 2000 1050 2050
 12056 1 500 1300 550 1350
 12057 1 500 1500 550 1550
 12058 0 1200 1000 1250 1050
@@ -3320,10 +3221,6 @@ E 1     12023     0     21    spectacles
 E 2     12024     99     16    rolling pin
 M 0     12026     3     12050    Maid
 G 1     12022     99          feather duster
-M 0     12030     2     12052    Stable boy
-M 0     12030     2     12053    Stable boy
-M 0     12032     1     12055    Head Priest
-E 1     12026     0     5    robe of office
 M 0     12029     6     12056    Trinist
 M 0     12029     6     12056    Trinist
 M 0     12029     6     12056    Trinist
