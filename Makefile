@@ -3,6 +3,7 @@ gcc3=true
 endif
 
 DIRS = src utils lib
+SRCDIRS = src utils
 TARGDIR = bin log
 
 install:
@@ -11,4 +12,9 @@ install:
 	done
 	for dir in $(DIRS) ; do \
 		make -C $$dir install ; \
+	done
+
+clean:
+	for dir in $(SRCDIRS) ; do \
+		make -C $$dir clean ; \
 	done
