@@ -1,13 +1,14 @@
-DEAD OF NIGHT NEWS                              Updated:  29 December 1998
+DEAD OF NIGHT NEWS                              Updated:  30 December 1998
 
 			    ** Changes **
 +  Remember, balance changes are constant.  Be careful out there.
++  Do to abuse by some clerics who found it amusing to shut vampires
+   out of half the world, consecrate will no longer yield any
+   alignment bonus.
 +  You are advised to get below 50 items and STOP dropping link
-   instead of renting.  Coming soon is a patch to drop random items
-   from your inventory to get your auto-rent to 50 items or less.
-   This will NOT affect crash saves, just auto-rent.  In the meantime,
-   auto-rent has been raised to 100% on ALL items.  Hoarding will be
-   stopped :)  Read help rules.
+   instead of renting.  Auto-rent has been raised to 100% on ALL
+   items.  Hoarding will be stopped :)
++  Read help rules.
 +  NEW RACE:  Vampire.  CHECK OUT HELP VAMPIRE BEFORE CREATING A
    VAMPIRE.  Also vampires are being TESTED, this means that they may
    be changed willy-nilly and without warning.  Furthermore at any
