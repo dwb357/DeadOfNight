@@ -832,16 +832,16 @@ O 0     15707                -1     1025    blue glass key
 X 0     15708     15723          waterfall
 O 0     15708                -1     1023    waterfall
 *                      Doors
-D 0     15715     2     1    lodge entrance
-D 0     15716     4     1    lodge exit
-D 0     15719     4     1    north room entrance
-D 0     15729     2     1    north room exit
-D 0     15720     4     1    south room entrance
-D 0     15730     2     1    south room exit
-D 0     15721     3     1    to the garden
-D 0     15723     1     1    out of the garden
-D 0     15721     2     1    to the porch
-D 0     15725     4     1    off the porch
-D 0     15721     5     2    cupola entrance
-D 0     15732     6     2    cupola exit
+D 0     15715     1     1    lodge entrance
+D 0     15716     3     1    lodge exit
+D 0     15719     3     1    north room entrance
+D 0     15729     1     1    north room exit
+D 0     15720     3     1    south room entrance
+D 0     15730     1     1    south room exit
+D 0     15721     2     1    to the garden
+D 0     15723     0     1    out of the garden
+D 0     15721     1     1    to the porch
+D 0     15725     3     1    off the porch
+D 0     15721     4     2    cupola entrance
+D 0     15732     5     2    cupola exit
 S

@@ -1748,10 +1748,10 @@ M 0     15601     12     15666    haunt
 M 0     15601     12     15666    haunt
 M 0     15601     12     15668    haunt
 *                      doors
-D 0     15685     6     1    upper door
-D 0     15684     5     1    upper door
-D 0     15684     6     1    lower door
-D 0     15674     5     1    lower door
+D 0     15685     5     1    upper door
+D 0     15684     4     1    upper door
+D 0     15684     5     1    lower door
+D 0     15674     4     1    lower door
 *                      objects
 X 0     15603     15668          rem fountain (stylish!)
 O 0     15603     99     15668    Fountain

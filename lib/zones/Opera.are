@@ -562,7 +562,7 @@ E 1     16204     9999     17    flute
 M 0     16207     3     16207    Musician
 E 1     16205     9999     17    harp
 *                      door states
-D 0     16204     2     1
-D 0     16205     4     1
+D 0     16204     1     1
+D 0     16205     3     1
 *                      All done!
 S
