@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/27 09:02:26 $
-*  $Revision: 1.67 $
+*  $Date: 1998/12/30 08:00:37 $
+*  $Revision: 1.68 $
  */
 
 #include "config.h"
@@ -376,7 +376,7 @@ struct command_info cmd_list[] = {
   { "raise", 304, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "drool", 305, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "ponder", 306, WHILE_RESTING | whMounted, do_action, 0, 0 },
-  { "bleed", 307, WHILE_RESTING | whMounted, do_bleed, 0, 0 },
+  { "bleed", 307, WHILE_STANDING, do_bleed, 0, 0 },
   { "beep", 308, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "apologize", 309, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "melt", 310, WHILE_RESTING | whFighting, do_melt, 1, 0 },
