@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/08/02 21:12:45 $						  *
-*  $Revision: 1.102 $							  *
+*  $Date: 1998/08/15 05:32:46 $						  *
+*  $Revision: 1.103 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2195,7 +2195,7 @@ int total_exp(int level)
 
 int MultiScale(struct char_data* ch)
 {
-    int	scale[] = { 1, 1, 3, 5, 7, 15, 27, 49, 91, 167, 307 };
+    int scale[] = { 1, 1, 3, 5, 9, 17, 31, 57, 105, 193, 355 };
     
     return ch ? scale[HowManyClasses(ch)] : 1;
 }
