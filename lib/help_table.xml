@@ -505,12 +505,12 @@ Chessboard               Pangaea Zoo
 
   Very Low Level Zones (approx. levels 5-25):
 
-Arachnos                 Farmers' Market         Old Thalos
-Bart's Manor             Gelflings               Pangaea Sewers
-Castle Python            Great Eastern Desert    The Pit
-Deadly Creatures Exhibit Haon-Dor Forest         Temple Annex
-Desert Caverns           Malvaria and Golin Lair Trail to Arctica
-Desert Nomad Camp        Moria                   Wild Grove
+Arachnos                 Farmers' Market          Old Thalos
+Bart's Manor             Gelflings                Pangaea Sewers
+Castle Python            Great Eastern Desert     The Pit
+Deadly Creatures Exhibit Haon-Dor Forest          Temple Annex
+Desert Caverns           Malvaria and Goblin Lair Trail to Arctica
+Desert Nomad Camp        Moria                    Wild Grove
 Elven Forest             New Orc
 
   Low Level Zones (approx. levels 20-40):
@@ -537,9 +537,9 @@ Castle Soirse            Greece                  Tundra
 Celtic Village           Hades	 		 Tower of Sorcery
 City of Trell            Honey Island Swamp      Troy
 Cthulhu's Domain         Mahn-Tor Keep 	         Tyrsis
-Constellations           Mongols	         Underdark
-Corsairs                 Mount Olympus           Upper Xanth
-Draconian Tower          Necromancer's Tower
+Constellations           Mongols	         
+Corsairs                 Mount Olympus           Underdark
+Draconian Tower          Necromancer's Tower   	 Upper Xanth
 Evil Realm		 Paladin Realms
 Fire Giant Castle	 Paramor Druids
 
@@ -557,6 +557,7 @@ Cathedral                Frost Mountain            Shambala
 Cavernous Descent        Gan Garee	           Transylvania
 Dragon Spine Mountains   Hedge Maze	           Troll Caves
 Drahq's Domain           Hyborea		   Twisted Caves
+			 Light Menagerie
 			
 
   REALLY High Level Zones (got your coffin picked out?):
