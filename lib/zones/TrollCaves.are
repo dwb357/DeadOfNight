@@ -1,0 +1,640 @@
+#MOBILES
+#9700
+troll~
+a troll~
+A Caberath troll is standing here with an axe slung over its shoulder.
+~
+One of the most hideous creatures alive, this troll has the snout of a
+pig and black, beady eyes.  Its hair is in sparse patches over its fat
+body and the stench it gives off is most disagreeable.
+~
+64 33280 -1000 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 12000 0 21
+7 7 4 128 256 1
+S
+
+~
+F
+
+~
+#9701
+troll king~
+the Troll King~
+The Troll King is sitting here counting his gold.
+~
+Covered in chains of gold, rings of rubies and sapphires, this ugly beast
+sits at a large table counting piles of gold.  He seems unconcerned about
+his workers, slaves, or intruders... he can only think about the gold
+that sits before him.
+~
+66 33280 -1000 A 5
+58 -20 -20 58d8+2338 6d8+31
+-1 15000 0 21
+6 6 4 128 256 1
+S
+
+~
+F
+
+~
+#9702
+slave~
+a slave~
+A slave is hard at work here.
+~
+A human slave, though slumped over from hard work and regular beatings,
+is actually young in age.  Scars from whips form ugly patterns across the
+skin.
+~
+64 0 0 A 5
+55 -20 -20 55d8+2095 6d8+28
+0 0
+7 7 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#9700
+treasure~
+a treasure~
+A pile of coins lies here.
+~
+use~
+20 0 1 0
+35000 0 0 0
+0 0 0
+L
+20
+#ROOMS
+#9700
+A Cave in the Mountain~
+  A mountain covered in wisping grasses, along with many others that
+surround the area, has an entrance cavern along its eastern side.  The
+tall grasses and weeds that surround the mouth of this cave help to
+camouflage it, keeping out unwanted visitors.
+~
+0 4 0
+D1
+
+~
+~
+0 0 9701
+D3
+
+~
+~
+0 0 15149
+S
+#9701
+Inside the Cave~
+  A foul smell engulfs the inside of this dark cave.  Dripping ooze
+seems to filter out of nowhere and slowly crawl down the earthen sides of
+the cave.  To the north, east, and south are equally dark tunnels leading
+into the oblivion.
+~
+0 9 0
+D0
+
+~
+~
+0 0 9703
+D1
+
+~
+~
+0 0 9705
+D3
+
+~
+~
+0 0 9700
+D2
+
+~
+~
+0 0 9702
+S
+#9702
+Tunnel Passage~
+  A dripping sound fills the air, but the source is unknown.  The tunnel
+leads to the north and south, still dark and chilling.
+~
+0 9 0
+D0
+
+~
+~
+0 0 9701
+D2
+~
+~
+1 0 9706
+S
+#9703
+A Fork in the Tunnel~
+  The tunnel splits to the east, south, and west here, all tunnels
+equally as dark as the others.  Cries in the darkness emerge from the
+eastern and western tunnels. 
+~
+0 9 0
+D1
+~
+~
+0 0 9724
+D3
+~
+~
+0 0 9726
+D2
+
+~
+~
+0 0 9701
+S
+#9704
+Inside the Tunnel~
+  The walls seem to crowd in, making the passage even smaller.  An
+endless dripping is heard off in the distance, but the source is unknown. 
+Everything looks the same, and the end of this tunnel seems only to get
+farther and farther away...
+~
+0 9 0
+D1
+
+~
+~
+0 0 9705
+D3
+
+~
+~
+0 0 9705
+S
+#9705
+Inside the Tunnel~
+  The walls seem to crowd in, making the passage even smaller.  An
+endless dripping is heard off in the distance, but the source is unknown. 
+Everything looks the same, and the end of this tunnel seems only to get
+farther and farther away...
+~
+0 9 0
+D3
+
+~
+~
+0 0 9701
+D1
+
+~
+~
+0 0 9704
+S
+#9706
+Wayward Tunnel~
+  The air grows colder, seeping into the bones.  A small torch on the
+wall flickers as a slight breeze goes by.  Noises off in the distant
+speak of forthcoming battles.
+~
+0 9 0
+D0
+~
+~
+1 0 9702
+D1
+~
+~
+0 0 9708
+D3
+~
+~
+0 0 9707
+S
+#9707
+Northern Troll Tunnels~
+  Darkness again... piles of dirt lie all over the place.  A few bones
+even peek through the earth, their stench unbelievably noticeable.
+~
+0 9 0
+D1
+~
+~
+0 0 9706
+D2
+~
+~
+0 0 9716
+S
+#9708
+Troll Tunnels~
+  These are the wretched, putrid smelling tunnels of the foul trolls of
+Caberath.  Tales tell of their hatred for men, and just about any other
+living creature.
+~
+0 9 0
+D2
+~
+~
+0 0 9709
+D3
+~
+~
+0 0 9706
+S
+#9709
+Troll Tunnels~
+  This mountain is packed with the disgusting trolls of Caberath.  Their
+greediness drove them out of a nearby village and into the side of this
+mountain where they gloat over their gold and other treasures.  The
+tunnel branches here to the east, north and south.
+~
+0 9 0
+D2
+~
+~
+0 0 9713
+D0
+~
+~
+0 0 9708
+D1
+~
+~
+0 0 9710
+S
+#9710
+The Beginning of the End~
+  To the south, the tunnel suddenly takes a steep drop and continues its
+sharp decline down.  Tales have often told of tunnel leading to the
+center of the world... and a treasure at the end.  To the west, the
+tunnel inclines slightly and a fork in the tunnel is seen.    
+~
+0 9 0
+D3
+~
+~
+0 0 9709
+D2
+~
+~
+0 0 9711
+S
+#9711
+Southern Troll Tunnel~
+  The passage to the west grows darker as no more torches are put along
+the wall.  The movements in the dark are enough to make anyone's skin
+crawl.  Pick axes and other mining tools lie where they were last used.
+~
+0 9 0
+D0
+~
+~
+0 0 9710
+D3
+~
+~
+0 0 9712
+S
+#9712
+Southern Troll Tunnel~
+  The dark tunnel continues both to the east and west.  The tales of
+travelers have brought many to these troll tunnels, though few have ever
+returned.  How big must a treasure be to risk one's life?
+~
+0 9 0
+D1
+~
+~
+0 0 9711
+D3
+~
+~
+0 0 9718
+S
+#9713
+Northern Troll Tunnels~
+  The walls are not perfectly straight, or even close.  Little
+depressions in the wall suggest someone digging in search of something -
+gold perhaps?
+~
+0 9 0
+D3
+~
+~
+0 0 9714
+D0
+~
+~
+0 0 9709
+S
+#9714
+Northern Troll Tunnels~
+  The holes every odd place in the wall gives the place a homely look. 
+Rocks that are found have been placed in piles against the wall.  The
+tunnel goes east and west from here.
+~
+0 9 0
+D3
+~
+~
+0 0 9715
+D1
+~
+~
+0 0 9713
+S
+#9715
+Northern Troll Tunnels~
+  The tunnel heads to the north where a small glow from a torch is seen,
+and to the east the tunnel is pitch black.
+~
+0 9 0
+D0
+~
+~
+0 0 9716
+D1
+~
+~
+0 0 9714
+S
+#9716
+Northern Troll Tunnels~
+  A slow breeze of air goes through here carrying the foul scent of
+trolls.  A torch hangs on the wall, burning slowly.  The tunnel goes to
+the north and south from here.
+~
+0 9 0
+D0
+~
+~
+0 0 9707
+D2
+~
+~
+0 0 9715
+S
+#9717
+Southern Troll Tunnel~
+  The wall of the northern tunnel continues to go downward, becoming more
+narrow as it declines.  The tunnel to the east, though dark and smelly
+like the others, seems more inviting than the narrowing one.  A torch
+here and there does no good for relieving one's fears.
+~
+0 9 0
+D1
+~
+~
+0 0 9718
+D0
+~
+~
+0 0 9719
+S
+#9718
+Southern Troll Tunnel~
+  A lone torch burns softly, casting eerie shadows along the wall. 
+Trolls must hardly have use for their eyes, for the light of one torch
+does not penetrate far. 
+~
+0 9 0
+D1
+~
+~
+0 0 9712
+D3
+~
+~
+0 0 9717
+S
+#9719
+Southern Troll Tunnel~
+  The northern tunnel seems a straight forward shot into hell.  The air
+becomes hotter, almost choking, the further down the tunnel goes, but the
+moisture along the wall does not dissipate.  To the south the tunnel
+leads back toward the exit.
+~
+0 9 0
+D2
+~
+~
+0 0 9717
+D0
+~
+~
+0 0 9720
+S
+#9720
+Southern Troll Tunnel~
+  The ground starts to get soft here as water seeps through the walls and
+floors of the tunnel.  The foul smell starts to get stronger and seems to
+come from the north.
+~
+0 9 0
+D2
+~
+~
+0 0 9719
+D0
+~
+~
+0 0 9721
+S
+#9721
+Southern Troll Tunnel~
+  A small glow comes from the north.  Surely there must be a few torches
+ahead to give off such a light!
+~
+0 9 0
+D2
+~
+~
+0 0 9720
+D0
+~
+~
+0 0 9722
+S
+#9722
+Southern Troll Tunnel~
+  Light flickers from the east, and gets brighter by each step in its
+direction.  Noises also from the east suggest an argument between at
+least two creatures - their voices raise, seeming to shout at one
+another.
+~
+0 9 0
+D2
+~
+~
+0 0 9721
+D1
+~
+~
+0 0 9723
+S
+#9723
+The End~
+  The tales were true... scattered in this room are gems and rubies of
+every size and shape and color.  Mounds of treasure are strewn about the
+floor around a large oaken desk.  Of course, a treasure this large cannot
+go unprotected...
+~
+0 9 0
+D3
+~
+~
+0 0 9722
+E
+desk~
+  This large desk sits in the center of the room with piles of gold
+scattered about it, save one corner where a large, roasted boar sits with
+an apple in its mouth.
+~
+S
+#9724
+Slave's Quarters~
+  The walls may be dark, but nonetheless, stains of blood can still be
+seen splashed crudely around the area.  The slaves are kept here when
+they are not needed - a rare occurrence.
+~
+0 9 0
+D3
+~
+~
+0 0 9703
+D0
+~
+~
+0 0 9727
+S
+#9725
+Slave's Quarters~
+  The bones and blood continue to be seen everywhere as the winding
+tunnel goes on.  The dank quarters make it a horrible place for most
+creatures to live.
+~
+0 9 0
+D1
+~
+~
+0 0 9727
+D3
+~
+~
+0 0 9728
+S
+#9726
+Slave's Quarters~
+  The walls of this tunnel are the same as the others, wet and dark,
+smelling musty.  A small pile of straw in one dark corner looks like a
+poor excuse for a bed.
+~
+0 9 0
+D0
+~
+~
+0 0 9728
+D1
+~
+~
+0 0 9703
+S
+#9727
+Slave's Quarters~
+  The bones of humans, gnomes, and other beasts lie strewn about here. 
+Teeth marks on the bones suggest that whoever it was that ate the meat
+did their best to get every morsel off the bone - perhaps they were near
+starvation.
+~
+0 9 0
+D2
+~
+~
+0 0 9724
+D3
+~
+~
+0 0 9725
+S
+#9728
+Slave's Quarters~
+  A few trinkets lie here and there.  A doll with her arms ripped off
+lies on the ground, her owner missing.  The red-stained shirt seems to
+have been white or some other pale color at one time.
+~
+0 9 0
+D1
+~
+~
+0 0 9725
+D2
+~
+~
+0 0 9726
+S
+#LAYOUT
+9700 1 349 100 399 150
+9701 1 380 310 432 360
+9702 1 449 312 499 362
+9703 1 290 297 340 347
+9704 1 302 485 352 535
+9705 1 393 452 443 502
+9706 1 520 312 576 360
+9707 1 537 219 587 269
+9708 1 540 395 590 445
+9709 1 643 402 693 452
+9710 1 661 472 711 522
+9711 1 751 450 801 500
+9712 1 793 333 843 383
+9713 1 725 371 775 421
+9714 1 732 263 782 313
+9715 1 700 188 750 238
+9716 1 630 185 680 235
+9717 1 780 151 830 201
+9718 1 798 228 848 278
+9719 1 712 120 762 170
+9720 1 637 113 687 163
+9721 1 556 112 606 162
+9722 1 486 143 536 193
+9723 1 466 220 516 270
+9724 1 250 384 300 434
+9725 1 100 287 150 337
+9726 1 249 199 299 249
+9727 1 138 383 188 433
+9728 1 144 194 194 244
+~
+#ZONE
+#9700
+Trolls of Caberath~
+9749 30 2
+* AUTHOR: Alexis - rachelschoen@hotmail.com
+M 0     9700     25     9703    Loads a Caberath Troll
+M 0     9700     25     9708    Loads a Caberath Troll
+M 0     9700     25     9709    Loads a Caberath Troll
+M 0     9700     25     9710    Loads a Caberath Troll
+M 0     9700     25     9711    Loads a Caberath Troll
+M 0     9700     25     9712    Loads a Caberath Troll
+M 0     9700     25     9713    Loads a Caberath Troll
+M 0     9700     25     9714    Loads a Caberath Troll
+M 0     9700     25     9716    Loads a Caberath Troll
+M 0     9700     25     9717    Loads a Caberath Troll
+M 0     9700     25     9718    Loads a Caberath Troll
+M 0     9700     25     9719    Loads a Caberath Troll
+M 0     9700     25     9720    Loads a Caberath Troll
+M 0     9701     1     9723    Loads the Troll King
+M 0     9700     25     9723    Loads a Caberath Troll
+M 0     9702     15     9724    Loads a Slave
+M 0     9700     25     9724    Loads a Caberath Troll
+M 0     9702     15     9725    Loads a Slave
+M 0     9700     25     9725    Loads a Caberath Troll
+M 0     9702     15     9726    Loads a Slave
+M 0     9700     25     9726    Loads a Caberath Troll
+M 0     9700     25     9727    Loads a Caberath Troll
+M 0     9702     15     9727    Loads a Slave
+M 0     9700     25     9728    Loads a Caberath Troll
+M 0     9702     15     9728    Loads a Slave
+O 0     9700     10     9723    Loads a pile of Treasure
+S

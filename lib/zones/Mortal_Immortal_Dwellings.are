@@ -160,6 +160,29 @@ S
 F
 
 ~
+#392
+kalika nightmare horse~
+Kalika~
+view
+~
+Amber eyes with a hint of flame behind them peer out from beneath a
+thick, loosely falling forelock of the deepest ebony.  This mare's hooves
+look as though they have dealt many final blows in their time, and the
+wisps of smoke rising from her nostrils provide you with little
+consolation.  Her coat, like her mane and tail, drinks in the light
+hungrily yet reflects nothing but the blackest void in return for what it
+has taken.
+~
+2097152 295424 -1000 A 8
+105 -20 -20 105d8+7855 11d8+56
+-1 0 0 14
+7 7 5 5216 1312769 2
+S
+
+~
+F
+
+~
 #OBJECTS
 #360
 board bulletin builders imm~
@@ -695,13 +718,13 @@ Under an Open Pavilion~
   Yards of fuscia silk stretch above you, shielding this area from sun
 and rain while gem-colored ribbons flutter at the four support poles. 
 Beneath your feet lie mats of fresh, bright straw, but most of the floor
-is covered with cushions... cushions of every shape, every size, and every
-shade of pink, purple, blue, orange, and yellow visible to the mortal
-eye.  In the far corner of the tent stand a small desk and chair, both
-with delicate, spindly legs, and near you is a stone basin filled with
-sand and dancing flames.  Lush green grass and leafy trees surround the
-pavilion, and some sort of perch has been constructed around one support
-pole.
+is covered with cushions... cushions of every shape, every size, and
+every shade of pink, purple, blue, orange, and yellow visible to the
+mortal eye.  In the far corner of the tent stand a small desk and chair,
+both with delicate, spindly legs, and near you is a stone basin filled
+with sand and dancing flames.  Lush green grass and leafy trees surround
+the pavilion, and some sort of perch has been constructed around one
+support pole.
 ~
 0 545360 0
 E
@@ -756,7 +779,7 @@ D5
 
 ~
 ~
-8 0 3814
+9 0 3814
 E
 bookshelves shelf shelves volumes~
   The bookshelves are filled with books, tomes, journals, scrolls and
@@ -885,6 +908,41 @@ E
 inscription~
 The inscription reads, 'Intra Umbra Sempre Vivi'.
 ~
+P
+house -limited=0 kyara
+S
+#392
+Epona's Hayloft~
+  Warm mahogany walls and a vaulted ceiling characterize the nature of
+this hayloft.  Thick piles of hay obscure any view you might have of the
+floor - and strangely enough, each piece of hay is a metallic golden in
+color yet pliable and soft to the touch.  Descending from the ceiling are
+several cloth swings attached to long velvety ropes.  Some are navy blue
+and some are an emerald color, but all of them look as though they'd be
+fun to sit on.  Perhaps they'd be fun to fall off of as well, considering
+the softness of the floor beneath them.  In one corner you see a
+feathered tribal mask hanging alongside a tiny wooden object that nearly
+blends in with the walls.
+~
+0 119416 0
+E
+hay piles~
+  This hay almost seems to glow alluringly.  Perhaps it has some magical
+properties.
+~
+E
+ceiling up~
+  A large transparent glass globe hangs between the velvety ropes of the
+swings.  It looks to be a miniature terrarium - filled with ivy leaves,
+dewdrops, and fireflies.
+~
+E
+corner object~
+  It looks to be a handcarved wooden whistle.  From its polished sheen,
+you guess that it has been well cared for.
+~
+P
+house -limited=0 epona
 S
 #LAYOUT
 357 1 250 300 300 350
@@ -912,6 +970,7 @@ S
 389 1 1500 100 1550 150
 390 1 1550 100 1600 150
 391 1 1600 100 1650 150
+392 0 0 0 0 0
 ~
 #ZONE
 #200
@@ -945,4 +1004,6 @@ L 0     361     99          god's rose
 M 0     389     1     389    pet snake Penthesilea
 M 0     390     1     391    pet gargoyle Spaht
 M 0     391     1     391    pet gargoyle Luhsi
+D 0     392     5     1    door down closed - kyara
+M 0     392     1     392    Kalika in hayloft
 S
