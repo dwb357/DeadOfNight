@@ -586,6 +586,10 @@ The narrow path winds its way through the trees to the west.
 ~
 ~
 0 -1 3086
+D4
+~
+~
+11 0 7667
 E
 path~
 The path seems all too frail.  One of the giant roots could
@@ -1412,6 +1416,7 @@ M 0 3074 4 3081  Black wolf 1
 M 0 3074 4 3081  Black wolf 1
 M 0 3074 4 3087             2
 M 0 3074 4 3087             2
+D 0 3087 4 1	; Natural Order entrance
 M 0 3075 4 3089  Tree 1.1
 G 1 3071 0
 M 0 3075 4 3092       1.2

@@ -1142,7 +1142,11 @@ must pass 5 tests. The first is the guild Guardian Mad Max. In each room
 you must leave immediatly to the next or you shall be teleported back to
 the entry way. 
 ~
-0 0 -1 10 7665 0 0
+0 0 0
+D4
+~
+~
+3 0 31052
 D5
 ~
 ~
@@ -1161,6 +1165,118 @@ D4
 ~
 ~
 0 0 7665
+S
+#7667
+Main Entrance~
+As you step out into this lush area of leaves and branches, you discover
+the canopy to be as hard as the ground.  You look up and see an archway
+made of fine Birch trees.
+~
+0 576 3
+D0
+~
+~
+0 0 7669
+D5
+~
+~
+11 0 3087
+S
+#7668
+Vine Bridge~
+You walk onto a bridge made of thick, intricately woven vines.  Bright
+flowers grow from the vines, providing a pleasent view.  You see springs
+bubbling to the east, and a pile of used equipment to the west.
+~
+0 576 3
+D0
+~
+~
+0 0 7669
+D1
+~
+~
+0 0 7672
+D2
+~
+~
+0 0 7669
+D3
+~
+~
+0 0 7671
+D5
+~
+~
+0 0 7670
+S
+#7669
+The Hanging Gardens~
+Gazing around, you notice many Ewoks running about the gardens, picking
+herbs and reagents for their druidic masters.  Several Ewoks gather
+around one man.
+~
+0 576 3
+D0
+~
+~
+0 0 7668
+D2
+~
+~
+0 0 7667
+S
+#7670
+The Bunker~
+You step into a room carved into the mess of tangled vines.  Rows of
+hammocks line the room, and you suddenly have an urge to lie down and
+relax in one of them.
+~
+0 576 3
+D4
+~
+~
+0 0 7668
+S
+#7671
+Donation Room~
+A room has been constructed here, by weaving thick, strong vines together
+to form the walls and floor.  It seems to have been made to hold
+equipment left by those fortunate to have extra.
+~
+0 576 3
+D1
+~
+~
+0 0 7668
+S
+#7672
+The Healing Springs~
+Srpings from deep in the heart of Pancaea erupt from the earth here. 
+Pools of the refreshing springs are formed in the floor.  You slip into
+one of the pools, and smile as your worries and wounds slip away.
+~
+0 576 3
+D2
+~
+~
+0 0 7673
+D3
+~
+~
+0 0 7668
+S
+#7673
+Sanctuary of the Cleric~
+An ancient Ewok stands here, one of the last of his kind, learned in the
+ways of the healing arts.  He leans forward, and whispers to you " type
+'buy <spell>' and I will cast it upon you."
+~
+0 576 3
+D0
+~
+~
+0 0 7672
 S
 #MOBILES
 #7600
@@ -1431,6 +1547,22 @@ chill down your spine.~
 1 20 20 1d4 1d3
 100 99
 7 7 1
+#7662
+ewok natural order cleric caster~
+An Ewok cleric~
+An old Ewok rests here, helping the weak.
+~
+You see a small furry creature, standing here, helping those in need.  He
+reaches out a hand to help.
+~
+10 0 750 A 2
+18 3 3 18d8+190 2d8+9
+-1 100 24000 3
+7 7 0
+P
+caster_for_hire
+P
+generic_cleric
 #7665
 Mad Max~
 action~
@@ -1645,7 +1777,7 @@ A vial with an international white and red label is here.
 ~
 10 0 16385 2684354560
 50 15 0 0
-1 6800 1000
+1 6800 0
 L
 1
 #7616
@@ -1669,7 +1801,7 @@ A scroll of recall is here on the ground.
 ~
 2 65616 1 2684354560
 50 42 0 0
-1 4603 1000
+1 4603 0
 L
 1
 #7618
@@ -1702,7 +1834,7 @@ A pair of silky grey gloves is on the ground.
 ~
 11 33554432 129 2684354616
 0 0 0 0
-2 143000 3000
+2 43000 3000
 A
 1 1
 A
@@ -1962,15 +2094,15 @@ O 0 7638 1 7614		mystic board
 * diablos
 M 0 7606 1 7627
 M 0 7607 1 7622
-G 1 7611 1000 7111
-G 2 7615 1000 7111
-G 3 7616 1000 7111
-G 4 7617 1000 7111
-G 5 7620 1000 7111
-M 0 7608 1 7621		; Baker
-G 1 7612 1000 7112
-G 2 7613 1000 7112
-G 3 7614 1000 7112
+*G 1 7611 1000 7111
+*G 2 7615 1000 7111
+*G 3 7616 1000 7111
+*G 4 7617 1000 7111
+*G 5 7620 1000 7111
+*M 0 7608 1 7621
+*G 1 7612 1000 7112
+*G 2 7613 1000 7112
+*G 3 7614 1000 7112
 M 0 7609 1 7630
 M 0 7610 1 7629         ; Diablo Bartender
 G 1 7621 1000 7124      ; Diablo pint
@@ -1978,14 +2110,16 @@ G 2 7622 1000 7124      ; Diablo shot
 O 0 7624 1 7635         ; Diablo player board.
 O 0 7619 1 7633         ; Diablo clan board.
 M 0 7618 1 7650 	; Diablo cleric.
-M 0 7611 2 7619 	; Diablo guard.
-E 1 7620 1000 9
-M 0 7612 4 7623		; Diablo watchman
-E 1 7620 1000 9
-M 0 7612 4 7626
-E 1 7620 1000 9
-M 0 7612 4 7626
-E 1 7620 1000 9
+*M 0 7611 2 7619
+*E 1 7620 1000 9
+*M 0 7611 2 7619
+*E 1 7620 1000 9
+*M 0 7612 4 7623
+*E 1 7620 1000 9
+*M 0 7612 4 7626
+*E 1 7620 1000 9
+*M 0 7612 4 7626
+*E 1 7620 1000 9
 M 0 7613 1 7626
 O 0 7618 1 7623			fountain
 M 0 7614 1 7643
@@ -2001,16 +2135,18 @@ O 0 7627 1 7647
 O 0 7629 1 7647
 * Mortals
 D 0 7659 5 2 
-* going to Pangaea 
-D 0 1211 4 2
+* going to Pangaea D 0 1211 4 2
 D 0 7660 2 1
 D 0 7659 0 1
 * thugs
-*D 0 7665 1 1
+D 0 7665 4 1
 *black hand
 D 0 7661 4 1
 O 0 7639 1 7664		; board
-
+O 0 7601 1 7665
+*natural order
+M 0 7662 1 7673		; ewok cleric caster 
+D 0 7667 4 1
 * All Done, All Through
 S
 #SHOPS
