@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/03/05 06:56:18 $						  *
-*  $Revision: 1.4 $							  *
+*  $Date: 1999/06/06 23:05:06 $						  *
+*  $Revision: 1.5 $							  *
 */
 
 #include "config.h"
@@ -25,7 +25,7 @@ int number(int from, int to)
 }
 
 /* simulates dice roll */
-int dice(int number, int size) 
+int dice(int count, int size) 
 {
     int r;
     int sum = 0;
@@ -36,13 +36,13 @@ int dice(int number, int size)
 	return(0);
     }
 
-    if(number <= 0)
+    if(count <= 0)
     {
 	slog("Dice count <= 0");
 	return 0;
     }
 
-    for (r = 0 ; r < number ; r++) 
+    for (r = 0 ; r < count ; r++) 
 	sum += number(1, size);
 
     return(sum);
