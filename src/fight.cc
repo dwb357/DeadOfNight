@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2001/04/17 17:19:57 $
-*  $Revision: 1.222 $
+*  $Date: 2001/04/18 02:51:43 $
+*  $Revision: 1.223 $
 */
 
 #include "config.h"
@@ -2531,23 +2531,17 @@ int HitOrMiss(char_data *ch, char_data *victim, int calc_thaco)
     {
 	double dodge = 0.;
 
-	// if they're a PC and don't have dodge skill, they get hit
-	if(IS_PC(victim))
-	{
-	    if(victim->skills[SKILL_DODGE].learned == 0)
-		return 2;
-
-	    dodge = (double) victim->skills[SKILL_DODGE].learned / 100.;
-	}
-
-	// if they're a mob and don't have AFF_DODGE they get hit
-	else
-	{
-	    if(victim->skills && !IS_AFFECTED(victim, AFF_DODGE))
-		return 2;
-
+	// npcs that have AFF_DODGE automatically get some skill
+	if(!IS_PC(victim) && IS_AFFECTED(victim, AFF_DODGE))
 	    dodge = (double) MaxSkill / 100.;
-	}
+
+	// if they have skills, use their dodge skill
+	else if(0 != victim->skills)
+	    dodge = (double) victim->skills[SKILL_DODGE].learned / 100.;
+
+	// if they have no dodge skill, they get hit
+	if(0. == dodge)
+	    return 2;
 
 	// if they're bound or sleeping they can't dodge
 	if(victim->binded_by || GET_POS(victim) <= POSITION_SITTING)
