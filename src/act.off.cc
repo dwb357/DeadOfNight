@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/03 03:40:11 $
-*  $Revision: 1.18 $
+*  $Date: 1998/02/02 08:08:47 $
+*  $Revision: 1.19 $
  ************************************************************************* */
 
 #include "config.h"
@@ -326,7 +326,7 @@ void do_assist(struct char_data *ch, char *argument, int cmd)
     return;
   }
   
-  if (ch->fighting == victim->myIdent) {
+  if (ch->fighting == victim->Ident()) {
     send_to_char("That would be counterproductive?\n\r",ch);
     return;
   }

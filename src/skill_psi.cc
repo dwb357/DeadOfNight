@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/03/14 05:37:45 $
-*  $Revision: 1.21 $
+*  $Date: 1998/03/14 05:45:54 $
+*  $Revision: 1.22 $
 */
 #include "config.h"
 
@@ -569,8 +569,8 @@ public:
     gate_event(char_data* gate1, char_data* gate2)
 	: event_t("gate:")
     {
-	m_gate1 = gate1->myIdent;
-	m_gate2 = gate2->myIdent;
+	m_gate1 = gate1->Ident();
+	m_gate2 = gate2->Ident();
     }
 
     void process(int now)
@@ -647,8 +647,8 @@ void do_gateway(struct char_data *ch, char *argument, int cmd)
     ProcInList(gate1->specials, gate_proc)->extra = skill;
     ProcInList(gate2->specials, gate_proc)->extra = skill;
     
-    gate1->other_gate = gate2->myIdent;
-    gate2->other_gate = gate1->myIdent;
+    gate1->other_gate = gate2->Ident();
+    gate2->other_gate = gate1->Ident();
 
     event = new gate_event(gate1, gate2);
     event->queue(next_pulse(skill == SKILL_LESSER_GATE ? 100 : 200), TRUE);

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/12/10 04:11:27 $
-*  $Revision: 1.42 $
+*  $Date: 1998/01/21 05:48:38 $
+*  $Revision: 1.43 $
 */
 
 #include "config.h"
@@ -595,6 +595,15 @@ int getFreeAffSlot( struct obj_data *obj)
   /* abort(); */
 }
 
+
+OBJECT			next_obj = 1;
+
+OBJECT obj_data::Ident(void)
+{
+    if(!myIdent)
+	myIdent = next_obj++;
+    return myIdent;
+}
 
 void obj_data::clear(void)
 {

@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/04 05:52:51 $
-*  $Revision: 1.15 $
+*  $Date: 1998/06/06 03:26:14 $
+*  $Revision: 1.16 $
  ************************************************************************* */
 
 #include "config.h"
@@ -195,7 +195,7 @@ void do_tell(struct char_data *ch, char *argument, int cmd)
 		return;
 	    }
 	    
-	    vict->reply_to = ch->myIdent;
+	    vict->reply_to = ch->Ident();
 	    tell_one(ch, vict, argument, 0);
 	}
     }
@@ -211,7 +211,7 @@ void do_tell(struct char_data *ch, char *argument, int cmd)
 	} else if (!(vict = get_char_vis(ch, name))) {
 	    send_to_char("No-one by that name here..\n\r", ch);
 	} else {
-	    vict->reply_to = ch->myIdent;
+	    vict->reply_to = ch->Ident();
 	    tell_one(ch, vict, message, 0);
 	}
     }

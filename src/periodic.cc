@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/07 06:40:03 $
-*  $Revision: 1.52 $
+*  $Date: 1998/02/16 00:05:46 $
+*  $Revision: 1.53 $
 */
 
 #include "config.h"
@@ -304,7 +304,7 @@ public:
     food_event(char_data* player)
 	: event_t("food: %s", GET_NAME(player))
     {
-	m_player = player->myIdent;
+	m_player = player->Ident();
 	player->timers[FOOD_TIMER] = this;
     }
     ~food_event(void)
@@ -389,7 +389,7 @@ public:
 		  (which == MOVE_TIMER ? "move" : "heal"),
 		  GET_REAL_NAME(player))
     {
-	m_player = player->myIdent;
+	m_player = player->Ident();
 	m_which = which;
 	m_rate = rate;
 	player->timers[which] = this;

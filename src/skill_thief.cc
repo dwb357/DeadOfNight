@@ -193,7 +193,7 @@ void do_backstab(struct char_data *ch, char *argument, int cmd)
 	    return;
 	}
     } else {
-	if (victim->fighting == ch->myIdent && CAN_SEE(victim, ch))
+	if (victim->fighting == ch->Ident() && CAN_SEE(victim, ch))
 	{
 	    act("$E's paying far too much attention to you.",FALSE,ch,0,victim,TO_CHAR);
 	    return;
@@ -320,7 +320,7 @@ void do_backstab(struct char_data *ch, char *argument, int cmd)
     }
 
     /* check to make sure we didn't already kill them... */
-    if(ch->fighting == victim->myIdent)
+    if(ch->fighting == victim->Ident())
     {
 	if (!victim->binded_by &&
 	    AWAKE(victim) &&

@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: dwb $
-*  $Date: 1998/03/22 23:47:46 $
-*  $Revision: 1.62 $
+*  $Date: 1998/06/16 06:40:28 $
+*  $Revision: 1.63 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -129,7 +129,6 @@ public:
     int			SetField(const string& iField, CTaggedFile* iFile);
     void		CopyFields(obj_data* src);
     
-    OBJECT myIdent;		// unique identifier
     dword item_number;		/* Where in data-base               */
     dword char_vnum;		/* for ressurection     */
     dword value[4];		/* Values of the item (see list)    */
@@ -168,7 +167,10 @@ public:
 
     SpecialProc*	specials;
 
+    OBJECT		Ident(void);
+
 private:
+    OBJECT myIdent;		// unique identifier
     void clear(void);
 };
 
@@ -286,8 +288,6 @@ public:
     void		WriteFields(CTaggedFile& oFile);
     int			SetField(const string& iField, CTaggedFile* iFile);
     void		CopyFields(char_data* src);
-    
-    CHARACTER		myIdent;
     
     sstring_t*	password;
     
@@ -455,7 +455,10 @@ public:
 
     SpecialProc*		specials;
 
+    CHARACTER			Ident(void);
+
 private:
+    CHARACTER		myIdent;
     void clear(void);
 };
 

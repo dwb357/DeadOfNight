@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1997/03/14 08:20:39 $
-*  $Revision: 1.18 $
+*  $Date: 1998/02/16 00:05:55 $
+*  $Revision: 1.19 $
 */
 #include "config.h"
 
@@ -193,7 +193,7 @@ womb_info*	add_womb(womb_info* info, char_data* ch)
     if(i >= info->size)
 	info = make_womb_info(info->size + 1, info);
     
-    info->states[i].id = ch->myIdent;
+    info->states[i].id = ch->Ident();
     info->states[i].state = need_start;
 
     return info;
@@ -203,7 +203,7 @@ void		remove_womb(womb_info* info, char_data* ch)
 {
     for(int i = 0 ; i < info->size ; ++i)
     {
-	if(info->states[i].id == ch->myIdent)
+	if(info->states[i].id == ch->Ident())
 	{
 	    info->states[i].id = 0;
 	    info->states[i].state = 0;
@@ -506,7 +506,7 @@ womb_state* find_womb(womb_info* info, char_data* ch)
     womb_state*	state;
     
     for(cnt = info->size, state = info->states ; cnt > 0 ; cnt--, state++)
-	if(state->id == ch->myIdent)
+	if(state->id == ch->Ident())
 	    return state;
     
     return 0;

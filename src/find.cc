@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/11 21:03:12 $
-*  $Revision: 1.12 $
+*  $Date: 1998/06/16 18:54:18 $
+*  $Revision: 1.13 $
 */
 
 #include "config.h"
@@ -54,7 +54,7 @@ obj_data *get_obj_in_list(char *name, struct obj_data *list)
 	OBJECT id = atoi(name + 2);
 	
 	for (i = list; i; i = i->next_content)
-	    if (i->myIdent == id)
+	    if (i->Ident() == id)
 		return(i);
 
 	return NULL;	
@@ -129,7 +129,7 @@ char_data *get_char_room(char *name, int room)
 	CHARACTER id = atoi(name + 2);
 	
 	for (i = real_roomp(room)->people; i; i = i->next_in_room)
-	    if (i->myIdent == id)
+	    if (i->Ident() == id)
 		return i;
 
 	return NULL;
@@ -466,7 +466,7 @@ obj_data *get_obj_in_list_vis(char_data *ch, char *name, obj_data *list)
 	OBJECT id = atoi(name + 2);
 	
 	for (i = list; i; i = i->next_content)
-	    if(i->myIdent == id && CAN_SEE_OBJ(ch, i))
+	    if(i->Ident() == id && CAN_SEE_OBJ(ch, i))
 		return i;
 
 	return NULL;
@@ -553,7 +553,7 @@ obj_data *get_obj_in_equip_vis(char_data* ch, char* name)
 	
 	for(i = 0 ; i < MAX_WEAR ; ++i)
 	{
-	    if((obj = ch->equipment[i]) && obj->myIdent == id &&
+	    if((obj = ch->equipment[i]) && obj->Ident() == id &&
 	       CAN_SEE_OBJ(ch, obj))
 		return obj;
 	}
@@ -584,12 +584,12 @@ obj_data *get_obj_vis_accessible(char_data *ch, char *name)
 	
 	/* scan items carried */
 	for (i = ch->carrying; i; i = i->next_content)
-	    if (i->myIdent == id && CAN_SEE_OBJ(ch, i))
+	    if (i->Ident() == id && CAN_SEE_OBJ(ch, i))
 		return i;
 
 	for (i = real_roomp(ch->in_room)->contents; i;
 	     i = i->next_content)
-	    if (i->myIdent == id && CAN_SEE_OBJ(ch, i))
+	    if (i->Ident() == id && CAN_SEE_OBJ(ch, i))
 		return i;
 
 	return NULL;

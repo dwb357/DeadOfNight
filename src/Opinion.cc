@@ -2,8 +2,8 @@
   Opinions about things 
 *
 *  $Author: dwb $
-*  $Date: 1996/03/09 05:55:12 $
-*  $Revision: 1.5 $
+*  $Date: 1996/11/30 06:01:58 $
+*  $Revision: 1.6 $
 */
 
 #include "config.h"
@@ -62,7 +62,7 @@ int RemHated( struct char_data *ch, struct char_data *pud)
 	for(t = &ch->hates.clist ; *t ; t = &(*t)->next)
 	{
 	    oldpud = *t;
-	    if (oldpud->who == pud->myIdent)
+	    if (oldpud->who == pud->Ident())
 		break;
 	}
 
@@ -95,7 +95,7 @@ int AddHated( struct char_data *ch, struct char_data *pud)
     if (pud)
     {
         CREATE(newpud, struct char_list, 1);
-        newpud->who = pud->myIdent;
+        newpud->who = pud->Ident();
         newpud->next = ch->hates.clist;
         ch->hates.clist = newpud;
 	SET_BIT(ch->mob_act, ACT_HATEFUL);
@@ -157,7 +157,7 @@ int Hates( struct char_data *ch, struct char_data *v)
     {
 	for (i = ch->hates.clist; i; i = i->next)
 	{
-	    if (i->who == v->myIdent)
+	    if (i->who == v->Ident())
 		return(TRUE);
 	}
     }
@@ -201,7 +201,7 @@ int Fears( struct char_data *ch, struct char_data *v)
     {
 	for (i = ch->fears.clist; i; i = i->next)
 	{
-	    if(i->who == v->myIdent)
+	    if(i->who == v->Ident())
 		return TRUE;
 	}
     }
@@ -245,7 +245,7 @@ int RemFeared( struct char_data *ch, struct char_data *pud)
 	    oldpud = *t;
 	    if (oldpud->who)
 	    {
-		if (oldpud->who == pud->myIdent)
+		if (oldpud->who == pud->Ident())
 		    break;
 	    }
 	}
@@ -273,7 +273,7 @@ int AddFeared( struct char_data *ch, struct char_data *pud)
     if (pud)
     {
         CREATE(newpud, struct char_list, 1);
-        newpud->who = pud->myIdent;
+        newpud->who = pud->Ident();
         newpud->next = ch->fears.clist;
         ch->fears.clist = newpud;
 

@@ -13,7 +13,7 @@ public:
     }
 
     obj_data*	obj() const	{ return m_object;}
-    OBJECT	obj_id() const	{ return m_object->myIdent; }
+    OBJECT	obj_id() const	{ return m_object->Ident(); }
 
 private:
     obj_data* m_object;
@@ -25,7 +25,7 @@ public:
     mobile_event(char_data* mob, const char* type)
 	: event_t("%s: %s", type, GET_NAME(mob))
     {
-	m_mob = mob->myIdent;
+	m_mob = mob->Ident();
     }
 
     char_data*	mob() const	{ return FindChar(m_mob); }

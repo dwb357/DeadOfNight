@@ -13,7 +13,7 @@
 craft_event::craft_event(char_data* player, craft_stage* stage)
     : event_t("craft skill (%s)", GET_NAME(player))
 {
-    m_player = player->myIdent;
+    m_player = player->Ident();
     m_stage = stage;
 }
 

@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/28 02:41:56 $
-*  $Revision: 1.36 $
+*  $Date: 1998/02/02 08:09:11 $
+*  $Revision: 1.37 $
  ************************************************************************* */
 
 #include "config.h"
@@ -745,7 +745,7 @@ bool spell_target(struct char_data* ch,
 	{
 	    if((*tar_char != ch) &&		// not me
 	       ((*tar_char)->attackers > 6 &&
-		ch->fighting != (*tar_char)->myIdent))
+		ch->fighting != (*tar_char)->Ident()))
 	    {
 		send_to_char("Too much fighting, you can't get a clear shot.\n\r", ch);
 		return FALSE;
@@ -905,7 +905,7 @@ void do_dispel(struct char_data* ch, char* argument, int cmd)
     type = 0;
     for(aff = tar->affected ; aff ; aff = aff->next())
     {
-	if((aff->caster_id() == ch->myIdent) && aff->mana_cost() &&
+	if((aff->caster_id() == ch->Ident()) && aff->mana_cost() &&
 	   ((snum == -1) || (snum == aff->type())))
 	{
 	    char buf[256];
@@ -938,7 +938,7 @@ void do_ongoing_mana(struct char_data* ch, char* argument, int cmd)
     EACH_CHARACTER(c_iter, targ) {
 	for(aff = targ->affected ; aff ; aff = aff->next())
 	{
-	    if(ch->myIdent == aff->caster_id())
+	    if(ch->Ident() == aff->caster_id())
 	    {
 		show_ongoing(ch, aff->holder(), aff->type(), aff->mana_cost());
 		total += aff->mana_cost();

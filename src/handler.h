@@ -3,8 +3,8 @@
 *  Usage: Various routines for moving about objects/players               *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/11 20:35:01 $
-*  $Revision: 1.13 $
+*  $Date: 1998/01/30 06:21:11 $
+*  $Revision: 1.14 $
 ************************************************************************* */
 
 #include "events.h"
@@ -84,7 +84,7 @@ public:
     char_data* caster() const	{ return FindChar(m_caster); }
     char_data* holder() const	{ return m_holder; }
     CHARACTER caster_id() const	{ return m_caster; }
-    CHARACTER holder_id() const	{ return m_holder->myIdent; }
+    CHARACTER holder_id() const	{ return m_holder->Ident(); }
 
 private:
     void init(char_data* holder, char_data* caster,

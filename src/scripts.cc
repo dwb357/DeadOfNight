@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: dwb $
-*  $Date: 1997/10/04 18:39:19 $
-*  $Revision: 1.22 $
+*  $Date: 1998/06/11 06:57:39 $
+*  $Revision: 1.23 $
 **************************************************************************/
 
 
@@ -560,7 +560,7 @@ void find_random_replacement(game_data *go, char *field, char *str)
 	}
 	
 	if (rndm)
-	    sprintf(str, "#c%ld", rndm->myIdent);
+	    sprintf(str, "#c%ld", rndm->Ident());
 	else
 	    *str = '\0';
     }
@@ -729,10 +729,10 @@ void find_replacement(game_data *go, struct script_data *sc,
 	    switch (go->type())
 	    {
 	    case DATATYPE_CHAR:
-		sprintf(str, "#c%ld", ((char_data *)go)->myIdent);
+		sprintf(str, "#c%ld", ((char_data *)go)->Ident());
 		break;
 	    case DATATYPE_OBJ:
-		sprintf(str, "#o%ld", ((obj_data *)go)->myIdent);
+		sprintf(str, "#o%ld", ((obj_data *)go)->Ident());
 		break;
 	    case DATATYPE_ROOM:
 		sprintf(str, "#r%ld", ((room_data *)go)->number);

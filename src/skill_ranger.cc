@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/05/09 01:08:54 $
-*  $Revision: 1.45 $
+*  $Date: 1998/06/07 01:01:53 $
+*  $Revision: 1.46 $
 */
 #include "config.h"
 
@@ -388,7 +388,7 @@ void stun_opponent(struct char_data* ch,
     affected_type *af;
 
     // break up the fight
-    if(ch->fighting == victim->myIdent)
+    if(ch->fighting == victim->Ident())
 	stop_fighting(ch);
     stop_fighting(victim);
 

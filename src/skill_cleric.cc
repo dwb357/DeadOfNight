@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:34:06 $
-*  $Revision: 1.14 $
+*  $Date: 1997/10/01 04:32:01 $
+*  $Revision: 1.15 $
 */
 #include "config.h"
 
@@ -266,7 +266,7 @@ public:
     last_rite(char_data* ch, obj_data* corpse)
 	: craft_event(ch, last_rite_stages)
     {
-	m_corpse = corpse->myIdent;
+	m_corpse = corpse->Ident();
     }
     
     void complete(bool success)

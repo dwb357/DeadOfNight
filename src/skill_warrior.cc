@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/11 23:41:51 $
-*  $Revision: 1.19 $
+*  $Date: 1998/06/11 06:57:13 $
+*  $Revision: 1.20 $
 */
 #include "config.h"
 
@@ -53,7 +53,7 @@ void do_rescue(struct char_data *ch, char *argument, int cmd)
   if (!(victim=set_target(ch, argument, SKILL_RESCUE)))
     return;
 
-  if (ch->fighting == victim->myIdent) {
+  if (ch->fighting == victim->Ident()) {
     send_to_char("How can you rescue someone you are trying to kill?\n\r",ch);
     return;
   }
@@ -64,7 +64,7 @@ void do_rescue(struct char_data *ch, char *argument, int cmd)
   }
 
   for (tmp_ch=real_roomp(ch->in_room)->people; tmp_ch &&
-       (tmp_ch->fighting != victim->myIdent); tmp_ch=tmp_ch->next_in_room)  ;
+       (tmp_ch->fighting != victim->Ident()); tmp_ch=tmp_ch->next_in_room)  ;
  
   if (!tmp_ch) {
     act("But nobody is fighting $M?", FALSE, ch, 0, victim, TO_CHAR);
@@ -91,7 +91,7 @@ void do_rescue(struct char_data *ch, char *argument, int cmd)
   act("You are rescued by $N, you are confused!", FALSE, victim, 0, ch, TO_CHAR);
   act("$n heroically rescues $N.", FALSE, ch, 0, victim, TO_NOTVICT);
 
-  if (victim->fighting == tmp_ch->myIdent)
+  if (victim->fighting == tmp_ch->Ident())
     stop_fighting(victim);
   if (tmp_ch->fighting)
     stop_fighting(tmp_ch);
@@ -121,7 +121,7 @@ void do_kick(struct char_data *ch, char *argument, int cmd)
     return;
   }
 
-  if ((victim->myIdent != ch->fighting) && victim->attackers > 3) 
+  if ((victim->Ident() != ch->fighting) && victim->attackers > 3) 
   {
     send_to_char("You can't get close enough to them to kick!\n\r", ch);
     return;

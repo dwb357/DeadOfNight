@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/07 04:43:41 $
-*  $Revision: 1.128 $
+*  $Date: 1998/06/11 06:58:12 $
+*  $Revision: 1.129 $
 ************************************************************************* */
 
 #include "config.h"
@@ -629,7 +629,7 @@ void do_emote(struct char_data *ch, char *argument, int cmd)
 	send_to_char("Yes.. But what?\n\r", ch);
     else
     {
-	sprintf(buf,"~#c%ld %s", ch->myIdent, escape(argument));
+	sprintf(buf,"~#c%ld %s", ch->Ident(), escape(argument));
 	sub_write(buf, ch, FALSE, TO_ROOM);
 	if(IS_SET(ch->flags, PLR_ECHO))
 	{
@@ -3708,7 +3708,7 @@ public:
     pulse_timer(char_data* who, int pulse)
 	: event_t("Pulse Timer")
     {
-	m_who = who->myIdent;
+	m_who = who->Ident();
 	m_pulse = pulse;
 	gettimeofday(&m_start, NULL);
     }
@@ -4058,7 +4058,7 @@ void do_finger(struct char_data *ch, char *argument, int cmd)
 	arg = buf;
     }
     
-    if(!(process_create((void*) ch->myIdent, 
+    if(!(process_create((void*) ch->Ident(), 
 			NULL, finger_input, finger_input,
 			"/usr/bin/finger", "finger", arg, NULL)))
 	send_to_char("Can't launch finger.\n\r", ch);

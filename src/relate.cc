@@ -37,13 +37,11 @@
 #include "spelltab.h"
 
 #define OBJ_HASH	16383
-OBJECT			next_obj = 1;
 hash_header		obj_hash;
 array_t			object_list;
 
 #define	CHAR_HASH	16383
 hash_header		mob_hash;
-static CHARACTER	next_mob = 1;
 array_t			character_list;		/* global l-list of chars */
 
 #define ZO_DEAD  999
@@ -212,8 +210,7 @@ void obj_to_world(struct obj_data* obj)
     
     array_insert(&object_list, obj);
 
-    obj->myIdent = next_obj++;
-    hash_enter(&obj_hash, obj->myIdent, obj);
+    hash_enter(&obj_hash, obj->Ident(), obj);
 	
     if((ITEM_TYPE(obj) == ITEM_AUDIO) && obj->value[0])
 	(new obj_sound_event(obj))->requeue();
@@ -233,7 +230,7 @@ void obj_from_world(struct obj_data* obj)
     
     array_delete(&object_list, obj);
 
-    hash_remove(&obj_hash, obj->myIdent);
+    hash_remove(&obj_hash, obj->Ident());
     
     if(obj->corpse_timer)
 	delete obj->corpse_timer;
@@ -292,9 +289,7 @@ void char_to_world(struct char_data* ch)
 
     array_insert(&character_list, ch);
 
-    ch->myIdent = next_mob++;
-
-    hash_enter(&mob_hash, ch->myIdent, ch);
+    hash_enter(&mob_hash, ch->Ident(), ch);
 
     queue_mobile_activity(ch);
 
@@ -320,7 +315,7 @@ void char_from_world(struct char_data* ch)
 	    ch->timers[i] = 0;
 	}
 
-    hash_remove(&mob_hash, ch->myIdent);
+    hash_remove(&mob_hash, ch->Ident());
 
     array_delete(&character_list, ch);
 }
@@ -775,7 +770,7 @@ void affected_type::init(
     assert(holder);
 
     m_holder = 0;
-    m_caster = caster ? caster->myIdent : 0;
+    m_caster = caster ? caster->Ident() : 0;
     m_type = aff_type;
     m_next = 0;
 

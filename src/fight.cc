@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/03/19 23:51:58 $
-*  $Revision: 1.132 $
+*  $Date: 1998/06/06 03:26:15 $
+*  $Revision: 1.133 $
 */
 
 #include "config.h"
@@ -210,7 +210,7 @@ public:
     CombatEvent(char_data* ch)
 	: event_t("combat: %s", GET_NAME(ch))
     {
-	m_char = ch->myIdent;
+	m_char = ch->Ident();
 	ch->timers[COMBAT_TIMER] = this;
     }
     ~CombatEvent(void)
@@ -324,8 +324,8 @@ public:
     ChargeEvent(char_data* charger, char_data* chargee, int dir)
 	: event_t("charge: %s->%s", GET_NAME(charger), GET_NAME(chargee))
     {
-	m_charger = charger->myIdent;
-	m_chargee = chargee->myIdent;
+	m_charger = charger->Ident();
+	m_chargee = chargee->Ident();
 	m_dir = dir;
 	charger->timers[CHARGE_TIMER] = this;
     }
@@ -338,7 +338,7 @@ public:
 
     bool		charging(char_data* ch) const
     {
-	return ch->myIdent == m_chargee;
+	return ch->Ident() == m_chargee;
     }
 
     void		process(int when)
@@ -398,7 +398,7 @@ public:
     suffer_event(char_data* target)
 	: event_t("suffer: %s", GET_NAME(target))
     {
-	m_target = target->myIdent;
+	m_target = target->Ident();
 	target->timers[SUFFER_TIMER] = this;
     }
 
@@ -577,14 +577,14 @@ int StartFight(struct char_data* ch, struct char_data* opp, int verbose)
 	return 0;
     }
     
-    if(opp->attackers > 5 && (ch->fighting != opp->myIdent))
+    if(opp->attackers > 5 && (ch->fighting != opp->Ident()))
     {
 	if(verbose)
 	    send_to_char("You can't find room.\n\r", ch);
 	return 0;
     }
     
-    if(ch->attackers > 5 && (opp->fighting != ch->myIdent))
+    if(ch->attackers > 5 && (opp->fighting != ch->Ident()))
     {
 	if(verbose)
 	    send_to_char("You're way to busy with your own problems.\n\r", ch);
@@ -683,7 +683,7 @@ void set_fighting(struct char_data *ch, struct char_data *vict)
     if(GET_POS(ch) == POSITION_SLEEPING)
 	GET_POS(ch) = POSITION_RESTING;
     
-    ch->fighting = vict->myIdent;
+    ch->fighting = vict->Ident();
 
     player_attack(ch, vict);
     
@@ -708,7 +708,7 @@ void deal_binding(struct char_data* attacker)
     struct char_data*	victim = attacker->binding;
     
     if(attacker->in_room != victim->in_room ||
-       attacker->fighting != attacker->binding->myIdent ||
+       attacker->fighting != attacker->binding->Ident() ||
        victim->binded_by != attacker)
     {
 	victim->binded_by = 0;
@@ -721,7 +721,7 @@ void deal_bound(struct char_data* attacker)
     struct char_data*	victim = attacker->binded_by;
     
     if(attacker->in_room != victim->in_room ||
-       attacker->fighting != attacker->binded_by->myIdent ||
+       attacker->fighting != attacker->binded_by->Ident() ||
        victim->binding != attacker)
     {
 	victim->binding = 0;
@@ -767,7 +767,7 @@ void stop_opponents(struct char_data* ch, int was_room)
 
     for(pers = rp->people ; pers ; pers = pers->next_in_room)
     {
-	if(pers->fighting == ch->myIdent)
+	if(pers->fighting == ch->Ident())
 	    stop_fighting(pers);
     }
 }
@@ -2209,7 +2209,7 @@ int HitCheckDeny(struct char_data *ch, struct char_data *victim, int type)
 	return(TRUE);
     }
   
-    if (victim->attackers >= 6 && ch->fighting != victim->myIdent)
+    if (victim->attackers >= 6 && ch->fighting != victim->Ident())
     {
 	send_to_char("You can't attack them,  no room!\n\r", ch);
 	return(TRUE);
@@ -2221,8 +2221,8 @@ int HitCheckDeny(struct char_data *ch, struct char_data *victim, int type)
        if he is already attacking that person, he can continue, even if they
        stop fighting him.
        */  
-    if ((ch->attackers >= 6) && (victim->fighting != ch->myIdent) &&
-	ch->fighting != victim->myIdent) {
+    if ((ch->attackers >= 6) && (victim->fighting != ch->Ident()) &&
+	ch->fighting != victim->Ident()) {
 	send_to_char("There are too many other people in the way.\n\r", ch);
 	return(TRUE);
     }
@@ -3286,7 +3286,7 @@ int WeaponSpell(struct char_data *c, struct char_data *v,
 
 	    if(number(0, 100) < PercentWeaponSpell)
 	    {
-		CHARACTER	id = v->myIdent;
+		CHARACTER	id = v->Ident();
 
 		(*spell->spell_pointer)(6, c, "", SPELL_TYPE_WAND, v, 0);
 
@@ -3459,7 +3459,7 @@ struct char_data *FindVictim(struct char_data *ch)
 	    return tmp_ch;
 
 	/* pick whoever's hitting us */
-	if (tmp_ch->fighting == ch->myIdent)
+	if (tmp_ch->fighting == ch->Ident())
 	    return tmp_ch;
 	
 	/* set up vals for our victim to compare to
@@ -3607,7 +3607,7 @@ struct char_data *FindAnAttacker(struct char_data *ch)
     for (tmp_ch=(real_roomp(ch->in_room))->people; tmp_ch;
 	 tmp_ch=tmp_ch->next_in_room) {
 
-      if (tmp_ch->fighting==ch->myIdent && tmp_ch!=ch) {
+      if (tmp_ch->fighting==ch->Ident() && tmp_ch!=ch) {
 
         /* priority to those with aggressive set */
         if (IS_SET(tmp_ch->flags, PLR_AGGR))

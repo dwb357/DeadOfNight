@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/10/04 19:09:24 $
-*  $Revision: 1.13 $
+*  $Date: 1997/12/10 00:45:30 $
+*  $Revision: 1.14 $
 */
 #include "config.h"
 
@@ -59,7 +59,7 @@ public:
     {
 	m_song = song;
 	m_line = line;
-	m_singer = singer->myIdent;
+	m_singer = singer->Ident();
 
 	singer->timers[SING_TIMER] = this;
 

@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/02/16 00:05:38 $
-*  $Revision: 1.58 $
+*  $Date: 1998/04/20 19:02:45 $
+*  $Revision: 1.59 $
  */
 
 #include "config.h"
@@ -769,6 +769,15 @@ void ComputeExp(struct char_data* mob)
     GET_EXP(mob) = (long) base;
 }
 
+static CHARACTER	next_mob = 1;
+
+CHARACTER char_data::Ident(void)
+{
+    if(!myIdent)
+	myIdent = next_mob++;
+
+    return myIdent;
+}
 
 void char_data::clear(void)
 {
