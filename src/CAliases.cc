@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:00 $
-*  $Revision: 1.5 $
+*  $Date: 1999/06/12 09:17:03 $
+*  $Revision: 1.6 $
 ************************************************************************* */
 
 #include "config.h"
@@ -128,34 +128,38 @@ void do_alias(struct char_data *ch, char *argument, int cmd)
 
     argument = one_argument(argument, key);
 
-    if(!*key)
-    {				/* show alias-list */
-	if(!ch->aliases)
+    if(IS_AFFECTED(ch, AFF_CHARM)) /* prevent charmers from nasty aliasing */
+        send_to_char("You can't seem to remember it.\n\r", ch);
+    else {
+      if(!*key)
+      {				/* show alias-list */
+        if(!ch->aliases)
 	    send_to_char("No Aliases\n\r", ch);
 	else
 	{
 	    send_to_char("Your aliases:\n\r", ch);
 	    ch->aliases->List(ch);
 	}
-    }
-    else 
-    {
-	const char* replace;
+      }
+      else 
+      {
+	  const char* replace;
 
-	while(isspace(*argument))
-	    argument++;
+	  while(isspace(*argument))
+	      argument++;
 
-	if(*argument)
-	{
-	    if(!ch->aliases)
-		ch->aliases = new CAliases;
+	  if(*argument)
+	  {
+	      if(!ch->aliases)
+		  ch->aliases = new CAliases;
 	
-	    ch->aliases->Add(str_dup(key), str_dup(argument));
-	}
-	else if(ch->aliases && (replace = ch->aliases->Find(key)))
-	    print_ch(ch, "%s: %s\n\r", key, replace);
-	else
-	    send_to_char("No such alias\n\r", ch);
+	      ch->aliases->Add(str_dup(key), str_dup(argument));
+	  }
+	  else if(ch->aliases && (replace = ch->aliases->Find(key)))
+	      print_ch(ch, "%s: %s\n\r", key, replace);
+	  else
+	      send_to_char("No such alias\n\r", ch);
+      }
     }
 }
 
