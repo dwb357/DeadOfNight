@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/31 07:02:52 $
-*  $Revision: 1.35.2.2 $
+*  $Date: 2000/01/14 18:49:27 $
+*  $Revision: 1.36 $
 */
 
 #include "config.h"
@@ -340,4 +340,8 @@ void die(char_data* ch)
 void SET_POS(char_data* ch, int pos)
 {
     ch->position = pos;
+}
+
+void count_spirit(obj_data*)
+{
 }
