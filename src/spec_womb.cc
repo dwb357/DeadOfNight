@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/12/02 21:23:59 $
-*  $Revision: 1.25 $
+*  $Date: 1998/12/15 22:13:45 $
+*  $Revision: 1.26 $
 */
 #include "config.h"
 
@@ -412,6 +412,8 @@ void womb_done(char_data* ch, const char* cmd)
 	start_eating(ch);
 
 	print_ch(ch, "Enjoy the game.\n\r");
+
+	remove_womb(ch);
     }
 }
 
