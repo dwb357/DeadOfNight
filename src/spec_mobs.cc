@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/14 06:20:35 $
-*  $Revision: 1.127 $
+*  $Date: 2002/01/18 15:54:51 $
+*  $Revision: 1.128 $
 */
 
 #include "config.h"
@@ -854,7 +854,7 @@ int cityguard(char_data* targ, char_data *ch,
 
         if (!check_peaceful(targ, "")) {
             CHAR_IN_CHARLIST(tch, real_roomp(targ->in_room)->people)
-            if (IS_NPC(tch) &&
+            if (!IS_PC(tch) &&
                     IsUndead(tch) &&
                     CAN_SEE(targ, tch) &&
                     targ->master != tch->Ident()) {
