@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2001/05/21 09:35:21 $
-*  $Revision: 1.63 $
+*  $Date: 2001/05/21 09:38:27 $
+*  $Revision: 1.64 $
 */
 
 #include "config.h"
@@ -615,7 +615,7 @@ public:
 	    return(TRUE);
 	}
   
-	if (!CAN_SEE(targ, ch) && !IS_GOD(targ))
+	if (!CAN_SEE(targ, ch) && !IS_GOD(ch))
 	{
 	    act("$n says, 'I don't deal with people I can't see!'",
 		FALSE, targ, 0, 0, TO_ROOM);
