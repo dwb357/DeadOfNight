@@ -2445,7 +2445,7 @@ Mana:   15
 Syntax: bef <target>
 
   Knowing the ways of animals, Druids and Rangers can often befriend
-animals and amke them pets. Befriended animals are loyal to the death.
+animals and make them pets. Befriended animals are loyal to the death.
 Only animals of equal or lesser level can be befriended. Even if the
 ranger is of a higher level, that does not guarantee success. Some
 animals do not like to be taken out on adventures and they will bite
@@ -2864,7 +2864,7 @@ implemented channels, more may be coming later:
    shout     You know what this is.
    auction   If you've got something for sale, use this channel.
    rumor     If you want to shoot the bull, this is where to do it.
-   clan      Private to your can if you're in one.
+   clan      Private to your clan if you're in one.
 
 - To toggle whether or not you hear a channel just type the name of
 the channel.
