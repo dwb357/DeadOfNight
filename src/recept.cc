@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/07 06:43:47 $
-*  $Revision: 1.53 $
+*  $Date: 1999/05/13 06:54:19 $
+*  $Revision: 1.54 $
 */
 
 #include "config.h"
@@ -515,7 +515,7 @@ public:
 	{
 	    char_data*	mob;
 	    CHAR_IN_LIST(mob, rp->people) {
-		if(!IS_PC(mob) && mob != ch)
+		if(mob != ch && !IS_PC(mob) && !MobHasProc(mob, bounty_hunter))
 		{
 		    act("You shoo $N from the inn.", 
 			TRUE, ch, NULL, mob, TO_CHAR);
@@ -920,4 +920,3 @@ int ChargeRent(char_data* ch)
 
     return FALSE;
 }
-
