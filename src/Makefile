@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1997/12/10 00:45:24 $
-#  $Revision: 1.52 $
+#  $Date: 1997/12/10 04:11:26 $
+#  $Revision: 1.53 $
 #
 
 C = cc
@@ -267,7 +267,8 @@ $(BINDIR)% : %.sh
 	install $(BINSTALL_FLAGS) $< $@
 
 $(BINDIR)% : %
-	install $(BINSTALL_FLAGS) -s $< $@
+	strip $< -o $@
+	chmod 775 $@
 
 dmserver : $(DMS_O)
 	test ! -f dmserver || mv -f dmserver dms.old
