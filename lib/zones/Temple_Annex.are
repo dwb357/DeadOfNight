@@ -1596,9 +1596,9 @@ out of sight.
 S
 #1053
 The Acolytes' Chamber~
-  This is the bedroom of the acolytes.  There are 8 beds, each lined up
-on the walls.  There is a table to the north.  The only exit lies to the
-south, through a small wooden door 
+  This is the bedroom of the acolytes.  There are eight beds, each lined
+up on the walls.  There is a table to the north.  The only exit lies to
+the south, through a small wooden door.
 ~
 1 8 0
 D2
@@ -2825,8 +2825,8 @@ D5
 S
 #1103
 Cellar~
-  This room looks like the entry/exit from the cellar.  There is a ladder
-going up, and doors to the east, and west. 
+  This room looks like it was supposed to be the entry/exit from the
+cellar.  There is a ladder going up, but no other exits. 
 ~
 1 9 0
 D4
@@ -2837,7 +2837,7 @@ S
 #1104
 Cellar~
   This room looks like the entry/exit for the cellar.  There is a ladder
-going up, and passages to the east and west. 
+going up, and a passage to the east. 
 ~
 1 9 0
 D1

@@ -211,7 +211,7 @@ F
 #2294
 stone key~
 a stone key~
-a roughly hewn stone key lies in the dust here
+A roughly hewn stone key lies in the dust here.
 ~
 ~
 18 0 1 0
@@ -220,7 +220,7 @@ a roughly hewn stone key lies in the dust here
 #2295
 glowing key~
 a glowing key~
-a glowing key emits a strange light
+A glowing key emits a strange light.
 ~
 ~
 18 3 1 0
@@ -229,7 +229,7 @@ a glowing key emits a strange light
 #2296
 diamond key~
 a diamond key~
-a diamond studded key has been left here
+A diamond studded key has been left here.
 ~
 ~
 18 0 1 0
@@ -238,7 +238,7 @@ a diamond studded key has been left here
 #2297
 emerald key~
 an emerald key~
-a gold key inlaid with emeralds has been left here
+A gold key inlaid with emeralds has been left here.
 ~
 ~
 18 0 1 0
@@ -247,7 +247,7 @@ a gold key inlaid with emeralds has been left here
 #2298
 treasure gold coins~
 a huge treasure~
-your eyes fall upon a large mound of coins
+Your eyes fall upon a large mound of coins.
 ~
 ~
 20 0 1 0
@@ -256,7 +256,7 @@ your eyes fall upon a large mound of coins
 #2299
 bracers defense~
 a pair of bracers~
-a well used pair of bracers has been left behind
+A well used pair of bracers has been left behind.
 ~
 ~
 9 65 257 536870912
@@ -269,7 +269,7 @@ A
 #2300
 akinra medallion~
 the medallion of Akinra~
-the ancient medallion of Akinra has been removed from his neck
+The ancient medallion of Akinra has been removed from his neck.
 ~
 ~
 9 65 5 536870912
@@ -282,7 +282,7 @@ A
 #2301
 mercury boots~
 mercury's boots~
-a pair of winged boots lies here
+A pair of winged boots lies here.
 ~
 ~
 9 33554496 65 0
@@ -295,7 +295,7 @@ A
 #2302
 dagger slicing~
 a dagger of slicing~
-a deadly dagger has been left here
+A deadly dagger has been left here.
 ~
 ~
 5 0 24577 536870912
@@ -308,7 +308,7 @@ A
 #2303
 coffin inner sarcophagus~
 the inner sarcophagus~
-a smaller duplicate of the outer sarcophagus lie here
+A smaller duplicate of the outer sarcophagus lie here.
 ~
 ~
 15 0 1 0
@@ -329,8 +329,8 @@ Resting here you see a huge coffin with the image of the great Akinra.
 500 50000 1000
 E
 coffin sarcophagus~
-The beautiful design of this sarcophagus does not hide the small hidden diamond
-lock to your trained eye.
+The beautiful design of this sarcophagus does not hide the small hidden
+diamond lock to your trained eye.
 ~
 #2305
 sapphire bracelet~
@@ -345,10 +345,10 @@ A
 25 -2
 #ROOMS
 #2294
-The rope to the Pyramid~
-  The rope stretches upwards to the pyramid.  However you notice as
-you climb that it seems to be fraying.  Any further progress would
-be surely fatal, until someone fixes the rope . 
+The Rope to the Pyramid~
+  The rope stretches upwards to the pyramid.  However you notice as you
+climb that it seems to be fraying.  Any further progress would be surely
+fatal, until someone fixes the rope. 
 ~
 36 0 5
 D4
@@ -363,8 +363,8 @@ You can see the floor of the desert
 S
 #2295
 Sarcophagi of Akinra~
-  You have entered a secret passage that leads down to a solemn
-chamber. Here lies the great coffin of Akinra ! 
+  You have entered a secret passage that leads down to a solemn chamber.
+Here lies the great coffin of Akinra! 
 ~
 36 9 0
 D4
@@ -373,12 +373,12 @@ coffin~
 37 2305 2298
 S
 #2296
-Altar of The Sun God Ra~
+Altar of the Sun God Ra~
   A colorful altar dominates the center of this shrine.  Paintings
-surround you paying homage to the great god Ra.  A huge statue of
-the once omnipotent Pharaoh Akinra looms over a dais behind the
-altar. Hieroglyphic etchings cover the sandstone floor.  A spiral
-stairway leads down. 
+surround you paying homage to the great god Ra.  A huge statue of the
+once omnipotent Pharaoh Akinra looms over a dais behind the altar. 
+Hieroglyphic etchings cover the sandstone floor.  A spiral stairway leads
+down. 
 ~
 36 1 0
 D4
@@ -391,26 +391,27 @@ D5
 0 -1 2298
 E
 etchings~
-Unfortunately you can't read ancient Egyptian.... however a faded ink
-translation, apparently left by the owners of the grappling hook, is here.
+  Unfortunately you can't read ancient Egyptian... however a faded ink
+translation, apparently left by the owners of the grappling hook, is
+here.
 ~
 E
 translation~
-Great was the reign of Akinra. The ... God brought his empire much
-... and power. Since you are reading these writings you have already
-desecrated the ... of this holy place. So be warned: Leave now or be
-forever cursed. The greatest riches and relics of Akinra lay ... his tomb
-to be reclaimed in his ... reign. The Guardians of Akinra are not to be
-trifled with and will protect the tomb fiercely. Suffer defeat and
+  Great was the reign of Akinra.  The... God brought his empire much...
+and power.  Since you are reading these writings you have already
+desecrated the... of this holy place.  So be warned: Leave now or be
+forever cursed.  The greatest riches and relics of Akinra lay... his tomb
+to be reclaimed in his... reign.  The Guardians of Akinra are not to be
+trifled with and will protect the tomb fiercely.  Suffer defeat and
 ~
 S
 #2297
-West face of Pyramid~
-  Winds test your footing as you stand here.  A Sphinx facing east
-hasn't noticed your presence nor that of a grappling hook under its
-left paw.  There is just room enough for you to stand on the ledge
-and walk around the sides.  Someone has gained entrance to the tomb
-by removing some stones near his tail. 
+West Face of Pyramid~
+  Winds test your footing as you stand here.  A Sphinx facing east hasn't
+noticed your presence nor that of a grappling hook under its left paw. 
+There is just room enough for you to stand on the ledge and walk around
+the sides.  Someone has gained entrance to the tomb by removing some
+stones near his tail. 
 ~
 36 0 0
 D0
@@ -465,17 +466,17 @@ Coffin~
 5 2305 2295
 E
 coffin~
-After brushing off some of the dust, a sapphire bracelet becomes
+  After brushing off some of the dust, a sapphire bracelet becomes
 visible engraved on the side of the coffin.
 ~
 E
 up~
-Someone or something has magically blocked your way up.
+  Someone or something has magically blocked your way up.
 ~
 S
 #2299
-North face of Pryamid~
-  Guess what...  you see sand. 
+North Face of Pryamid~
+  Guess what... you see sand. 
 ~
 36 0 0
 D1
@@ -493,9 +494,9 @@ You see a VERY long drop down.
 0 -1 2344
 S
 #2300
-Preparation room~
-  This is one of the side rooms off of the tomb chamber.  A table
-stands here covered with the tools of mummification. 
+Preparation Room~
+  This is one of the side rooms off of the tomb chamber.  A table stands
+here covered with the tools of mummification. 
 ~
 36 9 0
 D2
@@ -504,12 +505,12 @@ D2
 0 -1 2298
 S
 #2301
-The rope to the Pyramid~
-  You have a good view from up here, hope you aren't afraid of
-heights. The rope continues up disappearing over a ledge.  Looking over
-your shoulder you see the vast expanses of the desert stretching off
-to the horizon.  Evil permeates the stones of the Pyramid.  The rope
-continues up and trails off below. 
+The Rope to the Pyramid~
+  You have a good view from up here, hope you aren't afraid of heights.
+The rope continues up disappearing over a ledge.  Looking over your
+shoulder you see the vast expanses of the desert stretching off to the
+horizon.  Evil permeates the stones of the Pyramid.  The rope continues
+up and trails off below. 
 ~
 36 0 0
 D4
@@ -522,7 +523,7 @@ D5
 0 -1 2294
 S
 #2302
-Treasure room~
+Treasure Room~
   Many of Akinra's most prized possessions lie here in ornately carved
 chests. 
 ~
@@ -548,7 +549,7 @@ D5
 0 -1 2305
 S
 #2304
-Storage room~
+Storage Room~
   This room is filled with religious artifacts...  candles, robes,
 incense, and small stone daggers (too small to be useful). 
 ~
@@ -560,8 +561,8 @@ D0
 S
 #2305
 Corridor~
-  A mural of mosaic tiles line the walls depicting the empire of
-Akinra at its height of power.  Passages lead east west and south. 
+  A mural of mosaic tiles line the walls depicting the empire of Akinra
+at its height of power.  Passages lead east west and south. 
 ~
 36 9 0
 D1
@@ -582,9 +583,9 @@ D4
 0 -1 2303
 S
 #2306
-East face of Pyramid~
+East Face of Pyramid~
   Sand, sand, and more sand...  off into the distance you see a
-sandstorm.  Is it heading this way ? 
+sandstorm.  Is it heading this way? 
 ~
 36 0 0
 D0
@@ -602,9 +603,9 @@ You see a VERY long drop down.
 0 -1 2344
 S
 #2307
-South face of Pyramid~
-  Heat beats down upon you.  Looking out across the desert you see
-the ruins of a once great city to the south-west. 
+South Face of Pyramid~
+  Heat beats down upon you.  Looking out across the desert you see the
+ruins of a once great city to the southwest. 
 ~
 36 0 0
 D1
@@ -624,8 +625,7 @@ S
 #2308
 Guardian's Room~
   This room appears to have one purpose, to house the Stone Golem
-standing here.  His last action seems to have been grasping a stone
-key. 
+standing here.  His last action seems to have been grasping a stone key. 
 ~
 36 9 0
 D2
@@ -635,8 +635,8 @@ door~
 S
 #2309
 West Corridor~
-  The corridor ends here.  There are doors to the north and south,
-the corridor leaves east. 
+  The corridor ends here.  There are doors to the north and south, the
+corridor leaves east. 
 ~
 36 9 0
 D0
@@ -654,7 +654,7 @@ door s~
 S
 #2310
 Guardian's Room~
-  This room is non-descrip, save the clay spattered on the ground. 
+  This room is nondescript, save the clay spattered on the ground. 
 ~
 36 9 0
 D0
@@ -664,9 +664,9 @@ door~
 S
 #2311
 Guardian's Room~
-  This room pales in comparison to the others.  The only noteworthy
-item here is the HUGE chair...  and the golem sitting in it.  He stands
-at your entrance. 
+  This room pales in comparison to the others.  The only noteworthy item
+here is the HUGE chair... and the golem sitting in it.  He stands at your
+entrance. 
 ~
 36 9 0
 D2
@@ -695,9 +695,9 @@ D3
 S
 #2313
 Room of Anubis~
-  You have entered an ornately guilded throne room.  Sitting upon
-the giant throne is the mighty figure of Anubis, wearing a glowing
-key on a chain about his neck. 
+  You have entered an ornately gilded throne room.  Sitting upon the
+giant throne is the mighty figure of Anubis, wearing a glowing key on a
+chain about his neck. 
 ~
 36 9 0
 D0
@@ -707,11 +707,11 @@ gate~
 S
 #2314
 Culdesac~
-  The murals continue into this room, but tell a different story.
-They show images of death and pain as demonic beings cruelly torture
-Egyptian heroes.  The passage way ends and along the floor you notice
-an iron door set into the ground.  The image of a horned devil adorns
-the handle.  The only other way is north to the chamber. 
+  The murals continue into this room, but tell a different story.  They
+show images of death and pain as demonic beings cruelly torture Egyptian
+heroes.  The passageway ends and along the floor you notice an iron door
+set into the ground.  The image of a horned devil adorns the handle.  The
+only other way is north to the chamber. 
 ~
 36 9 0
 D0
@@ -726,7 +726,7 @@ iron~
 37 2295 2328
 S
 #2315
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 9 0
@@ -741,7 +741,7 @@ The maze is very twisty here... your not sure where this leads to.
 0 -1 2315
 S
 #2316
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 9 0
@@ -751,7 +751,7 @@ D1
 0 -1 2317
 S
 #2317
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 9 0
@@ -766,7 +766,7 @@ The maze continues. You hear chanting and the sounds of slithering.
 0 -1 2316
 S
 #2318
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 9 0
@@ -784,7 +784,7 @@ D3
 0 -1 2317
 S
 #2319
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 9 0
@@ -799,7 +799,7 @@ D3
 0 -1 2318
 S
 #2320
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 9 0
@@ -815,8 +815,8 @@ The maze continues to the south.
 0 -1 2326
 S
 #2321
-Maze ?~
-  a bunch of twisty passages that all look alike. 
+Maze?~
+  A bunch of twisty passages that all look alike. 
 ~
 36 9 0
 D0
@@ -837,7 +837,7 @@ D3
 0 -1 2320
 S
 #2322
-Maze ?~
+Maze?~
   A bunch of twisty passages that all look alike. 
 ~
 36 9 0
@@ -855,7 +855,7 @@ D3
 0 -1 2321
 S
 #2323
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 9 0
@@ -865,7 +865,7 @@ D3
 0 -1 2322
 S
 #2324
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 9 0
@@ -879,10 +879,10 @@ D2
 0 -1 2330
 S
 #2325
-Dead End.~
-  This corridor ends here, but a lonely Spectre looks up as you
-enter. He is carrying a sapphire bracelet.  He looks into your eyes
-almost as if too say, "I'm sorry, but I have to kill you.  " 
+Dead End~
+  This corridor ends here, but a lonely Spectre looks up as you enter. 
+He is carrying a sapphire bracelet.   He looks into your eyes almost as
+if too say, "I'm sorry, but I have to kill you.".
 ~
 36 9 0
 D0
@@ -891,7 +891,7 @@ D0
 0 -1 2319
 S
 #2326
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 9 0
@@ -907,7 +907,7 @@ The maze continues to the south.
 0 -1 2332
 S
 #2327
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 9 0
@@ -925,7 +925,7 @@ D2
 0 -1 2333
 S
 #2328
-Maze ?~
+Maze?~
   You have entered the King's Labyrinth.  Passages lead off in all
 directions.  You think you hear movement nearby. 
 ~
@@ -952,7 +952,7 @@ iron~
 37 2295 2314
 S
 #2329
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 9 0
@@ -966,7 +966,7 @@ D3
 0 -1 2328
 S
 #2330
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 9 0
@@ -984,7 +984,7 @@ D2
 0 -1 2336
 S
 #2331
-Maze ?~
+Maze?~
   A maze of twisting passages that all look alike. 
 ~
 36 9 0
@@ -998,7 +998,7 @@ D3
 0 -1 2330
 S
 #2332
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 9 0
@@ -1014,7 +1014,7 @@ The maze continues south. You hear sounds from this direction.
 0 -1 2338
 S
 #2333
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 9 0
@@ -1024,7 +1024,7 @@ D0
 0 -1 2327
 S
 #2334
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 9 0
@@ -1038,7 +1038,7 @@ D2
 0 -1 2340
 S
 #2335
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 9 0
@@ -1048,7 +1048,7 @@ D0
 0 -1 2329
 S
 #2336
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 9 0
@@ -1062,7 +1062,7 @@ D2
 0 -1 2342
 S
 #2337
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 9 0
@@ -1076,7 +1076,7 @@ D2
 0 -1 2343
 S
 #2338
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike.  You think you might
 hear the sound of blowing wind from below. 
 ~
@@ -1088,7 +1088,7 @@ The maze continues to the north.
 0 -1 2332
 S
 #2339
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 0 0
@@ -1098,7 +1098,7 @@ D1
 0 -1 2340
 S
 #2340
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 9 0
@@ -1116,7 +1116,7 @@ D3
 0 -1 2339
 S
 #2341
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 9 0
@@ -1130,7 +1130,7 @@ D3
 0 -1 2340
 S
 #2342
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 9 0
@@ -1144,7 +1144,7 @@ D3
 0 -1 2341
 S
 #2343
-Maze ?~
+Maze?~
   A maze of twisty passages that all look alike. 
 ~
 36 9 0
@@ -1154,12 +1154,65 @@ D0
 0 -1 2337
 S
 #2344
-Desert Floor.~
-  For some strange reason you decided to jump off the pyramid to
-commit suicide!  You're dead. 
+Desert Floor~
+  For some strange reason you decided to jump off the pyramid to commit
+suicide!  You're dead. 
 ~
 36 4 0
 S
+#LAYOUT
+2294 1 500 900 550 950
+2295 0 600 800 650 850
+2296 2 400 1000 450 1050
+2297 3 300 1100 350 1150
+2298 1 500 900 550 950
+2299 3 100 1100 150 1150
+2300 1 300 900 350 950
+2301 2 400 1000 450 1050
+2302 1 500 1100 550 1150
+2303 1 500 700 550 750
+2304 1 700 900 750 950
+2305 0 600 600 650 650
+2306 3 500 1300 550 1350
+2307 3 500 1100 550 1150
+2308 0 400 400 450 450
+2309 0 600 400 650 450
+2310 0 800 400 850 450
+2311 0 400 800 450 850
+2312 0 600 800 650 850
+2313 0 800 800 850 850
+2314 0 800 600 850 650
+2315 -1 500 300 550 350
+2316 -1 500 500 550 550
+2317 -1 500 700 550 750
+2318 -1 500 900 550 950
+2319 -1 500 1100 550 1150
+2320 -1 700 100 750 150
+2321 -1 700 300 750 350
+2322 -1 700 500 750 550
+2323 -1 700 700 750 750
+2324 -1 700 900 750 950
+2325 -1 700 1100 750 1150
+2326 -1 900 100 950 150
+2327 -1 900 300 950 350
+2328 -1 900 500 950 550
+2329 -1 900 700 950 750
+2330 -1 900 900 950 950
+2331 -1 900 1100 950 1150
+2332 -1 1100 100 1150 150
+2333 -1 1100 300 1150 350
+2334 -1 1100 500 1150 550
+2335 -1 1100 700 1150 750
+2336 -1 1100 900 1150 950
+2337 -1 1100 1100 1150 1150
+2338 -1 1300 100 1350 150
+2339 -1 1300 300 1350 350
+2340 -1 1300 500 1350 550
+2341 -1 1300 700 1350 750
+2342 -1 1300 900 1350 950
+2343 -1 1300 1100 1350 1150
+2344 2 600 1000 650 1050
+~
 #ZONE
 #1000
 The Pyramid~

@@ -286,7 +286,7 @@ A
 #2193
 whip snake threeheaded~
 a snake headed whip~
-A whip with three snake heads has been left here
+A whip with three snake heads has been left here.
 ~
 slash~
 5 65 8193 65
@@ -297,7 +297,7 @@ A
 #2194
 whip snake fourheaded~
 a snake headed whip~
-A whip with four snake heads has been left here
+A whip with four snake heads has been left here.
 ~
 slash~
 5 65 8193 65
@@ -308,7 +308,7 @@ A
 #2195
 longsword black~
 a black longsword~
-A black longsword has been carelessly left here
+A black longsword has been carelessly left here.
 ~
 slash~
 5 65 8193 65
@@ -319,7 +319,7 @@ A
 #2196
 whip snake fiveheaded~
 a snake headed whip~
-A whip with 5 snake heads is lying here
+A whip with 5 snake heads is lying here.
 ~
 slash~
 5 65 8193 2147483713
@@ -332,7 +332,7 @@ A
 #2197
 whip snake sixheaded~
 a snake headed whip~
-A whip with six snake heads has been dropped here
+A whip with six snake heads has been dropped here.
 ~
 slash~
 5 65 8193 2147483713
@@ -345,7 +345,7 @@ A
 #2198
 bracers iron~
 a pair of bracers~
-A pair of bracers has been dropped here
+A pair of bracers has been dropped here.
 ~
 ~
 9 65 257 73
@@ -356,7 +356,7 @@ A
 #2199
 gauntlets iron~
 a pair of gauntlets~
-A pair of gauntlets has been dropped
+A pair of gauntlets has been dropped.
 ~
 ~
 9 70 129 107
@@ -367,7 +367,7 @@ A
 #2200
 wand lightning blue silver~
 a silvery blue wand~
-A silvery blue wand has been dropped in the dirt
+A silvery blue wand has been dropped in the dirt.
 ~
 ~
 3 33554497 16385 958
@@ -376,7 +376,7 @@ A silvery blue wand has been dropped in the dirt
 #2201
 helmet helm~
 a small helmet~
-A small helmet lies up against a rock
+A small helmet lies up against a rock.
 ~
 ~
 9 33554496 17 989
@@ -387,7 +387,7 @@ A
 #2202
 hat green~
 a small bright green hat~
-A small bright green hat lies in the dirt
+A small bright green hat lies in the dirt.
 ~
 ~
 11 128 17 0
@@ -408,17 +408,17 @@ A black onyx key rests here.
 1 0 0
 E
 black onyx key~
-It's just a black onyx key, you moron.~
+It's just a black onyx key, you moron.
+~
 #ROOMS
 #2184
 City Entrance~
-  You are standing at the entrance of a small underground city.
-The city gates stand to your south, finely crafted from adamantine.
-You guess the workmanship to be that of drow.  Standing to the north,
-you see a large palace, which seems to be made of solid black onyx.
-The palace doors are trimmed in gold.  From the south, you hear the
-bustling sounds of a busy city.  Looking up, you see a small, mine
-like tunnel. 
+  You are standing at the entrance of a small underground city.  The city
+gates stand to your south, finely crafted from adamantine.  You guess the
+workmanship to be that of drow.  Standing to the north, you see a large
+palace, which seems to be made of solid black onyx.  The palace doors are
+trimmed in gold.  From the south, you hear the bustling sounds of a busy
+city.  Looking up, you see a small, mine like tunnel. 
 ~
 34 8 0
 D0
@@ -438,12 +438,13 @@ gate~
 0 -1 2020
 E
 gate~
-A large adamantine gate with giant spider shaped emblems stands here.~
+  A large adamantine gate with giant spider shaped emblems stands here.
+~
 S
 #2185
-City street~
-  You walk along a highly ornate street going north-south.  A large
-gate lies to the east while a building lies to the west. 
+City Street~
+  You walk along a highly ornate street going north-south.  A large gate
+lies to the east while a building lies to the west. 
 ~
 34 9 0
 D0
@@ -464,7 +465,7 @@ D3
 0 0 2206
 S
 #2186
-City street~
+City Street~
   You walk along a highly ornate city street going north and west. 
 ~
 34 9 0
@@ -478,7 +479,7 @@ D3
 0 0 2187
 S
 #2187
-City street~
+City Street~
   You walk along a highly ornate city street going east-west.  A large
 house stands to the south. 
 ~
@@ -498,9 +499,9 @@ D3
 S
 #2188
 3rd House~
-  You stand inside the 3rd house of the city; it is fairly well
-decorated by drow standards having a few statues, murals and such.
-A door leads to the south. 
+  You stand inside the 3rd house of the city; it is fairly well decorated
+by drow standards having a few statues, murals and such.  A door leads to
+the south. 
 ~
 34 9 0
 D0
@@ -514,9 +515,8 @@ D2
 S
 #2189
 Throne Room~
-  The throne room of the 3rd house is about as decorated as the
-inner courtyard except with a blood covered altar in the center of
-the room. 
+  The throne room of the 3rd house is about as decorated as the inner
+courtyard except with a blood covered altar in the center of the room. 
 ~
 34 9 0
 D0
@@ -525,7 +525,7 @@ D0
 1 -1 2188
 S
 #2190
-City street~
+City Street~
   You walk along a highly ornate city street going east-west.  To the
 north is a large building. 
 ~
@@ -544,9 +544,9 @@ D3
 0 0 2191
 S
 #2191
-City street~
-  You walk along a highly ornate city street leading north and east.
-To the south is an extremely large house. 
+City Street~
+  You walk along a highly ornate city street leading north and east.  To
+the south is an extremely large house. 
 ~
 34 9 0
 D0
@@ -579,8 +579,8 @@ D3
 S
 #2193
 Throne Room~
-  The throne room of the 2nd house is just a little more decorative
-than the inner courtyard having an altar in the center of the room. 
+  The throne room of the 2nd house is just a little more decorative than
+the inner courtyard, having an altar in the center of the room. 
 ~
 34 9 0
 D1
@@ -590,9 +590,9 @@ D1
 S
 #2194
 Main Gate~
-  You are at the entrance to the 1st house of the city.  A large
-gate, almost as big and elegant as the one at the entrance to the
-city, stands here. 
+  You are at the entrance to the 1st house of the city.  A large gate,
+almost as big and elegant as the one at the entrance to the city, stands
+here. 
 ~
 34 9 0
 D0
@@ -627,8 +627,8 @@ D3
 S
 #2196
 Throne Room~
-  The throne room of the 1st house is in one word...  awesome.
-It is so horrifying it is almost beautiful. 
+  The throne room of the 1st house is in one word... awesome.  It is so
+horrifying it is almost beautiful. 
 ~
 34 9 0
 D0
@@ -643,7 +643,7 @@ S
 #2197
 Main Chamber~
   This is the council chamber for the Matron Mother herself.  A huge
-table and chairs surrounding it sits in the center of the room. 
+table, and chairs surrounding it, sit in the center of the room. 
 ~
 34 9 0
 D2
@@ -652,7 +652,7 @@ D2
 1 -1 2196
 S
 #2198
-City street~
+City Street~
   You walk along a highly ornate city street leading north-south and
 east. 
 ~
@@ -671,7 +671,7 @@ D2
 0 0 2194
 S
 #2199
-City street~
+City Street~
   You walk along a highly ornate city street leading south.  A building
 is to the west. 
 ~
@@ -697,7 +697,7 @@ D1
 1 -1 2199
 S
 #2201
-City street~
+City Street~
   You walk along a highly ornate city street going east-west.  To the
 north is a giant temple. 
 ~
@@ -717,7 +717,7 @@ D3
 0 0 2198
 S
 #2202
-Warrior's Academy~
+Warriors' Academy~
   This looks more like a barracks than a school. 
 ~
 34 9 0
@@ -728,9 +728,9 @@ D2
 S
 #2203
 Entrance to the Temple of Lloth~
-  The temple is the largest building in the city.  Even it's doors
-are beyond imagination.  Inside of the temple entrance, the walls
-are made of gold and adamantine. 
+  The temple is the largest building in the city.  Even its doors are
+beyond imagination.  Inside of the temple entrance, the walls are made of
+gold and adamantine. 
 ~
 34 9 0
 D2
@@ -743,7 +743,7 @@ D5
 0 0 2210
 S
 #2204
-Mage's Academy~
+Mages' Academy~
   The mages academy is fairly well decorated see that the drow prefer
 magic over physical power greatly. 
 ~
@@ -754,7 +754,7 @@ D2
 1 -1 2205
 S
 #2205
-City street~
+City Street~
   You walk along a highly ornate city street going eastward.  To the
 north is a building. 
 ~
@@ -778,8 +778,8 @@ D3
 S
 #2206
 Slave Chamber~
-  The room is in shambles.  Straw is strewn all about the room as
-beds for the unfortunate creatures who have fallen prey to drow. 
+  The room is in shambles.  Straw is strewn all about the room as beds
+for the unfortunate creatures who have fallen prey to drow. 
 ~
 34 9 0
 D0
@@ -792,9 +792,9 @@ D1
 0 0 2185
 S
 #2207
-City street~
-  You walk along a highly ornate city street leading west and south.
-To the north is a relatively small house. 
+City Street~
+  You walk along a highly ornate city street leading west and south.  To
+the north is a relatively small house. 
 ~
 34 9 0
 D0
@@ -811,9 +811,9 @@ D3
 0 0 2205
 S
 #2208
-4th house~
-  You stand inside the 4th house of the city.  Its inner courtyard
-is rather dull by drow standards and rather small as well. 
+4th House~
+  You stand inside the 4th house of the city.  Its inner courtyard is
+rather dull by drow standards and rather small as well. 
 ~
 34 9 0
 D1
@@ -827,9 +827,8 @@ D2
 S
 #2209
 Throne Room~
-  The throne room is basically similar to the inner courtyard in
-regards to decor.  there is a small throne behind the altar but that
-is about it. 
+  The throne room is basically similar to the inner courtyard in regards
+to decor.  There is a small throne behind the altar but that is about it. 
 ~
 34 9 0
 D3
@@ -838,10 +837,10 @@ D3
 0 0 2208
 S
 #2210
-Entrance Way~
-  You stand in the entrance way to the temple which opens up to the
-north into a large hallway going east and west.  Small statues of
-spiders line the entrance way's walls. 
+Entry Way~
+  You stand in the entrance way to the temple which opens up to the north
+into a large hallway going east and west.  Small statues of spiders line
+the entrance way's walls. 
 ~
 34 9 0
 D0
@@ -856,10 +855,9 @@ S
 #2211
 Hallway~
   You are in a long hallway lined with adamantine.  The walls are
-engraved with pictures of elves and spiders.  The hallway continues
-east and west.  As you look down the hallway you can make out one
-or two figures moving away from you.  To the north is a obsidian
-stairway. 
+engraved with pictures of elves and spiders.  The hallway continues east
+and west.  As you look down the hallway you can make out one or two
+figures moving away from you.  To the north is a obsidian stairway. 
 ~
 34 9 0
 D0
@@ -882,9 +880,9 @@ S
 #2212
 Long Hallway~
   You are in a long hallway lined with adamantine.  The walls are
-engraved with pictures of elves and spiders.  The hallway continues
-east and west.  As you look down the hallway you can make out one or
-two figures moving away from you. 
+engraved with pictures of elves and spiders.  The hallway continues east
+and west.  As you look down the hallway you can make out one or two
+figures moving away from you. 
 ~
 34 9 0
 D1
@@ -899,9 +897,9 @@ S
 #2213
 Long Hallway~
   You are in a long hallway lined with adamantine.  The walls are
-engraved with pictures of elves and spiders.  The hallway continues
-east and west.  As you look down the hallway you can make out one or
-two figures moving away from you.  To the north is a door. 
+engraved with pictures of elves and spiders.  The hallway continues east
+and west.  As you look down the hallway you can make out one or two
+figures moving away from you.  To the north is a door. 
 ~
 34 9 0
 D0
@@ -920,9 +918,9 @@ S
 #2214
 Long Hallway~
   You are in a long hallway lined with adamantine.  The walls are
-engraved with pictures of elves and spiders.  The hallway continues
-east and west.  As you look down the hallway you can make out one or
-two figures moving away from you. 
+engraved with pictures of elves and spiders.  The hallway continues east
+and west.  As you look down the hallway you can make out one or two
+figures moving away from you. 
 ~
 34 9 0
 D1
@@ -937,9 +935,9 @@ S
 #2215
 Long Hallway~
   You are in a long hallway lined with adamantine.  The walls are
-engraved with pictures of elves and spiders.  The hallway continues
-east and west.  As you look down the hallway you can make out one or
-two figures moving away from you. 
+engraved with pictures of elves and spiders.  The hallway continues east
+and west.  As you look down the hallway you can make out one or two
+figures moving away from you. 
 ~
 34 9 0
 D1
@@ -954,9 +952,9 @@ S
 #2216
 Long Hallway~
   You are in a long hallway lined with adamantine.  The walls are
-engraved with pictures of elves and spiders.  The hallway continues
-east and west.  As you look down the hallway you can make out one or
-two figures moving away from you.  To the south is a door. 
+engraved with pictures of elves and spiders.  The hallway continues east
+and west.  As you look down the hallway you can make out one or two
+figures moving away from you.  To the south is a door. 
 ~
 34 9 0
 D1
@@ -973,10 +971,10 @@ D3
 0 0 2218
 S
 #2217
-Warrior's Barracks~
-  The room is a complete mess.  None of the beds are made, clothes
-and other items have been left all about the room.  Well drow warriors
-never were known for neatness. 
+Warriors' Barracks~
+  The room is a complete mess.  None of the beds are made, clothes and
+other items have been left all about the room.  Well, drow warriors never
+were known for neatness. 
 ~
 34 9 0
 D0
@@ -987,9 +985,9 @@ S
 #2218
 Long Hallway~
   You are in a long hallway lined with adamantine.  The walls are
-engraved with pictures of elves and spiders.  The hallway continues
-east and west.  As you look down the hallway you can make out one or
-two figures moving away from you. 
+engraved with pictures of elves and spiders.  The hallway continues east
+and west.  As you look down the hallway you can make out one or two
+figures moving away from you. 
 ~
 34 9 0
 D1
@@ -1018,8 +1016,8 @@ D4
 S
 #2220
 Grand Hallway~
-  You are standing in the middle of a grand hallway.  The walls are
-of the purest adamantine with gold trim.  Mosaics line the walls. 
+  You are standing in the middle of a grand hallway.  The walls are of
+the purest adamantine with gold trim.  Mosaics line the walls. 
 ~
 34 9 0
 D0
@@ -1036,11 +1034,10 @@ D5
 0 0 2219
 S
 #2221
-Mage's Barracks~
-  The mage's living quarters is rather clean with the exception of a
-few used component containers.  It is rather well decorated as well.
-Cots line the floor for the mages to sleep on.  the only door is to
-the west. 
+Mages' Barracks~
+  The mage's living quarters is rather clean with the exception of a few
+used component containers.  It is rather well decorated as well.  Cots
+line the floor for the mages to sleep on.  The only door is to the west. 
 ~
 34 9 0
 D3
@@ -1050,9 +1047,9 @@ D3
 S
 #2222
 Grand Hallway~
-  You are walking down a grand hallway, heavily decorated with
-adamantine and gold.  To the north the hall goes down a flight of
-stairs while a door is too the west. 
+  You are walking down a grand hallway, heavily decorated with adamantine
+and gold.  To the north the hall goes down a flight of stairs while a
+door is too the west. 
 ~
 34 9 0
 D2
@@ -1069,10 +1066,10 @@ D5
 0 0 2224
 S
 #2223
-Cleric's Barracks~
+Clerics' Barracks~
   The bed chamber is brightly decorated with spider shaped statues,
-murals and the like.  Large beds line the floor making this a
-comfortable room to live in. 
+murals and the like.  Large beds line the floor making this a comfortable
+room to live in. 
 ~
 34 9 0
 D1
@@ -1097,9 +1094,9 @@ D4
 S
 #2225
 Main Chamber~
-  This is the south side of a large auditorium used for services by
-the drow priestesses.  In the center is a large sacrificial pit and
-beyond that is an altar. 
+  This is the south side of a large auditorium used for services by the
+drow priestesses.  In the center is a large sacrificial pit and beyond
+that is an altar. 
 ~
 34 9 0
 D1
@@ -1116,9 +1113,9 @@ D3
 0 0 2228
 S
 #2226
-East side of Chamber~
-  You are on the east side of the chamber overlooking the pit.
-To the east is a door while to the north is an altar. 
+East Side of Chamber~
+  You are on the east side of the chamber overlooking the pit.  To the
+east is a door while to the north is an altar. 
 ~
 34 9 0
 D0
@@ -1146,9 +1143,9 @@ D4
 0 -1 2229
 S
 #2228
-West side of Chamber~
-  You are on the west side of the main chamber overlooking a
-sacrificial pit.  To the north is an altar. 
+West Side of Chamber~
+  You are on the west side of the main chamber overlooking a sacrificial
+pit.  To the north is an altar. 
 ~
 34 9 0
 D0
@@ -1162,10 +1159,10 @@ D2
 S
 #2229
 The Altar~
-  You are standing in front of a highly and freshly bloodstained
-altar. Engraved on the top of the altar is a giant spider with a human
-head. Looking down from the altar you see a large sacrificial pit.
-Maybe you will get to be one! 
+  You are standing in front of a highly and freshly bloodstained altar.
+Engraved on the top of the altar is a giant spider with a human head.
+Looking down from the altar you see a large sacrificial pit.  Maybe you
+will get to be one! 
 ~
 34 9 0
 D0
@@ -1202,10 +1199,9 @@ D3
 S
 #2231
 Slave Pen~
-  Rotten meat and breads lie about the floor while shackles hang from
-the walls.  The room reeks of death.  You almost become nauseated
-and decide to leave the room since you were obviously too late to
-save the slaves. 
+  Rotten meat and breads lie about the floor while shackles hang from the
+walls.  The room reeks of death.  You almost become nauseated and decide
+to leave the room since you were obviously too late to save the slaves. 
 ~
 34 9 0
 D2
@@ -1216,8 +1212,8 @@ S
 #2232
 Dais~
   You stand upon a dais behind the altar.  Above you is a enormous
-illusion of a female drow turning into a giant spider and back
-again. There is a door to the west. 
+illusion of a female drow turning into a giant spider and back again.
+There is a door to the west. 
 ~
 34 73 0
 D2
@@ -1242,8 +1238,8 @@ D1
 S
 #2234
 Weaponsmaster's Chamber~
-  This one person bed chamber is very elegant.  The owner must be
-held in high to get this kind of treatment. 
+  This one person bedchamber is very elegant.  The owner must be held in
+high esteem to get this kind of treatment. 
 ~
 34 73 0
 D2
@@ -1253,15 +1249,14 @@ D2
 S
 #2235
 The Throne Room of Drow~
-  This is a massive hall, with walls made of solid onyx.  The light
-from a massive chandelier illuminates the large hall, making the onyx
-walls glisten.  The floor is covered in a thick, deep red shag carpet,
-except for an aisle spanning the center of the hall, which leads to
-two thrones.  One huge throne, made of gold and ivory, has a demon's
-leering face hanging over it's back, and the second, smaller throne
-has the legs of a spider curling around the cushion.  There are two
-gold doors, one leading east, and the other leading west, as well as
-the exit to the south. 
+  This is a massive hall, with walls made of solid onyx.  The light from
+a massive chandelier illuminates the large hall, making the onyx walls
+glisten.  The floor is covered in a thick, deep red shag carpet, except
+for an aisle spanning the center of the hall, which leads to two thrones.
+One huge throne, made of gold and ivory, has a demon's leering face
+hanging over it's back, and the second, smaller throne has the legs of a
+spider curling around the cushion.  There are two gold doors, one leading
+east, and the other leading west, as well as the exit to the south. 
 ~
 35 12 0
 D1
@@ -1279,13 +1274,13 @@ door west~
 S
 #2236
 Wuuty's Room~
-  This is the room of Wuuty, the Dark Dwarf High Priest of Lolth.
-This room is dominated by a large altar, bearing the likeness of the
-Spider Queen herself on the sacrificial table, her legs curling up to
-surround whoever is unfortunate enough to be placed there.  The table
-is stained the dark color of the blood of her sacrifices.  In the
-corner, you see a small bed chamber, where the High Priest sleeps.
-The only exit is to the west. 
+  This is the room of Wuuty, the Dark Dwarf High Priest of Lolth.  This
+room is dominated by a large altar, bearing the likeness of the Spider
+Queen herself on the sacrificial table, her legs curling up to surround
+whoever is unfortunate enough to be placed there.  The table is stained
+the dark color of the blood of her sacrifices.  In the corner, you see a
+small bed chamber, where the High Priest sleeps.  The only exit is to the
+west. 
 ~
 35 12 0
 D3
@@ -1295,11 +1290,10 @@ door~
 S
 #2237
 Gimhael's Room~
-  This is the bedroom of Gimhael, Prince of the Drow.  The bed in
-here dominates the entire room.  It's canopied in red silk, draping
-down to the edge of the red satin sheets.  The floor is carpeted
-in a dark black shag, which matches the color of the onyx walls.
-The only exit is east. 
+  This is the bedroom of Gimhael, Prince of the Drow.  The bed in here
+dominates the entire room.  It's canopied in red silk, draping down to
+the edge of the red satin sheets.  The floor is carpeted in a dark black
+shag, which matches the color of the onyx walls.  The only exit is east. 
 ~
 35 12 0
 D1

@@ -83,7 +83,7 @@ worm giant~
 the giant, purple sand worm~
 A giant, purple sand worm thrusts up out of the sand and attacks!
 ~
-He's EXTREMELY big, mean, and purple. Watch out!
+He's EXTREMELY big, mean, and purple.  Watch out!
 ~
 4194338 1048576 -100 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -101,7 +101,7 @@ the flaming dracolich~
 A fiery pile of bones rises up to form a skeletal dracolich.
 ~
 The flaming dracolich is now only bone with pieces of flesh hanging from
-it. Obviously it no longer fears death.
+it.  Obviously it no longer fears death.
 ~
 34 134217736 -1000 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -270,8 +270,7 @@ A small silver vial rests here.
 #2014
 pick~
 a small mining pick~
-A small mining pick made of what appears to be silver lies on the
-ground.
+A small mining pick made of what appears to be silver lies on the ground.
 ~
 pierce~
 5 0 8193 2147483713
@@ -376,7 +375,7 @@ D3
 0 0 2009
 S
 #2011
-A long tunnel~
+A Long Tunnel~
   The tunnel branches off north. 
 ~
 31 9 7 15 1
@@ -394,7 +393,7 @@ D3
 0 0 2010
 S
 #2012
-A long tunnel~
+A Long Tunnel~
   The tunnel branches off south. 
 ~
 31 9 7 15 1
@@ -412,7 +411,7 @@ D3
 0 0 2011
 S
 #2013
-A long tunnel~
+A Long Tunnel~
   The tunnel branches off to the south. 
 ~
 31 9 7 15 1
@@ -430,10 +429,10 @@ D3
 0 0 2012
 S
 #2014
-An underground lake~
-  You are floating on a jet-black underground lake fed by dripping
-water and lime from above.  The tunnel continues to the east and the
-river leads back west.  To the north is a roughly-hewn hallway. 
+An Underground Lake~
+  You are floating on a jet-black underground lake fed by dripping water
+and lime from above.  The tunnel continues to the east and the river
+leads back west.  To the north is a roughly hewn hallway. 
 ~
 31 9 7 0 0
 D0
@@ -454,7 +453,7 @@ D3
 0 0 2013
 S
 #2015
-A long narrow tunnel~
+A Long Narrow Tunnel~
   The tunnel rises sharply to the east. 
 ~
 31 9 5
@@ -468,9 +467,9 @@ D3
 0 0 2014
 S
 #2016
-A wide tunnel~
-  The tunnel continues east and west.  To the east the tunnel dives
-down into a bright light. 
+A Wide Tunnel~
+  The tunnel continues east and west.  To the east the tunnel dives down
+into a bright light. 
 ~
 31 9 5
 D1
@@ -483,9 +482,9 @@ D3
 0 0 2015
 S
 #2017
-Cave-in~
-  You stand at the edge of a large pile of rubble created from the
-last rock-slide. 
+Cave-In~
+  You stand at the edge of a large pile of rubble created from the last
+rock-slide. 
 ~
 31 9 5
 D2
@@ -498,9 +497,9 @@ You can easily slide down the rocks without getting hurt.~
 0 0 2018
 S
 #2018
-At the foot of the rubble~
-  You are at the bottom of a large pile of rubble.  A tunnel branches
-off to the north and east. 
+At the Foot of the Rubble~
+  You are at the bottom of a large pile of rubble.  A tunnel branches off
+to the north and east. 
 ~
 31 9 5
 D0
@@ -517,9 +516,9 @@ D4
 0 0 2017
 S
 #2019
-Cave entrance~
-  You stand in the middle of a large and beautiful cave.  A path
-leads deeper into the darkness. 
+Cave Entrance~
+  You stand in the middle of a large and beautiful cave.  A path leads
+deeper into the darkness. 
 ~
 31 9 5
 D2
@@ -532,9 +531,9 @@ You look down into the cave. Bones are strewn about everywhere.~
 0 0 2020
 S
 #2020
-Giant cave~
-  This cavern overwhelms you.  The walls and ceiling seem miles
-away. Bones of previous adventurers lie strewn on the cavern floor. 
+Giant Cave~
+  This cavern overwhelms you.  The walls and ceiling seem miles away. 
+Bones of previous adventurers lie strewn on the cavern floor. 
 ~
 31 9 5
 D0
@@ -551,7 +550,7 @@ D5
 0 0 2184
 S
 #2021
-Narrow bend~
+Narrow Bend~
   The tunnel turns to the south and west. 
 ~
 31 9 5
@@ -565,7 +564,7 @@ D3
 0 0 2018
 S
 #2022
-Large cave~
+Large Cave~
   You are standing in a large cave.  Many furs are spread out on the
 floor. 
 ~
@@ -580,7 +579,7 @@ D1
 0 -1 2023
 S
 #2023
-Damp hallway~
+Damp Hallway~
   The walls here are extremely damp, as well as the floor. 
 ~
 31 9 5
@@ -594,7 +593,7 @@ D3
 0 0 2022
 S
 #2024
-Underground pool~
+Underground Pool~
   You are wading in a knee deep pool of lime-water. 
 ~
 31 9 6
@@ -608,9 +607,9 @@ D3
 0 0 2023
 S
 #2025
-Damp hallway~
-  The walls of the tunnel are extremely damp here.  You hear the
-faint sound of running water to the south. 
+Damp Hallway~
+  The walls of the tunnel are extremely damp here.  You hear the faint
+sound of running water to the south. 
 ~
 31 9 5
 D0
@@ -623,9 +622,9 @@ D2
 0 0 2014
 S
 #2026
-Narrow crawlway~
-  This crawlway is just big enough for a human to crawl through or
-a halfling to walk through. 
+Narrow Crawlway~
+  This crawlway is just big enough for a human to crawl through or a
+halfling to walk through. 
 ~
 31 9 5
 D0
@@ -642,9 +641,9 @@ You smell the fragrant odor of fungus.~
 0 0 2028
 S
 #2027
-Large cavern~
-  You have entered a very large cavern.  The rock formations would
-amaze almost any dwarf. 
+Large Cavern~
+  You have entered a very large cavern.  The rock formations would amaze
+almost any dwarf. 
 ~
 31 9 5
 D0
@@ -657,9 +656,9 @@ D3
 0 0 2026
 S
 #2028
-Fungus patch~
-  As you walk through the fungus patch, you are shot at by many
-millions of spores.  You can hardly breathe. 
+Fungus Patch~
+  As you walk through the fungus patch, you are shot at by many millions
+of spores.  You can hardly breathe. 
 ~
 31 9 5
 D0
@@ -672,9 +671,9 @@ The fragrant smell of fungus spores continues to the east~
 0 0 2029
 S
 #2029
-Fungus path~
-  As you walk along the path, millions of spores are shot at you.
-You can hardly breathe. 
+Fungus Path~
+  As you walk along the path, millions of spores are shot at you.  You
+can hardly breathe. 
 ~
 31 9 5
 D2
@@ -687,9 +686,9 @@ The fragrant smell of spores continues to the west.~
 0 0 2028
 S
 #2030
-Fungus temple~
-  You find yourself standing inside of a giant mushroom.  The inside
-is decorated in the fashion of a temple. 
+Fungus Temple~
+  You find yourself standing inside of a giant mushroom.  The inside is
+decorated in the fashion of a temple. 
 ~
 31 9 5
 D0
@@ -702,7 +701,7 @@ D1
 0 0 2031
 S
 #2031
-Sloping passage~
+Sloping Passage~
   You follow a path sloping down from the fungus temple. 
 ~
 31 9 5
@@ -716,7 +715,7 @@ D5
 0 0 2032
 S
 #2032
-Sloping passage~
+Sloping Passage~
   You are on a path that gently slopes up from the underground pool. 
 ~
 31 9 5
@@ -731,9 +730,9 @@ D4
 S
 #2033
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sand constantly shifting
-around you.  A pyramid lies to the east and a snow-capped mountain
-range to the west. 
+  A vast desert stretches for miles, the sand constantly shifting around
+you.  A pyramid lies to the east and a snow-capped mountain range to the
+west. 
 ~
 31 0 2
 D0
@@ -751,9 +750,9 @@ Sand as far as the eye can see.~
 S
 #2034
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the east and a snow-capped mountain
-range to the west. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the east and a snow-capped mountain range to the
+west. 
 ~
 31 0 2
 D0
@@ -771,10 +770,9 @@ Sand as far as the eye can see.~
 S
 #2035
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the east and a snow-capped mountain
-range to the west.  The hole which you tumbled out of is too high
-for you to reach. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the east and a snow-capped mountain range to the
+west.  The hole which you tumbled out of is too high for you to reach. 
 ~
 31 0 2
 D0
@@ -792,9 +790,9 @@ Sand as far as the eye can see.~
 S
 #2036
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the east and a snow-capped mountain
-range to the west. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the east and a snow-capped mountain range to the
+west. 
 ~
 31 0 2
 D0
@@ -812,9 +810,9 @@ Sand as far as the eye can see.~
 S
 #2037
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the north-east and a snow-capped
-mountain range to the west. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the north-east and a snow-capped mountain range
+to the west. 
 ~
 31 0 2
 D0
@@ -832,8 +830,8 @@ Sand as far as the eye can see.~
 S
 #2038
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the north-east. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the northeast. 
 ~
 31 0 2
 D0
@@ -850,10 +848,10 @@ Sand as far as the eye can see.~
 0 0 2053
 S
 #2039
-A small oasis~
-  You stand beside a small pool of crystal-blue water bathed in
-the shade of a few scarce palm trees.  To the north you see a small
-encampment stopped for the day. 
+A Small Oasis~
+  You stand beside a small pool of crystal-blue water bathed in the shade
+of a few scarce palm trees.  To the north you see a small encampment
+stopped for the day. 
 ~
 31 0 2
 D0
@@ -876,8 +874,8 @@ Sand as far as the eye can see.~
 S
 #2040
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the east. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the east. 
 ~
 31 0 2
 D0
@@ -899,8 +897,8 @@ Sand as far as the eye can see.~
 S
 #2041
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the east. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the east. 
 ~
 31 0 2
 D0
@@ -922,8 +920,8 @@ Sand as far as the eye can see.~
 S
 #2042
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the north-east. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the northeast. 
 ~
 31 0 2
 D0
@@ -945,8 +943,8 @@ Sand as far as the eye can see.~
 S
 #2043
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the south-east. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the southeast. 
 ~
 31 0 2
 D0
@@ -968,9 +966,9 @@ Sand as far as the eye can see.~
 S
 #2044
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the east, although it doesn't seem to
-be resting on the ground. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the east, although it doesn't seem to be resting
+on the ground. 
 ~
 31 0 2
 D0
@@ -993,8 +991,8 @@ Sand as far as the eye can see.~
 S
 #2045
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the north-east. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the northeast. 
 ~
 31 0 2
 D0
@@ -1016,8 +1014,8 @@ Sand as far as the eye can see.~
 S
 #2046
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the north-east. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the northeast. 
 ~
 31 0 2
 D0
@@ -1039,8 +1037,8 @@ Sand as far as the eye can see.~
 S
 #2047
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the south. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the south. 
 ~
 31 0 2
 D0
@@ -1062,8 +1060,8 @@ Sand as far as the eye can see.~
 S
 #2048
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the south. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the south. 
 ~
 31 0 2
 D0
@@ -1085,11 +1083,11 @@ Sand as far as the eye can see.~
 S
 #2049
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  You are standing below a gigantic pyramid floating about
-100 meters above the ground.  To your left hangs a rope which leads
-straight up to the massive structure.  From here you can sense the
-great evil which resides within. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  You are standing below a gigantic pyramid floating about 100 meters
+above the ground.  To your left hangs a rope which leads straight up to
+the massive structure.  From here you can sense the great evil which
+resides within. 
 ~
 31 0 2
 D0
@@ -1116,8 +1114,8 @@ You can see a rope stretching upwards.
 S
 #2050
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the north. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the north. 
 ~
 31 0 2
 D0
@@ -1140,8 +1138,8 @@ Sand as far as the eye can see.~
 S
 #2051
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the north. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the north. 
 ~
 31 0 2
 D0
@@ -1163,8 +1161,8 @@ Sand as far as the eye can see.~
 S
 #2052
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the north. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the north. 
 ~
 31 0 2
 D0
@@ -1186,9 +1184,8 @@ Sand as far as the eye can see.~
 S
 #2053
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the north and a ruined city to the
-west. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the north and a ruined city to the west. 
 ~
 31 0 2
 D0
@@ -1210,8 +1207,8 @@ Sand as far as the eye can see.~
 S
 #2054
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the south. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the south. 
 ~
 31 0 2
 D0
@@ -1233,8 +1230,8 @@ Sand as far as the eye can see.~
 S
 #2055
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the south-west. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the southwest. 
 ~
 31 0 2
 D0
@@ -1256,8 +1253,8 @@ Sand as far as the eye can see.~
 S
 #2056
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the west. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the west. 
 ~
 31 0 2
 D0
@@ -1280,8 +1277,8 @@ Even from here you can sense an evil presence within.~
 S
 #2057
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the west. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the west. 
 ~
 31 0 2
 D0
@@ -1303,8 +1300,8 @@ Sand as far as the eye can see.~
 S
 #2058
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the north-west. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the northwest. 
 ~
 31 0 2
 D0
@@ -1326,8 +1323,8 @@ Sand as far as the eye can see.~
 S
 #2059
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the north. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the north. 
 ~
 31 0 2
 D0
@@ -1349,9 +1346,8 @@ Sand as far as the eye can see.~
 S
 #2060
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the south-west and a deep canyon to
-the east. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the southwest and a deep canyon to the east. 
 ~
 31 0 2
 D0
@@ -1369,9 +1365,9 @@ Sand as far as the eye can see.~
 S
 #2061
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the south-west and a deep canyon to
-the east.  Just below you can make out a tiny ledge. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the southwest and a deep canyon to the east. 
+Just below you can make out a tiny ledge. 
 ~
 31 0 2
 D0
@@ -1393,9 +1389,8 @@ D5
 S
 #2062
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the west and a deep canyon to the
-east. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the west and a deep canyon to the east. 
 ~
 31 0 2
 D0
@@ -1418,9 +1413,8 @@ Sand as far as the eye can see.~
 S
 #2063
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the west and a deep canyon to the
-east. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the west and a deep canyon to the east. 
 ~
 31 0 2
 D0
@@ -1438,9 +1432,8 @@ Sand as far as the eye can see.~
 S
 #2064
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the north-west and a deep canyon to
-the east. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the northwest and a deep canyon to the east. 
 ~
 31 0 2
 D0

@@ -4,8 +4,8 @@ desert coyote~
 a desert coyote~
 A coyote is here, it looks at you wisely.
 ~
-The coyote seems to be surprised to see you. It warily keeps its distance
-when you approach.
+The coyote seems to be surprised to see you.  It warily keeps its
+distance when you approach.
 ~
 64 0 0 A 0
 4 17 17 13 1d8+0
@@ -23,7 +23,7 @@ a grass snake~
 There is something slithering about in the tall grass.
 ~
 You notice the grass snake has a small lump in it's midsection.  Scratch
-one rabbit! It doesn't look particularly hungry.
+one rabbit!  It doesn't look particularly hungry.
 ~
 2 0 0 A 0
 3 18 18 3d6 1d6
@@ -42,7 +42,7 @@ stallion horse~
 a large stallion~
 A large stallion runs freely in the tall grass.
 ~
-It is a magnificent beast. It would make a fine steed, if you could only
+It is a magnificent beast.  It would make a fine steed, if you could only
 ride.
 ~
 2 0 0 A 0
@@ -58,9 +58,9 @@ F
 #2068
 mountain goat~
 a mountain goat~
-There is a large mountain goat here. She thinks you look like a target.
+There is a large mountain goat here.  She thinks you look like a target.
 ~
-She has big curved horns. It's likely she's just being playful.
+She has big curved horns.  It's likely she's just being playful.
 ~
 34 0 0 A 0
 5 16 16 20 1d8+1
@@ -96,7 +96,7 @@ A large cave fisher is here, reeling you in for a welcome meal.
 ~
 It's a big ugly squat beast, on four legs, with a hard exoskeleton and a
 long sticky tongue-like appendage with which it lifts its prey into its
-formidable looking jaws. Flee if you can!
+formidable looking jaws.  Flee if you can!
 ~
 34 0 -500 A 1
 30 8 8 13d8+86 2d8+4
@@ -113,7 +113,7 @@ yellow mold~
 the yellow mold~
 There is a spotted yellow-colored mold flourishing here. 
 ~
-What did you expect? It's spores galore!
+What did you expect?  It's spores galore!
 ~
 34 0 0 A 0
 3 18 18 3d6 1d6
@@ -130,7 +130,7 @@ red mold~
 the red mold~
 There is bit of red mold growing near the water. 
 ~
-It is a rusty reddish color. Sort of like rusted metal.
+It is a rusty reddish color.  Sort of like rusted metal.
 ~
 34 0 0 A 0
 4 17 17 13 1d8+0
@@ -184,7 +184,7 @@ the mud eel~
 There is an a dark eel swimming along the lake bottom.
 ~
 It's hard to get a good look at it with all the mud, but you'd estimate
-it as being a good four inches in diameter. As it turns, you get a brief
+it as being a good four inches in diameter.  As it turns, you get a brief
 glimpse of some sharp and nasty looking teeth.
 ~
 34 65536 0 A 0
@@ -221,9 +221,9 @@ gar fish~
 a humongous lake gar~
 A really big fish with lots of sharp teeth has lucked into its next meal.
 ~
-This fresh water whopper must weigh half a ton. It is shaped like a cigar
-tube, and has the same silver coloring. It's fins are small, but its
-teeth more than make up for its lack of maneuverability.
+This fresh water whopper must weigh half a ton.  It is shaped like a
+cigar tube, and has the same silver coloring.  Its fins are small, but
+its teeth more than make up for its lack of maneuverability.
 ~
 34 65536 0 A 1
 13 8 8 13d8+86 2d8+4
@@ -240,7 +240,7 @@ troll cave~
 the cave troll~
 A gangly cave troll grins at you hungrily, showing lots of bug teeth.
 ~
-He grins when you look at him. Good thing you came along, as he was just
+He grins when you look at him.  Good thing you came along, as he was just
 starting to get hungry.
 ~
 97 0 -700 A 0
@@ -261,7 +261,7 @@ a cobra~
 A cobra is staying cool in the shade here.
 ~
 It erects itself and flattens out its neck as you approach, warning you
-to keep a safe distance. It looks quite deadly.
+to keep a safe distance.  It looks quite deadly.
 ~
 2 0 0 A 0
 3 18 18 3d6 1d6
@@ -350,8 +350,8 @@ A clenched fist is here!
 1 1 1
 E
 fist hand~
-It is clenched very tightly about the ring. The skeletal digits have been
-rigidly fixed by the passage of time.
+It is clenched very tightly about the ring.  The skeletal digits have
+been rigidly fixed by the passage of time.
 ~
 L
 13
@@ -380,8 +380,8 @@ A collection of broken bones from past meals lies here.
 #ROOMS
 #2065
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the north-west. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the north-west. 
 ~
 74 0 5
 D0
@@ -407,8 +407,8 @@ Sand as far as the eye can see.
 S
 #2066
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the north-west. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the northwest. 
 ~
 74 0 5
 D0
@@ -433,8 +433,8 @@ Sand as far as the eye can see.
 S
 #2067
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the north-west. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies to the northwest. 
 ~
 74 0 5
 D0
@@ -460,8 +460,8 @@ Sand as far as the eye can see.
 S
 #2068
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies far to the north-west. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies far to the northwest. 
 ~
 74 0 5
 D0
@@ -482,8 +482,8 @@ Sand as far as the eye can see.
 S
 #2069
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies far to the north-west. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  A pyramid lies far to the northwest. 
 ~
 74 0 5
 D0
@@ -509,10 +509,10 @@ Sand as far as the eye can see.
 S
 #2070
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  The wind has uncovered what could be an old trail here
-under the sand.  The stone surface must have been covered by the
-sands for ages.  It leads to the east through the desert. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  The wind has uncovered what could be an old trail here under the
+sand.  The stone surface must have been covered by the sands for ages. 
+It leads to the east through the desert. 
 ~
 74 0 5
 D0
@@ -538,10 +538,10 @@ Sand as far as the eye can see.
 S
 #2071
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  You are following an old trail of cut stone that shows
-itself in patches through the sands.  It leads to the east and
-west. North and south is desert, as far as the eye can see. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  You are following an old trail of cut stone that shows itself in
+patches through the sands.  It leads to the east and west. North and
+south is desert, as far as the eye can see. 
 ~
 74 0 5
 D0
@@ -567,9 +567,9 @@ The trail seems to continue to the west.
 S
 #2072
 The Great Eastern Desert~
-  A vast desert stretches for miles, the sands constantly shifting
-around you.  There is a trail revealing itself through the sands here,
-leading west.  To the east, it disappears again into the sandy dunes. 
+  A vast desert stretches for miles, the sands constantly shifting around
+you.  There is a trail revealing itself through the sands here, leading
+west.  To the east, it disappears again into the sandy dunes. 
 ~
 74 0 5
 D0
@@ -596,8 +596,8 @@ S
 #2073
 An Old Trail~
   An old trail emerges here from underneath an enormous sand dune,
-leading to the east.  The desert continues featurelessly to the north
-and south.  The giant dune prevents further passage to the west. 
+leading to the east.  The desert continues featurelessly to the north and
+south.  The giant dune prevents further passage to the west. 
 ~
 61 4 3
 D0
@@ -619,11 +619,10 @@ S
 #2074
 Wide Trail~
   You are on a wide trail that in times long ago was obviously a well
-used road.  The desert to the north and south is lighter than to
-the west, with the sandy dunes being replaced by shrubs and cacti.
-The desert stretching to the east also shows signs of rainfall -
-off in the distance you think you see the arid landscape yield to
-grasslands. 
+used road.  The desert to the north and south is lighter than to the
+west, with the sandy dunes being replaced by shrubs and cacti.  The
+desert stretching to the east also shows signs of rainfall - off in the
+distance you think you see the arid landscape yield to grasslands. 
 ~
 62 0 2
 D0
@@ -645,13 +644,12 @@ D3
 S
 #2075
 The Light Desert~
-  This region shows signs of life, unlike the vast desert to the
-west. There are brush and cacti dotting the landscape here, and further
-to the north the terrain becomes even more accommodating - you can see
-what looks like a huge grassland stretching out in that direction,
-which extends to the east as well.  The light desert continues to the
-south, where off on the distance you see a large snow-capped mountain
-range. 
+  This region shows signs of life, unlike the vast desert to the west.
+There are brush and cacti dotting the landscape here, and further to the
+north the terrain becomes even more accommodating - you can see what
+looks like a huge grassland stretching out in that direction, which
+extends to the east as well.  The light desert continues to the south,
+where off on the distance you see a large snow-capped mountain range. 
 ~
 62 0 3
 D1
@@ -665,11 +663,11 @@ D2
 S
 #2076
 The Light Desert~
-  This region shows signs of life, unlike the vast desert to the
-west. There are brush and cacti dotting the landscape here.  To the
-south is a hilly region through which no trail is visible.  To the
-east there is a large grassland.  The light desert continues to the
-north, and becomes more severe to the west. 
+  This region shows signs of life, unlike the vast desert to the west.
+There are brush and cacti dotting the landscape here.  To the south is a
+hilly region through which no trail is visible.  To the east there is a
+large grassland.  The light desert continues to the north, and becomes
+more severe to the west. 
 ~
 62 0 3
 D0
@@ -684,11 +682,11 @@ S
 #2077
 The Grassy Plain~
   You are on a large grassy field that extends south to the mountains,
-west to the horizon, north as far as you can see, and south-west to
-the hills.  To the west the grass gives way to the flora of a less
-irrigated region, as the pleasant knee-high grass is replaced by
-scrub brush and cacti.  There is a kind of cleanliness about this
-landscape. It is as if man had not set foot here for ages. 
+west to the horizon, north as far as you can see, and south-west to the
+hills.  To the west the grass gives way to the flora of a less irrigated
+region, as the pleasant knee-high grass is replaced by scrub brush and
+cacti.  There is a kind of cleanliness about this landscape.  It is as if
+man had not set foot here for ages. 
 ~
 62 0 2
 D1
@@ -707,10 +705,10 @@ S
 #2078
 The Grassy Plain~
   You are on a large grassy field that extends south to the mountains,
-west to the horizon, north as far as you can see, and west to the
-hills.  To the north-west the grass gives way to the flora of a less
-irrigated region, as the pleasant knee-high grass is replaced by scrub
-brush and cacti.  Through the western hills no trail is visible. 
+west to the horizon, north as far as you can see, and west to the hills. 
+To the north-west the grass gives way to the flora of a less irrigated
+region, as the pleasant knee-high grass is replaced by scrub brush and
+cacti.  Through the western hills no trail is visible. 
 ~
 62 0 2
 D0
@@ -729,13 +727,13 @@ S
 #2079
 Ancient Road~
   Long ago, this road must have been a thoroughfare, as it is easily
-forty feet across.  The stones that form it are still visible
-through the grass that seems to have grown up through the cracks
-everywhere. Even so, it is an impressive monument to the civilization
-that built it. There is a light desert to the west, to the east is
-a grassland that extends to the horizon.  To the north and south the
-road extends to the limit of your vision, north through the grassland,
-south to a large mountain range. 
+forty feet across.  The stones that form it are still visible through the
+grass that seems to have grown up through the cracks everywhere.  Even
+so, it is an impressive monument to the civilization that built it. 
+There is a light desert to the west, to the east is a grassland that
+extends to the horizon.  To the north and south the road extends to the
+limit of your vision, north through the grassland, south to a large
+mountain range. 
 ~
 62 0 0
 D1
@@ -754,14 +752,13 @@ S
 #2080
 Ancient Road~
   Long ago, this road must have been a thoroughfare, as it is easily
-forty feet across.  The stones that form it are still visible
-through the grass that seems to have grown up through the cracks
-everywhere. Even so, it is an impressive monument to the civilization
-that built it. There is also a lesser road leading off to the west,
-into the scorching desert.  To the east is a grassland that extends
-to the horizon.  To the north and south the road extends to the limit
-of your vision, north through the grassland, south to a large mountain
-range. 
+forty feet across.  The stones that form it are still visible through the
+grass that seems to have grown up through the cracks everywhere.  Even
+so, it is an impressive monument to the civilization that built it. 
+There is also a lesser road leading off to the west, into the scorching
+desert.  To the east is a grassland that extends to the horizon.  To the
+north and south the road extends to the limit of your vision, north
+through the grassland, south to a large mountain range. 
 ~
 62 0 0
 D0
@@ -784,13 +781,13 @@ S
 #2081
 Ancient Road~
   Long ago, this road must have been a thoroughfare, as it is easily
-forty feet across.  The stones that form it are still visible
-through the grass that seems to have grown up through the cracks
-everywhere. Even so, it is an impressive monument to the civilization
-that built it. There is a light desert to the west, to the east is
-a grassland that extends to the horizon.  To the north and south the
-road extends to the limit of your vision, north through the grassland,
-south to a large mountain range. 
+forty feet across.  The stones that form it are still visible through the
+grass that seems to have grown up through the cracks everywhere.  Even
+so, it is an impressive monument to the civilization that built it. 
+There is a light desert to the west, to the east is a grassland that
+extends to the horizon.  To the north and south the road extends to the
+limit of your vision, north through the grassland, south to a large
+mountain range. 
 ~
 62 0 0
 D0
@@ -813,13 +810,12 @@ S
 #2082
 Ancient Road~
   Long ago, this road must have been a thoroughfare, as it is easily
-forty feet across.  The stones that form it are still visible
-through the grass that seems to have grown up through the cracks
-everywhere. Even so, it is an impressive monument to the civilization
-that built it. Hills have cropped up to the west - there is no trail
-to make passage possible.  To the north and south the road extends
-to the limit of your vision, north through the grassland, south to
-a large mountain range. 
+forty feet across.  The stones that form it are still visible through the
+grass that seems to have grown up through the cracks everywhere.  Even
+so, it is an impressive monument to the civilization that built it. 
+Hills have cropped up to the west - there is no trail to make passage
+possible.  To the north and south the road extends to the limit of your
+vision, north through the grassland, south to a large mountain range. 
 ~
 62 0 0
 D0
@@ -838,14 +834,14 @@ S
 #2083
 Ancient Road~
   Long ago, this road must have been a thoroughfare, as it is easily
-forty feet across.  The stones that form it are still visible
-through the grass that seems to have grown up through the cracks
-everywhere. Even so, it is an impressive monument to the civilization
-that built it. You are entering the foothills of the mountains now,
-though the peaks themselves still seem far away.  Strangely, the
-road is flat and straight.  When a hill gets in the way, rather than
-going around or over it, it goes right through it, giving you an even
-greater respect for the civilization that built it. 
+forty feet across.  The stones that form it are still visible through the
+grass that seems to have grown up through the cracks everywhere.  Even
+so, it is an impressive monument to the civilization that built it.  You
+are entering the foothills of the mountains now, though the peaks 
+themselves still seem far away.  Strangely, the road is flat and
+straight.  When a hill gets in the way, rather than going around or over
+it, it goes right through it, giving you an even greater respect for the
+civilization that built it. 
 ~
 62 0 0
 D0
@@ -860,13 +856,13 @@ S
 #2084
 Ancient Road~
   Long ago, this road must have been a thoroughfare, as it is easily
-forty feet across.  The stones that form it are still visible
-through the grass that seems to have grown up through the cracks
-everywhere. Traveling along it has caused you to start wondering; who
-could have built this road?  how long ago?  what great cities did it
-connect?  The answers must have been lost to modern lore, or surely in
-your travels you would have heard some rumor of this place.  The road
-marches on through the hills, flat, straight, north and south. 
+forty feet across.  The stones that form it are still visible through the
+grass that seems to have grown up through the cracks everywhere.
+Traveling along it has caused you to start wondering; who could have
+built this road?  how long ago?  what great cities did it connect?  The
+answers must have been lost to modern lore, or surely in your travels you
+would have heard some rumor of this place.  The road marches on through
+the hills, flat, straight, north and south. 
 ~
 62 0 0
 D0
@@ -881,13 +877,13 @@ S
 #2085
 Ancient Road~
   Long ago, this road must have been a thoroughfare, as it is easily
-forty feet across.  The stones that form it are still visible
-through the grass that seems to have grown up through the cracks
-everywhere. You are approaching the mountains now, for the hills
-are getting taller and the road is starting to climb, though it is as
-straight as ever. The clime is getting a bit colder with the elevation.
-You notice an overgrown path to the west through the hills, it shows
-no signs of having been traveled in these times. 
+forty feet across.  The stones that form it are still visible through the
+grass that seems to have grown up through the cracks everywhere.  You are
+approaching the mountains now, for the hills are getting taller and the
+road is starting to climb, though it is as straight as ever.  The climate
+is getting a bit colder with the elevation.  You notice an overgrown path
+to the west through the hills, it shows no signs of having been traveled
+in these times. 
 ~
 62 0 0
 D0
@@ -907,7 +903,7 @@ S
 Ancient Road~
   Long ago, this road must have been a thoroughfare, as it is easily
 forty feet across.  The stones that form it are still visible through the
-grass that seems to have grown up through the cracks everywhere. At last
+grass that seems to have grown up through the cracks everywhere.  At last
 you have reached the mountains.
 ~
 62 4 0
@@ -918,13 +914,13 @@ D0
 S
 #2087
 Winding Path~
-  After the easy walk on the ancient road it takes you a little time
-to get used to the rough going on this winding trail.  The grass and
-brush has had more success reclaiming its territory here than it did
-there, and you find yourself having to push the vegetation aside at
-times to get through.  The trail is continually rising, and you find
-yourself nearer to the mountains to the south in elevation, if not
-in actual distance.  The track continues east and west. 
+  After the easy walk on the ancient road it takes you a little time to
+get used to the rough going on this winding trail.  The grass and brush
+has had more success reclaiming its territory here than it did there, and
+you find yourself having to push the vegetation aside at times to get
+through.  The trail is continually rising, and you find yourself nearer
+to the mountains to the south in elevation, if not in actual distance. 
+The track continues east and west. 
 ~
 62 0 5
 D1
@@ -938,13 +934,13 @@ D3
 S
 #2088
 Winding Path~
-  After the easy walk on the ancient road it takes you a little time
-to get used to the rough going on this winding trail.  The grass and
-brush has had more success reclaiming its territory here than it did
-there, and you find yourself having to push the vegetation aside at
-times to get through.  To the south there is an even steeper trail
-that looks like it will take you to the mountains themselves, while
-this path winds it way to the east and west. 
+  After the easy walk on the ancient road it takes you a little time to
+get used to the rough going on this winding trail.  The grass and brush
+has had more success reclaiming its territory here than it did there, and
+you find yourself having to push the vegetation aside at times to get
+through.  To the south there is an even steeper trail that looks like it
+will take you to the mountains themselves, while this path winds it way
+to the east and west. 
 ~
 62 0 5
 D1
@@ -962,14 +958,14 @@ D3
 S
 #2089
 Path End~
-  You have come to the end of the winding path, and only now discover
-who must have used it aeons ago.  You are on top of a particularly
-tall hill, one that gives an excellent view of the grassy plains and
-desert below.  Far to the north you see a glint of blue that can only
-be the ocean.  It is there the road must have been headed.  There is an
-area of scorched earth here that has withstood all the wind and rains,
-from an uncountable number of campfires kept by the watchmen who once
-stayed here.  The winding path leads back down the hill to the east. 
+  You have come to the end of the winding path, and only now discover who
+must have used it aeons ago.  You are on top of a particularly tall hill,
+one that gives an excellent view of the grassy plains and desert below. 
+Far to the north you see a glint of blue that can only be the ocean.  It
+is there the road must have been headed.  There is an area of scorched
+earth here that has withstood all the wind and rains, from an uncountable
+number of campfires kept by the watchmen who once stayed here.  The
+winding path leads back down the hill to the east. 
 ~
 62 0 4
 D1
@@ -980,15 +976,15 @@ S
 #2090
 The Climbing Trail~
   The trail steepens here and you find yourself frequently stopping to
-catch your breath.  Once in a while you look back and see the hills
-below you, and the straight white line that the ancient road makes
-through the landscape.  Far in the distance to the north you can see
-a blue expanse that must be an ocean, while nearer it turns into a
-sea of green, which extends to the east to the edge of your vision.
-To the north-west you can see the desert, an you think you can just
-see the outlines of a triangular structure in the center.  To the
-north the sheer faces of the cliffs are now very close, and the trail
-seems to be taking you right to them. 
+catch your breath.  Once in a while you look back and see the hills below
+you, and the straight white line that the ancient road makes through the
+landscape.  Far in the distance to the north you can see a blue expanse
+that must be an ocean, while nearer it turns into a sea of green, which
+extends to the east to the edge of your vision.  To the northwest you can
+see the desert, an you think you can just see the outlines of a
+triangular structure in the center.  To the north the sheer faces of the
+cliffs are now very close, and the trail seems to be taking you right to
+them. 
 ~
 62 0 5
 D0
@@ -1002,15 +998,15 @@ D4
 S
 #2091
 A Rocky Precipice~
-  The trail you've been following ends here on a wide ledge.
-Long ago, it must have been lookout used to view the world below.
-The mountains rise straight above you, the sheer rock face forming
-an impassable barrier to further travel in that direction.  To the
-west you can see a fissure in the rock; one that is deep enough that
-you can't see how far it extends.  You know better than to try to get
-there from here, though, as it would involve scaling the mountain going
-west for more than twenty feet, and you'd never make it.  The steep
-trail heads back down the mountain here, giving you an exit. 
+  The trail you've been following ends here on a wide ledge.  Long ago,
+it must have been a lookout used to view the world below.  The mountains
+rise straight above you, the sheer rock face forming an impassable
+barrier to further travel in that direction.  To the west you can see a
+fissure in the rock; one that is deep enough that you can't see how far
+it extends.  You know better than to try to get there from here, though,
+as it would involve scaling the mountain, going west for more than twenty
+feet, and you'd never make it.  The steep trail heads back down the
+mountain here, giving you an exit. 
 ~
 62 0 5
 D3
@@ -1024,13 +1020,12 @@ D5
 S
 #2092
 An Opening in the Sheer Rock Face~
-  As you grasp the rock you look into a fissure that extends
-several feet into the face, getting deeper as it continues up the
-mountain. Looking out from the fissure reveals a rocky precipice you
-could probably reach if you had wings, but certainly not without.
-It is very cool in here, as the sun rarely reaches the recesses of
-this crack.  You figure you can work your way up the fissure to leave.
-No other exits are apparent. 
+  As you grasp the rock you look into a fissure that extends several feet
+into the face, getting deeper as it continues up the mountain.  Looking
+out from the fissure reveals a rocky precipice you could probably reach
+if you had wings, but certainly not without.  It is very cool in here, as
+the sun rarely reaches the recesses of this crack.  You figure you can
+work your way up the fissure to leave.  No other exits are apparent. 
 ~
 62 260 5 1
 D1
@@ -1044,9 +1039,9 @@ D4
 S
 #2093
 Mid-Air~
-  You are flying between the rocky precipice and the fissure in the
-cliff face.  You sneak a glance between your feet to the rocks hundreds
-of feet below, and mumble a brief prayer to the gods of magic. 
+  You are flying between the rocky precipice and the fissure in the cliff
+face.  You sneak a glance between your feet to the rocks hundreds of feet
+below, and mumble a brief prayer to the gods of magic. 
 ~
 62 0 8
 D1
@@ -1060,12 +1055,11 @@ D3
 S
 #2094
 Cramped Fissure~
-  You've managed to work yourself into a narrow spot in the
-fissure. From here you can see both a dark recess in the rock where
-the crack deepens and down to an area where there's a little more
-space.  It is quite cool here, and if it weren't for the fact that
-you are wedged between a rock and a hard place, you might even be
-comfortable. 
+  You've managed to work yourself into a narrow spot in the fissure. 
+From here you can see both a dark recess in the rock where the crack
+deepens and down to an area where there's a little more space.  It is
+quite cool here, and if it weren't for the fact that you are wedged
+between a rock and a hard place, you might even be comfortable. 
 ~
 62 260 4 1
 D2
@@ -1079,12 +1073,12 @@ D5
 S
 #2095
 Inside the Fissure~
-  You are in the recesses of a fissure inside a cliff face.  To the
-north you can see a bit of light where the crack opens to the
-world. Up and down the rock becomes too narrow for further passage.
-It also tightens to the south, leaving you in what is effectively a
-pocket in the fissure.  The rough stone presses against you on the
-east and west. You can leave to the north. 
+  You are in the recesses of a fissure inside a cliff face.  To the north
+you can see a bit of light where the crack opens to the world.  Up and
+down the rock becomes too narrow for further passage.  It also tightens
+to the south, leaving you in what is effectively a pocket in the fissure.
+The rough stone presses against you on the east and west.  You can leave
+to the north. 
 ~
 62 269 4 2
 D0
@@ -1099,15 +1093,15 @@ rock~
 S
 #2096
 Natural Cave~
-  You have entered a natural cavern, formed by the forces of nature
-over time.  Moving the rock aside stirred the dust like opening a tomb
-- looks like no one has entered this cavern in ages, if anyone has
-ever been here at all.  The cave is completely dark aside from your
-light, the stalagmites cast strange shadows on the walls around you.
-In one corner of the room you notice a hole in the floor of the
-cave. Extending your light into it reveals it to be leading into a
-space whose size is impossible to tell - the floor and walls, if any,
-are beyond the range of your light. 
+  You have entered a natural cavern, formed by the forces of nature over
+time.  Moving the rock aside stirred the dust like opening a tomb - looks
+like no one has entered this cavern in ages, if anyone has ever been here
+at all.  The cave is completely dark aside from your light, the
+stalagmites cast strange shadows on the walls around you.  In one corner
+of the room you notice a hole in the floor of the cave.  Extending your
+light into it reveals it to be leading into a space whose size is
+impossible to tell - the floor and walls, if any, are beyond the range of
+your light. 
 ~
 62 13 8
 D3
@@ -1124,9 +1118,9 @@ S
 #2097
 In the Air~
   You're in the air, a bit of a drop above the cavern floor that is
-visible below.  Above you a hole is barely visible in the ceiling of
-the cavern, among the stalactites.  You still can't see any walls.
-This place must be big. 
+visible below.  Above you a hole is barely visible in the ceiling of the
+cavern, among the stalactites.  You still can't see any walls.  This
+place must be big. 
 ~
 62 13 3
 D4
@@ -1142,11 +1136,11 @@ S
 #2098
 Enormous Cavern~
   You are somewhere inside what you assume must be a cavern of enormous
-size, as from your current position only the ground below you limits
-your movement - there are no walls visible in any direction that
-your light source can reach.  >From here you can go north, south,
-east, and west.  The roof of the cavern above e you is not visible
-from this vantage point. 
+size, as from your current position only the ground below you limits your
+movement - there are no walls visible in any direction that your light
+source can reach.  From here you can go north, south, east, and west. 
+The roof of the cavern above e you is not visible from this vantage
+point. 
 ~
 62 9 4
 D0
@@ -1173,11 +1167,11 @@ S
 #2099
 South End of the Enormous Cavern~
   This is the south end of a vary large cavern.  Your light casts a
-reflection off the southern wall that tells you no further passage
-is possible in that direction.  The cavern curves to the east, the
-northernly arc of the wall is visible from here.  You can also go
-west. Looking upwards, you notice a ledge about twenty feet up, but
-there's no visible means to get to it. 
+reflection off the southern wall that tells you no further passage is
+possible in that direction.  The cavern curves to the east, the
+northernly arc of the wall is visible from here.  You can also go west. 
+Looking upwards, you notice a ledge about twenty feet up, but there's no
+visible means to get to it. 
 ~
 62 9 -1 50 2106 1 4
 D0
@@ -1195,12 +1189,12 @@ D3
 S
 #2100
 East End of the Enormous Cavern~
-  The eastern wall of the cavern is visible from here, and as it
-curves up to the cavern ceiling which must be somewhere above, you
-see a tremendous black mass of life coating it like wet and running
-black paint.  This cavern is the home of hundreds of bats.  It is
-unclear what kind.  Realizing this, it is with some apprehension you
-tiptoe out of here. 
+  The eastern wall of the cavern is visible from here, and as it curves
+up to the cavern ceiling which must be somewhere above, you see a
+tremendous black mass of life coating it like wet and running black
+paint.  This cavern is the home of hundreds of bats.  It is unclear what
+kind.  Realizing this, it is with some apprehension you tiptoe out of
+here. 
 ~
 62 9 4
 D0
@@ -1218,13 +1212,13 @@ D3
 S
 #2101
 Northeast End of the Enormous Cavern~
-  This is the northwest end of an enormous cavern.  The rocks here
-are quite beautiful, and there is a glow coming from an extension of
-the cavern that continues to the north.  Despite the richness of the
-minerals apparent in the walls here, there is no sign they have ever
-been mined.  Perhaps someday when you have the time you will return
-to work the rock.  In the meantime, you can go south and west to
-other parts of the cavern, or north to the extended cave. 
+  This is the northwest end of an enormous cavern.  The rocks here are
+quite beautiful, and there is a glow coming from an extension of the
+cavern that continues to the north.  Despite the richness of the minerals
+apparent in the walls here, there is no sign they have ever been mined. 
+Perhaps someday when you have the time you will return to work the rock. 
+In the meantime, you can go south and west to other parts of the cavern,
+or north to the extended cave. 
 ~
 62 9 4
 D0
@@ -1241,7 +1235,8 @@ D3
 0 -1 2102
 E
 minerals rock~
-It looks like garnet and amethyst stones occur naturally here. Quite a find.
+  It looks like garnet and amethyst stones occur naturally here.  Quite a
+find.
 ~
 S
 #2102
@@ -1299,13 +1294,12 @@ D3
 S
 #2104
 Southwest End of the Enormous Cavern~
-  You have reached the southwestern edge of the cavern.  The ceiling
-is a bit lower here, and on it you can see a writhing mass of sleeping
-bats.  You decide not to wake them.  There is a tunnel that once was
-probably an underground river-bed sloping gently up to the south.
-No water flows there now, however, and the air is dry and musty,
-if anything.  You can also go north and east to other parts of the
-cavern. 
+  You have reached the southwestern edge of the cavern.  The ceiling is a
+bit lower here, and on it you can see a writhing mass of sleeping bats. 
+You decide not to wake them.  There is a tunnel that once was probably an
+underground river-bed sloping gently up to the south.  No water flows
+there now, however, and the air is dry and musty, if anything.  You can
+also go north and east to other parts of the cavern. 
 ~
 62 9 4
 D0
@@ -1326,9 +1320,9 @@ Extended Cave~
   The glow you saw from the main cavern seems to be coming from some
 strange lichen growing on the walls.  They are not the only life form
 present here, as you also see molds and spores of various kinds growing
-in between the rocks.  Unlike the main cavern, this place is damp.
-A trickle of water off the south wall reveals the source of life for
-these humble life forms.  There is a pretty green mold growing here. 
+in between the rocks.  Unlike the main cavern, this place is damp.  A
+trickle of water off the south wall reveals the source of life for these
+humble life forms.  There is a pretty green mold growing here. 
 ~
 62 8 4
 D2
@@ -1337,14 +1331,14 @@ D2
 0 -1 2101
 E
 green mold~
-It is an almost fluorescent color. It is thriving in the damp soil near the
-water source.
+  It is an almost fluorescent color.  It is thriving in the damp soil
+near the water source.
 ~
 S
 #2106
 Lair of the Cave Fishers~
-  Well, you seem to have made it onto that ledge you couldn't reach.
-A hungry cave fisher has grabbed you, and he and his pals are looking
+  Well, you seem to have made it onto that ledge you couldn't reach.  A
+hungry cave fisher has grabbed you, and he and his pals are looking
 forward to having you for dinner.  There is a trail down to the west 
 ~
 62 9 4
@@ -1355,13 +1349,13 @@ D3
 S
 #2107
 Ancient Riveroute~
-  The passage slopes gently up here, and there are no stalagmites
-or other rough features on the floor.  There is a gritty layer of
-heavy sand on the floor in the middle of the passage, from which you
-surmise this was once the route followed by an underground river.
-The cavern you were just in must have served as a natural reservoir
-at some point, though it's hard to say how long the area's been dry.
-The passage continues north and south from here. 
+  The passage slopes gently up here, and there are no stalagmites or
+other rough features on the floor.  There is a gritty layer of heavy sand
+on the floor in the middle of the passage, from which you surmise this
+was once the route followed by an underground river.  The cavern you were
+just in must have served as a natural reservoir at some point, though
+it's hard to say how long the area's been dry.  The passage continues
+north and south from here. 
 ~
 62 265 3 10
 D0
@@ -1375,8 +1369,8 @@ D2
 S
 #2108
 Ancient Riveroute~
-  The route continues north and south here, getting narrower to the
-south and widening out a bit further to the north. 
+  The route continues north and south here, getting narrower to the south
+and widening out a bit further to the north. 
 ~
 62 265 3 10
 D0
@@ -1393,10 +1387,10 @@ Fork in the Riveroute~
   You've come to a place where the river must have been fed by two
 sources which merged into a single stream.  The southern route was
 clearly the larger of the two sources, as the tunnel there is only
-slightly smaller than the one into which the two sources converge
-to the north.  The other source looks like it probably was a minor
-tributary, as the hole through which it enters this tunnel is barely
-large enough to fit through.  It leads up and to the west. 
+slightly smaller than the one into which the two sources converge to the
+north.  The other source looks like it probably was a minor tributary, as
+the hole through which it enters this tunnel is barely large enough to
+fit through.  It leads up and to the west. 
 ~
 62 265 3 10
 D0
@@ -1414,13 +1408,13 @@ D4
 S
 #2110
 Route Bend~
-  This is a narrow spot in a tunnel that was once the bed
-of an underground stream.  The passage makes a turn here from
-heading east-west to going pretty much straight down into a narrow
-crack. Something seems to have made its home here in the years that
-have passed, as there are bits of broken junk and shattered bones
-strewn about the floor.  You have a slightly uneasy feeling, and have
-a strong urge to leave, either to the west, or down. 
+  This is a narrow spot in a tunnel that was once the bed of an
+underground stream.  The passage makes a turn here from heading east-west
+to going pretty much straight down into a narrow crack.  Something seems
+to have made its home here in the years that have passed, as there are
+bits of broken junk and shattered bones strewn about the floor.  You have
+a slightly uneasy feeling, and have a strong urge to leave, either to the
+west, or down. 
 ~
 62 265 4 3
 D3
@@ -1434,11 +1428,11 @@ D5
 S
 #2111
 Dry Stream Bed~
-  The ground evens out here and slopes only slightly downward where
-the stream once flowed to the east.  The passage is rougher here that
-it has been elsewhere, and show signs of greater resistance to the
-erosion of waters that once passed through here.  The dry streambed
-leads east and south. 
+  The ground evens out here and slopes only slightly downward where the
+stream once flowed to the east.  The passage is rougher here that it has
+been elsewhere, and show signs of greater resistance to the erosion of
+waters that once passed through here.  The dry streambed leads east and
+south. 
 ~
 62 265 3 10
 D1
@@ -1453,11 +1447,11 @@ S
 #2112
 Dry Stream Bed~
   The dry stream bed rises sharply to the west here, though the passage
-becomes more level to the north.  At the rate of change of elevation
-of this streambed, you figure it must have been fed from a stream on
-the surface somewhere.  There are also signs that someone might have
-been this way before you, though from the bits of metal scrapings
-you noticed on the rocks it's impossible to tell how long ago. 
+becomes more level to the north.  At the rate of change of elevation of
+this streambed, you figure it must have been fed from a stream on the
+surface somewhere.  There are also signs that someone might have been
+this way before you, though from the bits of metal scrapings you noticed
+on the rocks it's impossible to tell how long ago. 
 ~
 62 265 3 10
 D0
@@ -1470,16 +1464,16 @@ D3
 0 -1 2113
 E
 metal scrapings~
-It seems to be bronze.
+  It seems to be bronze.
 ~
 S
 #2113
 Dry Stream Bed~
-  The stream bed continues its twisting course here, only now instead
-of being merely steep, it continues practically straight up to the
-north, and drops sharply down to the east.  There is a frayed rope
-ladder hanging down on the northern wall which disappears into the
-inky blackness above.  It doesn't look trustworthy, but the rock is
+  The stream bed continues its twisting course here, only now instead of
+being merely steep, it continues practically straight up to the north,
+and drops sharply down to the east.  There is a frayed rope ladder
+hanging down on the northern wall which disappears into the inky
+blackness above.  It doesn't look trustworthy, but the rock is
 sufficiently rough for you to climb without it's help.  Getting down
 might be a bit more difficult, though. 
 ~
@@ -1497,18 +1491,18 @@ but it must be at least thirty feet, if not more.
 0 -1 2114
 E
 rope ladder frayed~
-It is old, and practically crumbles under your touch. You estimate it must
-have been placed here long ago to be in such a sorry state today.
+  It is old, and practically crumbles under your touch.  You estimate it
+must have been placed here long ago to be in such a sorry state today.
 ~
 S
 #2114
 Dry Stream Bed~
   The stream bed continues here, to the north, at only a slight angle,
 and also down into a dark hole to the south.  There is a frayed rope
-ladder tied to the rocks adjacent to the downward passage, but you
-have serious doubts as to whether it is up to the task of holding
-your weight, plus all your stuff.  The only sure passage leads north,
-further up the streambed. 
+ladder tied to the rocks adjacent to the downward passage, but you have
+serious doubts as to whether it is up to the task of holding your weight,
+plus all your stuff.  The only sure passage leads north, further up the
+streambed. 
 ~
 62 265 3 10
 D0
@@ -1524,16 +1518,16 @@ more.
 0 -1 2113
 E
 frayed rope ladder~
-Looking closely at the ladder reveals that its fastenings to the rock are very
-loose, and the condition of the rope is such that no better fastening job is
-possible. Good thing you checked it out, using it to go down would surely have
-resulted in an untimely death.
+  Looking closely at the ladder reveals that its fastenings to the rock
+are very loose, and the condition of the rope is such that no better
+fastening job is possible.  Good thing you checked it out, using it to go
+down would surely have resulted in an untimely death.
 ~
 S
 #2115
 Dry Stream Bed~
-  The stream bed curves again here, leading to the south and east.
-The stream bed slopes up to the east, and down to the south.
+  The stream bed curves again here, leading to the south and east.  The
+stream bed slopes up to the east, and down to the south.
 ~
 62 265 3 10
 D1
@@ -1547,12 +1541,12 @@ D2
 S
 #2116
 Dry Stream Bed~
-  The stream bed is larger here than elsewhere, and forms more
-of a large bowl than what could be properly described as a tunnel.
-There are two exits apparent; one is the path the stream once followed
-sloping down to the west, the other is a hole in the ceiling.  You can
-just reach the roof to access it, but going that way means some tough
-traveling, as it is essentially a shaft leading straight up. 
+  The stream bed is larger here than elsewhere, and forms more of a large
+bowl than what could be properly described as a tunnel.  There are two
+exits apparent; one is the path the stream once followed sloping down to
+the west, the other is a hole in the ceiling.  You can just reach the
+roof to access it, but going that way means some tough traveling, as it
+is essentially a shaft leading straight up. 
 ~
 62 265 4 10
 D3
@@ -1566,14 +1560,14 @@ D4
 S
 #2117
 Vertical Shaft~
-  You are climbing the wall of what was once an underground waterfall
-- and quite a fall it must have been too, as the ground is dropping
-away below you at an alarming rate.  Traveling here is rough going,
-as you are forced to use your hands to brace yourself against the
-rock and slide up or down on the opposite side of the shaft with
-your backside. Fortunately, your armor is taking more of a beating
-than you are.  The top of the shaft isn't visible from here, but you
-think you can see an end downwards, some thirty feet below. 
+  You are climbing the wall of what was once an underground waterfall -
+and quite a fall it must have been too, as the ground is dropping away
+below you at an alarming rate.  Traveling here is rough going, as you are
+forced to use your hands to brace yourself against the rock and slide up
+or down on the opposite side of the shaft with your backside.
+Fortunately, your armor is taking more of a beating than you are.  The
+top of the shaft isn't visible from here, but you think you can see an
+end downwards, some thirty feet below. 
 ~
 62 265 5 4
 D4
@@ -1590,13 +1584,13 @@ It's dark down there, but the shaft looks like it bottoms out in a bit.
 S
 #2118
 Narrow Point~
-  Argh!  You've reached a place that's so narrow you can barely worm
-your way through it.  Fortunately, the grade is only about seventy
-percent here, so there is some friction with the rock to keep you from
-plunging down the shaft to meet your death on whatever lies below.
-From above you there is a faint light visible.  The shaft twists around
-a corner just ahead, however, so it's not clear what the source is.
-You can go up or further down into the shaft. 
+  Argh!  You've reached a place that's so narrow you can barely worm your
+way through it.  Fortunately, the grade is only about seventy percent
+here, so there is some friction with the rock to keep you from plunging
+down the shaft to meet your death on whatever lies below.  From above you
+there is a faint light visible.  The shaft twists around a corner just
+ahead, however, so it's not clear what the source is.  You can go up or
+further down into the shaft. 
 ~
 62 265 5 2
 D4
@@ -1610,14 +1604,14 @@ D5
 S
 #2119
 The Funnel~
-  This is a natural sinkhole - a place where the spring meltoff
-from the winter mountain storms must have flowed at one time.
-Now, however, no water flows, and the funnel leads down into a very
-dark and forbidding looking hole.  >From here you can see what appears
-to be a small natural dam to the north, over which you can see an
-icy pool.  It looks a bit cool for bathing.  To the west lies the
-edge of the funnel where you can get out, south and east are mountain
-walls that prevent passage in that direction. 
+  This is a natural sinkhole - a place where the spring meltoff from the
+winter mountain storms must have flowed at one time.  Now, however, no
+water flows, and the funnel leads down into a very dark and forbidding
+looking hole.  From here you can see what appears to be a small natural
+dam to the north, over which you can see an icy pool.  It looks a bit
+cool for bathing.  To the west lies the edge of the funnel where you can
+get out, south and east are mountain walls that prevent passage in that
+direction. 
 ~
 62 0 5
 D0
@@ -1637,10 +1631,10 @@ S
 #2120
 In the Icy Pool~
   You are swimming in a small pool.  Unfortunately, the water is
-extremely cold.  As a matter of fact, you can feel hypothermia coming
-on quite rapidly.  Perhaps it would be a good idea to get out and
-dry off.  You can exit to the west to the edge of the pool, or the
-south to the funnel. 
+extremely cold.  As a matter of fact, you can feel hypothermia coming on
+quite rapidly.  Perhaps it would be a good idea to get out and dry off. 
+You can exit to the west to the edge of the pool, or the south to the
+funnel. 
 ~
 62 0 -1 80 2124 1 6
 D2
@@ -1654,13 +1648,13 @@ D3
 S
 #2121
 Edge of the Icy Pool~
-  You are on the western edge of a small pool filled with icy water.
-To the east and north the sheer walls of the mountain serve both to
-prevent passage and to channel the flow of the water that collects
-on the slopes into this pool.  When the pool fills, the overflow goes
-over a small natural dam on the south end of the pool into the funnel
-just south of it.  You can go south to the edge of the funnel from
-here, and also east for a dip in the pool. 
+  You are on the western edge of a small pool filled with icy water.  To
+the east and north the sheer walls of the mountain serve both to prevent
+passage and to channel the flow of the water that collects on the slopes
+into this pool.  When the pool fills, the overflow goes over a small
+natural dam on the south end of the pool into the funnel just south of
+it.  You can go south to the edge of the funnel from here, and also east
+for a dip in the pool. 
 ~
 62 0 3
 D1
@@ -1676,11 +1670,11 @@ S
 #2122
 Edge of Sinkhole~
   You are on the western edge of a natural sinkhole.  There are boot
-tracks here that have solidified in the mud.  The tracks lead to
-the north, where you can see an icy pool.  Probably a water stop for
-the trail up the mountain you notice to the west.  To the east is a
-natural sinkhole, at the bottom of which you can see a dark opening
-leading to who knows where. 
+tracks here that have solidified in the mud.  The tracks lead to the
+north, where you can see an icy pool.  Probably a water stop for the
+trail up the mountain you notice to the west.  To the east is a natural
+sinkhole, at the bottom of which you can see a dark opening leading to
+who knows where. 
 ~
 62 0 1
 D0
@@ -1694,20 +1688,20 @@ D1
 S
 #2124
 An Icy Death~
-  Gee, it's really cold.  You feel sleepy.  Mmmmm....  maybe you'll
- take a nice long nap.  Yeah....  This is your final thought as you
- sink slowly into the icy waters. 
+  Gee, it's really cold.  You feel sleepy.  Mmmmm... maybe you'll take a
+nice long nap.  Yeah...  This is your final thought as you sink slowly
+into the icy waters. 
 ~
 62 4 0
 S
 #2125
 Primary Riverbed~
-  You are in a wide tunnel carved by rushing waters in ages past.
-It is dry here now, however, and from the musty smell you estimate it
-must have been that way for some time.  The floor of the tunnel is
-covered with a gritty sand that results from aeons of small pebbles
-traveling along the stream grinding against the rocky tunnel floor.
-The route continues to the north and south. 
+  You are in a wide tunnel carved by rushing waters in ages past.  It is
+dry here now, however, and from the musty smell you estimate it must have
+been that way for some time.  The floor of the tunnel is covered with a
+gritty sand that results from aeons of small pebbles traveling along the
+stream grinding against the rocky tunnel floor.  The route continues to
+the north and south. 
 ~
 62 9 4
 D0
@@ -1722,9 +1716,9 @@ S
 #2126
 Primary Riverbed~
   The river route curves gently to the east and north here, and the
-tunnel remains wide and almost level.  There is a gritty ground sand
-on the floor here caused by ages of erosion, and the ceiling, walls
-and floor are pretty much devoid of large rock protrusions. 
+tunnel remains wide and almost level.  There is a gritty ground sand on
+the floor here caused by ages of erosion, and the ceiling, walls and
+floor are pretty much devoid of large rock protrusions. 
 ~
 62 9 4
 D0
@@ -1738,9 +1732,9 @@ D1
 S
 #2127
 Primary Riverbed~
-  You are in one half of a gentle S-curve traced by the river bed of
-a long dry underground waterway.  The passage goes to the south and
-west from here, following a gentle upslope to the south. 
+  You are in one half of a gentle S-curve traced by the river bed of a
+long dry underground waterway.  The passage goes to the south and west
+from here, following a gentle upslope to the south. 
 ~
 62 9 4
 D2
@@ -1772,11 +1766,11 @@ D2
 S
 #2129
 Primary Riverbed~
-  The passage is quite constricted here in comparison to the roominess
-it evinces to the north.  Still, traveling single file it can be
-managed easily enough.  You think you can see what was once the source
-of the river up ahead to the south.  The ground is starting to rise
-rather sharply in that direction. 
+  The passage is quite constricted here in comparison to the roominess it
+evinces to the north.  Still, traveling single file it can be managed
+easily enough.  You think you can see what was once the source of the
+river up ahead to the south.  The ground is starting to rise rather
+sharply in that direction. 
 ~
 62 265 4 10
 D0
@@ -1790,11 +1784,11 @@ D2
 S
 #2130
 Primary Riverbed~
-  It is here that the underground river must have had its source.
-There are small openings to the west and up as well as to the south.
-The southern route is almost too narrow for a person to fit into,
-and looks like it gets even smaller.  The west passage looks more
-inviting for humanoid travel.  There is also a tiny hole leading up. 
+  It is here that the underground river must have had its source.  There
+are small openings to the west and up as well as to the south.  The
+southern route is almost too narrow for a person to fit into, and looks
+like it gets even smaller.  The west passage looks more inviting for
+humanoid travel.  There is also a tiny hole leading up. 
 ~
 62 9 4
 D0
@@ -1817,11 +1811,11 @@ S
 #2131
 Tiny Fissure~
   You've come as far in this direction as you can, as the rock comes
-together above you to prevent passage to anything larger than a
-small rodent.  Forcing your light up the fissure allows you to see
-into it a few feet, and from what you can tell it extends straight
-up without enlarging at least that far.  The only exit is back down
-to the river source intersection. 
+together above you to prevent passage to anything larger than a small
+rodent.  Forcing your light up the fissure allows you to see into it a
+few feet, and from what you can tell it extends straight up without
+enlarging at least that far.  The only exit is back down to the river
+source intersection. 
 ~
 62 269 5 2
 D5
@@ -1831,12 +1825,11 @@ D5
 S
 #2132
 Tributary Path~
-  You have come to the end of this river path, as you are in a
-very small space where the rocks come together to form an extremely
-small cave.  There is a narrow crack in the floor, far too small for
-travel, out of which you can hear the sounds of distant water rushing.
-Once water must have emanated from this crack, now it flows a different
-way. 
+  You have come to the end of this river path, as you are in a very small
+space where the rocks come together to form an extremely small cave. 
+There is a narrow crack in the floor, far too small for travel, out of
+which you can hear the sounds of distant water rushing.  Once water must
+have emanated from this crack, now it flows a different way. 
 ~
 62 9 4
 D0
@@ -1847,10 +1840,10 @@ S
 #2133
 Tributary Path~
   This tunnel is a bit on the restrictive side when it comes to travel,
-and you find yourself forced to you hands and knees at times in order
-to pass through narrow spots.  Holding your light source in your teeth,
-you can see that the passage widens out a bit to the east, while it
-narrows further and rises almost vertically as it turns to the north. 
+and you find yourself forced to you hands and knees at times in order to
+pass through narrow spots.  Holding your light source in your teeth, you
+can see that the passage widens out a bit to the east, while it narrows
+further and rises almost vertically as it turns to the north. 
 ~
 62 9 5
 D0
@@ -1864,10 +1857,10 @@ D1
 S
 #2134
 Tributary Path~
-  You are really squeezing your way through the tunnel here, and bits
-of your clothing and armor occasionally snag on the rock, forcing you
-to stop and unhook them.  The narrow tributary path continues to rise
-up to the west, and drops sharply to the south. 
+  You are really squeezing your way through the tunnel here, and bits of
+your clothing and armor occasionally snag on the rock, forcing you to
+stop and unhook them.  The narrow tributary path continues to rise up to
+the west, and drops sharply to the south. 
 ~
 62 9 5
 D2
@@ -1883,15 +1876,14 @@ S
 Rock Face~
   You have emerged from the narrow tributary path onto a sheer mountain
 face.  The wind whips by you here at an alarming rate, and you cling
-desperately to the rock to avoid being torn from your perch and blown
-to your death on the rocks thousands of feet below.  From here you
-can see a running stream a few hundred feet down the cliff face to
-the east, where it disappears into another crevice in the rock on
-its path to unknown destinations.  From the lay of the land about
-you it doesn't take long to figure out that the water flowing there
-once flowed here, thus explaining the dry bed you've been following.
-The only exit for those without wings (or the equivalent) is back
-down into the rock face. 
+desperately to the rock to avoid being torn from your perch and blown to
+your death on the rocks thousands of feet below.  From here you can see a
+running stream a few hundred feet down the cliff face to the east, where
+it disappears into another crevice in the rock on its path to unknown
+destinations.  From the lay of the land about you it doesn't take long to
+figure out that the water flowing there once flowed here, thus explaining
+the dry bed you've been following.  The only exit for those without wings
+(or the equivalent) is back down into the rock face. 
 ~
 62 0 0
 D1
@@ -1906,10 +1898,10 @@ S
 #2136
 Channel Source~
   This is the source for an underground channel.  There is a stream
-extending up the mountains here at a prohibitive grade, disappearing
-into a crevice directly below you.  There is room to stand here,
-and the protective mountain face to either side of you keeps the icy
-talons of the wind from ravishing you once more. 
+extending up the mountains here at a prohibitive grade, disappearing into
+a crevice directly below you.  There is room to stand here, and the
+protective mountain face to either side of you keeps the icy talons of
+the wind from ravishing you once more. 
 ~
 62 4 5
 D3
@@ -1923,14 +1915,14 @@ D5
 S
 #2137
 New River Path~
-  Brrrrrrrr.  This water is cold.  Fortunately, it is only up to
-your thighs, so the force of the pull downstream is still possible
-to resist.  You are having second thoughts about traveling this
-way, because you can see that to go much further along the streambed
-here you are going to need a set of gills.  Water almost completely
-fills the tunnel along which the stream is flowing to the east, and
-it looks like the tunnel drops further and the water rises higher as
-it continues. You can still get out of here by leaving up. 
+  Brrrrrrrr.  This water is cold.  Fortunately, it is only up to your
+thighs, so the force of the pull downstream is still possible to resist. 
+You are having second thoughts about traveling this way, because you can
+see that to go much further along the streambed here you are going to
+need a set of gills.  Water almost completely fills the tunnel along
+which the stream is flowing to the east, and it looks like the tunnel
+drops further and the water rises higher as it continues.  You can still
+get out of here by leaving up. 
 ~
 62 9 5
 D1
@@ -1944,12 +1936,12 @@ D4
 S
 #2138
 New River Path~
-  Well, now you've done it.  Better hope you can breathe water, cause
-you can see that the last of the air pockets disappears as the stream
-continues to the east.  Man this water is cold.  And the flow is strong
-too - it's taking every ounce of your strength to avoid being swept
-along with the rushing current.  You can still get out to the west,
-to the east the water flows out of sight down into the darkness. 
+  Well, now you've done it.  Better hope you can breathe water, cause you
+can see that the last of the air pockets disappears as the stream 
+ontinues to the east.  Man this water is cold.  And the flow is strong
+too - it's taking every ounce of your strength to avoid being swept along
+with the rushing current.  You can still get out to the west, to the east
+the water flows out of sight down into the darkness. 
 ~
 62 9 5
 D1
@@ -1964,12 +1956,12 @@ S
 #2139
 Submerged Channel~
   Good thing you can breathe water, as the water has now completely
-filled the underground channel.  The icy water here is really quite
-cold, and the force of the current to the east is irresistible.
-You can make out a small hole in the roof of the tunnel here, through
-which you might be able to fit.  You can also exit west, back to the
-portion of the channel with air, or to the darkness visible to the
-east, towards which the stream is swiftly flowing. 
+filled the underground channel.  The icy water here is really quite cold,
+and the force of the current to the east is irresistible.  You can make
+out a small hole in the roof of the tunnel here, through which you might
+be able to fit.  You can also exit west, back to the portion of the
+channel with air, or to the darkness visible to the east, towards which
+the stream is swiftly flowing. 
 ~
 62 9 9 60 1
 D1
@@ -1987,16 +1979,16 @@ D4
 S
 #2140
 Under the Dark Lake~
-  This is the bottom of an underground lake.  Fortunately, the
-water here isn't as cold as the stream, but it's still quite
-uncomfortable. The lake floor is covered with a sticky mud, which
-is reason enough for you to continue swimming rather walking along
-the bottom.  There are a few blind fish darting about; they are more
-concentrated to the south and west.  They don't seem to like your
-light source very much, and move away when you come close.  There is
-a fairly strong current pulling you to the east.  You can also exit
-up to the lake surface, west and south to other parts of the lake,
-and down into a small hole leading to unknown destinations. 
+  This is the bottom of an underground lake.  Fortunately, the water here
+isn't as cold as the stream, but it's still quite uncomfortable.  The
+lake floor is covered with a sticky mud, which is reason enough for you
+to continue swimming rather walking along the bottom.  There are a few
+blind fish darting about; they are more concentrated to the south and
+west.  They don't seem to like your light source very much, and move away
+when you come close.  There is a fairly strong current pulling you to the
+east.  You can also exit up to the lake surface, west and south to other
+parts of the lake, and down into a small hole leading to unknown
+destinations. 
 ~
 62 9 9 90 1
 D1
@@ -2022,13 +2014,12 @@ D5
 S
 #2141
 At the Bottom of a Dark Lake~
-  This is the southeast end of an underground lake.  There is
-a powerful pull to the east here, and in that direction you can
-just see the flow entering a wide crack in the eastern lake wall.
-The lake floor has a thin layer of mud, that has come along with the
-flow of water from the west.  Besides exiting via the crack to the
-east, you can also go west towards the center of the lake, and up to
-the lake surface. 
+  This is the southeast end of an underground lake.  There is a powerful
+pull to the east here, and in that direction you can just see the flow
+entering a wide crack in the eastern lake wall.  The lake floor has a
+thin layer of mud, that has come along with the flow of water from the
+west.  Besides exiting via the crack to the east, you can also go west
+towards the center of the lake, and up to the lake surface. 
 ~
 62 9 9 75 1
 D1
@@ -2046,13 +2037,12 @@ D4
 S
 #2142
 At the Bottom of a Dark Lake~
-  Gak!  The lake water is both cold and extremely muddy here.  There is
-a weak current pulling you to the east, where the visibility is a
-little better.  The lake extends to the south as well, and it seems
-like the water warms up a bit in that direction.  Along the bottom of
-the lake you think you can detect something moving, but it's really
-to dark and muddy to tell for sure.  You can exit up to the lake
-surface, south, or east. 
+  Gak!  The lake water is both cold and extremely muddy here.  There is a
+weak current pulling you to the east, where the visibility is a little
+better.  The lake extends to the south as well, and it seems like the
+water warms up a bit in that direction.  Along the bottom of the lake you
+think you can detect something moving, but it's really to dark and muddy
+to tell for sure.  You can exit up to the lake surface, south, or east. 
 ~
 62 9 9 105 1
 D1
@@ -2070,14 +2060,14 @@ D4
 S
 #2143
 At the Bottom of a Dark Lake~
-  This is the deepest part of an underground lake.  As you swim
-about, you can just make out the lake bottom some twenty or so feet
-below you.  The water is fairly muddy, which makes it difficult to
-maintain your sense of direction.  It looks like the lake continues
-to the south and north, and going up will take you to the surface.
-Some blind lake fish swim about here, shying away from your light
-as you approach. There is a slight current here pulling you to the
-north, and you notice the lake water warms slightly to the south. 
+  This is the deepest part of an underground lake.  As you swim about,
+you can just make out the lake bottom some twenty or so feet below you. 
+The water is fairly muddy, which makes it difficult to maintain your
+sense of direction.  It looks like the lake continues to the south and
+north, and going up will take you to the surface.  Some blind lake fish
+swim about here, shying away from your light as you approach.  There is a
+slight current here pulling you to the north, and you notice the lake
+water warms slightly to the south. 
 ~
 62 9 9 120 0
 D0
@@ -2095,12 +2085,12 @@ D4
 S
 #2144
 At the Bottom of a Dark Lake~
-  This is the southwest end of an underground lake.  The bottom is
-muddy and the visibility is very low.  The blind fish swimming about
-don't seem to mind that very much, but they don't like your light,
-and they do their best to stay away from it.  There is a slow current
-pulling you to the north, but you can also go east, where the water
-is slightly warmer. going up will take you to the lake surface. 
+  This is the southwest end of an underground lake.  The bottom is muddy
+and the visibility is very low.  The blind fish swimming about don't seem
+to mind that very much, but they don't like your light, and they do their
+best to stay away from it.  There is a slow current pulling you to the
+north, but you can also go east, where the water is slightly warmer. 
+Going up will take you to the lake surface. 
 ~
 62 9 9 120 0
 D0
@@ -2118,17 +2108,16 @@ D4
 S
 #2145
 At the Bottom of a Dark Lake~
-  You are at the southeast end of of an underground lake.  The
-water is quite murky, and the lake bottom is coated in a sticky
-mud. Fortunately, you are swimming above lake floor.  There are a
-variety of underwater life forms here, mostly blind, that shy away
-from your painfully bright light.  There is a slow current here,
-pulling you to the west.  You can go north and west to other parts
-of the lake, up to the lake surface and you can just make out a dark
-hole to the south as well.  You notice the fish and other residents
-of the lake don't seem to have much interest in entering this hole.
-There seems to be a flow of warmer water from that direction, which
-might explain why the lake's relative warmth. 
+  You are at the southeast end of of an underground lake.  The water is
+quite murky, and the lake bottom is coated in a sticky mud.  Fortunately,
+you are swimming above lake floor.  There are a variety of underwater
+life forms here, mostly blind, that shy away from your painfully bright
+light.  There is a slow current here, pulling you to the west.  You can
+go north and west to other parts of the lake, up to the lake surface and
+you can just make out a dark hole to the south as well.  You notice the
+fish and other residents of the lake don't seem to have much interest in
+entering this hole.  There seems to be a flow of warmer water from that
+direction, which might explain why the lake's relative warmth. 
 ~
 62 9 9 135 3
 D0
@@ -2150,15 +2139,15 @@ D4
 S
 #2146
 An Underwater Cave~
-  Perhaps coming in here wasn't such a good idea.  The temperature
-of the water in what has turned out to be a small underwater cave
-is a few degrees warmer than the chillier water of the lake proper.
-Perhaps that is why some rather large and nasty predators have taken
-this to be their home.  Unlike the lake bottom, the underwater cave
-is rocky, and along the floor you can make out a layer of bones whose
-depth isn't easily determinable.  There is a crack in the south wall
-out of which the warmer water flows, but it is too small for passage.
-If you survive, you can exit to the north. 
+  Perhaps coming in here wasn't such a good idea.  The temperature of the
+water in what has turned out to be a small underwater cave is a few
+degrees warmer than the chillier water of the lake proper.  Perhaps that
+is why some rather large and nasty predators have taken this to be their
+home.  Unlike the lake bottom, the underwater cave is rocky, and along
+the floor you can make out a layer of bones whose depth isn't easily
+determinable.  There is a crack in the south wall out of which the warmer
+water flows, but it is too small for passage.  If you survive, you can
+exit to the north. 
 ~
 62 9 9 0 0
 D0
@@ -2170,10 +2159,10 @@ S
 On the Shore of the Dark Lake~
   You are on the shore of a dark underground lake, which stretches away
 from you to the east.  The cavern that houses it is large, but your light
-source shows you its limits, and there are no apparent exits. There are a
-few signs that others have stood where you are now - a bit of broken bone
-here and a scrap of metal there. Perhaps this lake is used as a source of
-water for someone.
+source shows you its limits, and there are no apparent exits.  There are
+a few signs that others have stood where you are now - a bit of broken
+bone here and a scrap of metal there.  Perhaps this lake is used as a
+source of water for someone.
 ~
 62 13 4
 D1
@@ -2182,23 +2171,23 @@ D1
 0 -1 2150
 E
 bone~
-It looks bleached and broken.
+  It looks bleached and broken.
 ~
 E
 metal~
-It looks like bronze.
+  It looks like bronze.
 ~
 S
 #2148
 In an Underground Stream~
   You have been swept along into what is apparently an underground
-stream.  Back to the west you can see the two sources of the stream,
-a large hole on the one side out of which icy water shoots at terrific
-speed and a smaller crack on the other side out of which warmer water
-is emitted more slowly.  You could probably get into the smaller
-crack, but the force of the current out of the larger makes travel
-through it impossible.  The current is pulling you to the east, where
-the stream twists down and narrows. 
+stream.  Back to the west you can see the two sources of the stream, a
+large hole on the one side out of which icy water shoots at terrific
+speed and a smaller crack on the other side out of which warmer water is
+emitted more slowly.  You could probably get into the smaller crack, but
+the force of the current out of the larger makes travel through it
+impossible.  The current is pulling you to the east, where the stream
+twists down and narrows. 
 ~
 62 9 9 135 3
 D3
@@ -2210,11 +2199,11 @@ S
 Flying Above a Deep Chasm~
   You are flying above a deep chasm in the middle of a vast mountain
 range.  The wind is very strong here, and it is cold.  You make every
-effort to stay next to the face of the cliff from which you emerged,
-as even with your flying ability you would be buffeted by the winds
-to destinations unplanned if you were to move away from it.  You can
-see a small stream running into a wide crevice in the rock down to the
-east, and above you to the west is a smaller hole in the cliff face. 
+effort to stay next to the face of the cliff from which you emerged, as
+even with your flying ability you would be buffeted by the winds to
+destinations unplanned if you were to move away from it.  You can see a
+small stream running into a wide crevice in the rock down to the east,
+and above you to the west is a smaller hole in the cliff face. 
 ~
 62 0 8
 D1
@@ -2228,13 +2217,13 @@ D3
 S
 #2150
 On the Dark Lake~
-  The water ripples as you swim on the surface of this underground
-lake. It is difficult to tell how deep the water is from here, as it
-is very dark and murky.  To the west you can see a small area where
-it is possible to get up on the lake shore.  The cavern in which
-the lake lies is largish, but rises sharply up from the water line
-in all directions but the west.  From here you can exit west to the
-lake shore, or, if you can breathe water, down into the depths. 
+  The water ripples as you swim on the surface of this underground lake.
+It is difficult to tell how deep the water is from here, as it is very
+dark and murky.  To the west you can see a small area where it is
+possible to get up on the lake shore.  The cavern in which the lake lies
+is largish, but rises sharply up from the water line in all directions
+but the west.  From here you can exit west to the lake shore, or, if you
+can breathe water, down into the depths. 
 ~
 62 9 6
 D3
@@ -2249,13 +2238,12 @@ S
 #2151
 Old River Passage~
   The ground slopes down slightly here, and the tunnel floor is covered
-with silt and gritty sand - rock ground to bits ages ago by the flow
-of rushing water.  The old river tunnel carves its way through the
-rock to the west here; to the east it opens up - must be a cavern.
-It's impossible to tell how large it is from here.  The dry river
-bed is quite wide - several persons could walk side by side here
-comfortably. It doesn't look like the diameter changes much to the
-west. 
+with silt and gritty sand - rock ground to bits ages ago by the flow of
+rushing water.  The old river tunnel carves its way through the rock to
+the west here; to the east it opens up - must be a cavern.  It's
+impossible to tell how large it is from here.  The dry river bed is quite
+wide - several persons could walk side by side here comfortably.  It
+doesn't look like the diameter changes much to the west. 
 ~
 62 9 4
 D1
@@ -2269,10 +2257,10 @@ D3
 S
 #2152
 Old River Passage~
-  The old river tunnel continues to the east and south here, dropping
-in elevation bit by bit as it turns south.  It's too dark to tell how
-far it goes, but you gather it must have exited from the mountains
-somewhere back when the river flowed. 
+  The old river tunnel continues to the east and south here, dropping in
+elevation bit by bit as it turns south.  It's too dark to tell how far it
+goes, but you gather it must have exited from the mountains somewhere
+back when the river flowed. 
 ~
 62 9 4
 D1
@@ -2287,9 +2275,9 @@ S
 #2153
 Old River Passage~
   There is a sharp bend here, the old river path goes north and also
-turns to the west, but drops so sharply in elevation it is more like
-rock climbing than following a simple trail - the grade to the west
-is at least 70 degrees. 
+turns to the west, but drops so sharply in elevation it is more like rock
+climbing than following a simple trail - the grade to the west is at
+least 70 degrees. 
 ~
 62 9 4
 D0
@@ -2304,10 +2292,10 @@ S
 #2154
 Old River Passage~
   The passage rises very sharply to the east, to the west it flattens
-out, going straight in that direction with a gentle slope for as far
-as your light source allows you to see.  The air is dry here, but
-isn't musty - this place apparently gets ventilated from time to time.
-That implies an exit must be somewhere nearby. 
+out, going straight in that direction with a gentle slope for as far as
+your light source allows you to see.  The air is dry here, but isn't
+musty - this place apparently gets ventilated from time to time.  That
+implies an exit must be somewhere nearby. 
 ~
 62 9 4
 D3
@@ -2321,9 +2309,9 @@ D4
 S
 #2155
 Old River Passage~
-  The old river tunnel continues east and west here at a gradual
-slope. The air is cool and dry here, though the temperature seems to
-warm up a bit to the west. 
+  The old river tunnel continues east and west here at a gradual slope.
+The air is cool and dry here, though the temperature seems to warm up a
+bit to the west. 
 ~
 62 9 4
 D1
@@ -2337,11 +2325,11 @@ D3
 S
 #2156
 Old River Passage~
-  The old river tunnel continues east and west here at a gradual
-slope. The air is warm here, and gets warmer to the west, while it
-cools off to the east.  The rock walls of the tunnel have been worn
-by the rush of water from when this old river bed served as a channel
-for the melting mountain snowfall. 
+  The old river tunnel continues east and west here at a gradual slope.
+The air is warm here, and gets warmer to the west, while it cools off to
+the east.  The rock walls of the tunnel have been worn by the rush of
+water from when this old river bed served as a channel for the melting
+mountain snowfall. 
 ~
 62 9 4
 D1
@@ -2355,11 +2343,10 @@ D3
 S
 #2157
 Old River Passage~
-  The old river tunnel continues east and west here at a gradual
-slope. The temperature is surprisingly warm here, given that you
-are for all practical purposes in the middle of a mountain in an
-underground passage where the rock has never felt the warmth of the
-sun. 
+  The old river tunnel continues east and west here at a gradual slope.
+The temperature is surprisingly warm here, given that you are for all
+practical purposes in the middle of a mountain in an underground passage
+where the rock has never felt the warmth of the sun. 
 ~
 62 9 4
 D1
@@ -2373,11 +2360,11 @@ D3
 S
 #2158
 Old River Passage~
-  The passage flattens out to the east here, but drops sharply to
-the west.  In fact, you would probably have to go to all fours to
-get down the steep slope in that direction.  The air is warm here,
-and gets warmer to the west, down the slope.  As before, the tunnel
-is wide; easily wide enough to fit four humanoids walking abreast. 
+  The passage flattens out to the east here, but drops sharply to the
+west.  In fact, you would probably have to go to all fours to get down
+the steep slope in that direction.  The air is warm here, and gets warmer
+to the west, down the slope.  As before, the tunnel is wide; easily wide
+enough to fit four humanoids walking abreast. 
 ~
 62 9 4
 D1
@@ -2391,12 +2378,12 @@ D5
 S
 #2159
 Old River Passage~
-  There is a tiny pinpoint of light to the west, signaling an exit
-from what once was the bed of an underground waterway.  To the east,
-the floor of the bed rises out of sight at a prohibitive angle - you
-are going to have to do a bit of climbing if you continue in that
-direction. The air is hot here, but not stifling; there is a light
-breeze coming from the tunnel exit to the west. 
+  There is a tiny pinpoint of light to the west, signaling an exit from
+what once was the bed of an underground waterway.  To the east, the floor
+of the bed rises out of sight at a prohibitive angle - you are going to
+have to do a bit of climbing if you continue in that direction.  The air
+is hot here, but not stifling; there is a light breeze coming from the
+tunnel exit to the west. 
 ~
 62 9 4
 D3
@@ -2410,12 +2397,12 @@ D4
 S
 #2160
 Old River Passage~
-  The old river passage continues to the east and west here at a
-slightly upward slope to the east.  From the west you can feel a
-warm zephyr across your face; its source being a tiny semi-circle
-of light, still some distance to the west, that marks the spot the
-water that once rushed through here exited.  The breeze is welcome,
-as the temperature here is surprisingly hot. 
+  The old river passage continues to the east and west here at a slightly
+upward slope to the east.  From the west you can feel a warm zephyr
+across your face; its source being a tiny semi-circle of light, still
+some distance to the west, that marks the spot the water that once rushed
+through here exited.  The breeze is welcome, as the temperature here is
+surprisingly hot. 
 ~
 62 9 4
 D1
@@ -2429,13 +2416,13 @@ D3
 S
 #2161
 Old River Passage~
-  The river exit is clearly visible, a straight shot to the west,
-down a small grade of perhaps 5 percent.  It is about the size of a
-quarter on the horizon in that direction.  The old river passage is
-wide here, as it cuts through soft limestone, which chips away when
-you poke it. Though the exit is still some distance away, there is
-a lot of heat coming from that direction, as well as a warm breeze.
-The tunnel continues to the east up a slight slope as well. 
+  The river exit is clearly visible, a straight shot to the west, down a
+small grade of perhaps 5 percent.  It is about the size of a quarter on
+the horizon in that direction.  The old river passage is wide here, as it
+cuts through soft limestone, which chips away when you poke it.  Though
+the exit is still some distance away, there is a lot of heat coming from
+that direction, as well as a warm breeze.  The tunnel continues to the
+east up a slight slope as well. 
 ~
 62 8 4
 D1
@@ -2449,13 +2436,13 @@ D3
 S
 #2162
 Old River Passage~
-  The old river exit is directly to your west, and you can see the
-air ripple from the heat through the large cave mouth, a sure signal
-that you'll want to put on your suntan lotion and shades if you
-are going that way.  The bed is quite wide here, and narrows only
-slightly to the east, where it rises at a slight grade and goes as
-far as the sunlight coming through the tunnel entrance will tell you.
-There is a light breeze coming from the exit to the west. 
+  The old river exit is directly to your west, and you can see the air
+ripple from the heat through the large cave mouth, a sure signal that
+you'll want to put on your suntan lotion and shades if you are going that
+way.  The bed is quite wide here, and narrows only slightly to the east,
+where it rises at a slight grade and goes as far as the sunlight coming
+through the tunnel entrance will tell you.  There is a light breeze
+coming from the exit to the west. 
 ~
 62 8 4
 D1
@@ -2469,13 +2456,13 @@ D3
 S
 #2163
 Old River Exit~
-  You are at the bottom of a deep chasm, at the exit mouth of what
-was once probably one of the major sources for the mighty river that
-cut it's way through the soft earth.  The chasm walls tower above
-you to the east and west, while the river bed extends to the north
-and south.  The sun tears into your skin, the heat here is blistering!
-Perhaps you should take cover in the tunnel to the east.  You can
-also go south along the dry river bed. 
+  You are at the bottom of a deep chasm, at the exit mouth of what was
+once probably one of the major sources for the mighty river that cut it's
+way through the soft earth.  The chasm walls tower above you to the east
+and west, while the river bed extends to the north and south.  The sun
+tears into your skin, the heat here is blistering!  Perhaps you should
+take cover in the tunnel to the east.  You can also go south along the
+dry river bed. 
 ~
 62 0 4
 D1
