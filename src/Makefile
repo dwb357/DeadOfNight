@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1995/05/02 19:46:20 $
-#  $Revision: 1.5 $
+#  $Date: 1995/10/08 06:10:00 $
+#  $Revision: 1.6 $
 #
 
 C = cc
@@ -27,18 +27,18 @@ MAKEDEP=gcc
 #SYS_HEADER = s-ultrix.h
 #RANLIB = ranlib
 ## for PC running some linux
-SYS_CFLAGS = -g -m486 -pipe
+SYS_CFLAGS = -p -m486 -pipe
 SYS_HEADER = s-linux.h
-SYS_LDFLAGS = 
+SYS_LDFLAGS = -p -static
 RANLIB = ranlib
 ##
 OPTIMIZE = -O2
-SYMBOLS =
+SYMBOLS = -g
 LIBRARIES = -lm
 OTHER_CFLAGS =
 CFLAGS = $(OPTIMIZE) $(SYMBOLS) $(SYS_CFLAGS) $(OTHER_CFLAGS)
 CXXFLAGS = $(CFLAGS)
-LDFLAGS = $(SYMBOLS) $(SYS_LDFLAGS)
+LDFLAGS = $(SYS_LDFLAGS)
 CPP_FLAGS = $(CFLAGS)
 ##
 LIB_DBMS = db.a
