@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/12/09 07:22:48 $
-*  $Revision: 1.21 $
+*  $Date: 1996/12/09 07:28:04 $
+*  $Revision: 1.22 $
 */
 
 #include "config.h"
@@ -261,7 +261,7 @@ void add_obj_cost(struct char_data *ch, struct char_data *re,
 	    cost->total_cost += temp;
 	    if (re && temp > 0)
 	    {
-		print_ch(ch, "%30s : %d coins/day%s\n\r",
+		print_ch(ch, "%30s : %6.6d coins/day%s\n\r",
 			 OBJ_SHORT(obj), temp,
 			 IS_SET(obj->extra_flags, ITEM_RARE) ?
 			 "    (limited item)" : "");
