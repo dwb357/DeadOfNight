@@ -2,11 +2,14 @@
 #include <iostream>
 #include <vector>
 
+#include "system.h"
+
 #include <xercesc/util/PlatformUtils.hpp>
 #include <xercesc/dom/DOM.hpp>
 
 #include "XMLFile.h"
 #include "XMLTranscode.h"
+
 
 #define SLIST_FILE      "slist"
 #define OLD_HELP_FILE	"help_table"
