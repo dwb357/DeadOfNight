@@ -192,9 +192,9 @@ A thick, padded turban lies here.
 5 5 0 0
 15 400 120
 #2110
-sabre~
-a long, curved sabre~
-A long, curved sabre stands upright in the ground.
+saber~
+a long, curved saber~
+A long, curved saber stands upright in the ground.
 ~
 slash~
 5 0 8193 536870912
@@ -339,7 +339,7 @@ Desert Nomad Camp~
 2170 30 2
 M 0     2104     1     2167    Rabid Camel
 M 0     2100     1     2170    Nomad leader
-E 1     2110     0     16    (sabre)
+E 1     2110     0     16    (saber)
 M 0     2101     1     2169    Nomad Comm.
 E 1     2111     0     16    (scimitar)
 M 0     2102     5     2168    Nomad Warriors

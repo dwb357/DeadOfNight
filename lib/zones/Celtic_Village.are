@@ -18,9 +18,9 @@ F
 
 ~
 #10001
-celtic pidgeon~
-a small pidgeon~
-A small pidgeon hops about looking for food.
+celtic pigeon~
+a small pigeon~
+A small pigeon hops about looking for food.
 ~
   Although a small bird it's quite plump.  You wonder if it would make a
 good meal.
@@ -70,8 +70,8 @@ F
 
 ~
 #10004
-celtic barmaid~
-a pretty barmaid~
+celtic bar-maid~
+a pretty bar-maid~
 A barmaid scurries about bringing fresh pints to the patrons.
 ~
 You look at a small lass with bright eyes.
@@ -91,7 +91,7 @@ celtic wandering merchant~
 a wandering merchant~
 A wandering merchant asks you if you'd like to buy a chicken.
 ~
-This guant man looks like he hasn't eaten in a week.  You wonder why he
+This gaunt man looks like he hasn't eaten in a week.  You wonder why he
 doesn't cook the chicken for himself.
 ~
 196 0 -100 A 5
@@ -184,7 +184,7 @@ the grocer~
 The grocer is here flitting about the shop straightening out stuff. 
 ~
 You see a pretty young lass with dark hair and blue eyes.  Her large
-bosum bounces as she moves about the room.
+bosom bounces as she moves about the room.
 ~
 2 0 0 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -207,7 +207,7 @@ The alchemist is here mixing up some unknown potion.
 ~
 You gaze upon a ravishing beauty.  Heir long brown hair shines in the
 light from the window.  As you look into her blue eyes you see a glint of
-mischeviousness that makes you wonder what she's thinking.
+mischievousness that makes you wonder what she's thinking.
 ~
 2 0 1000 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -553,7 +553,7 @@ L
 #10013
 celtic earring~
 a celtic cross earring~
-A small celtic cross was left behind careslessly.
+A small celtic cross was left behind carelessly.
 ~
 ~
 11 33554440 262145 268435478
@@ -566,7 +566,7 @@ L
 #10014
 celtic sword~
 a fine sword~
-A sword with celtic knotwork engraved in the blade is here.
+A sword with celtic knot-work engraved in the blade is here.
 ~
 ~
 5 33554501 8193 268435723
@@ -583,7 +583,7 @@ L
 #10015
 celtic body armor~
 some silver armor~
-Some silver armor with celtic knotwork engraved on it is here.
+Some silver armor with celtic knot-work engraved on it is here.
 ~
 ~
 9 33554437 9 265
@@ -801,7 +801,7 @@ D3
 S
 #10008
 The Alley~
-  You walk into a small alley tha runs to the north of Baltic Aveneue.  It
+  You walk into a small alley that runs to the north of Baltic Avenue.  It
 smells dank and you can barely make out something scurrying away in the
 darkness.
 ~
@@ -1038,7 +1038,7 @@ S
 #10021
 The Alley~
 You've come to the end of the alley.  To the south is a door that looks
-like it leads into oe of the houses you walked by.  There's some garbage
+like it leads into none of the houses you walked by.  There's some garbage
 scattered about the ground and you wonder what this alley is used for.
 
 ~
@@ -1271,7 +1271,7 @@ S
 #10035
 Maureen's Fruits and Veggies~
   This is a small fruit and veggie shop.  It has several stands that are
-loaded with potatos and strawberries among other things.
+loaded with potatoes and strawberries among other things.
 
 ~
 0 0 0
@@ -1298,7 +1298,7 @@ S
 #10037
 A Frontage House~
  You walk into a large house.  The front parlor has a wonderful marble
-floor with veins of green and white running thrugh it.  There is a large
+floor with veins of green and white running through it.  There is a large
 fireplace with a marble mantel along the south wall.  
 
 ~
@@ -1491,7 +1491,7 @@ S
 #10048
 The Back Room~
   This is the back room to the pub.  There are several tables with people
-sitting playing dominos.  Everyone seems to be having a good time, even
+sitting playing dominoess.  Everyone seems to be having a good time, even
 with the dreary weather outside.  Perhaps it's the strange dark brew they
 are drinking.
 
@@ -1684,7 +1684,7 @@ G 2     10003     9999     10034    Potion of Detect Invis
 G 3     10004     9999     10034    Potion of Healing
 M 0     10012     1     10033    Kathleen
 G 1     10007     9999     10033    Scroll of Recall
-G 2     10008     9999     10033    Scroll of Iddentify
+G 2     10008     9999     10033    Scroll of Identify
 M 0     10013     1     10018    Bartender        
 G 1     10009     9999     10018    Ale
 G 2     10010     9999     10018    Beer
@@ -1692,7 +1692,7 @@ G 3     10000     9999     10018    Water
 O 0     10011     1     10040    Fountain
 M 0     10008     1     10004    Horse
 M 0     10018     1     10004    Barmaid
-M 0     10001     1     10008    Pidgeon
+M 0     10001     1     10008    Pigeon
 M 0     10021     1     10010    Cleaner
 M 0     10009     1     10018    Bouncer
 M 0     10020     1     10011    Beggar
@@ -1719,9 +1719,9 @@ M 0     10006     1     10010    Mage
 E 1     10016     10     17    magic staff
 E 2     10019     20     22    hover light
 M 0     10000     5     10039    Duck
-M 0     10001     5     10040    Pidgeon
+M 0     10001     5     10040    Pigeon
 M 0     10017     1     10040    Lass
 M 0     10000     2     10041    Duck
-M 0     10001     2     10042    Pidgeon
+M 0     10001     2     10042    Pigeon
 M 0     10019     1     10043    Lad
 S

@@ -208,7 +208,7 @@ the high priest of the deep ones~
 The high priest of the deep ones is mumbling vague obscenities.
 ~
 It is the high priest of the deep ones.  It is versed in the ancient lore 
-found in the Necronomicon and the Pnakotic Manuscripts.  It looksvery
+found in the Necronomicon and the Pnakotic Manuscripts.  It looks very
 powerful.
 ~
 97 33619968 -1000 A 3
@@ -662,7 +662,7 @@ S
 #6022
 Devil's Reef~
   It is the coral reef that was about ten miles out from the docks
-at Innsmouth.  The reef glows with strange and unnatural colours.
+at Innsmouth.  The reef glows with strange and unnatural colors.
 Down from here, there is a citadel that looks as if it was made of
 molten glass and black pearls. 
 ~
@@ -697,7 +697,7 @@ S
 Main Causeway of Y'ha-nthlei~
   This causeway in paved in some sort of translucent material.
 The building on each side of the street are exceedingly tall and thin,
-almost spindily.  To the east, there is some sort of holy building.
+almost spindly.  To the east, there is some sort of holy building.
 To the west, a Deep One's home. 
 ~
 75 0 9 0 0
@@ -764,7 +764,7 @@ S
 #6028
 Causeway to the Palace of Y'ha-nthlei~
   This causeway is speckled with rare and exotic jewels.  The curbs
-are made of 24-carat gold.  There is a large contingent of guardians
+are made of 24-karat gold.  There is a large contingent of guardians
 to prevent any surface dwellers from stealing anything.  To the west,
 there is a large guardian complex. 
 ~
@@ -850,7 +850,7 @@ S
 #6032
 The Chasm of Azathoth~
   This is a chasm that looks as if it penetrates right to the center
-of the earth.  Down from here, there seems to be some faint murmers
+of the earth.  Down from here, there seems to be some faint murmurs
 being spoken. 
 ~
 75 0 9 0 0
@@ -913,7 +913,7 @@ S
 #6037
 The Pilgrim's Walk~
   This cramped, narrow passageway is in complete darkness.  The water
-here tastes as if many Deep Ones have travelled here before you.
+here tastes as if many Deep Ones have traveled here before you.
 The sense of power is overwhelming. 
 ~
 75 1 9 0 0
@@ -1129,10 +1129,10 @@ M 0     5954     10     6012    ; A strange looking human
 M 0     5954     10     6012    ; A strange looking human
 M 0     5954     10     6012    ; A strange looking human
 M 0     5957     7     6012    ; A priest of the Deep Ones
-M 0     5958     4     6013    ; The local constabule
-M 0     5958     4     6013    ; The local constabule
-M 0     5958     4     6013    ; The local constabule
-M 0     5958     4     6013    ; The local constabule
+M 0     5958     4     6013    ; The local constable
+M 0     5958     4     6013    ; The local constable
+M 0     5958     4     6013    ; The local constable
+M 0     5958     4     6013    ; The local constable
 M 0     5954     10     6014    ; A strange looking human
 D 0     6014     0     1    ; Lincoln Boulevard
 M 0     5953     14     6015    ; A Deep One

@@ -69,7 +69,7 @@ S
 #5754
 Along the seashore~
   You start to feel the heat of Summer.  Amongst the rocky beach you
-notice hidden forms which could be camouflagued crabs. 
+notice hidden forms which could be camouflaged crabs. 
 ~
 55 1601 5
 D2
@@ -120,7 +120,7 @@ S
 The supreme court~
   You are standing inside the dock of a court.  You feel an
 overwhelming sense of guilt and you want to protest your innocence!
-You fear retruibution and feel yourself exposed, just like the trees
+You fear retribution and feel yourself exposed, just like the trees
 in Autumn. 
 ~
 55 1601 0
@@ -200,8 +200,8 @@ D3
 S
 #5762
 On the InterGalatic Walkway~
-  You are on a well-paven path which seems that it was made
-deliberately for vistors like you.  The walkway continues north and
+  You are on a well-paved path which seems that it was made
+deliberately for visitors like you.  The walkway continues north and
 a small exit lies west. 
 ~
 56 1601 5
@@ -259,7 +259,7 @@ D3
 S
 #5765
 On the Bridge of Stars~
-  This bridge has been made by the stars to honour their ancestors.
+  This bridge has been made by the stars to honor their ancestors.
 The bridge itself shines brightly and makes you feel that you are
 walking on a path of light.  An entrance to an ancient building lies
 north and to the east lies the Milky Way.
@@ -327,8 +327,8 @@ D3
 S
 #5769
 Along the Milky Way~
-  You are still travelling inside this path of mist.  You notice a
-small opening es to the east. 
+  You are still traveling inside this path of mist.  You notice a
+small opening is to the east. 
 ~
 56 1601 5
 D0
@@ -402,7 +402,7 @@ S
 Very near to a gigantic star~
   You are very near to a gigantic red star.  While you are still
 fascinated by its beauty, the star keeps on growing...  Suddenly you
-realise that you'd better leave. 
+realize that you'd better leave. 
 ~
 56 1601 5
 D0
@@ -425,7 +425,7 @@ S
 #5774
 Too bright to tell~
   Indeed it is too bright to tell.  Because what you are witnessing is
-the rare event of a Supernova, how a star explodes itself into galatic
+the rare event of a Supernova, how a star explodes itself into galactic
 dust.  You may find yourself lucky to witness this rare event but even
 luckier, you have finally got out of this galaxy as your body turns
 into dust.  That really HURTS!  You vision fades into a fiery red... 
@@ -589,8 +589,8 @@ S
 #5784
 The Offering Chamber~
   This is the sacred offering chamber in which sacrifices are
-made. Strangly you see a young girl here, chained to the wall, as if
-she is waiting for execution.  You look up and realise the chains
+made. Strangely you see a young girl here, chained to the wall, as if
+she is waiting for execution.  You look up and realize the chains
 are sent down directly from above.  Below you recognize the temple
 of Midgaard. 
 ~
@@ -646,8 +646,8 @@ D3
 S
 #5786
 Hercules' mighty throne~
-  You stand before the throne of a long-forgotton hero.  It is full
-of bounty that he got from the Ten Labours. 
+  You stand before the throne of a long-forgotten hero.  It is full
+of bounty that he got from the Ten Labors. 
 ~
 56 585 0
 D2
@@ -695,8 +695,8 @@ D3
 S
 #5789
 In the woods~
-  You find yourself in the centre of a Centaurion hunting party.
-You'd better hide yourself before you become the 'centre attraction'! 
+  You find yourself in the center of a Centaurion hunting party.
+You'd better hide yourself before you become the 'center attraction'! 
 ~
 56 1601 5
 D1
@@ -728,7 +728,7 @@ S
 Inside a waterfall~
   The noise is deafening.  You are about to take a drink when you
 realize that the water is being poured out of a vessel of mind-boggling
-proprotions! 
+proportions! 
 ~
 56 1601 5
 D0
@@ -789,8 +789,8 @@ D5
 S
 #5795
 Tail of the Draco~
-  At last you realise that you are on a giant snake-like dragon called
-the Draco, the guardian of the inner galaxy.  You realise that the
+  At last you realize that you are on a giant snake-like dragon called
+the Draco, the guardian of the inner galaxy.  You realize that the
 Draco is actually flying now! 
 ~
 56 1601 5
@@ -1549,7 +1549,7 @@ F
 #5778
 bear ursa major~
 Ursa Major the bear~
-Ursa Major the bear is the last defence against any intruders...
+Ursa Major the bear is the last defense against any intruders...
 ~
 What an ugly bear.
 ~
@@ -1934,7 +1934,7 @@ L
 #5770
 ring universe~
 a ring bright as the universe~
-A ring whos gem scintillates like the universe itself.
+A ring whose gem scintillates like the universe itself.
 ~
 ~
 9 33554497 3 134218238
@@ -2089,7 +2089,7 @@ E 1     5762     0     16    sting
 M 0     5773     1     5789    sagittarius
 E 1     5763     0     17    arrow
 E 2     5764     0     16    bow
-M 0     5774     1     5790    capricon
+M 0     5774     1     5790    capricorn
 G 1     5775     1          key of winter
 E 2     5765     0     9    horn
 M 0     5775     1     5791    aquarius

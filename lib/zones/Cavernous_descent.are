@@ -247,7 +247,7 @@ S
 Twisting Tunnel~
   You are making your way through the twisting tunnel.  Here the
 tunnel finally straightens itself out to the West, and at the end of
-the passage dim humanoid shapes can be seen in flickering torchlight.
+the passage dim humanoid shapes can be seen in flickering torch-light.
 You hear grunting noises coming from the passage they seem to be
 guarding. 
 ~
@@ -1292,7 +1292,7 @@ D3
 S
 #5424
 Glowing Cave~
-  This cave glows with an errie azure light.  You feel a rise in your
+  This cave glows with an eerie azure light.  You feel a rise in your
 stomach for a second, then it passes.  Something is strange here,
 but you can't quite put your finger on it. 
 ~
@@ -1927,7 +1927,7 @@ D3
 S
 #5466
 Glowing Cave~
-  This cave glows with an errie azure light.  You feel a rise in your
+  This cave glows with an eerie azure light.  You feel a rise in your
 stomach for a second, then it passes.  Something is strange here,
 but you can't quite put your finger on it. 
 ~
@@ -2482,7 +2482,7 @@ caecilia~
 a caecilia~
 A cave dwelling caecilia looks at you with pale, unblinking eyes.
 ~
-These giant grey wormlike creatures are about 30 feet long.  They attack
+These giant grey worm-like creatures are about 30 feet long.  They attack
 with their cavernous mouths and sharp teeth.  It looks hungry.
 ~
 96 0 -200 A 3
@@ -3108,7 +3108,7 @@ G 2     5376     7          ; a glowing potion
 M 0     5369     7     5409    ; A flame salamander
 G 1     5376     7          ; a glowing potion
 M 0     5372     4     5410    ; A black pudding
-M 0     5373     5     5412    ; A gelatainous cube
+M 0     5373     5     5412    ; A gelatinous cube
 G 1     5357     5          ; A large leg bone
 G 2     5362     4          ; a strange white skull
 M 0     5371     5     5413    ; A Caecilia
@@ -3153,7 +3153,7 @@ M 0     5363     11     5441    ; A Lesser Xorn
 G 1     5356     2          ; a crystal clear potion
 M 0     5363     11     5441    ; A Lesser Xorn
 M 0     5366     6     5442    ; A Rok Man
-M 0     5373     5     5444    ; A gelatainous cube
+M 0     5373     5     5444    ; A gelatinous cube
 G 1     5381     21          ; A skull
 M 0     5372     4     5445    ; A black pudding
 G 1     5381     21          ; A skull
@@ -3185,11 +3185,11 @@ G 3     5352     3          ; a cloak of minor distortion
 G 4     5374     5          ; a smoky potion
 M 0     5365     9     5460    ; A cave thing
 G 1     5386     9          ; human flesh
-M 0     5373     5     5461    ; A gelatainous cube
+M 0     5373     5     5461    ; A gelatinous cube
 G 1     5357     5          ; A large leg bone
 G 2     5359     13          ; A rotten arm
 G 3     5388     28          ; a metal helm
-M 0     5373     5     5461    ; A gelatainous cube
+M 0     5373     5     5461    ; A gelatinous cube
 G 1     5381     21          ; A skull
 G 2     5361     59          ; a large round shield
 M 0     5368     5     5462    ; A frost salamander
@@ -3197,7 +3197,7 @@ G 1     5376     7          ; a glowing potion
 M 0     5364     8     5464    ; A Red Slime
 M 0     5372     4     5465    ; A black pudding
 G 1     5391     2          ; the troglodyte skeleton
-M 0     5373     5     5465    ; A gelatainous cube
+M 0     5373     5     5465    ; A gelatinous cube
 G 1     5370     2          ; A rusty ring
 M 0     5367     4     5467    ; A Great Hero
 G 1     5385     2          ; The Crystal Sword

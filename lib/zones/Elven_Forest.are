@@ -2,7 +2,7 @@
 #7800
 elf child elven~
 An Elven Child~
-A small elven child looks up at you in curiousity.
+A small elven child looks up at you in curiosity.
 ~
   The elven child is wearing green clothes that blend in with the forest
 around him.  He looks at you curiously as you approach.
@@ -217,7 +217,7 @@ orc shaman~
 The Orc Shaman~
 The Orc Shaman stands here mixing potions.
 ~
-  The shaman looks very old.  He was studying when you interupted him.
+  The shaman looks very old.  He was studying when you interrupted him.
 ~
 34 0 -150 S
 12 9 9 12d8+70 2d8+3
@@ -481,7 +481,7 @@ A small hut~
   You are in a small dark hut.  The sun shines in through the old rotting
 shutters to light up the room, showing an old elven lady sitting in the
 middle of the room.  She appears to be a witch and she carries a bright
-shinying staff.
+shining staff.
 ~
 0 8 0
 D3
@@ -720,7 +720,7 @@ Throne room~
   As you enter the king looks up from his throne at you.  He asks you
 your business and then asks you to leave and that he hates dealing with
 bothersome outsiders.  The throne room is made of crystal except for the
-throne which is made out of ruby.  To the east is the king's bedchambers
+throne which is made out of ruby.  To the east is the king's bed chambers
 and up is where the mage royal stays.
 ~
 0 8 0
@@ -738,8 +738,8 @@ D4
 0 -1 7823
 S
 #7822
-King's Bedchambers~
-  You stand in the king's bedchambers.  The room is made up of feather
+King's Bed chambers~
+  You stand in the king's bed chambers.  The room is made up of feather
 pillows and silk.  On the king's rather large bed lies a beautiful
 female elf.  She winks at you suggestivly as you approach.
 ~
@@ -873,7 +873,7 @@ D3
 S
 #7830
 Orcish Tavern~
-  You stand in a tavern full of Orcs and several Hobgoblins.  They look
+  You stand in a tavern full of Orcs and several Hob-goblins.  They look
 you over and then attack.  The bartender a large Ogre jumps over the
 counter to join in the fun.
 ~
@@ -886,7 +886,7 @@ S
 #7831
 Clay House~
   You stand in a small clay house.  A small Orc family gathers here.  They
-immidiately start screaming and attack.
+immediately start screaming and attack.
 ~
 0 0 0
 D1
@@ -1101,7 +1101,7 @@ D3
 0 0 31035
 S
 #7845
-Trail through begining of forest~
+Trail through beginning of forest~
 You walk along a trail full of thick vegetation.  The undergrowth here is
 so thick you find it hard to move around.  The singing and pipe music
 becomes louder as you approach east to the forest.  As you look southeast

@@ -5,7 +5,7 @@ Abdul~
 Abdul stands here smiling broadly.
 ~
 Abdul is a tall muscular gypsy with a broad smile and a long black
-moustache.
+mustache.
 ~
 65 0 800 L 2
 30 -9 -9 30d8+588 3d8+17
@@ -63,7 +63,7 @@ drunk drunken gypsy~
 the drunken gypsy~
 A drunken gypsy staggers around here, looking nauseous.
 ~
-You see a dishelved looking gypsy man, who is apparently tanked.  He
+You see a disheveled looking gypsy man, who is apparently tanked.  He
 seems to have vomit stains all over his clothes.
 ~
 64 0 0 A 0
@@ -1265,7 +1265,7 @@ S
 The Priests' Caravan~
   You are in the center of the Priests' Caravan.  It seems several
 denominations exist within this family.  Many holy men and women rest
-here, praying to their respective dieties.  The only exit is west,
+here, praying to their respective deities.  The only exit is west,
 out of the caravan circle. 
 ~
 67 84 0
@@ -1291,7 +1291,7 @@ S
 %s Pardon? Could you speak up please?~
 %s You don't have that! Stop pulling my leg!~
 %s What does the sign say? Get out of here!~
-%s I don't feel like doing bussiness today.~
+%s I don't feel like doing business today.~
 %s No credit here! Scram you bum!~
 %s That will be %d coins please. Enjoy your purchase!~
 %s Those are neat! Here's %d coins! Gimme that!~
@@ -1378,7 +1378,7 @@ S
 %s Pardon? Could you speak up please?~
 %s You don't have that! Stop pulling my leg!~
 %s What did the sign say? Get out of here!~
-%s I don't feel like doing bussiness today.~
+%s I don't feel like doing business today.~
 %s No credit! Scram you looser!~
 %s That'll be %d coins please.~
 %s Thanks for the deal sucker! Here's %d coins, now get lost!~
@@ -1464,7 +1464,7 @@ S
 0
 %s Hey? What was that you were asking for?~
 %s I'm sorry...looks like you've lost that.~
-%s Oh, I don't think I need that. Try someplace ese.~
+%s Oh, I don't think I need that. Try someplace else.~
 %s I'm sorry, I can't afford that. There's a recession you know!~
 %s Well, you seem nice, but I really need the cash first.~
 %s Here you go! Hope you enjoy it. Nice buy for %d coins!~

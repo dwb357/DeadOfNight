@@ -717,7 +717,7 @@ S
 #6274
 Estate of Nero~
   You have entered the grand estate of Nero.  There are fountains,
-colloseums, statues, and many other fine sculptures in this area.
+colliseums, statues, and many other fine sculptures in this area.
 There is a large horse seated on a throne here.  The horse prances
 proudly as you enter.  For such a large estate, it seems strange that
 there are not any workers scurrying around looking busy.  In fact it
@@ -762,7 +762,7 @@ D2
 S
 #6276
 Westward Path on the Estate~
-  You are travelling on a path that leads west into the mountains
+  You are traveling on a path that leads west into the mountains
 and east towards the courtyard of Nero.  To the north you can see a
 small trail leading into an arbory and to the south the path twists
 into an area overgrown with bushes and tall grass.  The area to the
@@ -918,7 +918,7 @@ D2
 S
 #6284
 Forgotten Path in the Hills~
-  You are travelling on a deserted path that leads into the hills.
+  You are traveling on a deserted path that leads into the hills.
 To the west you can see a huge tree covered mound, which looks to be
 the home of some huge beast, and to the south the path continues its
 climb to a summit on the hills. 
@@ -962,7 +962,7 @@ S
 Lair of the Watchful Dragon~
   You cautiously sneak into this huge chamber.  Scattered throughout
 this chamber are scales, bones, and more coins than you have ever seen.
-But wait, wheres the dragon?  This lair seems deserted....  On second
+But wait, where's the dragon?  This lair seems deserted....  On second
 thought, the stench is too overbearing.  Suddenly you hear a loud
 roar and before you can react, a Huge Dragon is upon you. 
 ~
@@ -1012,8 +1012,8 @@ S
 #6289
 Path into the Dark Forest~
   The path twists and winds so much that it makes you lose your sense
-of direction.  The once omnius and active forest suddenly becomes
-still as if disturbed by some presense.  More tracks are here leading
+of direction.  The once ominous and active forest suddenly becomes
+still as if disturbed by some presence.  More tracks are here leading
 to the east.  The path leads to the Great Road to the west, and to
 the east the path enters into the mysterious forest. 
 ~
@@ -1570,7 +1570,7 @@ S
 Spiraling Trail to Hades~
   The path becomes steeper and steeper as you descend.  The trail
 turns into a huge spiral staircase that descends out of sight into
-the abyss. Occassionally you see images of people and fire, but they
+the abyss. Occasionally you see images of people and fire, but they
 vanish before you can get a better look.  You also notice that the
 temperature has begun to rise, and you feel quite uncomfortable. 
 ~
@@ -1599,7 +1599,7 @@ S
 0
 0
 %s Sorry, ah don't seem to have none.~
-%s yu ain't got one.~
+%s you ain't got one.~
 %s Ah don't deal in those.~
 %s Ah cain't afford that!~
 %s and I suppose yur good looks is payment enuf?~

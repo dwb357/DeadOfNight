@@ -72,7 +72,7 @@ Courtyard~
   The bricks on the open courtyard echo your footsteps.  A fountain
 graces the center of the open foyer. The lawn around the courtyard is
 manicured and the floral arrangements make this a grand garden as well as
-an entryway.  A bench sits invitingly between two majestic oak trees.
+an entry way.  A bench sits invitingly between two majestic oak trees.
 ~
 0 32 0
 D0
@@ -80,7 +80,7 @@ Large hardwood doorway with the letter 'A' carved in Giant Script.~
 ~
 3 0 9006
 D1
-  An open archway leads out to the bridge over a moat.  The soft
+  An open arch way leads out to the bridge over a moat.  The soft
 breeze constantly blows in as you stand in the doorway.~
 ~
 1 0 9004
@@ -175,7 +175,7 @@ D3
 3 0 9011
 D4
   Stone steps in utter darkness meet your eyes.  You just cannot
-penetrate the gloom of this tower.  It's an obvious watchtower, the
+penetrate the gloom of this tower.  It's an obvious watch-tower, the
 question is what's up there?
 ~
 ~
@@ -186,7 +186,7 @@ SE Barracks~
   These barracks open before you and you see the guards sleeping like
 babies.  It's probably as well their captain isn't around to see this.
 Four cots setup as two bunk beds sit against the wall.  A darkened
-stairwell leads up to the watchtower which you saw  from the bridge. 
+stairwell leads up to the watch-tower which you saw  from the bridge. 
 ~
 0 8 0
 D0
@@ -210,7 +210,7 @@ visible going up.
 1 0 9009
 S
 #9008
-NE Watchtower~
+NE Watch-tower~
   Winded from climbing stairs spaced too far apart, you look around as
 you catch your breath.  A functional room meets your look.  The room has
 one chair, tall narrow windows, and the cold stone chills your bones.  As
@@ -226,7 +226,7 @@ Barracks~
 1 0 9006
 S
 #9009
-SE Watchtower~
+SE Watch-tower~
   Winded from climbing stairs spaced too far apart you look around as you
 catch your breath.  A functional room meets your look.  The room has one
 chair, tall narrow windows, and the cold stone chills your bones.  As
@@ -316,14 +316,14 @@ have no idea.
 S
 #9014
 Portcullis~
-  Between the watchtowers a portcullis is raised.  Residing upon the 
+  Between the watch-towers a portcullis is raised.  Residing upon the 
 imposing iron spikes a trio of gargoyles sit.  They keep their watchful
 vigil in mute silence as their twisted stony features give mute testament
 to the horrors they have observed.
 ~
 0 1036 1
 D5
-  The watchtowers loom below you.  If you are careful you should be
+  The watch-towers loom below you.  If you are careful you should be
 able to climb back to their watchful embrace.
 ~
 ~
@@ -515,11 +515,11 @@ sitting there cowering from you should also be a hint.
 ~
 0 9 0
 D1
-Yes, another celldoor.~
+Yes, another cell door.~
 ~
 7 9017 9021
 D3
-Yes, another celldoor.~
+Yes, another cell door.~
 ~
 7 9017 9025
 S
@@ -582,7 +582,7 @@ S
 #9028
 Grand Stairway~
   The stairway lives up to it's name.  Plush carpet winds up the twisting
-stairs as the velvet cased handrails stand majestically to each side. A
+stairs as the velvet cased hand rails stand majestically to each side. A
 mighty chandelier rises above you, again it makes one wonder how these
 great beauties came to be. 
 ~
@@ -621,7 +621,7 @@ An oak doorway leading to a guest room.
 ~
 3 0 9034
 D3
-An arched entryway to a Kitchen.
+An arched entry way to a Kitchen.
 ~
 ~
 1 0 9032
@@ -925,7 +925,7 @@ The Pool~
   A gush of water and you shoot into an underground pool.  As you gaze in
 wonder you realize, first, you managed to stay alive. A splash of water
 is heard coming from the east shore.  To the north a wonderful sight is
-seen.  A geyser shoots in intervals into the skies.  Warm superheated
+seen.  A geyser shoots in intervals into the skies.  Warm super-heated
 water from the earth's gasses power this spectacle.  A small clearing is
 to the East. 
 ~
@@ -952,7 +952,7 @@ S
 #9050
 The Clearing~
   The clearing is a small natural break in the earth around you. 
-Driftwood has washed ashore as has other more mundane creatures.  Small
+Drift-wood has washed ashore as has other more mundane creatures.  Small
 tunnels are seen too small for you to enter.  The sense of hopelessness
 is almost overwhelming in this dismal place. 
 ~
@@ -1522,7 +1522,7 @@ a brazier demon~
 A brazier demon wildly dances a jig as he nastily smiles at you.
 ~
   A black-skinned demon dances a jig on the hot burning coals. His
-face breaks into a horrible smile as you enter his playpen. Those very
+face breaks into a horrible smile as you enter his play-pen. Those very
 sharp, white fangs stand out in contrast to his burnished skin.
 ~
 98 168034304 -900 A 3
@@ -1686,7 +1686,7 @@ The butler stands here fooling with his bowtie.
   Dorkk the Butler.  The picture of a self-impressed enfan.  It
 appears inbreeding was hard at work here.  He has very little sense of
 what a butler does, but he sure loves his bowtie!  Now if he could
-figure out the difference between a bowtie and a cummerbund he would
+figure out the difference between a bowtie and a cumberbun he would
 really look sharp!
 ~
 68 0 220 A 2
@@ -1745,7 +1745,7 @@ roaches~
 the roaches~
 Many roaches scuttle across the floor here. 
 ~
-Big, hairy, spiney legged, dirty roaches. 
+Big, hairy, spiny legged, dirty roaches. 
 ~
 68 0 0 A 2
 19 2 2 19d8+215 2d8+10
@@ -1823,7 +1823,7 @@ Dottie stands here waiting to help you.
 ~
   She's big, she's brass, she's ugly, she's TOPLESS, she likes this
 place, she is the one and only, the great and wonderful DOTTIE the
-Barkeeper, sole proprietor of Dottiee's Body Shop.
+Barkeeper, sole proprietor of Dottie's Body Shop.
 ~
 6 0 0 A 3
 28 -7 -7 28d8+507 3d8+15
@@ -2567,7 +2567,7 @@ L
 #9005
 wedding silver ring~
 Gertrude's White-gold Wedding Band~
-Gertrude's wedding ring given to her by her  husband Ami lays here. 
+Gertrude's wedding ring given to her by her  husband Amil lays here. 
 ~
 ~
 11 33554688 3 352
@@ -2837,7 +2837,7 @@ moat and is calling from the grave to warn you.  Maybe you should listen!
 #9021
 whip~
 a whip~
-A loverboy whip rests here.
+A lover-boy whip rests here.
 ~
 ~
 5 130 8193 0
@@ -2849,7 +2849,7 @@ A
 17 500
 E
 whip~
-Loverboy?  It seems even torturer's have a sense of humor.  I won't even
+Lover-boy?  It seems even torturers have a sense of humor.  I won't even
 guess at the perversions he has done with this thing, but go ahead, hold
 it if you want - just don't blame me. 
 ~

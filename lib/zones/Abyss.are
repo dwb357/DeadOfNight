@@ -1816,7 +1816,7 @@ S
 #5559
 Top of the Tower~
   The top of the tower is lit by a large window, probably meant as a
-lookout incase of an attack.  From the looks of the castle it appears
+lookout in case of an attack.  From the looks of the castle it appears
 that this tower obviously didn't help much. 
 ~
 77 576 0
@@ -1830,7 +1830,7 @@ In The Light~
   You are wandering through a very bright light, it blinds you and forces
 you to keep your eyes shut.  You feel heat all around you and you break
 out with beads of sweat.  You feel a little disoriented as you seem to
-freefall you feel the air rushing up your nostrils. You awake to find you
+free-fall you feel the air rushing up your nostrils. You awake to find you
 are once again safe at home. 
 ~
 77 580 -1 30 3815 1 0
@@ -1838,7 +1838,7 @@ S
 #5561
 Dungeon Entrance~
   You are at the entrance to a peculiar looking dungeon, You feel very
-frightened but not too sure why.  The stench whafts from below and turns
+frightened but not too sure why.  The stench wafts from below and turns
 your stomach inside out. 
 ~
 77 576 0
@@ -1853,7 +1853,7 @@ D5
 S
 #5562
 Castle Dungeon~
-  You are in the legendary Abyssinal dungeon, no one has ever entered
+  You are in the legendary Abyssial dungeon, no one has ever entered
 here and lived to tell about it.  The Elders always speak of the horrors
 unleashed under these depths by the gods for the punishment of there
 souls.  You notice that most of the dungeon is barred by the Gods, yet
@@ -2202,7 +2202,7 @@ S
 A Small Alcove~
   Upon entering this small alcove, you get a safe feeling within
 its walls.  The room is clean and several tapestries hang upon the
-wall. The wall to the east appears to be moveable, for there are
+wall. The wall to the east appears to be movable, for there are
 marks on the floor where the wall may have scraped it. 
 ~
 77 0 0
@@ -2462,7 +2462,7 @@ D 0     5555     1     0    ; Guest Room
 M 0     5508     15     5565    ; an Efreet
 M 0     5508     15     5565    ; an Efreet
 M 0     5508     15     5565    ; an Efreet
-D 0     5566     3     0    ; Beneath the Sacraficial Pit
+D 0     5566     3     0    ; Beneath the Sacrificial Pit
 D 0     5567     1     0    ; Entrance to the Sanctuary
 D 0     5568     0     0    ; The Sanctuary
 D 0     5568     3     0    ; The Sanctuary

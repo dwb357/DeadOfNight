@@ -62,7 +62,7 @@ butler jyles~
 an aging butler~
 An aged Butler stands here wondering what you want.
 ~
-Not your regular butler, Jyles is wearing nothing but a breechclout.
+Not your regular butler, Jyles is wearing nothing but a breech-clout.
 ~
 66 33554432 1000 A 4
 50 -20 -20 50d8+1721 5d8+30
@@ -242,7 +242,7 @@ A
 L
 20
 #10368
-breechclout clout~
+breech-clout clout~
 a small piece of cloth~
 A clout is used to cover the genital area.
 ~
@@ -259,9 +259,9 @@ A
 L
 30
 #10369
-polearm~
-a polearm~
-A long polearm leans against a wall.
+pole-arm~
+a pole-arm~
+A long pole-arm leans against a wall.
 ~
 use~
 5 0 8193 1610612739

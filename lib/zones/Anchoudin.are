@@ -107,7 +107,7 @@ S
 #10421
 Cookery~
   ACK!!!... you seem to have found the source of the stench. Here a burly
-man sits paring fruit and throwing it in a boiling pot. WHEWW.. this room
+man sits paring fruit and throwing it in a boiling pot. WHEW.. this room
 stinks.... 
 ~
 0 0 0
@@ -274,7 +274,7 @@ End of the stream~
 As you pass the end, you see a small temple. It seems very small and the
 walls look very brittle. It has been rumored that there was a great
 temple that held wealth in abundance near these parts.  Could this be
-that temple: Auchindoun, the training ground of the Paladins???  Surely
+that temple: Anchoudin, the training ground of the Paladins???  Surely
 not.. it is too small.
 ~
 0 1 3
@@ -1027,7 +1027,7 @@ L
 #10425
 staff meek rod~
 a small rod~
-You see a small rod. It has crests and jewels imbedded in its side.
+You see a small rod. It has crests and jewels embedded in its side.
 ~
 use~
 4 33554432 16385 0
@@ -1136,7 +1136,7 @@ L
 70
 #ZONE
 #10415
-Achuindoun~
+Anchoudin~
 10444 40 2
 * AUTHOR: David Young  (AKA>Phaeton)
 M 0     10418     2     10428    zombie

@@ -67,7 +67,7 @@ S
 Fountain Room~
 In this room, there is a large spring in the middle of it.  When you look
 into the spring, you are surprised to see the water is really clear.  You
-somehow know that the reason behnd the spring's purity is because of
+somehow know that the reason behind the spring's purity is because of
 Gaia, and the peaceful, helpful powers that she controls.  To the north,
 you can see the inn to the east and a shop to the west.
 ~
@@ -162,8 +162,8 @@ S
 #30559
 You are walking down a tangled root~
 This is a place where you can leave charity items to other members of the
-clan. Trees and vines grow about the the treasures creating a wonderfull
-pitcure. You still can't tell if you want to take or drop items. Maybe do
+clan. Trees and vines grow about the the treasures creating a wonderful
+picture. You still can't tell if you want to take or drop items. Maybe do
 a bit of both
 ~
 0 576 3
@@ -269,7 +269,7 @@ S
 #30565
 Dave's Office~
 This is the office for a clan elder if your in here you must have
-important bussiness to discuss.It's rather empty and you see that the
+important business to discuss.It's rather empty and you see that the
 elder needs to decorate.
 ~
 0 576 3
@@ -315,8 +315,8 @@ office four~
 S
 #30568
 Regnaltus's Office~
-A Large desk is filled with papers and all sorts of bussiness is going on
-here. Still it need's a personel touch.
+A Large desk is filled with papers and all sorts of business is going on
+here. Still it need's a personal touch.
 ~
 0 584 0
 D3
@@ -362,7 +362,7 @@ S
 The Grand Council Room~
 This is the very heart of the hall. There are nine tree-stumps in a
 circle here. A large statue of Gaia is in the center of the circle and
-the sight of this almost makes you want to weep. If you did not belive
+the sight of this almost makes you want to weep. If you did not believe
 before, after entering this room you are. 
 ~
 0 576 3
@@ -374,7 +374,7 @@ S
 #30572
 Gaia's Bank~
 A small counter is here and herbie Gaia's robot is sitting behind it. He
-asks you " Would you like to DEPOSIT money ? or WITHDRAWL ? or maybe just
+asks you " Would you like to DEPOSIT money ? or WITHDRAW ? or maybe just
 check your BALANCE. You look past the counter and see bags of money
 labeled names like " Dave, Nighthawk, and Akira " and then you see your
 bag of money and smile as you deposit or take away the money you need.
@@ -426,7 +426,7 @@ gaias path abby receptionist~
 receptionist~
 Abby the satyr receptionist is here, to escort you to your room.
 ~
-What do you expect? She's, cute, playfull and has hooved furry legs.
+What do you expect? She's, cute, playful and has hooved furry legs.
 ~
 2 0 0 A 0
 1 20 20 1d4 1d3
@@ -495,8 +495,8 @@ L
 1
 #30553
 scroll identify Gaias path~
-a scroll of knowlege~
-A scroll of knowlege lies on the ground here
+a scroll of knowledge~
+A scroll of knowledge lies on the ground here
 ~
 ~
 2 65616 1 0
@@ -507,7 +507,7 @@ L
 #30554
 Gaias path herbie bank robot~
 Herbie Gaia's Bank Robot~
-Herrbie is here.  He will help you with all your banking needs.
+Herbie is here.  He will help you with all your banking needs.
 ~
 use~
 0 323 0 0

@@ -37,7 +37,7 @@ S
 Walls of Earth~
 The soil is held in place by an intricate system of wooden beams, forming
 sturdy walls of earth.  Standing before are two powerful figures, who
-cause even the hardiest of adventureres to perspire.  If you do not
+cause even the hardiest of adventurers to perspire.  If you do not
 belong here, the feeling of trepidation could be replaced with the
 feeling of savage blows that will shatter your mortal frame.
 ~
@@ -102,9 +102,9 @@ west~
 3 0 30586
 S
 #30580
-A Polished Granite Entryway~
+A Polished Granite Entry-way~
 Above, below, and to each side is highly polished granite that almost
-glows.  Two greatshields hang on the walls beneath sconces holding
+glows.  Two great-shields hang on the walls beneath sconces holding
 brightly burning torches.  To the north, the walls fall away before you
 giving proper passage to the central hall of the Cavaliers.
 ~
@@ -266,7 +266,7 @@ S
 A Vast Cavern~
 This cavern is lit by the gentle glow of a column of stone that reaches
 up to and beyond the ceiling.  Resting in a large crater in the center of
-the carvern is a half-crumpled mass of steel.  The air is damp  and
+the cavern is a half-crumpled mass of steel.  The air is damp  and
 veritably sizzles with an unknown energy.
 ~
 0 520 5
@@ -281,7 +281,7 @@ down~
 S
 #30591
 In the crater~
-This monstrocity must have taken scores of blacksmiths a year to forge. 
+This monstrosity must have taken scores of blacksmiths a year to forge. 
 It seems to have formed the crater in which it rests, having almost been
 destroyed as it landed.  It boggles your mind wondering how it got here. 
 It's shape is a rectangular box, and there is a tall, narrow door in it's
@@ -323,7 +323,7 @@ A Passage Through the Debris~
 The wreckage shows that the greatest devastation happened here, in the
 center of this metal bulk.  The passage of time has caused the twisted
 hulk of metal to rust, and the structure sheds brown flakes at your
-touch.  Very careful of the jagged edges os steel, you make your way
+touch.  Very careful of the jagged edges of steel, you make your way
 through.
 ~
 0 520 0
@@ -358,7 +358,7 @@ S
 #30595
 Banzai's Room~
 This place is lit by a softly glowing orb that hovers near the ceiling. 
-There is a cot and a few shelves that hold some momentos.  A gilded rack
+There is a cot and a few shelves that hold some mementos.  A gilded rack
 of rare wood and precious metals holds a gleaming katana.
 ~
 0 520 0
@@ -398,7 +398,7 @@ up~
 S
 #30598
 In the Pillar of Stone~
-You stand inside the base of the enourmous stone pillar.  Passage to the
+You stand inside the base of the enormous stone pillar.  Passage to the
 upper hall is provided by powerful magics that are beyond your
 comprehension.  The way up is marked by a circumscribed rune.
 ~
@@ -467,7 +467,7 @@ Penny~
 Penny Pretty watches over the portal.
 ~
 She is a fairly attractive young woman.  Her duties include the careful
-inspection of your material possesions.
+inspection of your material possessions.
 ~
 2 0 0 A 0
 1 20 20 1d4 1d3
