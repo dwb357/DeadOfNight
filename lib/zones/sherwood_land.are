@@ -1,3 +1,4972 @@
+#MOBILES
+#11147
+sheriffs man~
+a sheriffs man~
+A sheriffs man stares at you wondering if your that sneaky guy Robinhood.
+~
+Gee, he looks rather mean and surly and I'm sure you don't want to make
+him mad in any way. Think he might like to slice and dice you into many
+pieces.  If you stand here long enough maybe he'll arrest you and take
+you to his friend the Sheriff to see if you have any tales to sing. Don't
+you think you should hurry on?
+~
+70 769 -50 A 2
+22 -1 -1 22d8+299 3d8+9
+-1 2350 63138 43
+7 7 1
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#11148
+sheriffs man~
+a sheriffs man~
+A sheriffs man stares at you wondering if your that sneaky guy Robinhood.
+~
+Gee, he looks rather mean and surly and I'm sure you don't want to make
+him mad in any way. Think he might like to slice and dice you into many
+pieces.  If you stand here long enough maybe he'll arrest you and take
+you to his friend the Sheriff to see if you have any tales to sing. Don't
+you think you should hurry on?
+~
+70 262400 -50 A 2
+23 -2 -2 23d8+330 3d8+10
+-1 2350 95313 43
+7 7 1
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#11149
+sheriffs flunky~
+Sheriffs Flunky~
+The flunky glances around nervously and rushes on to finish his task.
+~
+He is taking a message to the Sheriff of Nottingham, and by the looks of
+him he has had some trouble.  There is a small bleeding wound on his head
+and his elegant cloths are rather dirty and torn. Funny he keeps mumbling
+something to himself about being held up by thieves and that he's very
+late.  Guess it wouldn't be a good idea at this time to stop and ask him
+a question, the response you get might not be a friendly one.
+~
+64 262144 -300 A 1
+20 1 1 20d8+241 2d8+11
+-1 4500 46500 4
+7 7 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#11150
+hollis~
+Hollis~
+Hollis rocks in his rocking chair.
+~
+A rather large man who is a connoisseur of wine, whiskey and song. He
+never seems to be without one or the other.  If he likes you he might
+share some of his best whiskey with you.
+~
+194 33554432 100 A 2
+30 -9 -9 30d8+588 3d8+17
+6950 172125
+6 6 4 3072 0 0
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#11151
+hanna~
+Hanna~
+Hanna does a jig as she she gleefully smashes grapes.
+~
+Her clothes are well worn, rather grape stained, and her poor little 
+feet are died purple from all the grapes she crushes. Her best feature
+seems to be her twinkling eyes and ready smile for those that drop in to
+visit her.
+~
+194 8192 100 A 2
+29 -8 -8 29d8+547 3d8+16
+5450 95313
+7 7 2
+P
+generic_psi
+S
+
+~
+F
+
+~
+#11152
+bingo~
+Bingo~
+Bingo wags his tail and drools.
+~
+Well if you want a hound dog, this is it.  He's flea ridden, sort of
+ratty looking, and loves to chase skunks, which is why he smells the way
+he does. BAD!
+~
+68 0 -100 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 2450 46500 13
+7 7 4 112 0 0
+S
+
+~
+F
+
+~
+#11153
+tobi~
+Tobi~
+Tobi stands here practicing his dagger throwing.
+~
+A very tough little kid who has had numerous run-ins with the Sheriff of
+Nottingham, that have never turned out good.  He hates him so much that
+he constantly throws daggers at his picture.  Someday he hopes to meet
+him in combat where he hopes the Sheriff will meet his doom.
+~
+82 262144 100 A 2
+28 -7 -7 28d8+507 3d8+15
+2500 46500
+7 7 4 3207 0 0
+P
+generic_thief
+S
+
+~
+F
+
+~
+#11154
+fire ant queen~
+a fire ant queen~
+The queen of the fire ants rests here laying numerous eggs.
+~
+The queen of the fire ants gets very angry when someone tries to harm her
+eggs or her children, and her fury has led to many a death.  I don't
+think I'd try her if I was you. 
+~
+98 167772160 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 172125 9
+7 7 3 0 1 2
+S
+
+~
+F
+
+~
+#11155
+fire ant~
+a fire ant~
+A fire ant that meanders here and there.
+~
+A somewhat bigger then normal red ant that has an annoying habit of
+touching and biting things, but somehow over the ages it seems to have
+gotten a dangerous reputation. As you watch them touch the grape leaves
+with their mandibles the leaves seem to shrivel and die.  Suddenly it
+notices you, stands up on its hind legs, and hisses at you warningly.
+~
+96 134217728 0 A 2
+23 -2 -2 23d8+330 3d8+10
+-1 0 18563 9
+7 7 3 0 1 0
+S
+
+~
+F
+
+~
+#11156
+fire ant~
+a fire ant~
+A fire ant that meanders here and there.
+~
+A somewhat bigger then normal red ant that has an annoying habit of
+touching and biting things, but somehow over the ages it seems to have
+gotten a dangerous reputation. As you watch them touch the grape leaves
+with their mandibles the leaves seem to shrivel and die.  Suddenly it
+notices you, stands up on its hind legs, and hisses at you warningly.
+~
+100 134217728 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 18563 9
+7 7 3 0 1 0
+S
+
+~
+F
+
+~
+#11157
+fire ant guard~
+a red fire ant guard~
+A very dangerous red fire ant guard stands here protecting his queen.
+~
+Well she's red, she's mean and her antennas wave furiously at you in the
+hopes you will leave and not disturb her queen, but if you insist on
+doing that she will have no recourse but to give you the thrashing of
+your life.
+~
+2 134480128 0 A 2
+28 -7 -7 28d8+507 3d8+15
+-1 0 95313 9
+7 7 5 0 1 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#11158
+fire ant guard~
+a red fire ant guard~
+A very dangerous red fire ant guard stands here protecting his queen.
+~
+Well he's red, he's mean and his antennas wave furiously at you in the
+hopes you will leave and not disturb his queen, but if you insist on
+doing that he will have no recourse but to give you the thrashing of your
+life.
+~
+2 134480128 0 A 2
+29 -8 -8 29d8+547 3d8+16
+-1 0 95313 9
+7 7 4 0 1 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#11159
+black crow~
+a big black crow~
+A big black crow that flies swiftly around your head.
+~
+It's the plague of the fields!  Here is a big black bird that loves to
+eat corn, and of course, the other fun it has is pecking on heads and
+pulling hair.  I hope your wearing a hat!
+~
+320 264192 -25 A 2
+23 -2 -2 23d8+330 3d8+10
+-1 0 18563 10
+7 7 3 3072 0 0
+S
+
+~
+F
+
+~
+#11160
+scarecrow~
+a scarecrow~
+A straw-filled scarecrow wanders aimlessly around the field.
+~
+This scarecrow is a bit of a failure at his job, and he hates it when
+those dang blasted crows laugh at him. His straw hat tips precariously
+over one eye, the straw stuffing seems to be falling out of him in
+places, and his clothes are dirty and definitely torn.
+~
+64 262656 300 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 172125 30
+7 7 4 524288 524288 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#11161
+black crow~
+a big black crow~
+A big black crow that flies swiftly around your head.
+~
+It's the plague of the fields!  Here is a big black bird that loves to
+eat corn, and of course, the other fun it has is pecking on heads and
+pulling hair.  I hope your wearing a hat!
+~
+320 2048 -25 A 2
+21 0 0 21d8+270 3d8+8
+-1 0 18563 10
+7 7 3 527360 0 0
+S
+
+~
+F
+
+~
+#11162
+sheriffs guard~
+a sheriffs guard~
+The sheriffs guard is scanning the crowds looking trouble makers.
+~
+Dressed in black armor, which is the favored color of the Sheriff of
+Nottingham, this guard takes no funny business, hates thieves and is more
+then a match for any normal being.
+~
+68 262656 140 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 3750 95313 43
+7 7 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#11163
+small peasant girl~
+a small peasant girl~
+A small peasant girl waves a pie menacingly in the air.
+~
+A rather homely looking girl wearing a checkered dress.  Despite her
+smallness in size, she can really throw those pies!
+~
+66 262144 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 2250 39457 6
+7 7 2
+S
+
+~
+F
+
+~
+#11164
+fat peasant girl~
+a fat peasant girl~
+A fat peasant girl smiles evilly and then throws the pie at you.
+~
+Oh my, she is FAT, but despite her rather large size she is a pretty
+looking girl. Her dress looks quite pie stained from all those pies that
+seem to be flying towards her. Guess though, she's good at throwing them
+too and you'd better duck before she gets you!
+~
+66 262144 0 A 2
+27 -6 -6 27d8+469 3d8+14
+2250 39457
+7 7 2
+S
+
+~
+F
+
+~
+#11165
+terl~
+Terl~
+Terl's working at his forge heating a sword to a glowing blade.
+~
+He's a somewhat handsome man with a scar on his chin. He is dressed in
+brown buckskin leggings and boots. His muscles ripple as he pounds on
+that sword he's so lovingly crafted. As far as his reputation goes, he's
+been known to be somewhat of a ladies man and they seem to swoon when
+they see him. 
+~
+66 262144 0 A 2
+28 -7 -7 28d8+507 3d8+15
+-1 2350 137553 6
+7 7 4 0 3072 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#11166
+carriage horse~
+a carriage horse~
+A carriage horse stands here waiting to be shoed.
+~
+A dapple gray horse that pulls heavy carriages.
+~
+66 0 0 A 2
+26 -5 -5 26d8+432 3d8+13
+-1 0 0 14
+7 7 2
+S
+
+~
+F
+
+~
+#11167
+squeezet snake~
+Squeezet~
+Squeezet gazes at you with deep longing eyes that draws in your soul. 
+~
+It's a very friendly boa constrictor, and loves to curl itself around
+your neck in a caressing fashion that makes you feel well loved and a bit
+over hugged.
+~
+4194370 0 100 A 2
+27 -6 -6 27d8+469 3d8+14
+-1 0 27657 8
+5 5 3 64 3072 256
+P
+snake
+S
+
+~
+F
+
+~
+#11168
+bothan~
+Bothan~
+Bothan throws his dagger skillfully at the target.
+~
+Usually dwarves can never be found anywhere but in a mine, and I guess
+Bothan is the one exception since you find him here.  Mining is his
+profession, dagger throwing is his favorite hobby, and he believes he's
+better then the rest!
+~
+66 262656 -150 A 2
+26 -5 -5 26d8+432 3d8+13
+-1 3450 83540 2
+7 7 4 112 0 0
+S
+
+~
+F
+
+~
+#11169
+corran~
+Corran~
+Corran stands here patiently waiting for his turn.
+~
+He is a  rather unsavory looking character and is always dressed in
+black. He has a dark flowing beard and glowing beady little eyes that
+just seem to stare through you.  Makes you wonder if he's the grim reaper
+in disguise. 
+~
+66 0 -534 A 2
+28 -7 -7 28d8+507 3d8+15
+-1 3250 0 29
+7 7 3 0 1 2
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#11170
+wedge~
+Wedge~
+Wedge glances at you curiously, wondering what you have hiding in your pack.
+~
+Gnomes are noted for borrowing things and if they remember who they
+borrowed it from might one day return it, but that's rather doubtful at
+best. Besides his borrowing, he has become noted for his dagger skills.
+Accuracy was never a problem for him and he seems to always hit his
+target. Luckily for you, your not it!
+~
+66 262144 50 A 2
+27 -6 -6 27d8+469 3d8+14
+-1 3450 54375 4
+7 7 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#11171
+silverlock~
+Silverlock~
+Silverlock looks at you with a bashful grin on his face.
+~
+He's dressed completely in forest green and at times blends in well with
+his surroundings. As a ranger he spends most of his time in the forest,
+but the thought of what a great prize he might win brought him here to
+this contest. 
+~
+66 262144 300 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 4500 72843 1
+7 7 4 0 3072 0
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#11172
+sheriff  nottingham~
+Sheriff of Nottingham~
+The Sheriff of Nottingham is resting here
+~
+This man is cruel, conniving, and power hungry. He uses this power to
+degrade his fellow men. Unfortunately he's not a well loved man and
+everyone wants him dead. I guess you can imagine why.
+~
+66 33554432 -350 A 3
+35 -14 -14 35d8+816 4d8+17
+5500 0
+5 5 4 0 3072 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#11173
+maid marion~
+Maid Marion~
+Maid Marion is sitting here on her golden chair
+~
+She's wearing a soft shimmering light blue gown and her golden tresses
+fall gently across her shoulders. The sour expression she wears on her
+face though takes away from her prettiness. It seems her unhappiness is
+because the Sheriff forced her to attend.  Anyways, your right, she's
+here to award the great prize.
+~
+66 262144 200 A 3
+34 -13 -13 34d8+768 4d8+16
+5750 0
+5 5 2
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#11174
+protector~
+a protector~
+The Protector is guarding the Sheriff of Nottingham
+~
+He takes his job seriously and will die in order to protect the Sheriff.
+You sure you want to try him?
+~
+66 33554688 -400 A 3
+34 -13 -13 34d8+768 4d8+16
+-1 5540 172125 25
+7 7 4 3184 1048576 128
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#11175
+lord~
+a lord~
+A lord of great wealth stands here.
+~
+A Lord of great distinction who has brown hair and a mustache. He is very
+tired from his travels and looks forward to resting in an inn.
+~
+1090 263168 100 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 63138 6
+7 7 4 0 2048 0
+P
+ generic_warrior
+S
+
+~
+F
+
+~
+#11176
+lady~
+ a lady~
+A lady of wealth stands here looking nervous and a bit scared.
+~
+She has hazel eyes, long reddish hair that is braided and flows gently
+down her shoulders. She's dressed in a shimmering dark green gown and
+dainty pale green slippers adorn her feet.
+~
+66 8192 75 A 2
+24 -3 -3 24d8+363 3d8+11
+-1 4950 83549 6
+7 7 5 3072 0 0
+P
+generic_psi
+S
+
+~
+F
+
+~
+#11177
+bandit red haired~
+a red haired bandit~
+A red haired bandit glares evilly at his captive victims.
+~
+He steals for food, steals for fun, his stealing life is never done. It
+always keeps him on the run!
+~
+82 256 -75 A 2
+22 -1 -1 22d8+299 3d8+9
+-1 1250 33194 4
+7 7 4 3072 0 0
+S
+
+~
+F
+
+~
+#11178
+bandit~
+a black haired bandit~
+A black haired bandit grins widely as he gazes at you.
+~
+She steals for food, steals for fun, her stealing life is never done. It
+always keeps her on the run!
+~
+66 262400 -75 A 2
+23 -2 -2 23d8+330 3d8+10
+-1 1250 33194 4
+7 7 5 3072 0 0
+S
+
+~
+F
+
+~
+#11179
+shadow knight~
+a shadow knight~
+A knight of shadows stands here.
+~
+He's a man of many mysteries and lives a shadowed existence. He's dressed
+in gleaming black armor and the crest of the Sheriff of Nottingham is on
+his shield. As you gaze at his face, his eyes blaze with hatred. You have
+the impression that he can see into your soul, read your very thoughts,
+and you feel afraid.
+~
+66 0 50 A 2
+25 -4 -4 25d8+396 3d8+12
+2200 95313
+7 7 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#11180
+white knight~
+a white knight~
+A white knight from a far off land stands here.
+~
+This knight is from a far-away land. He is wearing a dark red robe,
+silver armor and a red feathered plumed helm. His shield has a symbol of
+the holy cross on it and and his sword is encrusted with dried blood. 
+You wonder from what land he has come from.
+~
+2 262272 -50 A 3
+30 -9 -9 30d8+588 3d8+17
+-1 2350 172125 1
+7 7 4 32 3072 0
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#11181
+friar~
+a friar~
+A friar glares angrily at his stubborn donkey that refuses to move.
+~
+This balding friar is definitely fat and eats way to much food.  He's
+wearing brown woolen robes, sandals and a rope belt tied around his
+waist.
+~
+66 128 125 A 2
+23 -2 -2 23d8+330 3d8+10
+-1 2500 27657 2
+7 7 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#11182
+donkey~
+a donkey~
+A gray donkey stubbornly refuses to move.
+~
+This gray donkey was definitely born with an attitude.  She's very very
+stubborn, and bites without warning if provoked, but if you give her an
+occasional sugar cube you might get your own way.
+~
+2097282 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 22797 14
+7 7 2
+S
+
+~
+F
+
+~
+#11183
+hag~
+an old hag~
+An old hag searches everywhere looking for her lost cat.
+~
+An old weather beaten hag stands here leaning on her cane, and looks at
+you questioningly. She is searching for her black cat, Freckles, which
+has been missing for a very long time. Her face is wrinkled and scarred
+and the gray robes she wears are dirty and torn.
+~
+198 33558528 -50 A 2
+22 -1 -1 22d8+299 3d8+9
+1050 46500
+7 7 5 3072 0 0
+P
+generic_druid
+S
+
+~
+F
+
+~
+#11184
+disir~
+the disir~
+A huge disir stands here making a clacking sound with its razor-sharp claws.
+~
+Gosh this thing is ugly, smells bad, and its huge powerful body is
+covered with long flowing gray hair and marsh muck. It hates pretty much
+everything it sees and rips them apart with its poisonous fangs and razor
+sharp claws. Just think it can crush rock in one hand. Smelling the air
+it roars in anger, looks around warily, and sees you. Gee, you look nice
+and tasty. DINNER TIME! 
+~
+98 278528 -50 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 137553 13
+7 7 0
+S
+clack clack clack
+~
+F
+
+~
+#11185
+mud-man~
+the mud-man~
+A big pile of mud is here.
+~
+Yep, its huge, totally made of mud and likes to suffocate its victims to
+death. But since it moves slowly and more then a bit stupid maybe you
+have a chance of getting away or do you feel more then brave?
+~
+38 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 18
+7 7 0
+S
+
+~
+F
+
+~
+#11186
+vampiric mist~
+the vampiric mist~
+The mist surrounds you with its soft touching tendrils.
+~
+Its form is misty like, with long purplish-blue vaporous tendrils that
+touch you in a reverent embrace as it drains you of all your blood.
+~
+64 4096 -50 A 3
+32 -11 -11 32d8+675 4d8+14
+-1 0 108199 18
+7 7 3 0 3072 0
+P
+web_slinger
+S
+
+~
+F
+
+~
+#11187
+muskrat~
+the muskrat~
+A muskrat searches diligently for food.
+~
+This silver-black muskrat has a long scaly tail. Its back feet are webbed
+shaped, which reminds you that they are formed a bit like those  of a
+duck. As it searches diligently for food it makes clicking noises and
+moans quietly. It seems quite friendly, but then who knows. Nothing is
+quite as it seems.
+~
+70 0 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 63138 46
+7 7 1
+S
+
+~
+F
+
+~
+#11188
+muskrat~
+the muskrat~
+a muskrat searches diligently for food.
+~
+This silver-black muskrat has a long scaly tail. Its back feet are webbed
+shaped, which reminds you that they are shaped a bit like those  of a
+duck. As it searches diligently for food it makes clicking noises and
+moans quietly. It seems quite friendly, but then who knows. Nothing is
+quite as it seems.
+~
+68 0 0 A 2
+28 -7 -7 28d8+507 3d8+15
+-1 0 63138 46
+7 7 0
+S
+
+~
+F
+
+~
+#11189
+crimson firefly~
+a crimson firefly~
+A crimson firefly flutters here. 
+~
+This is a beetle like insect with armor like forewings. Its crimson
+luminescent body flashes off and on intermittently, sending glowing
+signals that it's looking for a mate. Hmm, could it be you? Nah, your not
+its type!!!
+  
+~
+66 134481920 0 A 2
+28 -7 -7 28d8+507 3d8+15
+-1 0 46500 9
+7 7 5 0 524288 0
+S
+
+~
+F
+
+~
+#11190
+emerald-green firefly~
+an emerald-green firefly~
+An emerald-green firefly flutters here. 
+~
+This is a beetle like insect with armor like forewings.  Its
+emerald-green luminescent body flashes off and on intermittently, sending
+glowing signals that it's looking for a mate. Hmm, could it be you? Nah,
+your not its type!!!
+  
+~
+64 134481920 0 A 2
+27 -6 -6 27d8+469 3d8+14
+-1 0 46500 9
+7 7 4 0 524288 0
+S
+
+~
+F
+
+~
+#11191
+golden firefly~
+a golden firefly~
+A golden firefly flutters here. 
+~
+This is a beetle like insect with armor like forewings.  Its golden
+luminescent body flashes off and on intermittently, sending glowing
+signals that it's looking for a mate. Hmm, could it be you? Nah, your not
+its type!!!
+  
+~
+64 134481920 0 A 2
+29 -8 -8 29d8+547 3d8+16
+-1 0 46500 9
+7 7 4 0 524288 0
+S
+
+~
+F
+
+~
+#11192
+mosquito vampiric~
+a vampiric mosquito~
+A vampiric mosquito takes wing as it sights another victim.
+~
+Flitter here, flitter there, flitter everywhere. That's the life of a
+mosquito in its search for blood. Gosh they are annoying insects,
+constantly biting you, drawing blood, and then you itch. Guess you'd
+better swat it one before that nasty thing bites you again!
+~
+96 264192 0 A 2
+26 -5 -5 26d8+432 3d8+13
+-1 0 88549 9
+7 7 5 0 524288 0
+S
+
+~
+F
+
+~
+#11193
+giant leech~
+a giant leech~
+A giant leech slithers here as it hungers for blood.
+~
+This is a large segmented parasitic worm with a flat colorless body. The
+thing it loves best is blood. Blood is so warm, so tasty, and oh so good
+for it that its body gets really fat, definitely bloated. Why do you get
+this feeling it wants yours? Maybe because its slithering slowly towards
+you!
+~
+66 0 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 95613 12
+7 7 3 0 524288 0
+S
+
+~
+F
+
+~
+#11194
+dragonfly~
+a dragonfly~
+A dragonfly hovers here, then it swiftly moves away.
+~
+Gee, this thing looks rather ugly and is quite a bit smaller then the
+normal dragon.  Its powerful jaws can crush its prey without any trouble.
+Its wings carries it swiftly along, and the long tail really hurts when
+it stings. Guess there are some things you should be very wary of.
+~
+96 264192 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 108199 9
+7 7 3 0 524288 0
+S
+
+~
+F
+
+~
+#11195
+dragonfly~
+a dragonfly~
+A dragonfly hovers here, then it swiftly moves away.
+~
+Gee, this thing looks rather ugly and is quite a bit smaller then the
+normal dragon.  Its powerful jaws can crush its prey without any trouble.
+Its wings carries it swiftly along, and the long tail really hurts when
+it stings. Guess there are some things you should be very wary of.
+~
+66 264192 0 A 2
+26 -5 -5 26d8+432 3d8+13
+-1 0 108199 9
+7 7 3 0 524288 0
+S
+
+~
+F
+
+~
+#11196
+crane~
+a crane
+~
+A crane stands here feeding fish to her young.
+~
+A majestic looking bird that has very long legs and a grayish-white
+feathered body.
+~
+66 264192 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 72843 10
+7 7 2
+S
+
+~
+F
+
+~
+#11197
+horsefly~
+a reddish-brown horsefly~
+A reddish-brown horsefly darts here and there.
+~
+This reddish-brown horsefly has large round beady eyes, swiftly moving
+wings, and a bite that's very painful. It flies around you as it looks
+for the tenderest spot to snack on. Could it be your neck, your
+arm...where? It just wants to suck blood, any blood will do, especially
+yours. 
+~
+100 268288 0 A 2
+28 -7 -7 28d8+507 3d8+15
+-1 0 46500 9
+7 7 3 0 524288 0
+S
+
+~
+F
+
+~
+#11198
+black marsh snake~
+a black marsh snake~
+A black marsh snake slithers here and there.
+~
+This snakes scaly body is black with deep red on its belly.  It slithers
+through the mucky mire hunting for leeches and other good things to eat.
+~
+64 65536 0 A 2
+28 -7 -7 28d8+507 3d8+15
+-1 0 46500 8
+7 7 3 524288 0 0
+P
+snake
+S
+
+~
+F
+
+~
+#11199
+queen marsh snake~
+a queen marsh snake~
+A queen marsh snake slithers here.
+~
+Yes, its the queen of snakes. This overly large brownish-yellow striped
+snake's tongue flickers quickly in and out. Its eyes have a hypnotic
+quality to them, and the way its slithering towards you makes you
+instantly afraid.
+~
+64 81920 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 63138 8
+7 7 3 524288 0 0
+P
+snake
+S
+
+~
+F
+
+~
+#11200
+green marsh snake~
+a green marsh snake~
+A green marsh snake slithers quickly out of sight.
+~
+It has a green scaly body that moves in a sensual manner as it slithers
+along searching for prey.
+~
+96 262144 0 A 2
+23 -2 -2 23d8+330 3d8+10
+-1 0 72843 8
+7 7 3 524288 0 0
+P
+snake
+S
+
+~
+F
+
+~
+#11201
+brown marsh snake~
+a brown marsh snake~
+A brown marsh snake slithers here.
+~
+This snake has a brown shimmering scaled body, a flickering tongue, and
+sharp fangs with poison dripping from them.  Since it prefers privacy it
+will attack anything that moves.  If your wise, you'd leave quickly.
+~
+64 331776 0 A 2
+24 -3 -3 24d8+363 3d8+11
+-1 0 46500 8
+7 7 3 524288 0 0
+P
+snake
+S
+
+~
+F
+
+~
+#11202
+peeper~
+a peeper~
+A peeper rests here chirping a song of love.
+~
+It's a small tan frog with an x-shaped cross on its back. The tiny discs
+on its toes and fingers enables it to climb a short distance up the
+vegetation where it sings a love song to whomever will listen.
+~
+66 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 46500 12
+5 5 0
+S
+
+~
+F
+
+~
+#11203
+minnows~
+a group of minnows~
+A group of minnows swim here.
+~
+A group of small silvery fish that dart back and forth, stopping to
+nibble on your toes once in a while.
+~
+66 65536 0 A 2
+22 -1 -1 22d8+299 3d8+9
+-1 0 63138 11
+7 7 3 527360 1 0
+S
+
+~
+F
+
+~
+#11204
+green ooze~
+a green ooze~
+A green ooze bubbles here.
+~
+A slimy green substance that bubbles up from the depths of the mucky
+mire. Its stench makes you gasp and gag for fresh air, and it can slowly
+smother you to death with its poisonous vapor.  
+~
+2 4096 0 A 2
+28 -7 -7 28d8+507 3d8+15
+-1 0 83549 16
+5 5 3 0 524288 0
+S
+
+~
+F
+
+~
+#11205
+death~
+Death~
+Death cackles wildly as he dances to the funeral march song.
+~
+Death stands before you enshrouded, from head to foot, in the deepest
+black cowl. That silver scythe he wields deals his justice with a mighty
+blow. His red glowing eyes burn into the depths of your very soul as he
+ponders his next decision and judges whether you deserve to live. You
+feel like his puppet on a string as he cackles in glee. Which will it
+be...LIFE or DEATH! Do you deserve to live?
+~
+65538 33816704 0 A 3
+40 -19 -19 40d8+1081 6d8+22
+-1 31500 300000 25
+7 7 1
+P
+generic_cleric
+P
+generic_mage
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#11206
+old man~
+a wizen old man~
+A wizen old man sits here drinking water from a tin cup.
+~
+Yes, you see right.  He's a very old man with a rather thin and twisted
+body. At times if you listen closely enough you can hear him wheeze a
+bit. His hands shakes slightly as he drinks from his cup. He has a great
+dream you know and searches for it constantly. What's that dream you ask?
+Why its to find the fountain that will restore his youth!
+~
+2 516 0 A 3
+35 -14 -14 35d8+816 4d8+17
+0 172125
+7 7 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#11207
+black swan~
+a black swan~
+A  black swan arches his neck and gives you an icy glare.
+~
+A black swan with grace and distinctive beauty stands here.  It has a
+fiery red beak and  jet black feathers.  Because of its coloring you
+wonder if it's an evil bird with an overly aggressive nature or maybe
+just having a bad day. The wings start fanning the air furiously in an
+attempt to frighten you away. Finding that fails it suddenly attacks. RUN
+MAN! Just don't stand there like some gaping fool with your mouth hanging
+open.  Don't you realize their bite hurts! 
+~
+68 262144 0 A 2
+28 -7 -7 28d8+507 3d8+15
+-1 0 0 10
+7 7 1
+S
+
+~
+F
+
+~
+#11208
+blue nixie~
+a blue nixie~
+A blue nixie sings a seductive tune of love and enchantment at you.
+~
+Believe it or not this nixie is a 3 foot tall water sprite. She has a
+voluptuous light blue body which she uses to her advantage to charm
+others (especially men) to do her bidding. Are you such a person?
+~
+66 65568 0 A 3
+33 -12 -12 33d8+721 4d8+15
+-1 0 0 11
+7 7 2
+S
+
+~
+F
+
+~
+#11209
+gray-green nixie~
+a gray-green nixie~
+A gray-green nixie gazes at you longingly.
+~
+Believe it or not this nixie is a 3 foot tall water sprite. She has a
+voluptuous gray-green body, golden eyes and long slender legs which she
+uses to charm others (especially men) to do her bidding. Are you that
+person?
+~
+66 65568 0 A 3
+33 -12 -12 33d8+721 4d8+15
+-1 0 0 1
+7 7 2
+P
+generic_mage
+S
+
+~
+F
+
+~
+#11210
+green nixie~
+a green nixie~
+A green nixie moves slowly towards you and gazes at you seductively.
+~
+Guess what? This nixie is only a 3 foot tall water sprite.  She is truly
+beautiful. Her voluptuous green body and soulful puppy dog eyes are used
+to charm others to do her bidding. Are you such a person?
+~
+66 65568 0 A 3
+34 -13 -13 34d8+768 4d8+16
+-1 0 0 11
+7 7 2
+P
+eleccaster
+S
+
+~
+F
+
+~
+#11211
+giant bass~
+a giant bass~
+A giant bass swims slowly along.
+~
+It's normally a shy fish and won't bother anything unless its bothered
+first.
+~
+194 65536 0 A 2
+28 -7 -7 28d8+507 3d8+15
+-1 0 0 11
+7 7 3 527360 0 0
+S
+
+~
+F
+
+~
+#11212
+seaweed~
+a seaweed tendril~
+A seaweed tendril swirls and sways in  the water current.
+~
+A long slimy piece of green seaweed which seems to scratch your skin at
+times when it touches you.
+~
+66 65536 0 A 2
+27 -6 -6 27d8+469 3d8+14
+-1 0 0 16
+7 7 3 0 524288 0
+S
+
+~
+F
+
+~
+#11213
+crayfish~
+a brown crayfish~
+A crayfish continually bangs a wooden trap against the rocks.
+~
+This brown crayfish is about a foot and a half long, and has very
+powerful claws. I don't think I would like to get pinched by them. Would
+you?
+~
+66 65536 0 A 2
+29 -8 -8 29d8+547 3d8+16
+0 0
+7 7 3 527360 0 0
+S
+
+~
+F
+
+~
+#11214
+bullhead~
+a bullhead~
+A bullhead swims along the bottom as it scavengers for food.
+~
+This catfish is bluish-black, and has long whisker like feelers hanging
+down from its mouth.
+~
+98 69632 0 A 2
+22 -1 -1 22d8+299 3d8+9
+-1 0 0 11
+7 7 3 527360 0 0
+S
+
+~
+F
+
+~
+#11215
+leaf fish~
+a leaf fish~
+A brown leaf lays amongst the rocks.
+~
+This brown fish definitely looks like a leaf from a tree. It uses its
+leaf-like appearance to sneak up on its prey, sucking it in, and then
+swallowing it .  
+~
+194 65538 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 11
+7 7 3 527360 0 0
+S
+
+~
+F
+
+~
+#11216
+golden sturgeon~
+a golden sturgeon~
+A golden sturgeon swims swiftly along.
+~
+This very dangerous fish is almost 10' long, and covered with thick
+armor-like scales. It could swallow you whole if it wanted to. Wouldn't
+that be fun?
+~
+34 327688 0 A 3
+32 -11 -11 32d8+675 4d8+14
+-1 0 0 11
+7 7 3 527360 0 0
+S
+
+~
+F
+
+~
+#11217
+turtle~
+a snapping turtle~
+A snapping turtle swims lazily on the slow moving water currents.
+~
+This turtle is big enough to ride on if you dared. The sharp spikes on
+its shell, strong jaws, and needle like claws gives you the feeling that
+you shouldn't even try.  Now what?  Guess your back to swimming.
+~
+66 65536 0 A 3
+34 -13 -13 34d8+768 4d8+16
+-1 0 0 11
+7 7 4 1136 0 4
+S
+
+~
+F
+
+~
+#11218
+rock bass~
+a rock bass~
+A rock bass  hides amongst the rocks.
+~
+A small brown scaled fish that likes to hide amongst the rocks.
+~
+2 65536 0 A 0
+25 20 20 1d4 1d3
+-1 0 0 11
+7 7 3 527360 0 0
+S
+
+~
+F
+
+~
+#11219
+bull frog~
+a bull frog~
+A bullfrog rests on a lily pad.
+~
+A rather large green frog flicks its long tongue in and out, catching the
+various insects that swarm around it. Every once in a while it croaks
+loudly.
+~
+66 69632 0 A 2
+26 -5 -5 26d8+432 3d8+13
+-1 0 0 12
+5 5 3 527360 0 0
+S
+rib bit rib bit rib bit
+~
+F
+
+~
+#11220
+bandit~
+a one-eyed bandit~
+A one-eyed bandit waits for you to give him the gold.
+~
+To look at him you think he was a mama's boy, but the truth of the matter
+is he's one of the worst boys around.  If he doesn't get your gold he'll
+cut you into many small pieces. Your mother won't even recognize you when
+he is done if you don't give him
+ all your gold now!
+~
+66 262400 -75 A 2
+24 -3 -3 24d8+363 3d8+11
+-1 1250 33194 44
+7 7 4 3072 0 0
+S
+
+~
+F
+
+~
+#11221
+bandit~
+a bald-headed bandit~
+A bald-headed bandit glances nervously around.
+~
+Believe it or not this guy is very tough for being a gnome and loves his
+work. What is his work you ask? Well when he isn't stealing you can find
+him in the local pub either gambling or womanizing.  Better watch out for
+what's in your pocket for it won't  be there long.
+~
+66 262400 -75 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 1250 33194 4
+7 7 4 3072 0 0
+S
+
+~
+F
+
+~
+#11222
+cat~
+a black cat~
+A black cat rubs himself up against your legs in such a loving way.
+~
+This black cat is very friendly and purrs if you rub him just right under
+his chin.  From the collar he has about his neck you see that his name is
+Freckles. 
+~
+64 524288 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 0 13
+7 7 4 3072 0 0
+S
+
+~
+F
+
+~
+#11223
+archangel angel~
+an archangel~
+The archangel of fire and spirit stands here.
+~
+He's known to be the  prince of fire and spirit. With his flaming rod he
+sends those that he judges with  his scales of judgement to have an evil
+heart to suffer the torments of hell forever. Are you going to be one of
+them?  His wings are made of flames  and his stately red robes have a
+dragon delicately embroidered on the back.
+~
+66 134217728 678 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 5678 0 25
+7 7 4 1024 2049 0
+P
+firecaster
+S
+
+~
+F
+
+~
+#11224
+archangel angel~
+an archangel~
+An archangel of mercy stands here.
+~
+He's the guardian angel that often is called upon to deliver messages of
+riotousness to others.  At times you can hear the sounds of his trumpet
+announcing his arrival with great enthusiasm. His wings shine with a
+silver iridescence and his glowing white  robes swirl around him.
+~
+66 262272 890 A 3
+32 -11 -11 32d8+675 4d8+14
+-1 897 0 25
+7 7 4 0 3072 0
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#11225
+archangel angel~
+an archangel~
+A guardian angel stands here waiting to hear your problems.
+~
+Many see him as the guardian of mercy since he's always watches out for
+those who are sick or in trouble, often helping them in their time of
+need.  His robes are emerald green and he holds a delicate white lily in
+his hands.
+~
+66 33562624 876 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 675 0 25
+7 7 4 524288 3072 0
+P
+generic_psi
+S
+
+~
+F
+
+~
+#11226
+archangel angel~
+archangel~
+A guardian angel stands here wondering if your one of the broken hearted.
+~
+This angel is here to help and heal those who suffer the torments of a 
+broken heart, wounded soul or hurting spirit. He's very tall, has
+sky-blue wings and his robes that he wears with grace and dignity seem to
+swirl as made if liquid.
+~
+66 132 786 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 765 0 25
+7 7 4 0 3072 0
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#11227
+archangel angel~
+an archangel~
+An archangel of the spirit stands here.
+~
+His greatest gift to others is helping those who are disappointed in life
+and showing them how to turn those  disappointments into small blessings
+of success.  His robes are made of pure energy and in his hands he
+carries a guiding light.
+~
+66 128 786 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 897 0 25
+7 7 5 5 3072 0
+S
+
+~
+F
+
+~
+#11228
+angel~
+an angel~
+An angel stands here strumming a harp of purest gold.
+~
+An angel smiles at you softly, giving you comfort and peace as you
+journey on the spiritual path of enlightenment. It has a warm glowing
+halo around its head, wings of shimmering silver, and white robes that
+swirl softly around him.
+~
+64 2048 345 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 4355 0 25
+7 7 4 3072 0 0
+S
+
+~
+F
+
+~
+#11229
+angel~
+an angel~
+An angel stands here humming softly to itself.
+~
+An angel smiles at you softly, giving you comfort and peace as you
+journey on the spiritual path of enlightenment. It has a warm glowing
+halo around its head, wings of shimmering gold, and white robes that
+swirl softly around him.
+~
+64 2048 543 A 2
+25 -9 -9 30d8+588 3d8+17
+-1 4552 0 25
+7 7 5 3200 0 0
+S
+
+~
+F
+
+~
+#11230
+angel~
+an angel~
+An angel rests here reading a papyrus scroll.
+~
+An angel smiles at you softly, giving you comfort and peace as you
+journey on the spiritual path of enlightenment. It has a warm glowing
+halo around its head, wings of shimmering gold, and white robes that
+swirl softly around him.
+~
+64 2048 343 A 2
+25 -9 -9 30d8+588 3d8+17
+-1 234 0 25
+5 5 5 3072 0 0
+S
+
+~
+F
+
+~
+#11231
+seraphim statue~
+a seraphim statue~
+The statue of a seraphim stands here.
+~
+This statue represents the highest order of angels. Those angels of love,
+light and fire. It has a total of six wings; two cover the face, two the
+feet and two are used for flying.
+~
+66 33554432 896 A 3
+32 -11 -11 32d8+675 4d8+14
+-1 0 0 25
+7 7 3 127 1051648 128
+S
+
+~
+F
+
+~
+#11232
+cherubim statue~
+a cherubim statue~
+The statue of a cherubim stands here.
+~
+This statue represents the second highest order of angels. Those angels
+that stand for wisdom and the legion of light. It has the form of an
+animal with wings.
+~
+66 33554432 678 A 3
+32 -11 -11 32d8+675 4d8+14
+-1 0 0 25
+7 7 3 127 1051648 128
+S
+
+~
+F
+
+~
+#11233
+peter saint~
+Saint Peter~
+Saint Peter sits here reading his tomes of knowledge.
+~
+You would never take this white haired old  man as anyone of importance
+since he's garbed in a well-patched brown robe,  but think again since he
+holds your destiny in his hands. Do you have any clue as to what it is?
+Never fear he does! You'll soon find  out what it is. I'd be afraid if I
+were you.
+~
+66 33816704 897 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 876 0 25
+6 6 4 0 3072 0
+S
+
+~
+F
+
+~
+#11234
+shambling mound~
+a shambling mound~
+A mound of decaying vegetation is waiting here.
+~
+A rotting heap of vegetation that has taken on the form of a humanoid. It
+is a deadly fighter.  The slimy vines, that hang from its body, are used
+to entangle its victim. Eventually suffocating it in the slime that comes
+off its body until it dies. How nice, such a friendly creature. Don't you
+wish there were more like them around?
+~
+34 1073741828 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 16
+7 7 3 112 2048 4
+P
+generic_druid
+S
+
+~
+F
+
+~
+#11235
+oblivox~
+an oblivox~
+A black moss lays here. Its roots deeply imbedded in the ground.
+~
+This black moss has an evil nature which not to many know of.  Doesn't it
+look harmless just laying, here, but beware there's more then one way it
+gains nutrition for it to live. Not only does it gain nourishment from
+the soil, but it also has the ability to drain your memories, leaving you
+as a worthless zombie. You might even end up worse off. Who knows.
+~
+98 4 50 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 16
+7 7 3 0 524288 0
+S
+
+~
+F
+
+~
+#11236
+white swan~
+a white swan~
+A white swan arches its neck gracefully as it swims along.
+~
+This is a white swan. You remember, the bird that starts off looking like
+an ugly duckling and later turns into a creature of beauty. This just
+happens to be one of them. As  you watch, it ducks its head beneath the
+water's surface, comes up again, ruffles its feathers and continues
+swimming on.
+~
+64 2048 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 10
+5 5 5 3072 0 0
+S
+
+~
+F
+
+~
+#11237
+black swan~
+a black swan~
+A  black swan arches her neck and hisses at you nastily.
+~
+A black swan with grace and distinctive beauty stands here.  It has a
+fiery red beak and  jet black feathers.  Because of its coloring you
+wonder if it's an evil bird with an overly aggressive  nature or maybe
+just  having a bad day. The wings start fanning the air furiously in an
+attempt to frighten you away. Finding that fails it suddenly attacks. RUN
+MAN! Just don't stand there like some gaping fool with your mouth hanging
+open.  Don't you realize their bite hurts! 
+~
+100 262144 0 A 2
+27 -6 -6 27d8+469 3d8+14
+-1 0 0 10
+7 7 5 3072 0 0
+S
+
+~
+F
+
+~
+#11238
+black swan~
+a black swan~
+A black swan swim here.
+~
+This swan has a fiery-red beak and is covered with pitch-black feathers.
+A bird with an evil nature that will attack at the slightest provocation.
+~
+96 2056 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 10
+7 7 3 3072 0 0
+S
+
+~
+F
+
+~
+#11239
+merganser duck~
+a merganser duck~
+A merganser duck  dives and swims looking for the fish it loves to eat.
+~
+This bird belongs to the duck family. It has a green head, red bill, and
+black feathers.
+~
+192 2048 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 10
+7 7 3 3072 0 0
+S
+
+~
+F
+
+~
+#11240
+white swan~
+a white swan~
+A white swan arches its neck gracefully as it swims along.
+~
+This is a white swan. You remember, the bird that starts off looking like
+an ugly duckling and later turns into a creature of beauty. This just
+happens to be one of them. As you watch, it ducks its head beneath the
+water's surface, comes up again, ruffles its feathers and continues
+swimming on.
+~
+66 2048 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 10
+5 5 5 3072 0 0
+S
+
+~
+F
+
+~
+#11241
+merganser duck~
+a merganser duck~
+A merganser  duck dives and swims looking for the fish it loves to eat.
+~
+This bird belongs to the duck family. It has a green head, red bill, and
+black feathers.
+~
+194 2048 0 A 2
+26 -5 -5 26d8+432 3d8+13
+-1 0 0 10
+7 7 3 3072 0 0
+S
+
+~
+F
+
+~
+#11242
+peregrine falcon~
+a falcon~
+A peregrine falcon flies far above you.
+~
+This is a large bird with a blue-gray back, whitish underparts that's
+barred with black, and a prominent white moustache on the side of its
+face. 
+~
+66 33818624 0 A 2
+27 -6 -6 27d8+469 3d8+14
+-1 0 0 10
+7 7 4 0 3072 0
+S
+
+~
+F
+
+~
+#11243
+wren~
+a wren~
+A small wren flies far above you.
+~
+A small brown bird that glides swiftly along.
+~
+198 2048 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 0 10
+7 7 5 3072 0 0
+S
+
+~
+F
+
+~
+#11244
+fiddler crab~
+a fiddler crab~
+A fiddler crab buries itself in the sand.
+~
+This crab is all black, accept for one claw which is bright red and quite
+gigantic. The smaller claw is used for digging itself into the sand.  You
+can probably guess what the gigantic one  is used for. Ouch, did I
+mention not to grab that thing, it bites!
+~
+198 8 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 15
+7 7 3 3184 0 0
+S
+
+~
+F
+
+~
+#11245
+sand crab~
+a sand crab~
+A sand crab digs itself into the sand.
+~
+This crab likes to burrow backwards into the sand so that the only thing
+that shows is its eyes. It filters its food from the water that covers
+the beach at times.
+~
+198 10 0 A 2
+28 -7 -7 28d8+507 3d8+15
+-1 0 0 15
+5 5 3 7280 0 0
+S
+
+~
+F
+
+~
+#11246
+hermit crab~
+a hermit crab~
+A hermit crab rests on the sand here.
+~
+A crab that uses a shell for protection, as well as its home. 
+~
+196 8 0 A 3
+32 -11 -11 32d8+675 4d8+14
+-1 0 0 15
+7 7 3 113 512 0
+S
+
+~
+F
+
+~
+#11247
+male skunk~
+a male skunk~
+A male skunk raises its tail and sprays you with a fine mist is here.
+~
+It's one of those cute, adorable skunks. You know, the one with the white
+stripe down its back that you love so very much. Don't you love its odor? 
+Gee, guess what? You won't have to worry about anything coming near you
+for a long while. God you smell bad!!!!!!!!! 
+~
+6 2097160 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 15
+7 7 4 7168 0 0
+S
+
+~
+F
+
+~
+#11248
+female skunk~
+a female skunk~
+A female skunk raises its tail and sprays you with a fine mist is here.
+~
+It's one of those cute, adorable skunks. You know, the one with the white
+stripe down its back that you love so very much. Don't you love their
+odor?  Gee, guess what? You won't have to worry about anything coming
+near you for a long while. God you smell bad!!!!!!!!! 
+~
+6 2097160 0 A 2
+28 -7 -7 28d8+507 3d8+15
+-1 0 0 15
+7 7 5 7168 0 0
+S
+
+~
+F
+
+~
+#11249
+young skunk~
+a young skunk~
+A young skunk raises its tail and sprays you with a fine mist is here.
+~
+It's one of those cute, adorable skunks. You know, the one  with the
+white stripe down its back that you love so very much. Don't you love
+their odor?  Gee, guess what? You won't have to worry about anything
+coming near you for a long while. God you smell bad!!!!!!!!! 
+~
+6 2097160 0 A 2
+26 -5 -5 26d8+432 3d8+13
+-1 0 0 15
+7 7 4 7168 0 0
+S
+
+~
+F
+
+~
+#11250
+young skunk~
+a young skunk~
+A male skunk raises its tail and sprays you with a fine mist is here.
+~
+It's one of those cute, adorable skunks. You know, the one  with the
+white stripe down its back that you love so very much. Don't you love
+their odor?  Gee, guess what? You won't have to worry about anything
+coming near you for a long while. God you smell bad!!!!!!!!! 
+~
+6 2097160 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 15
+7 7 5 7168 0 0
+S
+
+~
+F
+
+~
+#11251
+sea gull~
+a sea gull~
+A sea gull that scavenges for food is standing here.
+~
+It's the garbage bird of the world and loves to eat practically anything
+that it finds. Guess it won't eat you though, you are a bit to big.
+Better watch out though if it flies over head, it just might give you a
+wet and disgusting gift that I'd rather not name...
+~
+64 2088 0 A 2
+22 -1 -1 22d8+299 3d8+9
+-1 0 0 10
+7 7 3 7168 0 0
+S
+
+~
+F
+
+~
+#11252
+golden eagle~
+a golden eagle~
+A golden eagle flies overhead.
+~
+This eagle has been regarded from ancient times as a symbol of courage
+and power because of its large size and superb hunting skills.
+~
+66 1074006024 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 0 10
+7 7 3 0 7168 0
+S
+
+~
+F
+
+~
+#11253
+sea gull~
+a sea gull~
+A sea gull, that scavenges for food, is standing here.
+~
+It's the garbage bird of the world and loves to eat practically anything
+that it finds. Guess it won't eat you though, you are a bit to big.
+Better watch out though if it flies over head, it just might give you a
+wet and disgusting gift that I'd rather not name...
+~
+64 2088 0 A 2
+22 -1 -1 22d8+299 3d8+9
+-1 0 0 10
+7 7 3 7168 0 0
+S
+
+~
+F
+
+~
+#11254
+bull frog~
+a bull frog~
+A bullfrog sitting on a lily pad rests here.
+~
+A rather large green frog that flicks its long tongue in and out,
+catching the various insects that swarm around it. Every once in a while
+it croaks loudly.
+~
+66 69632 0 A 2
+26 -5 -5 26d8+432 3d8+13
+-1 0 0 12
+5 5 3 527360 0 0
+S
+rib bit rib bit rib bit
+~
+F
+
+~
+#11255
+bull frog~
+a bull frog~
+A bullfrog sitting on a lily pad rests here.
+~
+A rather large green frog that flicks its long tongue in and out,
+catching the various insects that swarm around it. Every once in a while
+it croaks loudly.
+~
+66 69632 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 12
+5 5 3 527360 0 0
+S
+rib bit rib bit rib bit
+~
+F
+
+~
+#11256
+spider widow~
+a black widow spider~
+A black widow spider rests here waiting for her next victim.
+~
+This vicious spider is 6'long and has a red hourglass mark on its belly.
+Her favorite past-time is creating huge webs to ensnare her next victim
+in.  Better hurry before she weaves one that's meant just for you.
+~
+66 4096 -50 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 9
+7 7 5 524288 0 1
+S
+
+~
+F
+
+~
+#11257
+vampire bat~
+a vampire bat~
+A vampire bat flies around your head. Its wings brush your hair as it flies.
+~
+This small bat weighs only a few ounces, but can be very annoying. With
+its refined radar system it seems to be able to home in on you no matter
+where you try to hide.  The thought of one of those creatures seeking you
+out to drink your blood makes you shudder in disgust. Maybe you'd better
+get away from it quick.
+~
+194 1074006018 50 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 13
+7 7 0
+S
+
+~
+F
+
+~
+#11258
+eyewing~
+an eyewing~
+An eyewing flies swiftly through the air here, looking for human prey.
+~
+This creatures body is very fat, egg-shaped and covered with matted fur.
+As you gaze at it you would guess that it's five feet in diameter. It has
+leathery wings that are tipped with three razor-sharp talons and the
+eight foot long tail has a sharp spur on its end. The large  four foot
+eyeball is leaking a vile bluish liquid which soils its fur. Gosh the
+stench from this beast is awful. The smell could kill you alone. Guess
+not though, your still standing here!
+~
+66 1073747968 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 0 15
+7 7 3 3072 4096 0
+S
+
+~
+F
+
+~
+#11259
+fungi violet~
+a violet fungi~
+A violet fungi growing on a rotting corpse is here.
+~
+This fungi's cottony-like filaments loves to grow on decaying corpses and
+other such matter. They often assist shriekers in battle, and use their
+fibrous tendrils to crush their victims to death.  Just think this might
+have been your corpse, aren't you lucky it isn't?
+~
+68 16384 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 16
+7 7 3 7169 0 2
+P
+janitor
+S
+
+~
+F
+
+~
+#11260
+shrieker~
+a shrieker~
+A shrieker is growing on the cave walls.
+~
+Shriekers are normally quiet, mindless fungi that are ambulatory and live
+on decaying corpses. You can often find them in the company of violet
+fungi. If it senses light in any form, it lets out a high pitched shriek
+which hurts your ears, driving you insane, and causes you to furiously
+attack it. Well I hope you blew out that light source out by the way, or
+I'm afraid your soon going to be its lunch. So sorry.
+~
+36 16384 0 A 2
+27 -6 -6 27d8+469 3d8+14
+-1 0 0 16
+7 7 3 3073 524288 0
+P
+janitor
+S
+shriekkkk  shriekkkkkkkk shriekkkkk
+~
+F
+
+~
+#11261
+mold brown~
+a brown mold~
+A brown mold lays on the cavern walls, glowing softly.
+~
+This plant life loves warmth, especially body warmth.  If it finds any
+warm blooded creature it instantly attaches itself to it, draining it of
+its life force. The more it drains from it the bigger it grows. So
+beware!
+~
+64 34078720 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 16
+7 7 3 112 1 2
+S
+
+~
+F
+
+~
+#11262
+yellow mold~
+a yellow mold~
+A yellow mold is growing on the walls.
+~
+This mold is light yellow to a golden yellow in color. If touched
+roughly, it will emit a cloud of gaseous spores which can be quite
+deadly. Not sure if you should poke it, but what the heck it might be fun
+to see what those spores do. Don't you think?
+~
+64 4096 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 16
+7 7 3 7168 0 0
+S
+
+~
+F
+
+~
+#11263
+encephalon mole~
+an encephalon mole~
+A gray mole burrows through the tunnels looking for food.
+~
+This small furry animal is nearly blind. It burrows through rocks as
+easily as dirt in its search for food. What is its food you might ask? It
+loves to feed on energy, psychic energy that is! Could be he desires
+yours.
+~
+97 32800 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 46
+7 7 4 7168 0 0
+P
+generic_psi
+S
+
+~
+F
+
+~
+#11264
+lurker~
+a lurker~
+A large gray like form has attached itself to the ceiling here.
+~
+This creature is quite deadly, and is commonly known as a lurker.  It
+looks like a large manta ray, and the belly has a stone-like texture to
+it. You can usually find them attached to cave ceilings. It looks
+innocent enough, but it does have this bad habit of falling on  you,
+wrapping you in its embrace, and constricting the life out of you. Gee,
+doesn't that sound fun?
+~
+96 0 0 A 3
+33 -12 -12 33d8+721 4d8+15
+-1 0 0 16
+7 7 3 112 0 0
+P
+snake
+S
+
+~
+F
+
+~
+#11265
+whisper spider~
+a whisper spider~
+A whisper spider is here working diligently on completing its web.
+~
+This is a hunting spider with red eyes. a black body, and two gray
+stripes along its abdomen. This spider is capable of flattening itself so
+that it is practically undetectable when you look for it. It moves
+silently and swiftly when it attacks, shooting web strands at its victim,
+then binding it tightly so it can't move.
+~
+64 4096 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 0 9
+7 7 5 7168 0 0
+P
+web_slinger
+S
+
+~
+F
+
+~
+#11266
+strangleweed bed~
+a bed of strangleweed~
+A bed of strangleweed undulates from the force of the current moving it.
+~
+This seaweed is somewhat carnivorous in nature.  It likes wrapping its
+fronds around your body, dragging you down to the bottom where you
+eventually drown.
+~
+66 327940 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 0 16
+7 7 3 0 0 4
+S
+
+~
+F
+
+~
+#11267
+cupid~
+Cupid~
+Cupid hides behind a tree, waiting to shoot you with his arrow of love.
+~
+He playfully grins at you, aims, and lets the arrow fly. Loves on its
+way. Oh man, what a delight. 
+~
+66 1048960 -100 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 3500 0 18
+7 7 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#11268
+pan~
+Pan~
+Pan rests against the tree playing his pan pipes.
+~
+He's all dressed in forest green. His eyes sparkle merrily as his pan
+pipes play a haunting melody that is very enchanting if you listen to it
+long enough. You gaze around and notice various forests creatures are
+starting to come to his musical call.
+~
+194 262400 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 2500 0 1
+5 5 4 0 7168 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#11269
+badger~
+a badger~
+A badger stares at you warily as it waits for you to leave.
+~
+This is a vicious little creature that prefers not to fight. If cornered,
+it will attack, lunge at your throat, and hope to tear it out in a single
+blow.
+~
+64 262660 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 46
+7 7 5 3072 0 0
+S
+
+~
+F
+
+~
+#11270
+porcupine brown~
+a brown porcupine~
+A brown porcupine is here pointing its sharp quills at you.
+~
+Porcupines generally like to be left alone, and this one is no different.
+Its sharp quills are its only means of defense, and it usually waits to
+be attacked before they are used.  Hate to see you get any of those sharp
+quills impaled in you though for the only way you can remove them is to
+pull them out one at a time, which is very very painful.
+~
+64 2101248 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 46
+7 7 4 7280 0 0
+S
+
+~
+F
+
+~
+#11271
+porcupine black~
+a black porcupine~
+A black porcupine is here pointing its sharp quills at you.
+~
+Porcupines generally like to be left alone, and this one is no different.
+Its sharp quills are its only means of defense, and it usually waits to
+be attacked before they are used.  Hate to see you get any of those sharp
+quills impaled in you though for the only way you can remove them  is to
+pull them out one at a time,  which is very very painful.
+~
+64 2101248 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 0 46
+7 7 5 7280 0 0
+S
+
+~
+F
+
+~
+#11272
+diana~
+Diana~
+A creature of loveliness bathes here.
+~
+This goddess is a vision in beauty. Her dark green eyes sparkle in the
+golden light of the afternoon sun. She steps back in surprise on seeing
+you there.  The disturbance of the water keeps you from seeing anything
+below her neck.
+~
+66 68 500 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 5785 0 25
+7 7 5 0 7168 0
+S
+
+~
+F
+
+~
+#11273
+nymph~
+a nymph~
+A beautify nymph rests here.
+~
+This creature is the embodiment of loveliness and a triumph of nature.
+She is a women that is forever young, has a sleek figure, long thick
+hair, radiant skin, full lips that are begging for you to kiss them, and
+gentle eyes. Her scent is delightful.  The robe she wears glows, hemmed
+with golden threads and embroidered with rainbow hues of unearthly
+magnificence.
+~
+66 8192 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 0 1
+5 5 2
+S
+
+~
+F
+
+~
+#11274
+spriggan~
+a spriggan~
+A spriggan stands here chattering merrily.
+~
+This creature is very small, about 8 inches tall, and has green hairless
+skin. It chatterers on about nothing in particular, and often changes the
+subject several times. Seems it's always hungry, but doesn't need to eat.
+Their numbers increase daily and they may soon cover the world.
+~
+64 262400 0 A 2
+28 -7 -7 50d8+507 3d5
+-1 1850 0 30
+7 7 3 3072 0 0
+S
+
+~
+F
+
+~
+#11275
+dinicthys dinosaur~
+Dinicthys~
+A huge monster from the deep swims here.
+~
+This monster from the deep is an ancient water dinosaur. It has a large
+snake head with big carnivorous teeth (great for munching on you with),
+large torso (perfect to digest you once your crunched), and big paddles
+for feet (great for speed in attacking). Now after thinking about this
+for a little, don't you think you'd better leave quietly?
+~
+96 65540 0 A 3
+38 -17 -17 38d8+971 4d8+20
+-1 0 0 13
+7 7 4 114 7168 8
+P
+BreathWeapon
+P
+snake
+S
+
+~
+F
+
+~
+#11276
+maggots~
+maggots~
+A number of maggots lay here on a rotting corpse.
+~
+These are white and bloated worms that like to feed on anything that's
+rotting..
+~
+66 32816 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 15
+7 7 3 3072 0 2
+P
+snake
+S
+
+~
+F
+
+~
+#11277
+bees swarm~
+a swarm of bees~
+A swarm of bees fly around here angrily.
+~
+This swarm of bees isn't in a great mood at the moment, but would you be
+if your hive just fell on the ground. Anyways, sounds like they are
+getting angrier...so I'd leave if i were you.
+~
+66 6144 0 A 2
+30 -9 -9 30d8+588 4d8+17
+-1 0 0 9
+7 7 3 5120 2048 1
+S
+
+~
+F
+
+~
+#11278
+a cougar~
+a cougar~
+A cougar stands here.
+~
+  A large gray spotted cat that likes to explore the cracks and crevices
+of cliffs and other mountainous places.  This incredible cat has great
+strength for leaping, jumping, and climbing.  From the look in its eye
+maybe it wants to jump on you.  Watch out!
+~
+66 262664 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 13
+7 7 4 7168 0 0
+S
+
+~
+F
+
+~
+#11279
+green ooze~
+a green ooze~
+A green ooze bubbles here.
+~
+A slimy green substance that bubbles up from the depths of the mucky
+mire. Its stench makes you gasp and gag for fresh air, and it can slowly
+smother you to death with its poisonous vapor.  
+~
+2 262144 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 83549 16
+5 5 3 0 524288 0
+S
+
+~
+F
+
+~
+#11280
+green ooze~
+a green ooze~
+A green ooze bubbles here.
+~
+A slimy green substance that bubbles up from the depths of the mucky
+mire. Its stench makes you gasp and gag for fresh air, and it can slowly
+smother you to death with its poisonous vapor.  
+~
+2 0 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 83549 16
+5 5 3 0 524288 0
+S
+
+~
+F
+
+~
+#11281
+green ooze~
+a green ooze~
+A green ooze bubbles here.
+~
+A slimy green substance that bubbles up from the depths of the mucky
+mire. Its stench makes you gasp and gag for fresh air, and it can slowly
+smother you to death with its poisonous vapor.  
+~
+2 0 0 A 2
+27 -6 -6 27d8+469 3d8+14
+-1 0 83549 16
+5 5 3 0 524288 0
+S
+
+~
+F
+
+~
+#11282
+mold brown~
+a brown mold~
+A brown mold lays on the cavern walls, glowing softly.
+~
+This plant life loves warmth, especially body warmth.  If it finds any
+warm blooded creature it instantly attaches itself to it, draining it of
+its life force. The more it drains from it the bigger it grows. So
+beware!
+~
+64 34078720 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 16
+7 7 3 112 1 2
+S
+
+~
+F
+
+~
+#11283
+black swan~
+a black swan~
+A black swan swim here.
+~
+This swan has a fiery-red beak and is covered with pitch-black feathers.
+A bird with an evil nature that will attack at the slightest provocation.
+~
+96 2056 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 10
+7 7 3 3072 0 0
+S
+
+~
+F
+
+~
+#11284
+mosquito vampiric~
+a vampiric mosquito~
+A vampiric mosquito takes wing as it sights another victim.
+~
+Flitter here, flitter there, flitter everywhere. That's the life of a
+mosquito in its search for blood. Gosh they are annoying insects,
+constantly biting you, drawing blood, and then you itch. Guess you'd
+better swat it one before that nasty thing bites you again!
+~
+96 264192 0 A 2
+26 -5 -5 26d8+432 3d8+13
+-1 0 88549 9
+7 7 5 0 524288 0
+S
+
+~
+F
+
+~
+#11285
+mosquito vampiric~
+a vampiric mosquito~
+A vampiric mosquito takes wing as it sights another victim.
+~
+Flitter here, flitter there, flitter everywhere. That's the life of a
+mosquito in its search for blood. Gosh they are annoying insects,
+constantly biting you, drawing blood, and then you itch. Guess you'd
+better swat it one before that nasty thing bites you again!
+~
+96 264192 0 A 2
+27 -6 -6 27d8+469 3d8+14
+-1 0 88549 9
+7 7 5 0 524288 0
+S
+
+~
+F
+
+~
+#11286
+mosquito vampiric~
+a vampiric mosquito~
+A vampiric mosquito takes wing as it sights another victim.
+~
+Flitter here, flitter there, flitter everywhere. That's the life of a
+mosquito in its search for blood. Gosh they are annoying insects,
+constantly biting you, drawing blood, and then you itch. Guess you'd
+better swat it one before that nasty thing bites you again!
+~
+96 264192 0 A 2
+28 -7 -7 28d8+507 3d8+15
+-1 0 88549 9
+7 7 5 0 524288 0
+S
+
+~
+F
+
+~
+#11287
+peeper~
+a peeper~
+A peeper rests here chirping a song of love.
+~
+It's a small tan frog with an x-shaped cross on its back. The tiny discs
+on its toes and fingers enables it to climb a short distance up the
+vegetation where it sings a love song to whomever will listen.
+~
+64 0 0 A 2
+22 -1 -1 22d8+299 3d8+9
+-1 0 46500 12
+5 5 0
+S
+
+~
+F
+
+~
+#11288
+peeper~
+a peeper~
+A peeper rests here chirping a song of love.
+~
+It's a small tan frog with an x-shaped cross on its back. The tiny discs
+on its toes and fingers enables it to climb a short distance up the
+vegetation where it sings a love song to whomever will listen.
+~
+64 0 0 A 1
+24 1 1 20d8+241 2d9+11
+-1 0 46500 12
+5 5 0
+S
+
+~
+F
+
+~
+#11289
+vampire bat~
+a vampire bat~
+A vampire bat flies around your head. Its wings brush your hair as it flies.
+~
+This small bat weighs only a few ounces, but can be very annoying. With
+its refined radar system it seems to be able to home in on you no matter
+where you try to hide.  The thought of one of those creatures seeking you
+out to drink your blood makes you shudder in disgust. Maybe you'd better
+get away from it quick.
+~
+194 1074006018 50 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 13
+7 7 0
+S
+
+~
+F
+
+~
+#11290
+vampire bat~
+a vampire bat~
+A vampire bat flies around your head. Its wings brush your hair as it flies.
+~
+This small bat weighs only a few ounces, but can be very annoying. With
+its refined radar system it seems to be able to home in on you no matter
+where you try to hide.  The thought of one of those creatures seeking you
+out to drink your blood makes you shudder in disgust. Maybe you'd better
+get away from it quick.
+~
+194 1074006018 50 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 13
+7 7 0
+S
+
+~
+F
+
+~
+#11291
+vampire bat~
+a vampire bat~
+A vampire bat flies around your head. Its wings brush your hair as it flies.
+~
+This small bat weighs only a few ounces, but can be very annoying. With
+its refined radar system it seems to be able to home in on you no matter
+where you try to hide.  The thought of one of those creatures seeking you
+out to drink your blood makes you shudder in disgust. Maybe you'd better
+get away from it quick.
+~
+194 1074006018 50 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 13
+7 7 0
+S
+
+~
+F
+
+~
+#11292
+vampire bat~
+a vampire bat~
+A vampire bat flies around your head. Its wings brush your hair as it flies.
+~
+This small bat weighs only a few ounces, but can be very annoying. With
+its refined radar system it seems to be able to home in on you no matter
+where you try to hide.  The thought of one of those creatures seeking you
+out to drink your blood makes you shudder in disgust. Maybe you'd better
+get away from it quick.
+~
+194 1074006018 50 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 13
+7 7 0
+S
+
+~
+F
+
+~
+#11293
+yellow mold~
+a yellow mold~
+A yellow mold is growing on the walls.
+~
+This mold is light yellow to a golden yellow in color. If touched
+roughly, it will emit a cloud of gaseous spores which can be quite
+deadly. Not sure if you should poke it, but what the heck it might be fun
+to see what those spores do. Don't you think?
+~
+64 4096 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 16
+7 7 3 7168 0 0
+S
+
+~
+F
+
+~
+#11294
+encephalon mole~
+an encephalon mole~
+A gray mole burrows through the tunnels looking for food.
+~
+This small furry animal is nearly blind. It burrows through rocks as
+easily as dirt in its search for food. What is its food you might ask? It
+loves to feed on energy, psychic energy that is! Could be he desires
+yours.
+~
+97 32800 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 46
+7 7 4 7168 0 0
+P
+generic_psi
+S
+
+~
+F
+
+~
+#11295
+encephalon mole~
+an encephalon mole~
+A gray mole burrows through the tunnels looking for food.
+~
+This small furry animal is nearly blind. It burrows through rocks as
+easily as dirt in its search for food. What is its food you might ask? It
+loves to feed on energy, psychic energy that is! Could be he desires
+yours.
+~
+97 32800 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 46
+7 7 4 7168 0 0
+P
+generic_psi
+S
+
+~
+F
+
+~
+#11296
+lurker~
+a lurker~
+A large gray like form has attached itself to the ceiling here.
+~
+This creature is quite deadly, and is commonly known as a lurker.  It
+looks like a large manta ray, and the belly has a stone-like texture to
+it. You can usually find them attached to cave ceilings. It looks
+innocent enough, but it does have this bad habit of falling on  you,
+wrapping you in its embrace, and constricting the life out of you. Gee,
+doesn't that sound fun?
+~
+96 0 0 A 3
+33 -12 -12 33d8+721 4d8+15
+-1 0 0 16
+7 7 3 112 0 0
+P
+snake
+S
+
+~
+F
+
+~
+#11297
+lurker~
+a lurker~
+A large gray like form has attached itself to the ceiling here.
+~
+This creature is quite deadly, and is commonly known as a lurker.  It
+looks like a large manta ray, and the belly has a stone-like texture to
+it. You can usually find them attached to cave ceilings. It looks
+innocent enough, but it does have this bad habit of falling on  you,
+wrapping you in its embrace, and constricting the life out of you. Gee,
+doesn't that sound fun?
+~
+96 0 0 A 3
+33 -12 -12 33d8+721 4d8+15
+-1 0 0 16
+7 7 3 112 0 0
+P
+snake
+S
+
+~
+F
+
+~
+#11298
+yellow mold~
+a yellow mold~
+A yellow mold is growing on the walls.
+~
+This mold is light yellow to a golden yellow in color. If touched
+roughly, it will emit a cloud of gaseous spores which can be quite
+deadly. Not sure if you should poke it, but what the heck it might be fun
+to see what those spores do. Don't you think?
+~
+64 4096 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 16
+7 7 3 7168 0 0
+S
+
+~
+F
+
+~
+#11299
+strangleweed bed~
+a bed of strangleweed~
+A bed of strangleweed undulates from the force of the current moving it.
+~
+This seaweed is somewhat carnivorous in nature.  It likes wrapping its
+fronds around your body, dragging you down to the bottom where you
+eventually drown.
+~
+98 327940 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 0 16
+7 7 3 0 0 4
+S
+
+~
+F
+
+~
+#11300
+strangleweed bed~
+a bed of strangleweed~
+A bed of strangleweed undulates from the force of the current moving it.
+~
+This seaweed is somewhat carnivorous in nature.  It likes wrapping its
+fronds around your body, dragging you down to the bottom where you
+eventually drown.
+~
+66 65796 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 0 16
+7 7 3 0 0 4
+S
+
+~
+F
+
+~
+#11301
+seaweed~
+a seaweed tendril~
+A seaweed tendril swirls and sways in  the water current.
+~
+A long slimy piece of green seaweed which seems to scratch your skin at
+times when it touches you.
+~
+66 65536 0 A 2
+27 -6 -6 27d8+469 3d8+14
+-1 0 0 16
+7 7 3 0 524288 0
+S
+
+~
+F
+
+~
+#11302
+seaweed~
+a seaweed tendril~
+A seaweed tendril swirls and sways in  the water current.
+~
+A long slimy piece of green seaweed which seems to scratch your skin at
+times when it touches you.
+~
+66 65536 0 A 2
+27 -6 -6 27d8+469 3d8+14
+-1 0 0 16
+7 7 3 0 524288 0
+S
+
+~
+F
+
+~
+#11303
+seaweed~
+a seaweed tendril~
+A seaweed tendril swirls and sways in  the water current.
+~
+A long slimy piece of green seaweed which seems to scratch your skin at
+times when it touches you.
+~
+66 65536 0 A 2
+27 -6 -6 27d8+469 3d8+14
+-1 0 0 16
+7 7 3 0 524288 0
+S
+
+~
+F
+
+~
+#11304
+strangleweed bed~
+a bed of strangleweed~
+A bed of strangleweed undulates from the force of the current moving it.
+~
+This seaweed is somewhat carnivorous in nature.  It likes wrapping its
+fronds around your body, dragging you down to the bottom where you
+eventually drown.
+~
+66 65796 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 0 16
+7 7 3 0 0 4
+S
+
+~
+F
+
+~
+#11305
+green nixie~
+a green nixie~
+A green nixie moves slowly towards you and gazes at you seductively.
+~
+Guess what? This nixie is only a 3 foot tall water sprite.  She is truly
+beautiful. Her voluptuous green body and soulful puppy dog eyes are used
+to charm others to do her bidding. Are you such a person?
+~
+66 65568 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 0 11
+7 7 2
+P
+eleccaster
+S
+
+~
+F
+
+~
+#11306
+nymph~
+a nymph~
+A beautify nymph rests here.
+~
+This creature is the embodiment of loveliness and a triumph of nature.
+She is a women that is forever young, has a sleek figure, long thick
+hair, radiant skin, full lips that are begging for you to kiss them, and
+gentle eyes. Her scent is delightful.  The robe she wears glows, hemmed
+with golden threads and embroidered with rainbow hues of unearthly
+magnificence.
+~
+66 8192 0 A 3
+35 -14 -14 35d8+816 5d8+17
+-1 0 0 1
+5 5 2
+S
+
+~
+F
+
+~
+#11307
+nymph~
+a nymph~
+A beautify nymph rests here.
+~
+This creature is the embodiment of loveliness and a triumph of nature.
+She is a women that is forever young, has a sleek figure, long thick
+hair, radiant skin, full lips that are begging for you to kiss them, and
+gentle eyes. Her scent is delightful.  The robe she wears glows, hemmed
+with golden threads and embroidered with rainbow hues of unearthly
+magnificence.
+~
+66 8192 0 A 3
+35 -14 -14 37d8+816 4d8+17
+-1 0 0 1
+5 5 2
+S
+
+~
+F
+
+~
+#11308
+spriggan~
+a spriggan~
+A spriggan stands here chattering merrily.
+~
+This creature is very small, about 8 inches tall, and has green hairless
+skin. It chatterers on about nothing in particular, and often changes the
+subject several times. Seems it's always hungry, but doesn't need to eat.
+Their numbers increase daily and they may soon cover the world.
+~
+64 262400 0 A 2
+28 -7 -7 50d8+507 3d5
+-1 1850 0 30
+7 7 3 3072 0 0
+S
+
+~
+F
+
+~
+#11309
+spriggan~
+a spriggan~
+A spriggan stands here chattering merrily.
+~
+This creature is very small, about 8 inches tall, and has green hairless
+skin. It chatterers on about nothing in particular, and often changes the
+subject several times. Seems it's always hungry, but doesn't need to eat.
+Their numbers increase daily and they may soon cover the world.
+~
+64 262400 0 A 2
+28 -7 -7 50d8+507 3d5
+-1 1850 0 30
+7 7 3 3072 0 0
+S
+
+~
+F
+
+~
+#11310
+spriggan~
+a spriggan~
+A spriggan stands here chattering merrily.
+~
+This creature is very small, about 8 inches tall, and has green hairless
+skin. It chatterers on about nothing in particular, and often changes the
+subject several times. Seems it's always hungry, but doesn't need to eat.
+Their numbers increase daily and they may soon cover the world.
+~
+64 262400 0 A 2
+28 -7 -7 50d8+507 3d5
+-1 1850 0 30
+7 7 3 3072 0 0
+S
+
+~
+F
+
+~
+#11311
+spriggan~
+a spriggan~
+A spriggan stands here chattering merrily.
+~
+This creature is very small, about 8 inches tall, and has green hairless
+skin. It chatterers on about nothing in particular, and often changes the
+subject several times. Seems it's always hungry, but doesn't need to eat.
+Their numbers increase daily and they may soon cover the world.
+~
+64 262400 0 A 2
+28 -7 -7 50d8+507 3d5
+-1 1850 0 30
+7 7 3 3072 0 0
+S
+
+~
+F
+
+~
+#11312
+vampiric mist~
+the vampiric mist~
+The mist surrounds you with its soft touching tendrils.
+~
+Its form is misty like, with long purplish-blue vaporous tendrils that
+touch you in a reverent embrace as it drains you of all your blood.
+~
+64 4096 -50 A 3
+32 -11 -11 32d8+675 4d8+14
+-1 0 108199 18
+7 7 3 0 3072 0
+P
+web_slinger
+S
+
+~
+F
+
+~
+#11313
+vampiric mist~
+the vampiric mist~
+The mist surrounds you with its soft touching tendrils.
+~
+Its form is misty like, with long purplish-blue vaporous tendrils that
+touch you in a reverent embrace as it drains you of all your blood.
+~
+64 4096 -50 A 3
+32 -11 -11 32d8+675 4d8+14
+-1 0 108199 18
+7 7 3 0 3072 0
+P
+web_slinger
+S
+
+~
+F
+
+~
+#11314
+fiddler crab~
+a fiddler crab~
+A fiddler crab buries itself in the sand.
+~
+This crab is all black, accept for one claw which is bright red and quite
+gigantic. The smaller claw is used for digging itself into the sand.  You
+can probably guess what the gigantic one  is used for. Ouch, did I
+mention not to grab that thing, it bites!
+~
+196 8 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 15
+7 7 3 3184 0 0
+S
+
+~
+F
+
+~
+#11315
+fiddler crab~
+a fiddler crab~
+A fiddler crab buries itself in the sand.
+~
+This crab is all black, accept for one claw which is bright red and quite
+gigantic. The smaller claw is used for digging itself into the sand.  You
+can probably guess what the gigantic one  is used for. Ouch, did I
+mention not to grab that thing, it bites!
+~
+196 8 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 15
+7 7 3 3184 0 0
+S
+
+~
+F
+
+~
+#11316
+sand crab~
+a sand crab~
+A sand crab digs itself into the sand.
+~
+This crab likes to burrow backwards into the sand so that the only thing
+that shows is its eyes. It filters its food from the water that covers
+the beach at times.
+~
+196 10 0 A 2
+28 -7 -7 28d8+507 3d8+15
+-1 0 0 15
+5 5 3 7280 0 0
+S
+
+~
+F
+
+~
+#11317
+hermit crab~
+a hermit crab~
+A hermit crab rests on the sand here.
+~
+A crab that uses a shell for protection, as well as its home. 
+~
+198 8 0 A 3
+32 -11 -11 32d8+675 4d8+14
+-1 0 0 15
+7 7 3 113 512 0
+S
+
+~
+F
+
+~
+#11318
+maggots~
+maggots~
+A number of maggots lay here on a rotting corpse.
+~
+These are white and bloated worms that like to feed on anything that's
+rotting..
+~
+64 32816 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 15
+7 7 3 3072 0 2
+P
+snake
+S
+
+~
+F
+
+~
+#OBJECTS
+#11147
+black leather boots~
+a pair of black leather boots~
+A pair of black leather boots lies in the dirt
+~
+~
+9 0 65 0
+5 5 0 0
+3 2500 1200
+A
+17 -15
+L
+15
+#11148
+black scalemail shirt~
+a black scalemail shirt~
+A black scalemail shirt lies in a heap in the dirt.
+~
+use~
+9 0 9 0
+5 5 0 0
+2 4500 2000
+A
+17 -10
+A
+13 10
+L
+15
+#11149
+bastard sword~
+a bastard sword~
+A blood stained sword lies in the dirt.
+~
+a bastard sword~
+5 536870912 8321 355
+0 3 5 3
+14 8450 1000
+A
+40 1
+L
+15
+#11150
+five pointed star~
+a five pointed star~
+A black ebony star lies buried in the dirt.
+~
+~
+11 3 5 786
+0 0 0 0
+1 150 100
+A
+29 16
+L
+15
+#11151
+great seal~
+zee great seal~
+Hidden in the dirt you can just see a touch of shiny gold.
+~
+use~
+5 0 24577 0
+0 2 7 11
+2 750 0
+A
+40 1
+E
+seal~
+This heavy golden seal has the letter 'S' engraved on the bottom of it, and
+was the property of the Sheriff of Nottingham. It's supposed to be used
+to put an impression in heated wax that seals important letters, but
+lately though it seems to have been used as a nutcracker and head basher.~
+L
+10
+#11152
+letter~
+zee letter~
+A blood stained letter with URGENT written on it
+~
+use~
+16 128 16385 0
+0 0 0 0
+1 10 0
+A
+40 -10
+E
+urgent~
+The Crusades aren't going well and I should be home soon.
+
+Your King~
+L
+10
+#11153
+scroll sanctuary~
+a scroll of sanctuary~
+An ancient parchment that is faded and torn lies here.
+~
+use~
+2 0 16385 0
+1 36 0 0
+1 9500 500
+L
+1
+#11154
+banjo~
+a banjo~
+Leaning against the wall is a wooden banjo.
+~
+use~
+25 128 16385 0
+0 0 0 0
+1 50 2
+A
+2 -10
+L
+1
+#11155
+pops corn whiskey~
+a bottle of Pops Corn Whiskey~
+A bottle of Pops Corn Whiskey is laying here.
+~
+use~
+17 16 16385 0
+3 3 3 0
+1 30 0
+L
+1
+#11156
+grape stained apron~
+a grape stained apron~
+An apron covered with grape stains has been discarded here.
+~
+use~
+11 33554464 1025 4194304
+0 0 0 0
+1 25000 15000
+A
+13 15
+A
+5 1
+L
+20
+#11157
+red white bandanna~
+a red and white checkered bandanna
+~
+a red and white cloth lays in a heap on the ground.
+~
+use~
+11 33554432 5 3221225472
+0 0 0 0
+2 0 0
+A
+29 512
+A
+17 -10
+L
+30
+#11158
+ma's grape wine~
+a bottle of grape wine
+~
+A bottle of Ma's Grape Wine rests here.
+~
+use~
+17 16 16385 0
+3 3 3 0
+1 4500 100
+L
+1
+#11159
+sheriffs picture~
+a picture of the Sheriff of Nottingham~
+Sheriff of Nottingham's Picture rests against the wall.
+~
+~
+8 128 16385 0
+0 0 0 0
+2 10 5
+A
+12 -100
+L
+10
+#11160
+sting~
+Sting~
+A small dagger lays at your feet.
+~
+use~
+5 134217732 57345 0
+0 3 12 7
+2 30000 10000
+A
+30 33
+A
+40 2
+E
+dagger~
+A small dagger that lives up to its name.  The pommel has the carving of
+a head of a viper, with its tail circling round and round to form the
+grip.~
+L
+20
+#11161
+acrimonious scepter~
+a Scepter of Acrimonious~
+a glowing scepter lies here.
+~
+use~
+5 33554499 8193 33554432
+0 4 6 6
+8 50000 25000
+A
+30 67
+A
+40 2
+L
+25
+#11162
+corn~
+an ear of corn~
+The favorite food of a crow is laying here.
+~
+ use~
+19 0 16385 0
+16 0 0 0
+1 10 1
+E
+ear~
+An ear of corn that is somewhat worm infested and slightly chewed by
+those pesky crows. If your not the squeamish type, maybe you'd like to
+eat it.~
+L
+1
+#11163
+scarecrow hat~
+a scarecrow hat~
+A yellow straw hat lays here on the ground.
+~
+use~
+13 17 17 322
+0 0 0 0
+5 0 -1
+A
+29 33554560
+A
+51 2
+A
+9 15
+L
+60
+#11164
+scarecrow fork~
+a scarecrows fork~
+A rusted pitchfork stands upright with its prongs stuck in the ground.
+~
+use~
+5 65536 8193 0
+0 4 3 13
+9 200 200
+A
+40 1
+L
+10
+#11165
+corn~
+an ear of corn~
+The favorite food of a crow is laying here.
+~
+ use~
+19 0 16385 0
+8 0 0 0
+1 10 1
+E
+ear~
+An ear of corn that is somewhat worm infested and slightly chewed by
+those pesky crows. If your not the squeamish type, maybe you'd like to
+eat it.~
+L
+1
+#11166
+metal dagger~
+a metal dagger~
+A metal dagger lays here.
+~
+use~
+5 1 49153 0
+0 3 3 0
+2 25 1
+L
+1
+#11167
+rusted dirk~
+a rusted dirk~
+A dirk with a worn leather pommel and silver blade lies on the ground.
+~
+~
+5 4 24577 0
+0 2 4 0
+1 1 0
+L
+10
+#11168
+mithril dirk~
+a mithril dirk~
+The mithril dirk lays buried in the dirt.
+~
+use~
+5 4 49153 1073741972
+0 3 4 0
+1 75 20
+L
+15
+#11169
+iron dirk~
+an iron dirk~
+An iron dirk's blade is imbedded deeply within the wooden log is here.
+~
+use~
+5 4 49153 384
+0 4 2 0
+1 75 2
+L
+15
+#11170
+buckskin leggings~
+the buckskin leggings
+~
+Leather buckskins that are crumpled, and very dirty have been tossed
+here.
+~
+use~
+9 0 33 798
+10 10 0 0
+3 7500 2500
+A
+17 -20
+L
+20
+#11171
+buckskin boots~
+the buckskin boots~
+Dirty and worn buckskin boots that are smelling up the place lay here.
+~
+use~
+9 2 65 798
+10 10 0 0
+3 12000 7500
+A
+52 2
+A
+14 15
+L
+20
+#11172
+buckskin hauberk~
+a buckskin hauberk
+~
+Laying in a heap is a buckskin hauberk.
+~
+use~
+9 2 9 798
+10 10 0 0
+5 15000 7500
+A
+17 -15
+A
+25 -2
+L
+20
+#11173
+gold coins~
+gold coins~
+A pile of gold lay here. 
+~
+use~
+20 0 1 0
+25000 0 0 0
+1 0 0
+A
+15 25000
+L
+1
+#11174
+black velvet shirt~
+a black velvet shirt~
+A black velvet shirt studded with diamonds lays crumpled on the ground.
+~
+use~
+9 0 9 820
+20 20 0 0
+2 35000 17500
+A
+13 15
+A
+5 1
+A
+9 10
+L
+30
+#11175
+black breeches~
+the black velvet breeches~
+Black velvet breeches lay on the ground.
+~
+use~
+9 33554432 33 820
+15 20 0 0
+4 35000 17500
+A
+17 -15
+A
+1 1
+A
+19 3
+L
+30
+#11176
+silver belt~
+a silver belt~
+A belt made of links of fine silver lays on the ground
+~
+use~
+9 33554432 2049 0
+20 20 0 0
+5 24500 12500
+A
+26 7
+L
+30
+#11177
+black silver cloak~
+a black and silver cloak~
+A black and silver cloak hangs from a peg on the wall.
+~
+use~
+9 33554432 1029 0
+20 20 0 0
+2 50000 25000
+A
+2 2
+A
+17 -30
+A
+18 3
+L
+30
+#11178
+satin gown~
+a white satin gown~
+A soft billowing white satin gown lies crumpled on the ground.
+~
+~
+9 33554432 9 4194364
+15 15 15000 5000
+2 40000 120000
+A
+13 30
+A
+51 10
+A
+17 -30
+L
+60
+#11179
+amethyst earring~
+an amethyst earring~
+A jeweled earring glistens on the ground.
+~
+use~
+11 33554432 262145 0
+0 0 0 0
+2 30000 15000
+A
+12 30
+A
+50 2
+L
+30
+#11180
+amethyst ring~
+a amethyst ring~
+An amethyst ring lies on the ground.
+~
+use~
+11 33554432 3 0
+0 0 0 0
+2 30000 15000
+A
+13 20
+A
+12 30
+L
+30
+#11181
+silver circlet~
+a silver circlet~
+Something shiny and silver is hidden in the dirt.
+~
+use~
+11 33554432 17 830
+0 0 0 0
+2 30000 15000
+A
+12 25
+A
+29 33556480
+L
+30
+#11182
+golden dagger~
+a golden dagger~
+A golden blade with a jewel encrusted pommel lays here.
+~
+use~
+5 33554500 24577 867
+0 3 7 0
+1 100000 50000
+A
+40 3
+A
+2 3
+A
+1 1
+L
+30
+#11183
+beezlebubs dagger~
+Beezlebubs Dagger~
+An ivory handled dagger with a blood encrusted blade lies here.
+~
+~
+5 4 24577 1073741980
+0 2 4 0
+1 3500 750
+A
+19 1
+L
+10
+#11184
+wine barrel~
+a wine barrel~
+A smashed wine barrel lays here leaking liquid.
+ground.
+~
+use~
+17 0 16385 0
+48 48 0 0
+20 50 25
+L
+1
+#11185
+brown robe~
+a brown woolen robe~
+A brown woolen robe lays crumpled in the mud here.
+~
+use~
+9 1 9 0
+5 5 0 0
+3 10000 5000
+A
+17 -10
+L
+10
+#11186
+rope belt~
+a rope belt
+~
+A tattered rope belt lays here.
+~
+use~
+11 0 2049 0
+0 0 0 0
+1 1000 500
+A
+13 5
+L
+10
+#11187
+elm staff~
+a staff of elm~
+A bent and twisted staff made out of elm wood lays on the ground.
+~
+use~
+5 0 8193 892
+0 3 5 0
+6 10000 5000
+A
+19 1
+A
+40 1
+L
+15
+#11188
+blinking ring~
+a ring of blinking~
+Something glitters on the ground here.
+~
+use~
+11 33554433 3 884
+0 0 0 0
+2 20000 8000
+A
+17 -20
+L
+20
+#11189
+leather pouch~
+a leather pouch~
+A well worn leather pouch lays on the ground.
+~
+use~
+15 0 16385 0
+250 0 0 0
+1 1 0
+L
+1
+#11190
+cherry pie~
+a cherry pie~
+A delicious looking cherry pie lays here waiting for you to eat it.
+~
+use~
+19 16 1 0
+5 0 0 0
+1 3 0
+L
+1
+#11191
+blueberry pie~
+a blueberry pie~
+A delicious looking blueberry pie lays here waiting for you to eat it.
+~
+use~
+19 16 1 0
+3 0 0 0
+1 3 0
+L
+1
+#11192
+iron sword~
+an iron sword~
+A sharp looking sword lays on the ground at your feet.
+~
+use~
+5 4 8193 0
+0 2 6 0
+3 100 50
+L
+1
+#11193
+scythe~
+death's scythe~
+A gleaming scythe sickle lays here radiating with destructive power.
+~
+use~
+5 33554496 24577 361
+0 4 12 0
+12 100000 50000
+A
+30 74
+A
+2 1
+A
+40 3
+L
+35
+#11194
+tin cup~
+a tin cup~
+A tin cup lies here partially buried in the mud.
+~
+use~
+17 132 16385 0
+3 3 3 0
+1 10 0
+A
+9 -15
+L
+1
+#11195
+flaming rod~
+a flaming rod~
+A flaming rod that brings justice to those who do wrong.
+~
+use~
+6 33554753 8193 1073741824
+0 3 8 6
+10 250000 100000
+A
+30 57
+L
+35
+#11196
+wings flame~
+the wings of flame~
+These wings are flaming brightly before you.
+~
+use~
+11 33554465 131073 1073741824
+0 0 0 0
+5 350000 250000
+A
+25 -2
+A
+29 134217728
+L
+35
+#11197
+scales justice~
+the scales of justice~
+The scales of justice lay here.
+~
+use~
+11 33554436 16385 1073741824
+0 0 0 0
+3 25000 12500
+A
+12 30
+A
+4 1
+A
+5 -1
+L
+35
+#11198
+red robes~
+red robes~
+A pile of red silk lies crumpled on the ground.
+~
+use~
+11 33554433 1025 1073741824
+0 0 0 0
+3 50000 25000
+A
+26 1
+A
+9 5
+A
+17 -5
+E
+robe~
+These robes are made of the finest silk and have a black dragon delicately embroidered on the back of it.~
+L
+35
+#11199
+wings flight~
+wings of flight~
+Wings of flight lay on the ground here.
+~
+use~
+11 33554465 131073 1073741824
+0 0 0 0
+3 40000 20000
+A
+29 2048
+A
+1 1
+L
+30
+#11200
+white robe~
+a white robe~
+A white robe lays on the ground in a heap.
+~
+use~
+11 1 1025 1073741824
+0 0 0 0
+3 150 0
+A
+9 -5
+L
+30
+#11201
+golden trumpet~
+a golden trumpet~
+A trumpet of fine gold lays here waiting to be used.
+~
+use~
+3 4 16385 0
+4 10 10 38
+5 5000 2500
+L
+1
+#11202
+robe emerald green~
+an emerald green robe~
+A satin robe lays crumpled in the dirt.
+~
+use~
+11 33554432 1025 1140850688
+0 0 0 0
+3 100000 50000
+A
+13 15
+A
+29 65536
+A
+51 1
+L
+35
+#11203
+lily white~
+white lily~
+A glowing white lily lays here.
+~
+use~
+3 16 16385 0
+30 5 5 28
+1 5000 2500
+L
+35
+#11204
+wings iridescence~
+wings of iridescence~
+Soft glowing wings lay here.
+~
+use~
+11 33554433 131073 0
+0 0 0 0
+4 100000 50000
+A
+29 2048
+L
+30
+#11205
+crystal shard~
+a crystal shard~
+A large shard of crystal lays here pulsating with light.
+~
+use~
+1 1 16385 0
+0 0 0 0
+5 2500 0
+L
+1
+#11206
+dawn~
+Dawn~
+A gleaming sword lays here.
+~
+use~
+5 570425412 8193 1073741824
+0 5 6 3
+15 300000 150000
+A
+26 512
+A
+30 87
+A
+18 1
+L
+30
+#11207
+wings sky-blue~
+sky-blue wings~
+A pair of sky-blue wings lay on the ground here.
+~
+use~
+11 33554465 131073 1073741824
+0 0 0 0
+4 35000 17500
+A
+2 2
+A
+29 16
+L
+35
+#11208
+robes powerlessness~
+Robes of Powerlessness~
+A multi-colored pile of cloth lays in a heap on the ground.
+~
+use~
+11 208 9 0
+0 0 0 0
+5 1500 0
+A
+1 -3
+A
+3 -1
+A
+2 -1
+L
+35
+#11209
+robes energy~
+Robes of Energy~
+A soft gray robes lays on the ground.
+~
+use~
+11 33554736 9 1073741824
+0 0 0 0
+3 15000 7500
+A
+26 4
+A
+17 -15
+L
+35
+#11210
+halo~
+a halo~
+A golden hoop lays here, partially buried in the dirt.
+~
+use~
+11 33554437 1048577 1610612736
+0 0 0 0
+2 10000 5000
+A
+12 20
+A
+9 10
+L
+20
+#11211
+white robe~
+a white robe~
+a white robe lays crumpled on the ground.
+~
+use~
+9 16 9 444
+3 3 0 0
+3 2500 1250
+L
+25
+#11212
+golden wings~
+the golden wings~
+A  pair of golden  wings, made of spun gold, lays here.
+~
+use~
+11 33554434 131073 1073742088
+0 0 0 0
+2 10000 5000
+A
+17 -10
+L
+25
+#11213
+harp~
+a golden harp~
+A golden harp lays here.
+~
+use~
+3 4 16385 0
+41 5 5 36
+2 5000 2500
+L
+25
+#11214
+flute pans~
+Pans Flute~
+Pans flute lays here.
+~
+use~
+3 36 16385 0
+5 5 5 153
+2 15000 7500
+L
+30
+#11215
+robe rainbow hues~
+a robe of rainbow hues~
+A robe that's embroidered with threads of rainbow hues lays here.
+~
+use~
+11 144 1025 0
+0 0 0 0
+2 100 0
+A
+17 20
+A
+40 -20
+L
+20
+#11216
+robes patched brown~
+A patched brown robe~
+A brown robe covered with patched is here.
+~
+use~
+9 33554448 1033 0
+4 4 0 0
+3 25000 5000
+A
+1 3
+L
+35
+#11217
+telescope~
+a telescope~
+A brass telescope is here.
+~
+use~
+11 33554436 16385 0
+0 0 0 0
+5 50000 25000
+A
+29 524322
+L
+25
+#11218
+hat stupidity~
+a brown hat~
+A patched brown floppy hat, with a feather in its brim, is here..
+~
+use~
+11 144 17 0
+0 0 0 0
+2 0 0
+A
+3 -7
+A
+12 -40
+L
+1
+#11219
+cupid bow~
+Cupid's Bow~
+A silver bow with a magical radiance lays here.
+~
+use~
+6 33554470 8193 67108864
+17 10 10 30
+14 30000 15000
+A
+40 3
+A
+2 1
+L
+30
+#11220
+cupids arrow~
+Cupid's Arrow~
+An arrow of Cupids lays here.
+~
+use~
+7 33554436 1 67108864
+5 10 10 30
+3 10000 5000
+A
+40 3
+L
+30
+#11221
+crossbow sherwood~
+a crossbow~
+A crossbow lays here on the ground.
+~
+use~
+6 16 1 0
+10 5 5 1
+15 10000 5000
+A
+1 1
+A
+40 1
+L
+20
+#11222
+arrow feathers green~
+an arrow~
+A wooden arrow with green feathers lays here.
+~
+use~
+7 16 1 0
+50 3 5 1
+5 1200 600
+A
+40 2
+L
+20
+#11223
+silver plate gauntlets~
+the silver gauntlets~
+A bright pair of silver gauntlets lay here.
+~
+use~
+9 33554436 129 1140851433
+20 20 0 0
+5 10000 10000
+A
+17 -20
+A
+40 1
+E
+gauntlets plate gauntlets~
+This pair of gauntlets looks very strong,there are no scratches evident in its surface.~
+L
+30
+#11224
+silver plate sleeves~
+some silvery plate sleeves~
+Some silvery sleeves are here waiting to be picked up by their owner.
+~
+use~
+9 33554436 257 1140851433
+20 20 0 0
+5 10000 10000
+A
+17 -20
+A
+40 1
+E
+silvery plate sleeves~
+This pair of sleeves looks to be the perfect fit for you, they look quite strong and durable.
+~
+L
+30
+#11225
+silver plate boots~
+the silver boots~
+A shining pair of silver boots lay here, waiting for someone to try them.
+~
+use~
+9 33554436 65 1140851433
+20 20 0 0
+5 10000 10000
+A
+14 10
+A
+33 10
+A
+17 -10
+E
+boots silver plate~
+There are a pair of silvery boots sitting here they look so bright it almost hurts to look at them,
+~
+L
+30
+#11226
+silver plate legs~
+the silvery leg guards~
+These silver guards look as if they might fit your legs quite well.
+~
+use~
+9 33554436 33 1140851433
+20 20 0 0
+5 10000 10000
+A
+17 -20
+A
+40 1
+#11227
+silver plate helm~
+a silver helm~
+A silver helm is forgotten here.
+~
+use~
+9 33554436 17 1140851433
+20 20 0 0
+5 10000 10000
+A
+17 -20
+A
+2 1
+E
+helm silver plate~
+This helm looks like it would be good to have in a battle.
+~
+L
+30
+#11228
+silver plate breastplate~
+a breastplate~
+A burnished silver breastplate lies here in the dust.
+~
+use~
+9 33554436 9 1140851433
+20 20 0 0
+25 10000 10000
+A
+51 2
+A
+17 -10
+E
+breastplate plate~
+This breastplate looks like it could be very useful in a battle, it almost glows with its own light.
+~
+L
+30
+#11229
+silver plate neckguard~
+a neckguard~
+A silver neckguard gleams brightly.
+~
+use~
+9 33554436 5 1140851433
+20 20 0 0
+5 10000 10000
+A
+26 64
+A
+17 -20
+E
+silver plate neckguard~
+The silver plate is waiting for some hero to don it and wear it to victory. It is burnished silver and looks to be very strong.
+~
+L
+30
+#11230
+silver plate visor~
+a silver visor~
+A silver visor lies here waiting to be worn.
+~
+use~
+9 33554436 524289 1140851433
+20 20 0 0
+5 10000 10000
+A
+26 131072
+A
+25 -2
+A
+26 32
+E
+visor silver~
+The silver visor looks small and unimportant but has often proved quite useful in battle.~
+L
+30
+#11231
+silver wrist guard wristguard~
+the silver wristguards~
+Silver wrist guards are here on a hook.
+~
+use~
+9 33554436 4097 1140851433
+20 20 0 0
+5 10000 10000
+A
+5 1
+A
+40 1
+A
+1 1
+E
+silver wristguards~
+  The silver wrist guard is quite bright and you can barely make out
+the delicate scrollwork of magical runes on it.  The runes flare
+briefly then fade away into invisibility.
+~
+L
+30
+#11232
+shadow neckguard~
+the shadow neckguard~
+A shadowy piece of equipment is here. You can't make out what it is.
+~
+use~
+9 33554436 5 2214593265
+20 20 0 0
+5 10000 10000
+A
+26 32
+A
+17 -20
+E
+shadow neckguard~
+The shadow neckguard is covered in small hard glyph that flare brightly as you watch.
+~
+L
+30
+#11233
+shadow helm~
+the shadowy helm~
+A shadowy piece of equipment is here. You can't make out what it is.
+~
+use~
+9 33554436 17 2214593265
+20 20 0 0
+5 10000 10000
+A
+40 1
+A
+17 -20
+E
+shadow helm~
+This helm is hard to see it fades in and out of the shadows even the glowing runes are difficult to see.
+~
+L
+30
+#11234
+shadow plate~
+the shadow plate~
+A shadowy piece of equipment is here. You can't make out what it is.
+~
+use~
+9 33554436 9 2214593265
+20 20 0 0
+5 10000 10000
+A
+26 32
+A
+29 1048576
+A
+17 10
+E
+shadow plate~
+The shadowy plate is covered in small hard runes that glow with a deep red light,~
+L
+30
+#11235
+shadow leg plates~
+the shadowy leg plates~
+A shadowy piece of equipment is here.  You can't make out what it is.
+~
+use~
+9 33554436 33 2214593265
+20 20 0 0
+5 10000 10000
+A
+2 3
+A
+17 -30
+E
+shadow leggings~
+The shadowy leggings move almost on their own, they quiver in place but when you touch them you feel nothing.
+~
+L
+30
+#11236
+shadow boots~
+the shadowy boots~
+A shadowy piece of equipment is here. You can't make out what it is.
+~
+use~
+9 33554436 65 2214593265
+20 20 0 0
+5 10000 10000
+A
+29 524288
+A
+14 10
+A
+17 -10
+E
+boots armor~
+The shadowy boots look dull and black, you nudge it slightly and it disappears reappearing only after it stops moving.~
+L
+30
+#11237
+shadow gloves~
+the shadowy gloves~
+A shadowy piece of equipment is here. You can't make out what it is.
+~
+use~
+9 33554436 129 2214593265
+20 20 0 0
+5 10000 10000
+A
+40 3
+A
+17 -10
+A
+1 1
+E
+gloves shadow~
+These gloves are thin but strangely heavy for cloth, you lift one and feel a surge of strength,
+~
+L
+30
+#11238
+cloak of shadows~
+the cloak of shadow~
+A shadowy piece of equipment is here. You can't make out what it is.
+~
+use~
+9 33554436 1025 2214593265
+20 20 0 0
+5 10000 10000
+A
+26 512
+A
+26 4096
+A
+26 8
+A
+19 -5
+L
+30
+#11239
+shadow armguards~
+the shadowy armguards~
+A shadowy piece of equipment is here. You can't make out what it is.
+~
+use~
+9 33554436 257 2214593265
+20 20 0 0
+5 10000 10000
+A
+2 3
+A
+17 -15
+L
+30
+#11240
+shadow sword~
+the sword of shadows~
+A shadowy piece of equipment is here. You can't make out what it is.
+~
+use~
+5 167772164 24577 2214593265
+0 5 6 0
+20 30000 30000
+A
+30 30
+A
+40 3
+E
+shadow sword~
+This sword is dark and the blade hard to see, there is a strange glow to the blade and you wonder what it could mean.
+~
+L
+35
+#11241
+silver broad sword~
+the silver broad sword~
+A silver broad sword is here.
+~
+use~
+5 167772164 24577 1140851433
+0 5 6 0
+20 30000 30000
+A
+30 57
+A
+40 3
+E
+silver broadsword broad sword~
+This silver sword is very impressive its simple blade looks durable and strong.
+~
+L
+35
+#11242
+coffin box black~
+a coffin~
+A black coffin rests here waiting for another soul.
+~
+use~
+15 16 1 0
+350 0 0 0
+10 0 0
+L
+30
+#11243
+wreath green~
+a wreath~
+A green wreath with yellow and white flowers lays here.
+~
+use~
+11 17 17 0
+0 0 0 0
+1 5000 0
+A
+26 2
+A
+12 10
+L
+20
 #ROOMS
 #11147
 Dirt Road~
@@ -4596,4975 +9565,235 @@ D2
 ~
 0 0 11338
 S
-#MOBILES
-#11147
-sheriffs man~
-a sheriffs man~
-A sheriffs man stares at you wondering if your that sneaky guy Robinhood.
+#LAYOUT
+11147 1 100 1200 150 1250
+11148 1 300 1200 350 1250
+11149 1 500 1200 550 1250
+11150 1 700 1200 750 1250
+11151 1 900 1200 950 1250
+11152 1 1100 1200 1150 1250
+11153 1 1100 1400 1150 1450
+11154 1 1100 1600 1150 1650
+11155 1 1100 1800 1150 1850
+11156 1 1100 2000 1150 2050
+11157 1 1300 2000 1350 2050
+11158 1 1300 2200 1350 2250
+11159 1 1100 2200 1150 2250
+11160 1 900 2200 950 2250
+11161 1 1000 2100 1050 2150
+11162 1 1100 2000 1150 2050
+11163 1 1000 2300 1050 2350
+11164 1 1000 2100 1050 2150
+11165 1 1300 2400 1350 2450
+11166 1 1100 2400 1150 2450
+11167 1 900 2400 950 2450
+11168 1 900 2200 950 2250
+11169 1 900 1800 950 1850
+11170 1 500 1800 550 1850
+11171 1 600 1700 650 1750
+11172 1 500 2200 550 2250
+11173 1 900 2600 950 2650
+11174 1 900 3000 950 3050
+11175 1 500 3000 550 3050
+11176 1 500 2600 550 2650
+11177 1 1500 2400 1550 2450
+11178 1 1500 2800 1550 2850
+11179 1 1700 2400 1750 2450
+11180 1 1700 2800 1750 2850
+11181 1 1100 2600 1150 2650
+11182 1 1000 2700 1050 2750
+11183 1 1300 1200 1350 1250
+11184 1 1300 1000 1350 1050
+11185 1 1500 1000 1550 1050
+11186 1 1700 1000 1750 1050
+11187 1 1700 1200 1750 1250
+11188 1 1900 1200 1950 1250
+11189 1 2100 1200 2150 1250
+11190 1 2100 1000 2150 1050
+11191 1 2300 1000 2350 1050
+11192 1 2500 1000 2550 1050
+11193 1 2500 800 2550 850
+11194 1 2500 600 2550 650
+11195 1 2500 400 2550 450
+11196 1 2700 1000 2750 1050
+11197 1 2900 1000 2950 1050
+11198 1 2900 800 2950 850
+11199 1 3100 800 3150 850
+11200 1 3300 800 3350 850
+11201 1 3500 800 3550 850
+11202 1 3700 800 3750 850
+11203 1 3900 800 3950 850
+11204 1 4100 800 4150 850
+11205 1 2100 1400 2150 1450
+11206 1 2100 1600 2150 1650
+11207 1 2100 1800 2150 1850
+11208 1 2100 2000 2150 2050
+11209 1 2300 1800 2350 1850
+11210 1 2500 1600 2550 1650
+11211 1 2500 1800 2550 1850
+11212 1 2500 2000 2550 2050
+11213 1 2500 2200 2550 2250
+11214 1 2700 2200 2750 2250
+11215 1 2900 2200 2950 2250
+11216 1 2900 2000 2950 2050
+11217 1 3100 2200 3150 2250
+11218 1 3300 2200 3350 2250
+11219 1 3500 2200 3550 2250
+11220 1 2300 2400 2350 2450
+11221 1 2500 2400 2550 2450
+11222 1 2700 2400 2750 2450
+11223 1 2900 2400 2950 2450
+11224 1 3100 2400 3150 2450
+11225 1 3300 2400 3350 2450
+11226 1 3500 2400 3550 2450
+11227 1 3700 2400 3750 2450
+11228 1 2300 2600 2350 2650
+11229 1 2500 2600 2550 2650
+11230 1 2700 2600 2750 2650
+11231 1 2900 2600 2950 2650
+11232 1 3100 2600 3150 2650
+11233 1 3300 2600 3350 2650
+11234 1 3500 2600 3550 2650
+11235 1 2300 2800 2350 2850
+11236 1 2500 2800 2550 2850
+11237 1 2700 2800 2750 2850
+11238 1 2900 2800 2950 2850
+11239 1 3100 2800 3150 2850
+11240 1 3300 2800 3350 2850
+11241 1 3500 2800 3550 2850
+11242 1 3700 2800 3750 2850
+11243 1 3900 2800 3950 2850
+11244 1 2650 1200 2700 1250
+11245 1 2650 1200 2700 1250
+11246 1 2300 3000 2350 3050
+11247 1 2500 3000 2550 3050
+11248 1 2700 3000 2750 3050
+11249 1 2900 3000 2950 3050
+11250 1 3100 3000 3150 3050
+11251 1 3300 3000 3350 3050
+11252 1 2650 1200 2700 1250
+11253 1 2650 1200 2700 1250
+11254 1 2650 1200 2700 1250
+11255 1 2650 1200 2700 1250
+11256 1 2650 1400 2700 1450
+11257 1 2900 2400 2950 2450
+11258 1 2500 3200 2550 3250
+11259 1 2700 3200 2750 3250
+11260 1 2900 3200 2950 3250
+11261 1 3100 3200 3150 3250
+11262 1 2900 3400 2950 3450
+11263 1 2650 1200 2700 1250
+11264 1 2800 2500 2850 2550
+11265 1 2800 2700 2850 2750
+11266 1 3000 2300 3050 2350
+11267 1 3000 2500 3050 2550
+11268 1 3000 2700 3050 2750
+11269 1 3000 2900 3050 2950
+11270 1 3200 2300 3250 2350
+11271 1 3200 2500 3250 2550
+11272 1 3200 2700 3250 2750
+11273 1 3200 2900 3250 2950
+11274 1 3200 3100 3250 3150
+11275 1 3400 2300 3450 2350
+11276 1 3400 2500 3450 2550
+11277 1 3400 2700 3450 2750
+11278 1 3400 2900 3450 2950
+11279 1 3600 2500 3650 2550
+11280 1 3600 2300 3650 2350
+11281 1 3600 2500 3650 2550
+11282 1 2900 2600 2950 2650
+11283 1 3100 2400 3150 2450
+11284 1 3100 2600 3150 2650
+11285 1 3100 2800 3150 2850
+11286 1 3300 2400 3350 2450
+11287 1 3300 2600 3350 2650
+11288 1 3300 2800 3350 2850
+11289 1 3300 3000 3350 3050
+11290 1 3500 2400 3550 2450
+11291 1 3500 2600 3550 2650
+11292 1 3500 2800 3550 2850
+11293 1 3200 2100 3250 2150
+11294 1 3400 1900 3450 1950
+11295 1 3400 2100 3450 2150
+11296 1 3600 2300 3650 2350
+11297 1 3800 2100 3850 2150
+11298 1 3800 2300 3850 2350
+11299 1 3800 2500 3850 2550
+11300 1 4000 2300 4050 2350
+11301 1 4000 2500 4050 2550
+11302 1 3600 1900 3650 1950
+11303 1 3800 1900 3850 1950
+11304 1 3800 2100 3850 2150
+11305 1 4000 1900 4050 1950
+11306 1 4000 2100 4050 2150
+11307 1 4200 2300 4250 2350
+11308 1 3300 3200 3350 3250
+11309 1 2650 1200 2700 1250
+11310 1 2650 1200 2700 1250
+11311 1 2650 1200 2700 1250
+11312 1 3150 1100 3200 1150
+11313 1 3050 1200 3100 1250
+11314 1 2950 1300 3000 1350
+11315 1 2850 1400 2900 1450
+11316 1 2750 1500 2800 1550
+11317 1 2650 1600 2700 1650
+11318 1 3400 1700 3450 1750
+11319 1 3400 1500 3450 1550
+11320 1 3400 1300 3450 1350
+11321 1 3400 1100 3450 1150
+11322 1 3400 900 3450 950
+11323 1 3400 700 3450 750
+11324 1 3400 500 3450 550
+11325 1 3400 300 3450 350
+11326 1 3400 100 3450 150
+11327 1 3200 3300 3250 3350
+11328 1 3200 3500 3250 3550
+11329 1 3400 3500 3450 3550
+11330 1 3000 3500 3050 3550
+11331 1 2800 3500 2850 3550
+11332 1 2800 3700 2850 3750
+11333 1 2800 3300 2850 3350
+11334 1 2600 3300 2650 3350
+11335 1 2400 3300 2450 3350
+11336 1 2800 3100 2850 3150
+11337 1 3000 3100 3050 3150
+11338 1 2800 2900 2850 2950
+11339 1 2800 2700 2850 2750
+11340 1 2800 2500 2850 2550
+11341 1 2850 1200 2900 1250
+11342 1 2850 1600 2900 1650
+11343 1 2750 1300 2800 1350
+11344 1 2750 1700 2800 1750
+11345 1 1700 2600 1750 2650
+11346 1 1500 2600 1550 2650
+11347 1 500 2800 550 2850
+11348 1 900 2800 950 2850
+11349 1 500 2000 550 2050
+11350 1 900 2000 950 2050
+11351 1 700 1800 750 1850
+11352 1 700 2000 750 2050
+11353 1 700 2200 750 2250
+11354 1 700 2600 750 2650
+11355 1 700 2800 750 2850
+11356 1 700 3000 750 3050
+11357 1 700 2400 750 2450
+11358 1 500 2400 550 2450
+11359 1 700 2800 750 2850
+11360 1 500 2400 550 2450
+11361 1 700 2400 750 2450
+11362 1 700 2600 750 2650
+11363 1 700 2600 750 2650
+11364 1 700 3000 750 3050
+11365 1 500 2800 550 2850
+11366 1 700 2200 750 2250
+11367 1 900 2200 950 2250
+11368 1 500 3000 550 3050
+11369 1 500 2200 550 2250
+11370 1 2650 1200 2700 1250
+11371 1 2450 1200 2500 1250
+11372 1 2000 2100 2050 2150
+11373 1 2600 2900 2650 2950
 ~
-Gee, he looks rather mean and surly and I'm sure you don't want to make
-him mad in any way. Think he might like to slice and dice you into many
-pieces.  If you stand here long enough maybe he'll arrest you and take
-you to his friend the Sheriff to see if you have any tales to sing. Don't
-you think you should hurry on?
-~
-70 769 -50 A 2
-22 -1 -1 22d8+299 3d8+9
--1 2350 63138 43
-7 7 1
-P
-generic_paladin
-S
-
-~
-F
-
-~
-#11148
-sheriffs man~
-a sheriffs man~
-A sheriffs man stares at you wondering if your that sneaky guy Robinhood.
-~
-Gee, he looks rather mean and surly and I'm sure you don't want to make
-him mad in any way. Think he might like to slice and dice you into many
-pieces.  If you stand here long enough maybe he'll arrest you and take
-you to his friend the Sheriff to see if you have any tales to sing. Don't
-you think you should hurry on?
-~
-70 262400 -50 A 2
-23 -2 -2 23d8+330 3d8+10
--1 2350 95313 43
-7 7 1
-P
-generic_paladin
-S
-
-~
-F
-
-~
-#11149
-sheriffs flunky~
-Sheriffs Flunky~
-The flunky glances around nervously and rushes on to finish his task.
-~
-He is taking a message to the Sheriff of Nottingham, and by the looks of
-him he has had some trouble.  There is a small bleeding wound on his head
-and his elegant cloths are rather dirty and torn. Funny he keeps mumbling
-something to himself about being held up by thieves and that he's very
-late.  Guess it wouldn't be a good idea at this time to stop and ask him
-a question, the response you get might not be a friendly one.
-~
-64 262144 -300 A 1
-20 1 1 20d8+241 2d8+11
--1 4500 46500 4
-7 7 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#11150
-hollis~
-Hollis~
-Hollis rocks in his rocking chair.
-~
-A rather large man who is a connoisseur of wine, whiskey and song. He
-never seems to be without one or the other.  If he likes you he might
-share some of his best whiskey with you.
-~
-194 33554432 100 A 2
-30 -9 -9 30d8+588 3d8+17
-6950 172125
-6 6 4 3072 0 0
-P
-generic_ranger
-S
-
-~
-F
-
-~
-#11151
-hanna~
-Hanna~
-Hanna does a jig as she she gleefully smashes grapes.
-~
-Her clothes are well worn, rather grape stained, and her poor little 
-feet are died purple from all the grapes she crushes. Her best feature
-seems to be her twinkling eyes and ready smile for those that drop in to
-visit her.
-~
-194 8192 100 A 2
-29 -8 -8 29d8+547 3d8+16
-5450 95313
-7 7 2
-P
-generic_psi
-S
-
-~
-F
-
-~
-#11152
-bingo~
-Bingo~
-Bingo wags his tail and drools.
-~
-Well if you want a hound dog, this is it.  He's flea ridden, sort of
-ratty looking, and loves to chase skunks, which is why he smells the way
-he does. BAD!
-~
-68 0 -100 A 2
-25 -4 -4 25d8+396 3d8+12
--1 2450 46500 13
-7 7 4 112 0 0
-S
-
-~
-F
-
-~
-#11153
-tobi~
-Tobi~
-Tobi stands here practicing his dagger throwing.
-~
-A very tough little kid who has had numerous run-ins with the Sheriff of
-Nottingham, that have never turned out good.  He hates him so much that
-he constantly throws daggers at his picture.  Someday he hopes to meet
-him in combat where he hopes the Sheriff will meet his doom.
-~
-82 262144 100 A 2
-28 -7 -7 28d8+507 3d8+15
-2500 46500
-7 7 4 3207 0 0
-P
-generic_thief
-S
-
-~
-F
-
-~
-#11154
-fire ant queen~
-a fire ant queen~
-The queen of the fire ants rests here laying numerous eggs.
-~
-The queen of the fire ants gets very angry when someone tries to harm her
-eggs or her children, and her fury has led to many a death.  I don't
-think I'd try her if I was you. 
-~
-98 167772160 0 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 172125 9
-7 7 3 0 1 2
-S
-
-~
-F
-
-~
-#11155
-fire ant~
-a fire ant~
-A fire ant that meanders here and there.
-~
-A somewhat bigger then normal red ant that has an annoying habit of
-touching and biting things, but somehow over the ages it seems to have
-gotten a dangerous reputation. As you watch them touch the grape leaves
-with their mandibles the leaves seem to shrivel and die.  Suddenly it
-notices you, stands up on its hind legs, and hisses at you warningly.
-~
-96 134217728 0 A 2
-23 -2 -2 23d8+330 3d8+10
--1 0 18563 9
-7 7 3 0 1 0
-S
-
-~
-F
-
-~
-#11156
-fire ant~
-a fire ant~
-A fire ant that meanders here and there.
-~
-A somewhat bigger then normal red ant that has an annoying habit of
-touching and biting things, but somehow over the ages it seems to have
-gotten a dangerous reputation. As you watch them touch the grape leaves
-with their mandibles the leaves seem to shrivel and die.  Suddenly it
-notices you, stands up on its hind legs, and hisses at you warningly.
-~
-100 134217728 0 A 1
-20 1 1 20d8+241 2d8+11
--1 0 18563 9
-7 7 3 0 1 0
-S
-
-~
-F
-
-~
-#11157
-fire ant guard~
-a red fire ant guard~
-A very dangerous red fire ant guard stands here protecting his queen.
-~
-Well she's red, she's mean and her antennas wave furiously at you in the
-hopes you will leave and not disturb her queen, but if you insist on
-doing that she will have no recourse but to give you the thrashing of
-your life.
-~
-2 134480128 0 A 2
-28 -7 -7 28d8+507 3d8+15
--1 0 95313 9
-7 7 5 0 1 0
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#11158
-fire ant guard~
-a red fire ant guard~
-A very dangerous red fire ant guard stands here protecting his queen.
-~
-Well he's red, he's mean and his antennas wave furiously at you in the
-hopes you will leave and not disturb his queen, but if you insist on
-doing that he will have no recourse but to give you the thrashing of your
-life.
-~
-2 134480128 0 A 2
-29 -8 -8 29d8+547 3d8+16
--1 0 95313 9
-7 7 4 0 1 0
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#11159
-black crow~
-a big black crow~
-A big black crow that flies swiftly around your head.
-~
-It's the plague of the fields!  Here is a big black bird that loves to
-eat corn, and of course, the other fun it has is pecking on heads and
-pulling hair.  I hope your wearing a hat!
-~
-320 264192 -25 A 2
-23 -2 -2 23d8+330 3d8+10
--1 0 18563 10
-7 7 3 3072 0 0
-S
-
-~
-F
-
-~
-#11160
-scarecrow~
-a scarecrow~
-A straw-filled scarecrow wanders aimlessly around the field.
-~
-This scarecrow is a bit of a failure at his job, and he hates it when
-those dang blasted crows laugh at him. His straw hat tips precariously
-over one eye, the straw stuffing seems to be falling out of him in
-places, and his clothes are dirty and definitely torn.
-~
-64 262656 300 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 172125 30
-7 7 4 524288 524288 0
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#11161
-black crow~
-a big black crow~
-A big black crow that flies swiftly around your head.
-~
-It's the plague of the fields!  Here is a big black bird that loves to
-eat corn, and of course, the other fun it has is pecking on heads and
-pulling hair.  I hope your wearing a hat!
-~
-320 2048 -25 A 2
-21 0 0 21d8+270 3d8+8
--1 0 18563 10
-7 7 3 527360 0 0
-S
-
-~
-F
-
-~
-#11162
-sheriffs guard~
-a sheriffs guard~
-The sheriffs guard is scanning the crowds looking trouble makers.
-~
-Dressed in black armor, which is the favored color of the Sheriff of
-Nottingham, this guard takes no funny business, hates thieves and is more
-then a match for any normal being.
-~
-68 262656 140 A 3
-35 -14 -14 35d8+816 4d8+17
--1 3750 95313 43
-7 7 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#11163
-small peasant girl~
-a small peasant girl~
-A small peasant girl waves a pie menacingly in the air.
-~
-A rather homely looking girl wearing a checkered dress.  Despite her
-smallness in size, she can really throw those pies!
-~
-66 262144 0 A 2
-25 -4 -4 25d8+396 3d8+12
--1 2250 39457 6
-7 7 2
-S
-
-~
-F
-
-~
-#11164
-fat peasant girl~
-a fat peasant girl~
-A fat peasant girl smiles evilly and then throws the pie at you.
-~
-Oh my, she is FAT, but despite her rather large size she is a pretty
-looking girl. Her dress looks quite pie stained from all those pies that
-seem to be flying towards her. Guess though, she's good at throwing them
-too and you'd better duck before she gets you!
-~
-66 262144 0 A 2
-27 -6 -6 27d8+469 3d8+14
-2250 39457
-7 7 2
-S
-
-~
-F
-
-~
-#11165
-terl~
-Terl~
-Terl's working at his forge heating a sword to a glowing blade.
-~
-He's a somewhat handsome man with a scar on his chin. He is dressed in
-brown buckskin leggings and boots. His muscles ripple as he pounds on
-that sword he's so lovingly crafted. As far as his reputation goes, he's
-been known to be somewhat of a ladies man and they seem to swoon when
-they see him. 
-~
-66 262144 0 A 2
-28 -7 -7 28d8+507 3d8+15
--1 2350 137553 6
-7 7 4 0 3072 0
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#11166
-carriage horse~
-a carriage horse~
-A carriage horse stands here waiting to be shoed.
-~
-A dapple gray horse that pulls heavy carriages.
-~
-66 0 0 A 2
-26 -5 -5 26d8+432 3d8+13
--1 0 0 14
-7 7 2
-S
-
-~
-F
-
-~
-#11167
-squeezet snake~
-Squeezet~
-Squeezet gazes at you with deep longing eyes that draws in your soul. 
-~
-It's a very friendly boa constrictor, and loves to curl itself around
-your neck in a caressing fashion that makes you feel well loved and a bit
-over hugged.
-~
-4194370 0 100 A 2
-27 -6 -6 27d8+469 3d8+14
--1 0 27657 8
-5 5 3 64 3072 256
-P
-snake
-S
-
-~
-F
-
-~
-#11168
-bothan~
-Bothan~
-Bothan throws his dagger skillfully at the target.
-~
-Usually dwarves can never be found anywhere but in a mine, and I guess
-Bothan is the one exception since you find him here.  Mining is his
-profession, dagger throwing is his favorite hobby, and he believes he's
-better then the rest!
-~
-66 262656 -150 A 2
-26 -5 -5 26d8+432 3d8+13
--1 3450 83540 2
-7 7 4 112 0 0
-S
-
-~
-F
-
-~
-#11169
-corran~
-Corran~
-Corran stands here patiently waiting for his turn.
-~
-He is a  rather unsavory looking character and is always dressed in
-black. He has a dark flowing beard and glowing beady little eyes that
-just seem to stare through you.  Makes you wonder if he's the grim reaper
-in disguise. 
-~
-66 0 -534 A 2
-28 -7 -7 28d8+507 3d8+15
--1 3250 0 29
-7 7 3 0 1 2
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#11170
-wedge~
-Wedge~
-Wedge glances at you curiously, wondering what you have hiding in your pack.
-~
-Gnomes are noted for borrowing things and if they remember who they
-borrowed it from might one day return it, but that's rather doubtful at
-best. Besides his borrowing, he has become noted for his dagger skills.
-Accuracy was never a problem for him and he seems to always hit his
-target. Luckily for you, your not it!
-~
-66 262144 50 A 2
-27 -6 -6 27d8+469 3d8+14
--1 3450 54375 4
-7 7 1
-P
-generic_thief
-S
-
-~
-F
-
-~
-#11171
-silverlock~
-Silverlock~
-Silverlock looks at you with a bashful grin on his face.
-~
-He's dressed completely in forest green and at times blends in well with
-his surroundings. As a ranger he spends most of his time in the forest,
-but the thought of what a great prize he might win brought him here to
-this contest. 
-~
-66 262144 300 A 2
-30 -9 -9 30d8+588 3d8+17
--1 4500 72843 1
-7 7 4 0 3072 0
-P
-generic_ranger
-S
-
-~
-F
-
-~
-#11172
-sheriff  nottingham~
-Sheriff of Nottingham~
-The Sheriff of Nottingham is resting here
-~
-This man is cruel, conniving, and power hungry. He uses this power to
-degrade his fellow men. Unfortunately he's not a well loved man and
-everyone wants him dead. I guess you can imagine why.
-~
-66 33554432 -350 A 3
-35 -14 -14 35d8+816 4d8+17
-5500 0
-5 5 4 0 3072 0
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#11173
-maid marion~
-Maid Marion~
-Maid Marion is sitting here on her golden chair
-~
-She's wearing a soft shimmering light blue gown and her golden tresses
-fall gently across her shoulders. The sour expression she wears on her
-face though takes away from her prettiness. It seems her unhappiness is
-because the Sheriff forced her to attend.  Anyways, your right, she's
-here to award the great prize.
-~
-66 262144 200 A 3
-34 -13 -13 34d8+768 4d8+16
-5750 0
-5 5 2
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#11174
-protector~
-a protector~
-The Protector is guarding the Sheriff of Nottingham
-~
-He takes his job seriously and will die in order to protect the Sheriff.
-You sure you want to try him?
-~
-66 33554688 -400 A 3
-34 -13 -13 34d8+768 4d8+16
--1 5540 172125 25
-7 7 4 3184 1048576 128
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#11175
-lord~
-a lord~
-A lord of great wealth stands here.
-~
-A Lord of great distinction who has brown hair and a mustache. He is very
-tired from his travels and looks forward to resting in an inn.
-~
-1090 263168 100 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 63138 6
-7 7 4 0 2048 0
-P
- generic_warrior
-S
-
-~
-F
-
-~
-#11176
-lady~
- a lady~
-A lady of wealth stands here looking nervous and a bit scared.
-~
-She has hazel eyes, long reddish hair that is braided and flows gently
-down her shoulders. She's dressed in a shimmering dark green gown and
-dainty pale green slippers adorn her feet.
-~
-66 8192 75 A 2
-24 -3 -3 24d8+363 3d8+11
--1 4950 83549 6
-7 7 5 3072 0 0
-P
-generic_psi
-S
-
-~
-F
-
-~
-#11177
-bandit red haired~
-a red haired bandit~
-A red haired bandit glares evilly at his captive victims.
-~
-He steals for food, steals for fun, his stealing life is never done. It
-always keeps him on the run!
-~
-82 256 -75 A 2
-22 -1 -1 22d8+299 3d8+9
--1 1250 33194 4
-7 7 4 3072 0 0
-S
-
-~
-F
-
-~
-#11178
-bandit~
-a black haired bandit~
-A black haired bandit grins widely as he gazes at you.
-~
-She steals for food, steals for fun, her stealing life is never done. It
-always keeps her on the run!
-~
-66 262400 -75 A 2
-23 -2 -2 23d8+330 3d8+10
--1 1250 33194 4
-7 7 5 3072 0 0
-S
-
-~
-F
-
-~
-#11179
-shadow knight~
-a shadow knight~
-A knight of shadows stands here.
-~
-He's a man of many mysteries and lives a shadowed existence. He's dressed
-in gleaming black armor and the crest of the Sheriff of Nottingham is on
-his shield. As you gaze at his face, his eyes blaze with hatred. You have
-the impression that he can see into your soul, read your very thoughts,
-and you feel afraid.
-~
-66 0 50 A 2
-25 -4 -4 25d8+396 3d8+12
-2200 95313
-7 7 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#11180
-white knight~
-a white knight~
-A white knight from a far off land stands here.
-~
-This knight is from a far-away land. He is wearing a dark red robe,
-silver armor and a red feathered plumed helm. His shield has a symbol of
-the holy cross on it and and his sword is encrusted with dried blood. 
-You wonder from what land he has come from.
-~
-2 262272 -50 A 3
-30 -9 -9 30d8+588 3d8+17
--1 2350 172125 1
-7 7 4 32 3072 0
-P
-generic_paladin
-S
-
-~
-F
-
-~
-#11181
-friar~
-a friar~
-A friar glares angrily at his stubborn donkey that refuses to move.
-~
-This balding friar is definitely fat and eats way to much food.  He's
-wearing brown woolen robes, sandals and a rope belt tied around his
-waist.
-~
-66 128 125 A 2
-23 -2 -2 23d8+330 3d8+10
--1 2500 27657 2
-7 7 1
-P
-generic_cleric
-S
-
-~
-F
-
-~
-#11182
-donkey~
-a donkey~
-A gray donkey stubbornly refuses to move.
-~
-This gray donkey was definitely born with an attitude.  She's very very
-stubborn, and bites without warning if provoked, but if you give her an
-occasional sugar cube you might get your own way.
-~
-2097282 0 0 A 1
-20 1 1 20d8+241 2d8+11
--1 0 22797 14
-7 7 2
-S
-
-~
-F
-
-~
-#11183
-hag~
-an old hag~
-An old hag searches everywhere looking for her lost cat.
-~
-An old weather beaten hag stands here leaning on her cane, and looks at
-you questioningly. She is searching for her black cat, Freckles, which
-has been missing for a very long time. Her face is wrinkled and scarred
-and the gray robes she wears are dirty and torn.
-~
-198 33558528 -50 A 2
-22 -1 -1 22d8+299 3d8+9
-1050 46500
-7 7 5 3072 0 0
-P
-generic_druid
-S
-
-~
-F
-
-~
-#11184
-disir~
-the disir~
-A huge disir stands here making a clacking sound with its razor-sharp claws.
-~
-Gosh this thing is ugly, smells bad, and its huge powerful body is
-covered with long flowing gray hair and marsh muck. It hates pretty much
-everything it sees and rips them apart with its poisonous fangs and razor
-sharp claws. Just think it can crush rock in one hand. Smelling the air
-it roars in anger, looks around warily, and sees you. Gee, you look nice
-and tasty. DINNER TIME! 
-~
-98 278528 -50 A 3
-35 -14 -14 35d8+816 4d8+17
--1 0 137553 13
-7 7 0
-S
-clack clack clack
-~
-F
-
-~
-#11185
-mud-man~
-the mud-man~
-A big pile of mud is here.
-~
-Yep, its huge, totally made of mud and likes to suffocate its victims to
-death. But since it moves slowly and more then a bit stupid maybe you
-have a chance of getting away or do you feel more then brave?
-~
-38 0 0 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 0 18
-7 7 0
-S
-
-~
-F
-
-~
-#11186
-vampiric mist~
-the vampiric mist~
-The mist surrounds you with its soft touching tendrils.
-~
-Its form is misty like, with long purplish-blue vaporous tendrils that
-touch you in a reverent embrace as it drains you of all your blood.
-~
-64 4096 -50 A 3
-32 -11 -11 32d8+675 4d8+14
--1 0 108199 18
-7 7 3 0 3072 0
-P
-web_slinger
-S
-
-~
-F
-
-~
-#11187
-muskrat~
-the muskrat~
-A muskrat searches diligently for food.
-~
-This silver-black muskrat has a long scaly tail. Its back feet are webbed
-shaped, which reminds you that they are formed a bit like those  of a
-duck. As it searches diligently for food it makes clicking noises and
-moans quietly. It seems quite friendly, but then who knows. Nothing is
-quite as it seems.
-~
-70 0 0 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 63138 46
-7 7 1
-S
-
-~
-F
-
-~
-#11188
-muskrat~
-the muskrat~
-a muskrat searches diligently for food.
-~
-This silver-black muskrat has a long scaly tail. Its back feet are webbed
-shaped, which reminds you that they are shaped a bit like those  of a
-duck. As it searches diligently for food it makes clicking noises and
-moans quietly. It seems quite friendly, but then who knows. Nothing is
-quite as it seems.
-~
-68 0 0 A 2
-28 -7 -7 28d8+507 3d8+15
--1 0 63138 46
-7 7 0
-S
-
-~
-F
-
-~
-#11189
-crimson firefly~
-a crimson firefly~
-A crimson firefly flutters here. 
-~
-This is a beetle like insect with armor like forewings. Its crimson
-luminescent body flashes off and on intermittently, sending glowing
-signals that it's looking for a mate. Hmm, could it be you? Nah, your not
-its type!!!
-  
-~
-66 134481920 0 A 2
-28 -7 -7 28d8+507 3d8+15
--1 0 46500 9
-7 7 5 0 524288 0
-S
-
-~
-F
-
-~
-#11190
-emerald-green firefly~
-an emerald-green firefly~
-An emerald-green firefly flutters here. 
-~
-This is a beetle like insect with armor like forewings.  Its
-emerald-green luminescent body flashes off and on intermittently, sending
-glowing signals that it's looking for a mate. Hmm, could it be you? Nah,
-your not its type!!!
-  
-~
-64 134481920 0 A 2
-27 -6 -6 27d8+469 3d8+14
--1 0 46500 9
-7 7 4 0 524288 0
-S
-
-~
-F
-
-~
-#11191
-golden firefly~
-a golden firefly~
-A golden firefly flutters here. 
-~
-This is a beetle like insect with armor like forewings.  Its golden
-luminescent body flashes off and on intermittently, sending glowing
-signals that it's looking for a mate. Hmm, could it be you? Nah, your not
-its type!!!
-  
-~
-64 134481920 0 A 2
-29 -8 -8 29d8+547 3d8+16
--1 0 46500 9
-7 7 4 0 524288 0
-S
-
-~
-F
-
-~
-#11192
-mosquito vampiric~
-a vampiric mosquito~
-A vampiric mosquito takes wing as it sights another victim.
-~
-Flitter here, flitter there, flitter everywhere. That's the life of a
-mosquito in its search for blood. Gosh they are annoying insects,
-constantly biting you, drawing blood, and then you itch. Guess you'd
-better swat it one before that nasty thing bites you again!
-~
-96 264192 0 A 2
-26 -5 -5 26d8+432 3d8+13
--1 0 88549 9
-7 7 5 0 524288 0
-S
-
-~
-F
-
-~
-#11193
-giant leech~
-a giant leech~
-A giant leech slithers here as it hungers for blood.
-~
-This is a large segmented parasitic worm with a flat colorless body. The
-thing it loves best is blood. Blood is so warm, so tasty, and oh so good
-for it that its body gets really fat, definitely bloated. Why do you get
-this feeling it wants yours? Maybe because its slithering slowly towards
-you!
-~
-66 0 0 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 95613 12
-7 7 3 0 524288 0
-S
-
-~
-F
-
-~
-#11194
-dragonfly~
-a dragonfly~
-A dragonfly hovers here, then it swiftly moves away.
-~
-Gee, this thing looks rather ugly and is quite a bit smaller then the
-normal dragon.  Its powerful jaws can crush its prey without any trouble.
-Its wings carries it swiftly along, and the long tail really hurts when
-it stings. Guess there are some things you should be very wary of.
-~
-96 264192 0 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 108199 9
-7 7 3 0 524288 0
-S
-
-~
-F
-
-~
-#11195
-dragonfly~
-a dragonfly~
-A dragonfly hovers here, then it swiftly moves away.
-~
-Gee, this thing looks rather ugly and is quite a bit smaller then the
-normal dragon.  Its powerful jaws can crush its prey without any trouble.
-Its wings carries it swiftly along, and the long tail really hurts when
-it stings. Guess there are some things you should be very wary of.
-~
-66 264192 0 A 2
-26 -5 -5 26d8+432 3d8+13
--1 0 108199 9
-7 7 3 0 524288 0
-S
-
-~
-F
-
-~
-#11196
-crane~
-a crane
-~
-A crane stands here feeding fish to her young.
-~
-A majestic looking bird that has very long legs and a grayish-white
-feathered body.
-~
-66 264192 0 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 72843 10
-7 7 2
-S
-
-~
-F
-
-~
-#11197
-horsefly~
-a reddish-brown horsefly~
-A reddish-brown horsefly darts here and there.
-~
-This reddish-brown horsefly has large round beady eyes, swiftly moving
-wings, and a bite that's very painful. It flies around you as it looks
-for the tenderest spot to snack on. Could it be your neck, your
-arm...where? It just wants to suck blood, any blood will do, especially
-yours. 
-~
-100 268288 0 A 2
-28 -7 -7 28d8+507 3d8+15
--1 0 46500 9
-7 7 3 0 524288 0
-S
-
-~
-F
-
-~
-#11198
-black marsh snake~
-a black marsh snake~
-A black marsh snake slithers here and there.
-~
-This snakes scaly body is black with deep red on its belly.  It slithers
-through the mucky mire hunting for leeches and other good things to eat.
-~
-64 65536 0 A 2
-28 -7 -7 28d8+507 3d8+15
--1 0 46500 8
-7 7 3 524288 0 0
-P
-snake
-S
-
-~
-F
-
-~
-#11199
-queen marsh snake~
-a queen marsh snake~
-A queen marsh snake slithers here.
-~
-Yes, its the queen of snakes. This overly large brownish-yellow striped
-snake's tongue flickers quickly in and out. Its eyes have a hypnotic
-quality to them, and the way its slithering towards you makes you
-instantly afraid.
-~
-64 81920 0 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 63138 8
-7 7 3 524288 0 0
-P
-snake
-S
-
-~
-F
-
-~
-#11200
-green marsh snake~
-a green marsh snake~
-A green marsh snake slithers quickly out of sight.
-~
-It has a green scaly body that moves in a sensual manner as it slithers
-along searching for prey.
-~
-96 262144 0 A 2
-23 -2 -2 23d8+330 3d8+10
--1 0 72843 8
-7 7 3 524288 0 0
-P
-snake
-S
-
-~
-F
-
-~
-#11201
-brown marsh snake~
-a brown marsh snake~
-A brown marsh snake slithers here.
-~
-This snake has a brown shimmering scaled body, a flickering tongue, and
-sharp fangs with poison dripping from them.  Since it prefers privacy it
-will attack anything that moves.  If your wise, you'd leave quickly.
-~
-64 331776 0 A 2
-24 -3 -3 24d8+363 3d8+11
--1 0 46500 8
-7 7 3 524288 0 0
-P
-snake
-S
-
-~
-F
-
-~
-#11202
-peeper~
-a peeper~
-A peeper rests here chirping a song of love.
-~
-It's a small tan frog with an x-shaped cross on its back. The tiny discs
-on its toes and fingers enables it to climb a short distance up the
-vegetation where it sings a love song to whomever will listen.
-~
-66 0 0 A 1
-20 1 1 20d8+241 2d8+11
--1 0 46500 12
-5 5 0
-S
-
-~
-F
-
-~
-#11203
-minnows~
-a group of minnows~
-A group of minnows swim here.
-~
-A group of small silvery fish that dart back and forth, stopping to
-nibble on your toes once in a while.
-~
-66 65536 0 A 2
-22 -1 -1 22d8+299 3d8+9
--1 0 63138 11
-7 7 3 527360 1 0
-S
-
-~
-F
-
-~
-#11204
-green ooze~
-a green ooze~
-A green ooze bubbles here.
-~
-A slimy green substance that bubbles up from the depths of the mucky
-mire. Its stench makes you gasp and gag for fresh air, and it can slowly
-smother you to death with its poisonous vapor.  
-~
-2 4096 0 A 2
-28 -7 -7 28d8+507 3d8+15
--1 0 83549 16
-5 5 3 0 524288 0
-S
-
-~
-F
-
-~
-#11205
-death~
-Death~
-Death cackles wildly as he dances to the funeral march song.
-~
-Death stands before you enshrouded, from head to foot, in the deepest
-black cowl. That silver scythe he wields deals his justice with a mighty
-blow. His red glowing eyes burn into the depths of your very soul as he
-ponders his next decision and judges whether you deserve to live. You
-feel like his puppet on a string as he cackles in glee. Which will it
-be...LIFE or DEATH! Do you deserve to live?
-~
-65538 33816704 0 A 3
-40 -19 -19 40d8+1081 6d8+22
--1 31500 300000 25
-7 7 1
-P
-generic_cleric
-P
-generic_mage
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#11206
-old man~
-a wizen old man~
-A wizen old man sits here drinking water from a tin cup.
-~
-Yes, you see right.  He's a very old man with a rather thin and twisted
-body. At times if you listen closely enough you can hear him wheeze a
-bit. His hands shakes slightly as he drinks from his cup. He has a great
-dream you know and searches for it constantly. What's that dream you ask?
-Why its to find the fountain that will restore his youth!
-~
-2 516 0 A 3
-35 -14 -14 35d8+816 4d8+17
-0 172125
-7 7 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#11207
-black swan~
-a black swan~
-A  black swan arches his neck and gives you an icy glare.
-~
-A black swan with grace and distinctive beauty stands here.  It has a
-fiery red beak and  jet black feathers.  Because of its coloring you
-wonder if it's an evil bird with an overly aggressive nature or maybe
-just having a bad day. The wings start fanning the air furiously in an
-attempt to frighten you away. Finding that fails it suddenly attacks. RUN
-MAN! Just don't stand there like some gaping fool with your mouth hanging
-open.  Don't you realize their bite hurts! 
-~
-68 262144 0 A 2
-28 -7 -7 28d8+507 3d8+15
--1 0 0 10
-7 7 1
-S
-
-~
-F
-
-~
-#11208
-blue nixie~
-a blue nixie~
-A blue nixie sings a seductive tune of love and enchantment at you.
-~
-Believe it or not this nixie is a 3 foot tall water sprite. She has a
-voluptuous light blue body which she uses to her advantage to charm
-others (especially men) to do her bidding. Are you such a person?
-~
-66 65568 0 A 3
-33 -12 -12 33d8+721 4d8+15
--1 0 0 11
-7 7 2
-S
-
-~
-F
-
-~
-#11209
-gray-green nixie~
-a gray-green nixie~
-A gray-green nixie gazes at you longingly.
-~
-Believe it or not this nixie is a 3 foot tall water sprite. She has a
-voluptuous gray-green body, golden eyes and long slender legs which she
-uses to charm others (especially men) to do her bidding. Are you that
-person?
-~
-66 65568 0 A 3
-33 -12 -12 33d8+721 4d8+15
--1 0 0 1
-7 7 2
-P
-generic_mage
-S
-
-~
-F
-
-~
-#11210
-green nixie~
-a green nixie~
-A green nixie moves slowly towards you and gazes at you seductively.
-~
-Guess what? This nixie is only a 3 foot tall water sprite.  She is truly
-beautiful. Her voluptuous green body and soulful puppy dog eyes are used
-to charm others to do her bidding. Are you such a person?
-~
-66 65568 0 A 3
-34 -13 -13 34d8+768 4d8+16
--1 0 0 11
-7 7 2
-P
-eleccaster
-S
-
-~
-F
-
-~
-#11211
-giant bass~
-a giant bass~
-A giant bass swims slowly along.
-~
-It's normally a shy fish and won't bother anything unless its bothered
-first.
-~
-194 65536 0 A 2
-28 -7 -7 28d8+507 3d8+15
--1 0 0 11
-7 7 3 527360 0 0
-S
-
-~
-F
-
-~
-#11212
-seaweed~
-a seaweed tendril~
-A seaweed tendril swirls and sways in  the water current.
-~
-A long slimy piece of green seaweed which seems to scratch your skin at
-times when it touches you.
-~
-66 65536 0 A 2
-27 -6 -6 27d8+469 3d8+14
--1 0 0 16
-7 7 3 0 524288 0
-S
-
-~
-F
-
-~
-#11213
-crayfish~
-a brown crayfish~
-A crayfish continually bangs a wooden trap against the rocks.
-~
-This brown crayfish is about a foot and a half long, and has very
-powerful claws. I don't think I would like to get pinched by them. Would
-you?
-~
-66 65536 0 A 2
-29 -8 -8 29d8+547 3d8+16
-0 0
-7 7 3 527360 0 0
-S
-
-~
-F
-
-~
-#11214
-bullhead~
-a bullhead~
-A bullhead swims along the bottom as it scavengers for food.
-~
-This catfish is bluish-black, and has long whisker like feelers hanging
-down from its mouth.
-~
-98 69632 0 A 2
-22 -1 -1 22d8+299 3d8+9
--1 0 0 11
-7 7 3 527360 0 0
-S
-
-~
-F
-
-~
-#11215
-leaf fish~
-a leaf fish~
-A brown leaf lays amongst the rocks.
-~
-This brown fish definitely looks like a leaf from a tree. It uses its
-leaf-like appearance to sneak up on its prey, sucking it in, and then
-swallowing it .  
-~
-194 65538 0 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 0 11
-7 7 3 527360 0 0
-S
-
-~
-F
-
-~
-#11216
-golden sturgeon~
-a golden sturgeon~
-A golden sturgeon swims swiftly along.
-~
-This very dangerous fish is almost 10' long, and covered with thick
-armor-like scales. It could swallow you whole if it wanted to. Wouldn't
-that be fun?
-~
-34 327688 0 A 3
-32 -11 -11 32d8+675 4d8+14
--1 0 0 11
-7 7 3 527360 0 0
-S
-
-~
-F
-
-~
-#11217
-turtle~
-a snapping turtle~
-A snapping turtle swims lazily on the slow moving water currents.
-~
-This turtle is big enough to ride on if you dared. The sharp spikes on
-its shell, strong jaws, and needle like claws gives you the feeling that
-you shouldn't even try.  Now what?  Guess your back to swimming.
-~
-66 65536 0 A 3
-34 -13 -13 34d8+768 4d8+16
--1 0 0 11
-7 7 4 1136 0 4
-S
-
-~
-F
-
-~
-#11218
-rock bass~
-a rock bass~
-A rock bass  hides amongst the rocks.
-~
-A small brown scaled fish that likes to hide amongst the rocks.
-~
-2 65536 0 A 0
-25 20 20 1d4 1d3
--1 0 0 11
-7 7 3 527360 0 0
-S
-
-~
-F
-
-~
-#11219
-bull frog~
-a bull frog~
-A bullfrog rests on a lily pad.
-~
-A rather large green frog flicks its long tongue in and out, catching the
-various insects that swarm around it. Every once in a while it croaks
-loudly.
-~
-66 69632 0 A 2
-26 -5 -5 26d8+432 3d8+13
--1 0 0 12
-5 5 3 527360 0 0
-S
-rib bit rib bit rib bit
-~
-F
-
-~
-#11220
-bandit~
-a one-eyed bandit~
-A one-eyed bandit waits for you to give him the gold.
-~
-To look at him you think he was a mama's boy, but the truth of the matter
-is he's one of the worst boys around.  If he doesn't get your gold he'll
-cut you into many small pieces. Your mother won't even recognize you when
-he is done if you don't give him
- all your gold now!
-~
-66 262400 -75 A 2
-24 -3 -3 24d8+363 3d8+11
--1 1250 33194 44
-7 7 4 3072 0 0
-S
-
-~
-F
-
-~
-#11221
-bandit~
-a bald-headed bandit~
-A bald-headed bandit glances nervously around.
-~
-Believe it or not this guy is very tough for being a gnome and loves his
-work. What is his work you ask? Well when he isn't stealing you can find
-him in the local pub either gambling or womanizing.  Better watch out for
-what's in your pocket for it won't  be there long.
-~
-66 262400 -75 A 2
-25 -4 -4 25d8+396 3d8+12
--1 1250 33194 4
-7 7 4 3072 0 0
-S
-
-~
-F
-
-~
-#11222
-cat~
-a black cat~
-A black cat rubs himself up against your legs in such a loving way.
-~
-This black cat is very friendly and purrs if you rub him just right under
-his chin.  From the collar he has about his neck you see that his name is
-Freckles. 
-~
-64 524288 0 A 1
-20 1 1 20d8+241 2d8+11
--1 0 0 13
-7 7 4 3072 0 0
-S
-
-~
-F
-
-~
-#11223
-archangel angel~
-an archangel~
-The archangel of fire and spirit stands here.
-~
-He's known to be the  prince of fire and spirit. With his flaming rod he
-sends those that he judges with  his scales of judgement to have an evil
-heart to suffer the torments of hell forever. Are you going to be one of
-them?  His wings are made of flames  and his stately red robes have a
-dragon delicately embroidered on the back.
-~
-66 134217728 678 A 3
-35 -14 -14 35d8+816 4d8+17
--1 5678 0 25
-7 7 4 1024 2049 0
-P
-firecaster
-S
-
-~
-F
-
-~
-#11224
-archangel angel~
-an archangel~
-An archangel of mercy stands here.
-~
-He's the guardian angel that often is called upon to deliver messages of
-riotousness to others.  At times you can hear the sounds of his trumpet
-announcing his arrival with great enthusiasm. His wings shine with a
-silver iridescence and his glowing white  robes swirl around him.
-~
-66 262272 890 A 3
-32 -11 -11 32d8+675 4d8+14
--1 897 0 25
-7 7 4 0 3072 0
-P
-generic_cleric
-S
-
-~
-F
-
-~
-#11225
-archangel angel~
-an archangel~
-A guardian angel stands here waiting to hear your problems.
-~
-Many see him as the guardian of mercy since he's always watches out for
-those who are sick or in trouble, often helping them in their time of
-need.  His robes are emerald green and he holds a delicate white lily in
-his hands.
-~
-66 33562624 876 A 3
-35 -14 -14 35d8+816 4d8+17
--1 675 0 25
-7 7 4 524288 3072 0
-P
-generic_psi
-S
-
-~
-F
-
-~
-#11226
-archangel angel~
-archangel~
-A guardian angel stands here wondering if your one of the broken hearted.
-~
-This angel is here to help and heal those who suffer the torments of a 
-broken heart, wounded soul or hurting spirit. He's very tall, has
-sky-blue wings and his robes that he wears with grace and dignity seem to
-swirl as made if liquid.
-~
-66 132 786 A 3
-35 -14 -14 35d8+816 4d8+17
--1 765 0 25
-7 7 4 0 3072 0
-P
-generic_cleric
-S
-
-~
-F
-
-~
-#11227
-archangel angel~
-an archangel~
-An archangel of the spirit stands here.
-~
-His greatest gift to others is helping those who are disappointed in life
-and showing them how to turn those  disappointments into small blessings
-of success.  His robes are made of pure energy and in his hands he
-carries a guiding light.
-~
-66 128 786 A 3
-35 -14 -14 35d8+816 4d8+17
--1 897 0 25
-7 7 5 5 3072 0
-S
-
-~
-F
-
-~
-#11228
-angel~
-an angel~
-An angel stands here strumming a harp of purest gold.
-~
-An angel smiles at you softly, giving you comfort and peace as you
-journey on the spiritual path of enlightenment. It has a warm glowing
-halo around its head, wings of shimmering silver, and white robes that
-swirl softly around him.
-~
-64 2048 345 A 2
-30 -9 -9 30d8+588 3d8+17
--1 4355 0 25
-7 7 4 3072 0 0
-S
-
-~
-F
-
-~
-#11229
-angel~
-an angel~
-An angel stands here humming softly to itself.
-~
-An angel smiles at you softly, giving you comfort and peace as you
-journey on the spiritual path of enlightenment. It has a warm glowing
-halo around its head, wings of shimmering gold, and white robes that
-swirl softly around him.
-~
-64 2048 543 A 2
-25 -9 -9 30d8+588 3d8+17
--1 4552 0 25
-7 7 5 3200 0 0
-S
-
-~
-F
-
-~
-#11230
-angel~
-an angel~
-An angel rests here reading a papyrus scroll.
-~
-An angel smiles at you softly, giving you comfort and peace as you
-journey on the spiritual path of enlightenment. It has a warm glowing
-halo around its head, wings of shimmering gold, and white robes that
-swirl softly around him.
-~
-64 2048 343 A 2
-25 -9 -9 30d8+588 3d8+17
--1 234 0 25
-5 5 5 3072 0 0
-S
-
-~
-F
-
-~
-#11231
-seraphim statue~
-a seraphim statue~
-The statue of a seraphim stands here.
-~
-This statue represents the highest order of angels. Those angels of love,
-light and fire. It has a total of six wings; two cover the face, two the
-feet and two are used for flying.
-~
-66 33554432 896 A 3
-32 -11 -11 32d8+675 4d8+14
--1 0 0 25
-7 7 3 127 1051648 128
-S
-
-~
-F
-
-~
-#11232
-cherubim statue~
-a cherubim statue~
-The statue of a cherubim stands here.
-~
-This statue represents the second highest order of angels. Those angels
-that stand for wisdom and the legion of light. It has the form of an
-animal with wings.
-~
-66 33554432 678 A 3
-32 -11 -11 32d8+675 4d8+14
--1 0 0 25
-7 7 3 127 1051648 128
-S
-
-~
-F
-
-~
-#11233
-peter saint~
-Saint Peter~
-Saint Peter sits here reading his tomes of knowledge.
-~
-You would never take this white haired old  man as anyone of importance
-since he's garbed in a well-patched brown robe,  but think again since he
-holds your destiny in his hands. Do you have any clue as to what it is?
-Never fear he does! You'll soon find  out what it is. I'd be afraid if I
-were you.
-~
-66 33816704 897 A 3
-35 -14 -14 35d8+816 4d8+17
--1 876 0 25
-6 6 4 0 3072 0
-S
-
-~
-F
-
-~
-#11234
-shambling mound~
-a shambling mound~
-A mound of decaying vegetation is waiting here.
-~
-A rotting heap of vegetation that has taken on the form of a humanoid. It
-is a deadly fighter.  The slimy vines, that hang from its body, are used
-to entangle its victim. Eventually suffocating it in the slime that comes
-off its body until it dies. How nice, such a friendly creature. Don't you
-wish there were more like them around?
-~
-34 1073741828 0 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 0 16
-7 7 3 112 2048 4
-P
-generic_druid
-S
-
-~
-F
-
-~
-#11235
-oblivox~
-an oblivox~
-A black moss lays here. Its roots deeply imbedded in the ground.
-~
-This black moss has an evil nature which not to many know of.  Doesn't it
-look harmless just laying, here, but beware there's more then one way it
-gains nutrition for it to live. Not only does it gain nourishment from
-the soil, but it also has the ability to drain your memories, leaving you
-as a worthless zombie. You might even end up worse off. Who knows.
-~
-98 4 50 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 0 16
-7 7 3 0 524288 0
-S
-
-~
-F
-
-~
-#11236
-white swan~
-a white swan~
-A white swan arches its neck gracefully as it swims along.
-~
-This is a white swan. You remember, the bird that starts off looking like
-an ugly duckling and later turns into a creature of beauty. This just
-happens to be one of them. As  you watch, it ducks its head beneath the
-water's surface, comes up again, ruffles its feathers and continues
-swimming on.
-~
-64 2048 0 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 0 10
-5 5 5 3072 0 0
-S
-
-~
-F
-
-~
-#11237
-black swan~
-a black swan~
-A  black swan arches her neck and hisses at you nastily.
-~
-A black swan with grace and distinctive beauty stands here.  It has a
-fiery red beak and  jet black feathers.  Because of its coloring you
-wonder if it's an evil bird with an overly aggressive  nature or maybe
-just  having a bad day. The wings start fanning the air furiously in an
-attempt to frighten you away. Finding that fails it suddenly attacks. RUN
-MAN! Just don't stand there like some gaping fool with your mouth hanging
-open.  Don't you realize their bite hurts! 
-~
-100 262144 0 A 2
-27 -6 -6 27d8+469 3d8+14
--1 0 0 10
-7 7 5 3072 0 0
-S
-
-~
-F
-
-~
-#11238
-black swan~
-a black swan~
-A black swan swim here.
-~
-This swan has a fiery-red beak and is covered with pitch-black feathers.
-A bird with an evil nature that will attack at the slightest provocation.
-~
-96 2056 0 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 0 10
-7 7 3 3072 0 0
-S
-
-~
-F
-
-~
-#11239
-merganser duck~
-a merganser duck~
-A merganser duck  dives and swims looking for the fish it loves to eat.
-~
-This bird belongs to the duck family. It has a green head, red bill, and
-black feathers.
-~
-192 2048 0 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 0 10
-7 7 3 3072 0 0
-S
-
-~
-F
-
-~
-#11240
-white swan~
-a white swan~
-A white swan arches its neck gracefully as it swims along.
-~
-This is a white swan. You remember, the bird that starts off looking like
-an ugly duckling and later turns into a creature of beauty. This just
-happens to be one of them. As you watch, it ducks its head beneath the
-water's surface, comes up again, ruffles its feathers and continues
-swimming on.
-~
-66 2048 0 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 0 10
-5 5 5 3072 0 0
-S
-
-~
-F
-
-~
-#11241
-merganser duck~
-a merganser duck~
-A merganser  duck dives and swims looking for the fish it loves to eat.
-~
-This bird belongs to the duck family. It has a green head, red bill, and
-black feathers.
-~
-194 2048 0 A 2
-26 -5 -5 26d8+432 3d8+13
--1 0 0 10
-7 7 3 3072 0 0
-S
-
-~
-F
-
-~
-#11242
-peregrine falcon~
-a falcon~
-A peregrine falcon flies far above you.
-~
-This is a large bird with a blue-gray back, whitish underparts that's
-barred with black, and a prominent white moustache on the side of its
-face. 
-~
-66 33818624 0 A 2
-27 -6 -6 27d8+469 3d8+14
--1 0 0 10
-7 7 4 0 3072 0
-S
-
-~
-F
-
-~
-#11243
-wren~
-a wren~
-A small wren flies far above you.
-~
-A small brown bird that glides swiftly along.
-~
-198 2048 0 A 1
-20 1 1 20d8+241 2d8+11
--1 0 0 10
-7 7 5 3072 0 0
-S
-
-~
-F
-
-~
-#11244
-fiddler crab~
-a fiddler crab~
-A fiddler crab buries itself in the sand.
-~
-This crab is all black, accept for one claw which is bright red and quite
-gigantic. The smaller claw is used for digging itself into the sand.  You
-can probably guess what the gigantic one  is used for. Ouch, did I
-mention not to grab that thing, it bites!
-~
-198 8 0 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 0 15
-7 7 3 3184 0 0
-S
-
-~
-F
-
-~
-#11245
-sand crab~
-a sand crab~
-A sand crab digs itself into the sand.
-~
-This crab likes to burrow backwards into the sand so that the only thing
-that shows is its eyes. It filters its food from the water that covers
-the beach at times.
-~
-198 10 0 A 2
-28 -7 -7 28d8+507 3d8+15
--1 0 0 15
-5 5 3 7280 0 0
-S
-
-~
-F
-
-~
-#11246
-hermit crab~
-a hermit crab~
-A hermit crab rests on the sand here.
-~
-A crab that uses a shell for protection, as well as its home. 
-~
-196 8 0 A 3
-32 -11 -11 32d8+675 4d8+14
--1 0 0 15
-7 7 3 113 512 0
-S
-
-~
-F
-
-~
-#11247
-male skunk~
-a male skunk~
-A male skunk raises its tail and sprays you with a fine mist is here.
-~
-It's one of those cute, adorable skunks. You know, the one with the white
-stripe down its back that you love so very much. Don't you love its odor? 
-Gee, guess what? You won't have to worry about anything coming near you
-for a long while. God you smell bad!!!!!!!!! 
-~
-6 2097160 0 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 0 15
-7 7 4 7168 0 0
-S
-
-~
-F
-
-~
-#11248
-female skunk~
-a female skunk~
-A female skunk raises its tail and sprays you with a fine mist is here.
-~
-It's one of those cute, adorable skunks. You know, the one with the white
-stripe down its back that you love so very much. Don't you love their
-odor?  Gee, guess what? You won't have to worry about anything coming
-near you for a long while. God you smell bad!!!!!!!!! 
-~
-6 2097160 0 A 2
-28 -7 -7 28d8+507 3d8+15
--1 0 0 15
-7 7 5 7168 0 0
-S
-
-~
-F
-
-~
-#11249
-young skunk~
-a young skunk~
-A young skunk raises its tail and sprays you with a fine mist is here.
-~
-It's one of those cute, adorable skunks. You know, the one  with the
-white stripe down its back that you love so very much. Don't you love
-their odor?  Gee, guess what? You won't have to worry about anything
-coming near you for a long while. God you smell bad!!!!!!!!! 
-~
-6 2097160 0 A 2
-26 -5 -5 26d8+432 3d8+13
--1 0 0 15
-7 7 4 7168 0 0
-S
-
-~
-F
-
-~
-#11250
-young skunk~
-a young skunk~
-A male skunk raises its tail and sprays you with a fine mist is here.
-~
-It's one of those cute, adorable skunks. You know, the one  with the
-white stripe down its back that you love so very much. Don't you love
-their odor?  Gee, guess what? You won't have to worry about anything
-coming near you for a long while. God you smell bad!!!!!!!!! 
-~
-6 2097160 0 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 0 15
-7 7 5 7168 0 0
-S
-
-~
-F
-
-~
-#11251
-sea gull~
-a sea gull~
-A sea gull that scavenges for food is standing here.
-~
-It's the garbage bird of the world and loves to eat practically anything
-that it finds. Guess it won't eat you though, you are a bit to big.
-Better watch out though if it flies over head, it just might give you a
-wet and disgusting gift that I'd rather not name...
-~
-64 2088 0 A 2
-22 -1 -1 22d8+299 3d8+9
--1 0 0 10
-7 7 3 7168 0 0
-S
-
-~
-F
-
-~
-#11252
-golden eagle~
-a golden eagle~
-A golden eagle flies overhead.
-~
-This eagle has been regarded from ancient times as a symbol of courage
-and power because of its large size and superb hunting skills.
-~
-66 1074006024 0 A 3
-35 -14 -14 35d8+816 4d8+17
--1 0 0 10
-7 7 3 0 7168 0
-S
-
-~
-F
-
-~
-#11253
-sea gull~
-a sea gull~
-A sea gull, that scavenges for food, is standing here.
-~
-It's the garbage bird of the world and loves to eat practically anything
-that it finds. Guess it won't eat you though, you are a bit to big.
-Better watch out though if it flies over head, it just might give you a
-wet and disgusting gift that I'd rather not name...
-~
-64 2088 0 A 2
-22 -1 -1 22d8+299 3d8+9
--1 0 0 10
-7 7 3 7168 0 0
-S
-
-~
-F
-
-~
-#11254
-bull frog~
-a bull frog~
-A bullfrog sitting on a lily pad rests here.
-~
-A rather large green frog that flicks its long tongue in and out,
-catching the various insects that swarm around it. Every once in a while
-it croaks loudly.
-~
-66 69632 0 A 2
-26 -5 -5 26d8+432 3d8+13
--1 0 0 12
-5 5 3 527360 0 0
-S
-rib bit rib bit rib bit
-~
-F
-
-~
-#11255
-bull frog~
-a bull frog~
-A bullfrog sitting on a lily pad rests here.
-~
-A rather large green frog that flicks its long tongue in and out,
-catching the various insects that swarm around it. Every once in a while
-it croaks loudly.
-~
-66 69632 0 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 0 12
-5 5 3 527360 0 0
-S
-rib bit rib bit rib bit
-~
-F
-
-~
-#11256
-spider widow~
-a black widow spider~
-A black widow spider rests here waiting for her next victim.
-~
-This vicious spider is 6'long and has a red hourglass mark on its belly.
-Her favorite past-time is creating huge webs to ensnare her next victim
-in.  Better hurry before she weaves one that's meant just for you.
-~
-66 4096 -50 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 0 9
-7 7 5 524288 0 1
-S
-
-~
-F
-
-~
-#11257
-vampire bat~
-a vampire bat~
-A vampire bat flies around your head. Its wings brush your hair as it flies.
-~
-This small bat weighs only a few ounces, but can be very annoying. With
-its refined radar system it seems to be able to home in on you no matter
-where you try to hide.  The thought of one of those creatures seeking you
-out to drink your blood makes you shudder in disgust. Maybe you'd better
-get away from it quick.
-~
-194 1074006018 50 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 0 13
-7 7 0
-S
-
-~
-F
-
-~
-#11258
-eyewing~
-an eyewing~
-An eyewing flies swiftly through the air here, looking for human prey.
-~
-This creatures body is very fat, egg-shaped and covered with matted fur.
-As you gaze at it you would guess that it's five feet in diameter. It has
-leathery wings that are tipped with three razor-sharp talons and the
-eight foot long tail has a sharp spur on its end. The large  four foot
-eyeball is leaking a vile bluish liquid which soils its fur. Gosh the
-stench from this beast is awful. The smell could kill you alone. Guess
-not though, your still standing here!
-~
-66 1073747968 0 A 3
-35 -14 -14 35d8+816 4d8+17
--1 0 0 15
-7 7 3 3072 4096 0
-S
-
-~
-F
-
-~
-#11259
-fungi violet~
-a violet fungi~
-A violet fungi growing on a rotting corpse is here.
-~
-This fungi's cottony-like filaments loves to grow on decaying corpses and
-other such matter. They often assist shriekers in battle, and use their
-fibrous tendrils to crush their victims to death.  Just think this might
-have been your corpse, aren't you lucky it isn't?
-~
-68 16384 0 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 0 16
-7 7 3 7169 0 2
-P
-janitor
-S
-
-~
-F
-
-~
-#11260
-shrieker~
-a shrieker~
-A shrieker is growing on the cave walls.
-~
-Shriekers are normally quiet, mindless fungi that are ambulatory and live
-on decaying corpses. You can often find them in the company of violet
-fungi. If it senses light in any form, it lets out a high pitched shriek
-which hurts your ears, driving you insane, and causes you to furiously
-attack it. Well I hope you blew out that light source out by the way, or
-I'm afraid your soon going to be its lunch. So sorry.
-~
-36 16384 0 A 2
-27 -6 -6 27d8+469 3d8+14
--1 0 0 16
-7 7 3 3073 524288 0
-P
-janitor
-S
-shriekkkk  shriekkkkkkkk shriekkkkk
-~
-F
-
-~
-#11261
-mold brown~
-a brown mold~
-A brown mold lays on the cavern walls, glowing softly.
-~
-This plant life loves warmth, especially body warmth.  If it finds any
-warm blooded creature it instantly attaches itself to it, draining it of
-its life force. The more it drains from it the bigger it grows. So
-beware!
-~
-64 34078720 0 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 0 16
-7 7 3 112 1 2
-S
-
-~
-F
-
-~
-#11262
-yellow mold~
-a yellow mold~
-A yellow mold is growing on the walls.
-~
-This mold is light yellow to a golden yellow in color. If touched
-roughly, it will emit a cloud of gaseous spores which can be quite
-deadly. Not sure if you should poke it, but what the heck it might be fun
-to see what those spores do. Don't you think?
-~
-64 4096 0 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 0 16
-7 7 3 7168 0 0
-S
-
-~
-F
-
-~
-#11263
-encephalon mole~
-an encephalon mole~
-A gray mole burrows through the tunnels looking for food.
-~
-This small furry animal is nearly blind. It burrows through rocks as
-easily as dirt in its search for food. What is its food you might ask? It
-loves to feed on energy, psychic energy that is! Could be he desires
-yours.
-~
-97 32800 0 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 0 46
-7 7 4 7168 0 0
-P
-generic_psi
-S
-
-~
-F
-
-~
-#11264
-lurker~
-a lurker~
-A large gray like form has attached itself to the ceiling here.
-~
-This creature is quite deadly, and is commonly known as a lurker.  It
-looks like a large manta ray, and the belly has a stone-like texture to
-it. You can usually find them attached to cave ceilings. It looks
-innocent enough, but it does have this bad habit of falling on  you,
-wrapping you in its embrace, and constricting the life out of you. Gee,
-doesn't that sound fun?
-~
-96 0 0 A 3
-33 -12 -12 33d8+721 4d8+15
--1 0 0 16
-7 7 3 112 0 0
-P
-snake
-S
-
-~
-F
-
-~
-#11265
-whisper spider~
-a whisper spider~
-A whisper spider is here working diligently on completing its web.
-~
-This is a hunting spider with red eyes. a black body, and two gray
-stripes along its abdomen. This spider is capable of flattening itself so
-that it is practically undetectable when you look for it. It moves
-silently and swiftly when it attacks, shooting web strands at its victim,
-then binding it tightly so it can't move.
-~
-64 4096 0 A 3
-35 -14 -14 35d8+816 4d8+17
--1 0 0 9
-7 7 5 7168 0 0
-P
-web_slinger
-S
-
-~
-F
-
-~
-#11266
-strangleweed bed~
-a bed of strangleweed~
-A bed of strangleweed undulates from the force of the current moving it.
-~
-This seaweed is somewhat carnivorous in nature.  It likes wrapping its
-fronds around your body, dragging you down to the bottom where you
-eventually drown.
-~
-66 327940 0 A 3
-35 -14 -14 35d8+816 4d8+17
--1 0 0 16
-7 7 3 0 0 4
-S
-
-~
-F
-
-~
-#11267
-cupid~
-Cupid~
-Cupid hides behind a tree, waiting to shoot you with his arrow of love.
-~
-He playfully grins at you, aims, and lets the arrow fly. Loves on its
-way. Oh man, what a delight. 
-~
-66 1048960 -100 A 3
-35 -14 -14 35d8+816 4d8+17
--1 3500 0 18
-7 7 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#11268
-pan~
-Pan~
-Pan rests against the tree playing his pan pipes.
-~
-He's all dressed in forest green. His eyes sparkle merrily as his pan
-pipes play a haunting melody that is very enchanting if you listen to it
-long enough. You gaze around and notice various forests creatures are
-starting to come to his musical call.
-~
-194 262400 0 A 3
-35 -14 -14 35d8+816 4d8+17
--1 2500 0 1
-5 5 4 0 7168 0
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#11269
-badger~
-a badger~
-A badger stares at you warily as it waits for you to leave.
-~
-This is a vicious little creature that prefers not to fight. If cornered,
-it will attack, lunge at your throat, and hope to tear it out in a single
-blow.
-~
-64 262660 0 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 0 46
-7 7 5 3072 0 0
-S
-
-~
-F
-
-~
-#11270
-porcupine brown~
-a brown porcupine~
-A brown porcupine is here pointing its sharp quills at you.
-~
-Porcupines generally like to be left alone, and this one is no different.
-Its sharp quills are its only means of defense, and it usually waits to
-be attacked before they are used.  Hate to see you get any of those sharp
-quills impaled in you though for the only way you can remove them is to
-pull them out one at a time, which is very very painful.
-~
-64 2101248 0 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 0 46
-7 7 4 7280 0 0
-S
-
-~
-F
-
-~
-#11271
-porcupine black~
-a black porcupine~
-A black porcupine is here pointing its sharp quills at you.
-~
-Porcupines generally like to be left alone, and this one is no different.
-Its sharp quills are its only means of defense, and it usually waits to
-be attacked before they are used.  Hate to see you get any of those sharp
-quills impaled in you though for the only way you can remove them  is to
-pull them out one at a time,  which is very very painful.
-~
-64 2101248 0 A 3
-35 -14 -14 35d8+816 4d8+17
--1 0 0 46
-7 7 5 7280 0 0
-S
-
-~
-F
-
-~
-#11272
-diana~
-Diana~
-A creature of loveliness bathes here.
-~
-This goddess is a vision in beauty. Her dark green eyes sparkle in the
-golden light of the afternoon sun. She steps back in surprise on seeing
-you there.  The disturbance of the water keeps you from seeing anything
-below her neck.
-~
-66 68 500 A 3
-40 -19 -19 40d8+1081 4d8+22
--1 5785 0 25
-7 7 5 0 7168 0
-S
-
-~
-F
-
-~
-#11273
-nymph~
-a nymph~
-A beautify nymph rests here.
-~
-This creature is the embodiment of loveliness and a triumph of nature.
-She is a women that is forever young, has a sleek figure, long thick
-hair, radiant skin, full lips that are begging for you to kiss them, and
-gentle eyes. Her scent is delightful.  The robe she wears glows, hemmed
-with golden threads and embroidered with rainbow hues of unearthly
-magnificence.
-~
-66 8192 0 A 3
-35 -14 -14 35d8+816 4d8+17
--1 0 0 1
-5 5 2
-S
-
-~
-F
-
-~
-#11274
-spriggan~
-a spriggan~
-A spriggan stands here chattering merrily.
-~
-This creature is very small, about 8 inches tall, and has green hairless
-skin. It chatterers on about nothing in particular, and often changes the
-subject several times. Seems it's always hungry, but doesn't need to eat.
-Their numbers increase daily and they may soon cover the world.
-~
-64 262400 0 A 2
-28 -7 -7 50d8+507 3d5
--1 1850 0 30
-7 7 3 3072 0 0
-S
-
-~
-F
-
-~
-#11275
-dinicthys dinosaur~
-Dinicthys~
-A huge monster from the deep swims here.
-~
-This monster from the deep is an ancient water dinosaur. It has a large
-snake head with big carnivorous teeth (great for munching on you with),
-large torso (perfect to digest you once your crunched), and big paddles
-for feet (great for speed in attacking). Now after thinking about this
-for a little, don't you think you'd better leave quietly?
-~
-96 65540 0 A 3
-38 -17 -17 38d8+971 4d8+20
--1 0 0 13
-7 7 4 114 7168 8
-P
-BreathWeapon
-P
-snake
-S
-
-~
-F
-
-~
-#11276
-maggots~
-maggots~
-A number of maggots lay here on a rotting corpse.
-~
-These are white and bloated worms that like to feed on anything that's
-rotting..
-~
-66 32816 0 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 0 15
-7 7 3 3072 0 2
-P
-snake
-S
-
-~
-F
-
-~
-#11277
-bees swarm~
-a swarm of bees~
-A swarm of bees fly around here angrily.
-~
-This swarm of bees isn't in a great mood at the moment, but would you be
-if your hive just fell on the ground. Anyways, sounds like they are
-getting angrier...so I'd leave if i were you.
-~
-66 6144 0 A 2
-30 -9 -9 30d8+588 4d8+17
--1 0 0 9
-7 7 3 5120 2048 1
-S
-
-~
-F
-
-~
-#11278
-a cougar~
-a cougar~
-A cougar stands here.
-~
-  A large gray spotted cat that likes to explore the cracks and crevices
-of cliffs and other mountainous places.  This incredible cat has great
-strength for leaping, jumping, and climbing.  From the look in its eye
-maybe it wants to jump on you.  Watch out!
-~
-66 262664 0 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 0 13
-7 7 4 7168 0 0
-S
-
-~
-F
-
-~
-#11279
-green ooze~
-a green ooze~
-A green ooze bubbles here.
-~
-A slimy green substance that bubbles up from the depths of the mucky
-mire. Its stench makes you gasp and gag for fresh air, and it can slowly
-smother you to death with its poisonous vapor.  
-~
-2 262144 0 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 83549 16
-5 5 3 0 524288 0
-S
-
-~
-F
-
-~
-#11280
-green ooze~
-a green ooze~
-A green ooze bubbles here.
-~
-A slimy green substance that bubbles up from the depths of the mucky
-mire. Its stench makes you gasp and gag for fresh air, and it can slowly
-smother you to death with its poisonous vapor.  
-~
-2 0 0 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 83549 16
-5 5 3 0 524288 0
-S
-
-~
-F
-
-~
-#11281
-green ooze~
-a green ooze~
-A green ooze bubbles here.
-~
-A slimy green substance that bubbles up from the depths of the mucky
-mire. Its stench makes you gasp and gag for fresh air, and it can slowly
-smother you to death with its poisonous vapor.  
-~
-2 0 0 A 2
-27 -6 -6 27d8+469 3d8+14
--1 0 83549 16
-5 5 3 0 524288 0
-S
-
-~
-F
-
-~
-#11282
-mold brown~
-a brown mold~
-A brown mold lays on the cavern walls, glowing softly.
-~
-This plant life loves warmth, especially body warmth.  If it finds any
-warm blooded creature it instantly attaches itself to it, draining it of
-its life force. The more it drains from it the bigger it grows. So
-beware!
-~
-64 34078720 0 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 0 16
-7 7 3 112 1 2
-S
-
-~
-F
-
-~
-#11283
-black swan~
-a black swan~
-A black swan swim here.
-~
-This swan has a fiery-red beak and is covered with pitch-black feathers.
-A bird with an evil nature that will attack at the slightest provocation.
-~
-96 2056 0 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 0 10
-7 7 3 3072 0 0
-S
-
-~
-F
-
-~
-#11284
-mosquito vampiric~
-a vampiric mosquito~
-A vampiric mosquito takes wing as it sights another victim.
-~
-Flitter here, flitter there, flitter everywhere. That's the life of a
-mosquito in its search for blood. Gosh they are annoying insects,
-constantly biting you, drawing blood, and then you itch. Guess you'd
-better swat it one before that nasty thing bites you again!
-~
-96 264192 0 A 2
-26 -5 -5 26d8+432 3d8+13
--1 0 88549 9
-7 7 5 0 524288 0
-S
-
-~
-F
-
-~
-#11285
-mosquito vampiric~
-a vampiric mosquito~
-A vampiric mosquito takes wing as it sights another victim.
-~
-Flitter here, flitter there, flitter everywhere. That's the life of a
-mosquito in its search for blood. Gosh they are annoying insects,
-constantly biting you, drawing blood, and then you itch. Guess you'd
-better swat it one before that nasty thing bites you again!
-~
-96 264192 0 A 2
-27 -6 -6 27d8+469 3d8+14
--1 0 88549 9
-7 7 5 0 524288 0
-S
-
-~
-F
-
-~
-#11286
-mosquito vampiric~
-a vampiric mosquito~
-A vampiric mosquito takes wing as it sights another victim.
-~
-Flitter here, flitter there, flitter everywhere. That's the life of a
-mosquito in its search for blood. Gosh they are annoying insects,
-constantly biting you, drawing blood, and then you itch. Guess you'd
-better swat it one before that nasty thing bites you again!
-~
-96 264192 0 A 2
-28 -7 -7 28d8+507 3d8+15
--1 0 88549 9
-7 7 5 0 524288 0
-S
-
-~
-F
-
-~
-#11287
-peeper~
-a peeper~
-A peeper rests here chirping a song of love.
-~
-It's a small tan frog with an x-shaped cross on its back. The tiny discs
-on its toes and fingers enables it to climb a short distance up the
-vegetation where it sings a love song to whomever will listen.
-~
-64 0 0 A 2
-22 -1 -1 22d8+299 3d8+9
--1 0 46500 12
-5 5 0
-S
-
-~
-F
-
-~
-#11288
-peeper~
-a peeper~
-A peeper rests here chirping a song of love.
-~
-It's a small tan frog with an x-shaped cross on its back. The tiny discs
-on its toes and fingers enables it to climb a short distance up the
-vegetation where it sings a love song to whomever will listen.
-~
-64 0 0 A 1
-24 1 1 20d8+241 2d9+11
--1 0 46500 12
-5 5 0
-S
-
-~
-F
-
-~
-#11289
-vampire bat~
-a vampire bat~
-A vampire bat flies around your head. Its wings brush your hair as it flies.
-~
-This small bat weighs only a few ounces, but can be very annoying. With
-its refined radar system it seems to be able to home in on you no matter
-where you try to hide.  The thought of one of those creatures seeking you
-out to drink your blood makes you shudder in disgust. Maybe you'd better
-get away from it quick.
-~
-194 1074006018 50 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 0 13
-7 7 0
-S
-
-~
-F
-
-~
-#11290
-vampire bat~
-a vampire bat~
-A vampire bat flies around your head. Its wings brush your hair as it flies.
-~
-This small bat weighs only a few ounces, but can be very annoying. With
-its refined radar system it seems to be able to home in on you no matter
-where you try to hide.  The thought of one of those creatures seeking you
-out to drink your blood makes you shudder in disgust. Maybe you'd better
-get away from it quick.
-~
-194 1074006018 50 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 0 13
-7 7 0
-S
-
-~
-F
-
-~
-#11291
-vampire bat~
-a vampire bat~
-A vampire bat flies around your head. Its wings brush your hair as it flies.
-~
-This small bat weighs only a few ounces, but can be very annoying. With
-its refined radar system it seems to be able to home in on you no matter
-where you try to hide.  The thought of one of those creatures seeking you
-out to drink your blood makes you shudder in disgust. Maybe you'd better
-get away from it quick.
-~
-194 1074006018 50 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 0 13
-7 7 0
-S
-
-~
-F
-
-~
-#11292
-vampire bat~
-a vampire bat~
-A vampire bat flies around your head. Its wings brush your hair as it flies.
-~
-This small bat weighs only a few ounces, but can be very annoying. With
-its refined radar system it seems to be able to home in on you no matter
-where you try to hide.  The thought of one of those creatures seeking you
-out to drink your blood makes you shudder in disgust. Maybe you'd better
-get away from it quick.
-~
-194 1074006018 50 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 0 13
-7 7 0
-S
-
-~
-F
-
-~
-#11293
-yellow mold~
-a yellow mold~
-A yellow mold is growing on the walls.
-~
-This mold is light yellow to a golden yellow in color. If touched
-roughly, it will emit a cloud of gaseous spores which can be quite
-deadly. Not sure if you should poke it, but what the heck it might be fun
-to see what those spores do. Don't you think?
-~
-64 4096 0 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 0 16
-7 7 3 7168 0 0
-S
-
-~
-F
-
-~
-#11294
-encephalon mole~
-an encephalon mole~
-A gray mole burrows through the tunnels looking for food.
-~
-This small furry animal is nearly blind. It burrows through rocks as
-easily as dirt in its search for food. What is its food you might ask? It
-loves to feed on energy, psychic energy that is! Could be he desires
-yours.
-~
-97 32800 0 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 0 46
-7 7 4 7168 0 0
-P
-generic_psi
-S
-
-~
-F
-
-~
-#11295
-encephalon mole~
-an encephalon mole~
-A gray mole burrows through the tunnels looking for food.
-~
-This small furry animal is nearly blind. It burrows through rocks as
-easily as dirt in its search for food. What is its food you might ask? It
-loves to feed on energy, psychic energy that is! Could be he desires
-yours.
-~
-97 32800 0 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 0 46
-7 7 4 7168 0 0
-P
-generic_psi
-S
-
-~
-F
-
-~
-#11296
-lurker~
-a lurker~
-A large gray like form has attached itself to the ceiling here.
-~
-This creature is quite deadly, and is commonly known as a lurker.  It
-looks like a large manta ray, and the belly has a stone-like texture to
-it. You can usually find them attached to cave ceilings. It looks
-innocent enough, but it does have this bad habit of falling on  you,
-wrapping you in its embrace, and constricting the life out of you. Gee,
-doesn't that sound fun?
-~
-96 0 0 A 3
-33 -12 -12 33d8+721 4d8+15
--1 0 0 16
-7 7 3 112 0 0
-P
-snake
-S
-
-~
-F
-
-~
-#11297
-lurker~
-a lurker~
-A large gray like form has attached itself to the ceiling here.
-~
-This creature is quite deadly, and is commonly known as a lurker.  It
-looks like a large manta ray, and the belly has a stone-like texture to
-it. You can usually find them attached to cave ceilings. It looks
-innocent enough, but it does have this bad habit of falling on  you,
-wrapping you in its embrace, and constricting the life out of you. Gee,
-doesn't that sound fun?
-~
-96 0 0 A 3
-33 -12 -12 33d8+721 4d8+15
--1 0 0 16
-7 7 3 112 0 0
-P
-snake
-S
-
-~
-F
-
-~
-#11298
-yellow mold~
-a yellow mold~
-A yellow mold is growing on the walls.
-~
-This mold is light yellow to a golden yellow in color. If touched
-roughly, it will emit a cloud of gaseous spores which can be quite
-deadly. Not sure if you should poke it, but what the heck it might be fun
-to see what those spores do. Don't you think?
-~
-64 4096 0 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 0 16
-7 7 3 7168 0 0
-S
-
-~
-F
-
-~
-#11299
-strangleweed bed~
-a bed of strangleweed~
-A bed of strangleweed undulates from the force of the current moving it.
-~
-This seaweed is somewhat carnivorous in nature.  It likes wrapping its
-fronds around your body, dragging you down to the bottom where you
-eventually drown.
-~
-98 327940 0 A 3
-35 -14 -14 35d8+816 4d8+17
--1 0 0 16
-7 7 3 0 0 4
-S
-
-~
-F
-
-~
-#11300
-strangleweed bed~
-a bed of strangleweed~
-A bed of strangleweed undulates from the force of the current moving it.
-~
-This seaweed is somewhat carnivorous in nature.  It likes wrapping its
-fronds around your body, dragging you down to the bottom where you
-eventually drown.
-~
-66 65796 0 A 3
-35 -14 -14 35d8+816 4d8+17
--1 0 0 16
-7 7 3 0 0 4
-S
-
-~
-F
-
-~
-#11301
-seaweed~
-a seaweed tendril~
-A seaweed tendril swirls and sways in  the water current.
-~
-A long slimy piece of green seaweed which seems to scratch your skin at
-times when it touches you.
-~
-66 65536 0 A 2
-27 -6 -6 27d8+469 3d8+14
--1 0 0 16
-7 7 3 0 524288 0
-S
-
-~
-F
-
-~
-#11302
-seaweed~
-a seaweed tendril~
-A seaweed tendril swirls and sways in  the water current.
-~
-A long slimy piece of green seaweed which seems to scratch your skin at
-times when it touches you.
-~
-66 65536 0 A 2
-27 -6 -6 27d8+469 3d8+14
--1 0 0 16
-7 7 3 0 524288 0
-S
-
-~
-F
-
-~
-#11303
-seaweed~
-a seaweed tendril~
-A seaweed tendril swirls and sways in  the water current.
-~
-A long slimy piece of green seaweed which seems to scratch your skin at
-times when it touches you.
-~
-66 65536 0 A 2
-27 -6 -6 27d8+469 3d8+14
--1 0 0 16
-7 7 3 0 524288 0
-S
-
-~
-F
-
-~
-#11304
-strangleweed bed~
-a bed of strangleweed~
-A bed of strangleweed undulates from the force of the current moving it.
-~
-This seaweed is somewhat carnivorous in nature.  It likes wrapping its
-fronds around your body, dragging you down to the bottom where you
-eventually drown.
-~
-66 65796 0 A 3
-35 -14 -14 35d8+816 4d8+17
--1 0 0 16
-7 7 3 0 0 4
-S
-
-~
-F
-
-~
-#11305
-green nixie~
-a green nixie~
-A green nixie moves slowly towards you and gazes at you seductively.
-~
-Guess what? This nixie is only a 3 foot tall water sprite.  She is truly
-beautiful. Her voluptuous green body and soulful puppy dog eyes are used
-to charm others to do her bidding. Are you such a person?
-~
-66 65568 0 A 3
-35 -14 -14 35d8+816 4d8+17
--1 0 0 11
-7 7 2
-P
-eleccaster
-S
-
-~
-F
-
-~
-#11306
-nymph~
-a nymph~
-A beautify nymph rests here.
-~
-This creature is the embodiment of loveliness and a triumph of nature.
-She is a women that is forever young, has a sleek figure, long thick
-hair, radiant skin, full lips that are begging for you to kiss them, and
-gentle eyes. Her scent is delightful.  The robe she wears glows, hemmed
-with golden threads and embroidered with rainbow hues of unearthly
-magnificence.
-~
-66 8192 0 A 3
-35 -14 -14 35d8+816 5d8+17
--1 0 0 1
-5 5 2
-S
-
-~
-F
-
-~
-#11307
-nymph~
-a nymph~
-A beautify nymph rests here.
-~
-This creature is the embodiment of loveliness and a triumph of nature.
-She is a women that is forever young, has a sleek figure, long thick
-hair, radiant skin, full lips that are begging for you to kiss them, and
-gentle eyes. Her scent is delightful.  The robe she wears glows, hemmed
-with golden threads and embroidered with rainbow hues of unearthly
-magnificence.
-~
-66 8192 0 A 3
-35 -14 -14 37d8+816 4d8+17
--1 0 0 1
-5 5 2
-S
-
-~
-F
-
-~
-#11308
-spriggan~
-a spriggan~
-A spriggan stands here chattering merrily.
-~
-This creature is very small, about 8 inches tall, and has green hairless
-skin. It chatterers on about nothing in particular, and often changes the
-subject several times. Seems it's always hungry, but doesn't need to eat.
-Their numbers increase daily and they may soon cover the world.
-~
-64 262400 0 A 2
-28 -7 -7 50d8+507 3d5
--1 1850 0 30
-7 7 3 3072 0 0
-S
-
-~
-F
-
-~
-#11309
-spriggan~
-a spriggan~
-A spriggan stands here chattering merrily.
-~
-This creature is very small, about 8 inches tall, and has green hairless
-skin. It chatterers on about nothing in particular, and often changes the
-subject several times. Seems it's always hungry, but doesn't need to eat.
-Their numbers increase daily and they may soon cover the world.
-~
-64 262400 0 A 2
-28 -7 -7 50d8+507 3d5
--1 1850 0 30
-7 7 3 3072 0 0
-S
-
-~
-F
-
-~
-#11310
-spriggan~
-a spriggan~
-A spriggan stands here chattering merrily.
-~
-This creature is very small, about 8 inches tall, and has green hairless
-skin. It chatterers on about nothing in particular, and often changes the
-subject several times. Seems it's always hungry, but doesn't need to eat.
-Their numbers increase daily and they may soon cover the world.
-~
-64 262400 0 A 2
-28 -7 -7 50d8+507 3d5
--1 1850 0 30
-7 7 3 3072 0 0
-S
-
-~
-F
-
-~
-#11311
-spriggan~
-a spriggan~
-A spriggan stands here chattering merrily.
-~
-This creature is very small, about 8 inches tall, and has green hairless
-skin. It chatterers on about nothing in particular, and often changes the
-subject several times. Seems it's always hungry, but doesn't need to eat.
-Their numbers increase daily and they may soon cover the world.
-~
-64 262400 0 A 2
-28 -7 -7 50d8+507 3d5
--1 1850 0 30
-7 7 3 3072 0 0
-S
-
-~
-F
-
-~
-#11312
-vampiric mist~
-the vampiric mist~
-The mist surrounds you with its soft touching tendrils.
-~
-Its form is misty like, with long purplish-blue vaporous tendrils that
-touch you in a reverent embrace as it drains you of all your blood.
-~
-64 4096 -50 A 3
-32 -11 -11 32d8+675 4d8+14
--1 0 108199 18
-7 7 3 0 3072 0
-P
-web_slinger
-S
-
-~
-F
-
-~
-#11313
-vampiric mist~
-the vampiric mist~
-The mist surrounds you with its soft touching tendrils.
-~
-Its form is misty like, with long purplish-blue vaporous tendrils that
-touch you in a reverent embrace as it drains you of all your blood.
-~
-64 4096 -50 A 3
-32 -11 -11 32d8+675 4d8+14
--1 0 108199 18
-7 7 3 0 3072 0
-P
-web_slinger
-S
-
-~
-F
-
-~
-#11314
-fiddler crab~
-a fiddler crab~
-A fiddler crab buries itself in the sand.
-~
-This crab is all black, accept for one claw which is bright red and quite
-gigantic. The smaller claw is used for digging itself into the sand.  You
-can probably guess what the gigantic one  is used for. Ouch, did I
-mention not to grab that thing, it bites!
-~
-196 8 0 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 0 15
-7 7 3 3184 0 0
-S
-
-~
-F
-
-~
-#11315
-fiddler crab~
-a fiddler crab~
-A fiddler crab buries itself in the sand.
-~
-This crab is all black, accept for one claw which is bright red and quite
-gigantic. The smaller claw is used for digging itself into the sand.  You
-can probably guess what the gigantic one  is used for. Ouch, did I
-mention not to grab that thing, it bites!
-~
-196 8 0 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 0 15
-7 7 3 3184 0 0
-S
-
-~
-F
-
-~
-#11316
-sand crab~
-a sand crab~
-A sand crab digs itself into the sand.
-~
-This crab likes to burrow backwards into the sand so that the only thing
-that shows is its eyes. It filters its food from the water that covers
-the beach at times.
-~
-196 10 0 A 2
-28 -7 -7 28d8+507 3d8+15
--1 0 0 15
-5 5 3 7280 0 0
-S
-
-~
-F
-
-~
-#11317
-hermit crab~
-a hermit crab~
-A hermit crab rests on the sand here.
-~
-A crab that uses a shell for protection, as well as its home. 
-~
-198 8 0 A 3
-32 -11 -11 32d8+675 4d8+14
--1 0 0 15
-7 7 3 113 512 0
-S
-
-~
-F
-
-~
-#11318
-maggots~
-maggots~
-A number of maggots lay here on a rotting corpse.
-~
-These are white and bloated worms that like to feed on anything that's
-rotting..
-~
-64 32816 0 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 0 15
-7 7 3 3072 0 2
-P
-snake
-S
-
-~
-F
-
-~
-#OBJECTS
-#11147
-black leather boots~
-a pair of black leather boots~
-A pair of black leather boots lies in the dirt
-~
-~
-9 0 65 0
-5 5 0 0
-3 2500 1200
-A
-17 -15
-L
-15
-#11148
-black scalemail shirt~
-a black scalemail shirt~
-A black scalemail shirt lies in a heap in the dirt.
-~
-use~
-9 0 9 0
-5 5 0 0
-2 4500 2000
-A
-17 -10
-A
-13 10
-L
-15
-#11149
-bastard sword~
-a bastard sword~
-A blood stained sword lies in the dirt.
-~
-a bastard sword~
-5 536870912 8321 355
-0 3 5 3
-14 8450 1000
-A
-40 1
-L
-15
-#11150
-five pointed star~
-a five pointed star~
-A black ebony star lies buried in the dirt.
-~
-~
-11 3 5 786
-0 0 0 0
-1 150 100
-A
-29 16
-L
-15
-#11151
-great seal~
-zee great seal~
-Hidden in the dirt you can just see a touch of shiny gold.
-~
-use~
-5 0 24577 0
-0 2 7 11
-2 750 0
-A
-40 1
-E
-seal~
-This heavy golden seal has the letter 'S' engraved on the bottom of it, and
-was the property of the Sheriff of Nottingham. It's supposed to be used
-to put an impression in heated wax that seals important letters, but
-lately though it seems to have been used as a nutcracker and head basher.~
-L
-10
-#11152
-letter~
-zee letter~
-A blood stained letter with URGENT written on it
-~
-use~
-16 128 16385 0
-0 0 0 0
-1 10 0
-A
-40 -10
-E
-urgent~
-The Crusades aren't going well and I should be home soon.
-
-Your King~
-L
-10
-#11153
-scroll sanctuary~
-a scroll of sanctuary~
-An ancient parchment that is faded and torn lies here.
-~
-use~
-2 0 16385 0
-1 36 0 0
-1 9500 500
-L
-1
-#11154
-banjo~
-a banjo~
-Leaning against the wall is a wooden banjo.
-~
-use~
-25 128 16385 0
-0 0 0 0
-1 50 2
-A
-2 -10
-L
-1
-#11155
-pops corn whiskey~
-a bottle of Pops Corn Whiskey~
-A bottle of Pops Corn Whiskey is laying here.
-~
-use~
-17 16 16385 0
-3 3 3 0
-1 30 0
-L
-1
-#11156
-grape stained apron~
-a grape stained apron~
-An apron covered with grape stains has been discarded here.
-~
-use~
-11 33554464 1025 4194304
-0 0 0 0
-1 25000 15000
-A
-13 15
-A
-5 1
-L
-20
-#11157
-red white bandanna~
-a red and white checkered bandanna
-~
-a red and white cloth lays in a heap on the ground.
-~
-use~
-11 33554432 5 3221225472
-0 0 0 0
-2 0 0
-A
-29 512
-A
-17 -10
-L
-30
-#11158
-ma's grape wine~
-a bottle of grape wine
-~
-A bottle of Ma's Grape Wine rests here.
-~
-use~
-17 16 16385 0
-3 3 3 0
-1 4500 100
-L
-1
-#11159
-sheriffs picture~
-a picture of the Sheriff of Nottingham~
-Sheriff of Nottingham's Picture rests against the wall.
-~
-~
-8 128 16385 0
-0 0 0 0
-2 10 5
-A
-12 -100
-L
-10
-#11160
-sting~
-Sting~
-A small dagger lays at your feet.
-~
-use~
-5 134217732 57345 0
-0 3 12 7
-2 30000 10000
-A
-30 33
-A
-40 2
-E
-dagger~
-A small dagger that lives up to its name.  The pommel has the carving of
-a head of a viper, with its tail circling round and round to form the
-grip.~
-L
-20
-#11161
-acrimonious scepter~
-a Scepter of Acrimonious~
-a glowing scepter lies here.
-~
-use~
-5 33554499 8193 33554432
-0 4 6 6
-8 50000 25000
-A
-30 67
-A
-40 2
-L
-25
-#11162
-corn~
-an ear of corn~
-The favorite food of a crow is laying here.
-~
- use~
-19 0 16385 0
-16 0 0 0
-1 10 1
-E
-ear~
-An ear of corn that is somewhat worm infested and slightly chewed by
-those pesky crows. If your not the squeamish type, maybe you'd like to
-eat it.~
-L
-1
-#11163
-scarecrow hat~
-a scarecrow hat~
-A yellow straw hat lays here on the ground.
-~
-use~
-13 17 17 322
-0 0 0 0
-5 0 -1
-A
-29 33554560
-A
-51 2
-A
-9 15
-L
-60
-#11164
-scarecrow fork~
-a scarecrows fork~
-A rusted pitchfork stands upright with its prongs stuck in the ground.
-~
-use~
-5 65536 8193 0
-0 4 3 13
-9 200 200
-A
-40 1
-L
-10
-#11165
-corn~
-an ear of corn~
-The favorite food of a crow is laying here.
-~
- use~
-19 0 16385 0
-8 0 0 0
-1 10 1
-E
-ear~
-An ear of corn that is somewhat worm infested and slightly chewed by
-those pesky crows. If your not the squeamish type, maybe you'd like to
-eat it.~
-L
-1
-#11166
-metal dagger~
-a metal dagger~
-A metal dagger lays here.
-~
-use~
-5 1 49153 0
-0 3 3 0
-2 25 1
-L
-1
-#11167
-rusted dirk~
-a rusted dirk~
-A dirk with a worn leather pommel and silver blade lies on the ground.
-~
-~
-5 4 24577 0
-0 2 4 0
-1 1 0
-L
-10
-#11168
-mithril dirk~
-a mithril dirk~
-The mithril dirk lays buried in the dirt.
-~
-use~
-5 4 49153 1073741972
-0 3 4 0
-1 75 20
-L
-15
-#11169
-iron dirk~
-an iron dirk~
-An iron dirk's blade is imbedded deeply within the wooden log is here.
-~
-use~
-5 4 49153 384
-0 4 2 0
-1 75 2
-L
-15
-#11170
-buckskin leggings~
-the buckskin leggings
-~
-Leather buckskins that are crumpled, and very dirty have been tossed
-here.
-~
-use~
-9 0 33 798
-10 10 0 0
-3 7500 2500
-A
-17 -20
-L
-20
-#11171
-buckskin boots~
-the buckskin boots~
-Dirty and worn buckskin boots that are smelling up the place lay here.
-~
-use~
-9 2 65 798
-10 10 0 0
-3 12000 7500
-A
-52 2
-A
-14 15
-L
-20
-#11172
-buckskin hauberk~
-a buckskin hauberk
-~
-Laying in a heap is a buckskin hauberk.
-~
-use~
-9 2 9 798
-10 10 0 0
-5 15000 7500
-A
-17 -15
-A
-25 -2
-L
-20
-#11173
-gold coins~
-gold coins~
-A pile of gold lay here. 
-~
-use~
-20 0 1 0
-25000 0 0 0
-1 0 0
-A
-15 25000
-L
-1
-#11174
-black velvet shirt~
-a black velvet shirt~
-A black velvet shirt studded with diamonds lays crumpled on the ground.
-~
-use~
-9 0 9 820
-20 20 0 0
-2 35000 17500
-A
-13 15
-A
-5 1
-A
-9 10
-L
-30
-#11175
-black breeches~
-the black velvet breeches~
-Black velvet breeches lay on the ground.
-~
-use~
-9 33554432 33 820
-15 20 0 0
-4 35000 17500
-A
-17 -15
-A
-1 1
-A
-19 3
-L
-30
-#11176
-silver belt~
-a silver belt~
-A belt made of links of fine silver lays on the ground
-~
-use~
-9 33554432 2049 0
-20 20 0 0
-5 24500 12500
-A
-26 7
-L
-30
-#11177
-black silver cloak~
-a black and silver cloak~
-A black and silver cloak hangs from a peg on the wall.
-~
-use~
-9 33554432 1029 0
-20 20 0 0
-2 50000 25000
-A
-2 2
-A
-17 -30
-A
-18 3
-L
-30
-#11178
-satin gown~
-a white satin gown~
-A soft billowing white satin gown lies crumpled on the ground.
-~
-~
-9 33554432 9 4194364
-15 15 15000 5000
-2 40000 120000
-A
-13 30
-A
-51 10
-A
-17 -30
-L
-60
-#11179
-amethyst earring~
-an amethyst earring~
-A jeweled earring glistens on the ground.
-~
-use~
-11 33554432 262145 0
-0 0 0 0
-2 30000 15000
-A
-12 30
-A
-50 2
-L
-30
-#11180
-amethyst ring~
-a amethyst ring~
-An amethyst ring lies on the ground.
-~
-use~
-11 33554432 3 0
-0 0 0 0
-2 30000 15000
-A
-13 20
-A
-12 30
-L
-30
-#11181
-silver circlet~
-a silver circlet~
-Something shiny and silver is hidden in the dirt.
-~
-use~
-11 33554432 17 830
-0 0 0 0
-2 30000 15000
-A
-12 25
-A
-29 33556480
-L
-30
-#11182
-golden dagger~
-a golden dagger~
-A golden blade with a jewel encrusted pommel lays here.
-~
-use~
-5 33554500 24577 867
-0 3 7 0
-1 100000 50000
-A
-40 3
-A
-2 3
-A
-1 1
-L
-30
-#11183
-beezlebubs dagger~
-Beezlebubs Dagger~
-An ivory handled dagger with a blood encrusted blade lies here.
-~
-~
-5 4 24577 1073741980
-0 2 4 0
-1 3500 750
-A
-19 1
-L
-10
-#11184
-wine barrel~
-a wine barrel~
-A smashed wine barrel lays here leaking liquid.
-ground.
-~
-use~
-17 0 16385 0
-48 48 0 0
-20 50 25
-L
-1
-#11185
-brown robe~
-a brown woolen robe~
-A brown woolen robe lays crumpled in the mud here.
-~
-use~
-9 1 9 0
-5 5 0 0
-3 10000 5000
-A
-17 -10
-L
-10
-#11186
-rope belt~
-a rope belt
-~
-A tattered rope belt lays here.
-~
-use~
-11 0 2049 0
-0 0 0 0
-1 1000 500
-A
-13 5
-L
-10
-#11187
-elm staff~
-a staff of elm~
-A bent and twisted staff made out of elm wood lays on the ground.
-~
-use~
-5 0 8193 892
-0 3 5 0
-6 10000 5000
-A
-19 1
-A
-40 1
-L
-15
-#11188
-blinking ring~
-a ring of blinking~
-Something glitters on the ground here.
-~
-use~
-11 33554433 3 884
-0 0 0 0
-2 20000 8000
-A
-17 -20
-L
-20
-#11189
-leather pouch~
-a leather pouch~
-A well worn leather pouch lays on the ground.
-~
-use~
-15 0 16385 0
-250 0 0 0
-1 1 0
-L
-1
-#11190
-cherry pie~
-a cherry pie~
-A delicious looking cherry pie lays here waiting for you to eat it.
-~
-use~
-19 16 1 0
-5 0 0 0
-1 3 0
-L
-1
-#11191
-blueberry pie~
-a blueberry pie~
-A delicious looking blueberry pie lays here waiting for you to eat it.
-~
-use~
-19 16 1 0
-3 0 0 0
-1 3 0
-L
-1
-#11192
-iron sword~
-an iron sword~
-A sharp looking sword lays on the ground at your feet.
-~
-use~
-5 4 8193 0
-0 2 6 0
-3 100 50
-L
-1
-#11193
-scythe~
-death's scythe~
-A gleaming scythe sickle lays here radiating with destructive power.
-~
-use~
-5 33554496 24577 361
-0 4 12 0
-12 100000 50000
-A
-30 74
-A
-2 1
-A
-40 3
-L
-35
-#11194
-tin cup~
-a tin cup~
-A tin cup lies here partially buried in the mud.
-~
-use~
-17 132 16385 0
-3 3 3 0
-1 10 0
-A
-9 -15
-L
-1
-#11195
-flaming rod~
-a flaming rod~
-A flaming rod that brings justice to those who do wrong.
-~
-use~
-6 33554753 8193 1073741824
-0 3 8 6
-10 250000 100000
-A
-30 57
-L
-35
-#11196
-wings flame~
-the wings of flame~
-These wings are flaming brightly before you.
-~
-use~
-11 33554465 131073 1073741824
-0 0 0 0
-5 350000 250000
-A
-25 -2
-A
-29 134217728
-L
-35
-#11197
-scales justice~
-the scales of justice~
-The scales of justice lay here.
-~
-use~
-11 33554436 16385 1073741824
-0 0 0 0
-3 25000 12500
-A
-12 30
-A
-4 1
-A
-5 -1
-L
-35
-#11198
-red robes~
-red robes~
-A pile of red silk lies crumpled on the ground.
-~
-use~
-11 33554433 1025 1073741824
-0 0 0 0
-3 50000 25000
-A
-26 1
-A
-9 5
-A
-17 -5
-E
-robe~
-These robes are made of the finest silk and have a black dragon delicately embroidered on the back of it.~
-L
-35
-#11199
-wings flight~
-wings of flight~
-Wings of flight lay on the ground here.
-~
-use~
-11 33554465 131073 1073741824
-0 0 0 0
-3 40000 20000
-A
-29 2048
-A
-1 1
-L
-30
-#11200
-white robe~
-a white robe~
-A white robe lays on the ground in a heap.
-~
-use~
-11 1 1025 1073741824
-0 0 0 0
-3 150 0
-A
-9 -5
-L
-30
-#11201
-golden trumpet~
-a golden trumpet~
-A trumpet of fine gold lays here waiting to be used.
-~
-use~
-3 4 16385 0
-4 10 10 38
-5 5000 2500
-L
-1
-#11202
-robe emerald green~
-an emerald green robe~
-A satin robe lays crumpled in the dirt.
-~
-use~
-11 33554432 1025 1140850688
-0 0 0 0
-3 100000 50000
-A
-13 15
-A
-29 65536
-A
-51 1
-L
-35
-#11203
-lily white~
-white lily~
-A glowing white lily lays here.
-~
-use~
-3 16 16385 0
-30 5 5 28
-1 5000 2500
-L
-35
-#11204
-wings iridescence~
-wings of iridescence~
-Soft glowing wings lay here.
-~
-use~
-11 33554433 131073 0
-0 0 0 0
-4 100000 50000
-A
-29 2048
-L
-30
-#11205
-crystal shard~
-a crystal shard~
-A large shard of crystal lays here pulsating with light.
-~
-use~
-1 1 16385 0
-0 0 0 0
-5 2500 0
-L
-1
-#11206
-dawn~
-Dawn~
-A gleaming sword lays here.
-~
-use~
-5 570425412 8193 1073741824
-0 5 6 3
-15 300000 150000
-A
-26 512
-A
-30 87
-A
-18 1
-L
-30
-#11207
-wings sky-blue~
-sky-blue wings~
-A pair of sky-blue wings lay on the ground here.
-~
-use~
-11 33554465 131073 1073741824
-0 0 0 0
-4 35000 17500
-A
-2 2
-A
-29 16
-L
-35
-#11208
-robes powerlessness~
-Robes of Powerlessness~
-A multi-colored pile of cloth lays in a heap on the ground.
-~
-use~
-11 208 9 0
-0 0 0 0
-5 1500 0
-A
-1 -3
-A
-3 -1
-A
-2 -1
-L
-35
-#11209
-robes energy~
-Robes of Energy~
-A soft gray robes lays on the ground.
-~
-use~
-11 33554736 9 1073741824
-0 0 0 0
-3 15000 7500
-A
-26 4
-A
-17 -15
-L
-35
-#11210
-halo~
-a halo~
-A golden hoop lays here, partially buried in the dirt.
-~
-use~
-11 33554437 1048577 1610612736
-0 0 0 0
-2 10000 5000
-A
-12 20
-A
-9 10
-L
-20
-#11211
-white robe~
-a white robe~
-a white robe lays crumpled on the ground.
-~
-use~
-9 16 9 444
-3 3 0 0
-3 2500 1250
-L
-25
-#11212
-golden wings~
-the golden wings~
-A  pair of golden  wings, made of spun gold, lays here.
-~
-use~
-11 33554434 131073 1073742088
-0 0 0 0
-2 10000 5000
-A
-17 -10
-L
-25
-#11213
-harp~
-a golden harp~
-A golden harp lays here.
-~
-use~
-3 4 16385 0
-41 5 5 36
-2 5000 2500
-L
-25
-#11214
-flute pans~
-Pans Flute~
-Pans flute lays here.
-~
-use~
-3 36 16385 0
-5 5 5 153
-2 15000 7500
-L
-30
-#11215
-robe rainbow hues~
-a robe of rainbow hues~
-A robe that's embroidered with threads of rainbow hues lays here.
-~
-use~
-11 144 1025 0
-0 0 0 0
-2 100 0
-A
-17 20
-A
-40 -20
-L
-20
-#11216
-robes patched brown~
-A patched brown robe~
-A brown robe covered with patched is here.
-~
-use~
-9 33554448 1033 0
-4 4 0 0
-3 25000 5000
-A
-1 3
-L
-35
-#11217
-telescope~
-a telescope~
-A brass telescope is here.
-~
-use~
-11 33554436 16385 0
-0 0 0 0
-5 50000 25000
-A
-29 524322
-L
-25
-#11218
-hat stupidity~
-a brown hat~
-A patched brown floppy hat, with a feather in its brim, is here..
-~
-use~
-11 144 17 0
-0 0 0 0
-2 0 0
-A
-3 -7
-A
-12 -40
-L
-1
-#11219
-cupid bow~
-Cupid's Bow~
-A silver bow with a magical radiance lays here.
-~
-use~
-6 33554470 8193 67108864
-17 10 10 30
-14 30000 15000
-A
-40 3
-A
-2 1
-L
-30
-#11220
-cupids arrow~
-Cupid's Arrow~
-An arrow of Cupids lays here.
-~
-use~
-7 33554436 1 67108864
-5 10 10 30
-3 10000 5000
-A
-40 3
-L
-30
-#11221
-crossbow sherwood~
-a crossbow~
-A crossbow lays here on the ground.
-~
-use~
-6 16 1 0
-10 5 5 1
-15 10000 5000
-A
-1 1
-A
-40 1
-L
-20
-#11222
-arrow feathers green~
-an arrow~
-A wooden arrow with green feathers lays here.
-~
-use~
-7 16 1 0
-50 3 5 1
-5 1200 600
-A
-40 2
-L
-20
-#11223
-silver plate gauntlets~
-the silver gauntlets~
-A bright pair of silver gauntlets lay here.
-~
-use~
-9 33554436 129 1140851433
-0 0 0 0
-5 10000 10000
-A
-17 -20
-A
-40 1
-E
-gauntlets plate gauntlets~
-This pair of gauntlets looks very strong,there are no scratches evident in its surface.~
-L
-30
-#11224
-silver plate sleeves~
-some silvery plate sleeves~
-Some silvery sleeves are here waiting to be picked up by their owner.
-~
-use~
-9 33554436 257 1140851433
-0 0 0 0
-5 10000 10000
-A
-17 -20
-A
-40 1
-E
-silvery plate sleeves~
-This pair of sleeves looks to be the perfect fit for you, they look quite strong and durable.
-~
-L
-30
-#11225
-silver plate boots~
-the silver boots~
-A shining pair of silver boots lay here, waiting for someone to try them.
-~
-use~
-9 33554436 65 1140851433
-0 0 0 0
-5 10000 10000
-A
-14 10
-A
-33 10
-A
-17 -10
-E
-boots silver plate~
-There are a pair of silvery boots sitting here they look so bright it almost hurts to look at them,
-~
-L
-30
-#11226
-silver plate legs~
-the silvery leg guards~
-These silver guards look as if they might fit your legs quite well.
-~
-use~
-9 33554436 33 1140851433
-0 0 0 0
-5 10000 10000
-A
-17 -20
-A
-40 1
-#11227
-silver plate helm~
-a silver helm~
-A silver helm is forgotten here.
-~
-use~
-9 33554436 17 1140851433
-0 0 0 0
-5 10000 10000
-A
-17 -20
-A
-2 1
-E
-helm silver plate~
-This helm looks like it would be good to have in a battle.
-~
-L
-30
-#11228
-silver plate breastplate~
-a breastplate~
-A burnished silver breastplate lies here in the dust.
-~
-use~
-3 33554436 9 1140851433
-0 0 0 0
-5 10000 10000
-A
-51 2
-A
-17 -10
-E
-breastplate plate~
-This breastplate looks like it could be very useful in a battle, it almost glows with its own light.
-~
-L
-30
-#11229
-silver plate neckguard~
-a neckguard~
-A silver neckguard gleams brightly.
-~
-use~
-9 33554436 5 1140851433
-0 0 0 0
-5 10000 10000
-A
-26 64
-A
-17 -20
-E
-silver plate neckguard~
-The silver plate is waiting for some hero to don it and wear it to victory. It is burnished silver and looks to be very strong.
-~
-L
-30
-#11230
-silver plate visor~
-a silver visor~
-A silver visor lies here waiting to be worn.
-~
-use~
-9 33554436 524289 1140851433
-0 0 0 0
-5 10000 10000
-A
-26 131072
-A
-25 -2
-A
-26 32
-E
-visor silver~
-The silver visor looks small and unimportant but has often proved quite useful in battle.~
-L
-30
-#11231
-silver wrist guard wristguard~
-the silver wristguards~
-Silver wrist guards are here on a hook.
-~
-use~
-9 33554436 4097 1140851433
-0 0 0 0
-5 10000 10000
-A
-5 1
-A
-40 1
-A
-1 1
-E
-silver wristguards~
-  The silver wrist guard is quite bright and you can barely make out
-the delicate scrollwork of magical runes on it.  The runes flare
-briefly then fade away into invisibility.
-~
-L
-30
-#11232
-shadow neckguard~
-the shadow neckguard~
-A shadowy piece of equipment is here. You can't make out what it is.
-~
-use~
-9 33554436 5 2214593265
-0 0 0 0
-5 10000 10000
-A
-26 32
-A
-17 -20
-E
-shadow neckguard~
-The shadow neckguard is covered in small hard glyph that flare brightly as you watch.
-~
-L
-30
-#11233
-shadow helm~
-the shadowy helm~
-A shadowy piece of equipment is here. You can't make out what it is.
-~
-use~
-9 33554436 17 2214593265
-0 0 0 0
-5 10000 10000
-A
-40 1
-A
-17 -20
-E
-shadow helm~
-This helm is hard to see it fades in and out of the shadows even the glowing runes are difficult to see.
-~
-L
-30
-#11234
-shadow plate~
-the shadow plate~
-A shadowy piece of equipment is here. You can't make out what it is.
-~
-use~
-9 33554436 9 2214593265
-0 0 0 0
-5 10000 10000
-A
-26 32
-A
-29 1048576
-A
-17 10
-E
-shadow plate~
-The shadowy plate is covered in small hard runes that glow with a deep red light,~
-L
-30
-#11235
-shadow leg plates~
-the shadowy leg plates~
-A shadowy piece of equipment is here.  You can't make out what it is.
-~
-use~
-9 33554436 33 2214593265
-0 0 0 0
-5 10000 10000
-A
-2 3
-A
-17 -30
-E
-shadow leggings~
-The shadowy leggings move almost on their own, they quiver in place but when you touch them you feel nothing.
-~
-L
-30
-#11236
-shadow boots~
-the shadowy boots~
-A shadowy piece of equipment is here. You can't make out what it is.
-~
-use~
-9 33554436 65 2214593265
-0 0 0 0
-5 10000 10000
-A
-29 524288
-A
-14 10
-A
-17 -10
-E
-boots armor~
-The shadowy boots look dull and black, you nudge it slightly and it disappears reappearing only after it stops moving.~
-L
-30
-#11237
-shadow gloves~
-the shadowy gloves~
-A shadowy piece of equipment is here. You can't make out what it is.
-~
-use~
-9 33554436 129 2214593265
-0 0 0 0
-5 10000 10000
-A
-40 3
-A
-17 -10
-A
-1 1
-E
-gloves shadow~
-These gloves are thin but strangely heavy for cloth, you lift one and feel a surge of strength,
-~
-L
-30
-#11238
-cloak of shadows~
-the cloak of shadow~
-A shadowy piece of equipment is here. You can't make out what it is.
-~
-use~
-9 33554436 1025 2214593265
-0 0 0 0
-5 10000 10000
-A
-26 512
-A
-26 4096
-A
-26 8
-A
-19 -5
-L
-30
-#11239
-shadow armguards~
-the shadowy armguards~
-A shadowy piece of equipment is here. You can't make out what it is.
-~
-use~
-9 33554436 257 2214593265
-0 0 0 0
-5 10000 10000
-A
-2 3
-A
-17 -15
-L
-30
-#11240
-shadow sword~
-the sword of shadows~
-A shadowy piece of equipment is here. You can't make out what it is.
-~
-use~
-5 167772164 24577 2214593265
-0 5 6 0
-20 30000 30000
-A
-30 30
-A
-40 3
-E
-shadow sword~
-This sword is dark and the blade hard to see, there is a strange glow to the blade and you wonder what it could mean.
-~
-L
-35
-#11241
-silver broad sword~
-the silver broad sword~
-A silver broad sword is here.
-~
-use~
-5 167772164 24577 1140851433
-0 5 6 0
-20 30000 30000
-A
-30 57
-A
-40 3
-E
-silver broadsword broad sword~
-This silver sword is very impressive its simple blade looks durable and strong.
-~
-L
-35
-#11242
-coffin box black~
-a coffin~
-A black coffin rests here waiting for another soul.
-~
-use~
-15 16 1 0
-350 0 0 0
-10 0 0
-L
-30
-#11243
-wreath green~
-a wreath~
-A green wreath with yellow and white flowers lays here.
-~
-use~
-11 17 17 0
-0 0 0 0
-1 5000 0
-A
-26 2
-A
-12 10
-L
-20
 #ZONE
 #11147
 Sherwood Forest~
@@ -9969,4 +10198,3 @@ D 0     11173     3     0    corn field 1027 w 1021
 D 0     11181     3     1    blacksmith 1035 w 1020
 *                      FINISHED!!!!!!!!!!!!!!!!!!!!!!!!!
 S
-#SHOPS

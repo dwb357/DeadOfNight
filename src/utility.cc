@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/12/31 05:09:51 $						  *
-*  $Revision: 1.124 $							  *
+*  $Date: 1998/12/31 21:21:49 $						  *
+*  $Revision: 1.125 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2705,7 +2705,7 @@ void unmeditate(char_data* ch)
     if(IS_AFFECTED(ch, AFF_MEDITATE))
     {
 	bit_affect_from_char(ch, AFF_MEDITATE);
-	send_to_char("You enter a more concious state.\n\r", ch);
+	send_to_char("You enter a more conscious state.\n\r", ch);
     }
 }
 
