@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:04:48 $
-*  $Revision: 1.80 $
+*  $Date: 2002/10/22 02:00:18 $
+*  $Revision: 1.81 $
 */
 
 #include "system.h"
@@ -375,7 +375,7 @@ public:
         }
 
         // verify the owner
-        if(mOwner != ch->name.lower()) {
+        if(mOwner != GET_IDENT(ch)) {
             send_to_char("Sorry, you'll have to find your own house.\n\r",ch);
             return(FALSE);
         }

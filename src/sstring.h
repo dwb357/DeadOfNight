@@ -5,8 +5,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:07:24 $
-*  $Revision: 1.15 $
+*  $Date: 2002/10/23 00:37:27 $
+*  $Revision: 1.16 $
  */
 
 #include <cstdio>
@@ -22,10 +22,10 @@ public:
     sstring_t(const std::string& src) : std::string(src) {}
     sstring_t(FILE* fp);
 
-    sstring_t&	lower(void);
+    sstring_t&	make_lower(void);
     sstring_t	lower(void) const;
 
-    sstring_t&	capitalize(void);
+    sstring_t&	make_capitalize(void);
     sstring_t	capitalize(void) const;
 
     operator const char*(void) const {

@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 22:23:13 $
-*  $Revision: 1.143 $
+*  $Date: 2002/10/23 00:14:52 $
+*  $Revision: 1.144 $
  */
 
 
@@ -1076,6 +1076,9 @@ int read_player(char_data* ch, FILE* fp, int flags) {
                 ch->armor = armor;
             }
         }
+
+	ch->name.make_lower();
+	ch->name.make_capitalize();
     }
 
     if(flags & READ_ALIASES) {

@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:07:23 $
-*  $Revision: 1.18 $
+*  $Date: 2002/10/23 00:37:27 $
+*  $Revision: 1.19 $
  */
 
 #include "system.h"
@@ -60,7 +60,7 @@ void sstring_t::fread(FILE* fp)
     }
 }
 
-sstring_t& sstring_t::lower(void) 
+sstring_t& sstring_t::make_lower(void) 
 {
     char	temp[size() + 1];
 
@@ -71,7 +71,7 @@ sstring_t& sstring_t::lower(void)
     return *this;
 }
 
-sstring_t& sstring_t::capitalize(void)
+sstring_t& sstring_t::make_capitalize(void)
 {
     if(size() > 0)
 	replace(0, 1, 1, toupper(at(0)));
@@ -81,10 +81,15 @@ sstring_t& sstring_t::capitalize(void)
 
 sstring_t sstring_t::lower(void) const
 {
-    return sstring_t(*this).lower();
+    char	temp[size() + 1];
+
+    strcpy(temp, c_str());
+    std::lcase(temp);
+
+    return sstring_t(temp);
 }
 
 sstring_t sstring_t::capitalize(void) const
 {
-    return sstring_t(*this).capitalize();
+    return sstring_t(*this).make_capitalize();
 }

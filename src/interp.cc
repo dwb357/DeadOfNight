@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:03:20 $
-*  $Revision: 1.112 $
+*  $Date: 2002/10/22 02:00:16 $
+*  $Revision: 1.113 $
 */
 
 #include "system.h"
@@ -775,8 +775,9 @@ void enter_game(descriptor_data* d, int to_room) {
     int time_off;
     char_data* ch = FindChar(d->character);
 
-    print_see_log(ch, "%s(%s) connected", GET_IDENT(ch).c_str(), d->hostname.c_str());
-    print_see_log(ch, "Loading %s's equipment", GET_IDENT(ch).c_str());
+    print_see_log(ch, "%s(%s) connected",
+		  ch->name.c_str(), d->hostname.c_str());
+    print_see_log(ch, "Loading %s's equipment", ch->name.c_str());
 
     connected++;
 

@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:00:50 $
+*  $Revision: 1.52 $
 */
 
 #include "system.h"
@@ -718,7 +718,7 @@ public:
 
     // override TellAll to use the actual logging functions
     void	TellAll(char_data* sender, const char* mesg) {
-        print_see_log(sender, mMesgFormat, GET_IDENT(sender).c_str(), mesg);
+        print_see_log(sender, mMesgFormat, GET_REAL_NAME(sender), mesg);
     }
 };
 
