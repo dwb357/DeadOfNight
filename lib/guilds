@@ -12,7 +12,7 @@ end
 create CGuild
 	number		3
 	name		"SOLARIAN"
-	master		"Stormy"
+	master		"Henry"
 	entry		15
 end
 create CGuild
