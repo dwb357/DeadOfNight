@@ -24,6 +24,8 @@ public:
     void append(const sstring_t& str) {
         append(str.c_str());
     }
+    void append(char c);
+
     void center(const char* str, int width);
     int printf(const char* fmt, ...);
 

@@ -61,6 +61,13 @@ void string_block::append(const char *str) {
     cur += slen;
 }
 
+void string_block::append(char c) {
+    require(cur + 2);
+
+    data[cur++] = c;
+    data[cur] = 0;
+}
+
 void string_block::center(const char* str, int width) {
     int len;
 
