@@ -4907,6 +4907,7 @@ G 1     1694     100          ; Travel berry
 G 2     1755     100          ; a dark blue potion
 G 3     1754     100          ; a deep-green potion
 G 4     1753     100          ; a glowing blue vial
+L 0	1754	 100	      ; hard limit on deep-green potions
 M 0     1711     27     1833    ; the vulture
 M 0     1694     14     1833    ; the bodyguard
 M 0     1738     1     1833    ; Braheem
