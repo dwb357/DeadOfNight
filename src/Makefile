@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1997/06/24 00:48:04 $
-#  $Revision: 1.44.2.1 $
+#  $Date: 1997/06/25 06:21:50 $
+#  $Revision: 1.46 $
 #
 
 C = cc
@@ -30,6 +30,7 @@ MAKEDEP=gcc
 SYS_CFLAGS = -m486
 SYS_HEADER = s-linux.h
 SYS_LDFLAGS =
+BINSTALL_FLAGS = -m 0775
 RANLIB = ranlib
 ##
 PROFILE =
@@ -262,10 +263,10 @@ all : dmserver db.a
 install: $(INST_BIN) db.a
 
 $(BINDIR)% : %.sh
-	install $< $@
+	install $(BINSTALL_FLAGS) $< $@
 
 $(BINDIR)% : %
-	install -s $< $@
+	install $(BINSTALL_FLAGS) -s $< $@
 
 dmserver : $(DMS_O)
 	test ! -f dmserver || mv -f dmserver dms.old

@@ -1,4 +1,5 @@
 BIN=	../bin
+BINSTALL_FLAGS = -m 0775
 
 SRCS =	main.cc ListEditor.cc 				\
 	Object.cc ObjectAffect.cc ExtraDesc.cc		\
@@ -51,7 +52,7 @@ TAGS:	$(SRCS) $(HDRS)
 install:$(BIN)/dbedit
 
 $(BIN)/dbedit:	dbedit
-	install -s dbedit $(BIN)/dbedit
+	install $(BINSTALL_FLAGS) -s dbedit $(BIN)/dbedit
 
 -include Depends
 

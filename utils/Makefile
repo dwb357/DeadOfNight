@@ -4,6 +4,7 @@
 SRCDIR = ../src
 CFLAGS = -g
 CXXFLAGS = -I$(SRCDIR) -g
+BINSTALL_FLAGS = -m 0775
 
 BINS =	\
 	equip \
@@ -70,13 +71,13 @@ all:	$(UTILS)
 install: $(INST_BIN)
 
 $(BINDIR)% : %.sh
-	install $< $@
+	install $(BINSTALL_FLAGS) $< $@
 
 $(BINDIR)% : %.pl
-	install $< $@
+	install $(BINSTALL_FLAGS) $< $@
 
 $(BINDIR)% : %
-	install -s $< $@
+	install $(BINSTALL_FLAGS) -s $< $@
 
 tar:
 	tar cvf - $(FILES) | gzip > $(TAR_FILE)
