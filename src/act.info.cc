@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/06 23:14:55 $
-*  $Revision: 1.135 $
+*  $Date: 1999/06/07 01:16:09 $
+*  $Revision: 1.136 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1802,7 +1802,7 @@ void do_who(char_data *ch, char *argument, int cmd)
             case '7':
 	    case '8':
 	    case '9':
-		classes |= 1 << (*argument - '1');
+		classes |= 1 << (*argument - '0');
 		break;
 	    case 'w':	wanted = TRUE;			break;
 	    default:
@@ -1810,7 +1810,7 @@ void do_who(char_data *ch, char *argument, int cmd)
 		send_to_char("[-]r=real names\n", ch);
 		send_to_char("[-]d=linkdead g=God o=Mort a=dead&active\n\r",
 			     ch);
-		send_to_char("[1]Ma [2]Cl [3]Wa [4]Th [5]Dr [6]Ra [7]Ps [8]Pa [9]Sh\n\r", ch);
+		send_to_char("[0]Ma [1]Cl [2]Wa [3]Th [4]Pa [5]Dr [6]Ps [7]Ra [8]Sh\n\r", ch);
 		send_to_char("--------\n\r", ch);
 		return;
 	    }
