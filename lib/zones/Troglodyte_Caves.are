@@ -1,1649 +1,3 @@
-#ROOMS
-#4351
-Ancient Road~
-  Long ago, this road must have been a thoroughfare, as it is easily
-forty feet across.  The stones that form it are still in very good shape
-here, as the elements have not been able to abuse it here as they have
-where it is exposed to the open sky.  You are now in tunnel proper, this
-distinction being marked by the gradual reduction of light from the
-entrance to nearly nothing - it is now only a small semi-circle of light
-in the distance to the north.  At this point, only your light source
-allows you to see.  The road, however, continues as before; straight,
-flat, and serviceable for travel. 
-~
-63 9 0
-D2
-~
-~
-0 -1 4352
-D3
-~
-~
-0 -1 4350
-S
-#4352
-Ancient Road~
-  Long ago, this road must have been a thoroughfare, as it is easily
-forty feet across.  The stones that form it are still in very good
-shape here, as the elements have not been able to abuse it here as they
-have where it is exposed to the open sky.  The road continues to the
-north and south here.  There are some skeletons in the middle of the
-road here, along with a small cart and a few broken arrows and a few
-other miscellaneous broken items.  They look like they were heading
-north, although it's hard to tell for sure.  Clearly, whoever these
-people were, they have been dead for a very long time 
-~
-63 9 0
-D0
-~
-~
-0 -1 4351
-D2
-~
-~
-0 -1 4353
-E
-items broken~
-There are fragments from a wooden shield, and several pieces of shattered
-pottery, plus scraps of armor and a broken dagger.
-~
-E
-skeleton skeletons bones~
-They have been completely stripped, and are now quite brittle with age. The
-smaller one looks like it probably belonged to a humanoid female, the larger
-to a humanoid male. Possibly a husband and wife. The bones of the male are
-broken in a few places.
-~
-S
-#4353
-Ancient Road~
-  Long ago, this road must have been a thoroughfare, as it is easily
-forty feet across.  The stones that form it are still in very good
-shape here, as the elements have not been able to abuse it here as
-they have where it is exposed to the open sky.  You are now well into
-a tunnel through a mountain range.  It is impossible to see an exit
-to the north or south, and you are now too far into the passage for
-the elements to reach in any form.  As a result, the air is stale
-and unpleasant.  It only becomes more so to the south, though it is
-better to the north. 
-~
-63 9 0
-D0
-~
-~
-0 -1 4352
-D2
-~
-~
-0 -1 4354
-S
-#4354
-Ancient Road~
-  Long ago, this road must have been a thoroughfare, as it is easily
-forty feet across.  The stones that form it are still in very good
-shape here, as the elements have not been able to abuse it here as
-they have where it is exposed to the open sky.  There's a break in
-the monotony of the tunnel walls here, as there is a large hole in
-the east wall that was apparently a way-station for weary travelers
-many an age ago.  The road continues to the north and south; it is
-flat and smooth, shooting straight through the mountain's heart. 
-~
-63 9 0
-D0
-~
-~
-0 -1 4353
-D1
-~
-~
-0 -1 4413
-D2
-~
-~
-0 -1 4355
-S
-#4355
-Ancient Road~
-  Long ago, this road must have been a thoroughfare, as it is easily
-forty feet across.  The stones that form it are still in very good
-shape here, as the elements have not been able to abuse it here as
-they have where it is exposed to the open sky.  The air is musty
-here, like one would expect from an area that has not been traveled
-in ages untold. The road continues to the north and south as far as
-your light can tell you.  You sense the oppressive weight of millions
-of tons of rocks hanging over your head, and marvel again at those
-who made this road so long ago. 
-~
-63 9 0
-D0
-~
-~
-0 -1 4354
-D2
-~
-~
-0 -1 4356
-S
-#4356
-Ancient Road~
-  Abruptly, the road ends here in a tremendous cave-in to the south.
-It isn't clear how long ago the earth shifted and the roof of the
-tunnel collapsed, but it is clear that no further travel to the south
-is possible this way.  You spot a few bones and pieces of broken
-equipment here, and the shadows your light casts off the large stones
-among those that block your passage seem to dance and flicker evilly.
-You have a strong urge to flee. 
-~
-63 9 -1 80 4357 1 0
-D0
-~
-~
-0 -1 4355
-D3
-~
-secret~
-1 -1 4358
-S
-#4357
-Ambush!~
-  Well, you've found an explanation for the broken bones.  A party
-of well armed troglodytes have marked your travel down the road and
-have been waiting patiently for you to arrive.  They seem to have
-come from a small hole in the west wall you hadn't noticed before,
-as it was partially hidden by one of the large rocks that has fallen
-from the ceiling. 
-~
-63 521 1
-D0
-~
-~
-0 -1 4355
-D3
-~
-~
-0 -1 4358
-S
-#4358
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4359
-D1
-~
-secret~
-1 -1 4356
-D2
-~
-~
-0 -1 4369
-D3
-~
-~
-0 -1 4369
-S
-#4359
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4360
-D1
-~
-~
-0 -1 4364
-D2
-~
-~
-0 -1 4362
-D3
-~
-~
-0 -1 4361
-S
-#4360
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4361
-D1
-~
-~
-0 -1 4364
-D2
-~
-~
-0 -1 4362
-D3
-~
-~
-0 -1 4363
-S
-#4361
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4361
-D1
-~
-~
-0 -1 4370
-D2
-~
-~
-0 -1 4363
-D3
-~
-~
-0 -1 4362
-S
-#4362
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4361
-D2
-~
-~
-0 -1 4364
-D3
-~
-~
-0 -1 4368
-S
-#4363
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4362
-D1
-~
-~
-0 -1 4371
-D2
-~
-~
-0 -1 4365
-D3
-~
-~
-0 -1 4363
-S
-#4364
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4364
-D1
-~
-~
-0 -1 4369
-D2
-~
-~
-0 -1 4366
-D3
-~
-~
-0 -1 4361
-S
-#4365
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and entrances. The
-ground is more or less even, but the passage walls are so similar in kind
-that it is impossible to differentiate one passage from another by them. 
-There are exits leading in all four compass directions.  The tunnel floor
-has been worn smooth by the passage of many feet.
-~
-63 9 1
-D0
-~
-~
-0 -1 4362
-D1
-~
-~
-0 -1 4373
-D2
-~
-~
-0 -1 4363
-D3
-~
-~
-0 -1 4364
-S
-#4366
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4363
-D1
-~
-~
-0 -1 4364
-D2
-~
-~
-0 -1 4372
-D3
-~
-~
-0 -1 4358
-S
-#4367
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4366
-D1
-~
-~
-0 -1 4367
-D2
-~
-~
-0 -1 4369
-D3
-~
-~
-0 -1 4372
-S
-#4368
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4364
-D1
-~
-~
-0 -1 4372
-D2
-~
-~
-0 -1 4368
-D3
-~
-~
-0 -1 4361
-S
-#4369
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4358
-D1
-~
-~
-0 -1 4369
-D2
-~
-~
-0 -1 4367
-D3
-~
-~
-0 -1 4359
-S
-#4370
-Spider Cave~
-  This might have been a troglodyte cave at one time, but it is
-currently inhabited by a couple of really hungry looking cave
-spiders. It's hard to read their expressions, but they seem to be
-looking at you in a manner that implies you are going to be lunch.
-You notice a lot of broken bones on the floor here, and there are
-some partially drained troglodyte corpses up in the webbing that is
-suspended from the ceiling. 
-~
-63 9 1
-D3
-~
-~
-0 -1 4361
-S
-#4371
-Caves of the Troglodytes~
-  You have entered a small, smelly cave.  There are bits of junk
-scattered about the dirty floor, personal things of the cave's occupant
-- a large and particularly evil looking troglodyte.  The conditions
-he is living in are pitiful, and you turn your nose in disgust at
-the remains of a rotted tunnel rat that he discards as you enter.
-Looks like he's found a more appetizing meal. 
-~
-63 9 1
-D2
-~
-~
-0 -1 4363
-S
-#4372
-Caves of the Troglodytes~
-  This cave is really nothing more than a slightly larger tunnel than
-most, but it serves as an outpost for several troglodyte watchmen,
-who don't seem to think much of your visit.  They don't like your
-light very much.  In fact, from their behavior you might even think
-they don't like you! 
-~
-63 9 1
-D0
-~
-~
-0 -1 4368
-D1
-~
-~
-0 -1 4366
-D2
-~
-~
-0 -1 4367
-D3
-~
-~
-0 -1 4373
-S
-#4373
-Caves of the Troglodytes~
-  You seem to have stumbled upon an outpost of the troglodytes that live
-in this region.  In fact, from the sounds and glimpses to movement
-you see to the west, you might have stumbled upon a troglodyte
-settlement. There are several large troglodytes here will be glad to
-show you around. Well, they might be willing to at least carry bits
-of you around, after they're done taking you apart. 
-~
-63 9 1
-D1
-~
-~
-0 -1 4368
-D3
-~
-~
-0 -1 4374
-S
-#4374
-Caves of the Troglodytes~
-  This cave is apparently home to a bunch of real slobs.  Not
-surprisingly, it is adolescent troglodytes that live here.  There are
-pieces of broken bone and little bits of metal and glass scattered
-about the floor, as well as the "valuables" of the cave's residents.
-You can hear the sounds of metal hitting metal coming from the north,
-and there are also exits to the west and east. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4375
-D1
-~
-~
-0 -1 4373
-D3
-~
-~
-0 -1 4377
-E
-valuables~
-There are bits of broken armor, the skull of a tunnel rat, pieces of string
-and other such items of little worth.
-~
-S
-#4375
-Caves of the Troglodytes~
-  This cave is clearly a practice area for young troglodytes to hone
-their skills of maiming and killing.  The cave wall is an impressive
-dark brown - dried blood from the less successful of those tutored
-here. Apparently they play-fight awfully rough.  The broken weapons and
-scraps of armor lying about testify to this fact as well.  There are
-exits to the south and west. 
-~
-63 9 1
-D2
-~
-~
-0 -1 4374
-D3
-~
-~
-0 -1 4376
-S
-#4376
-Caves of the Troglodytes~
-  Mmm, you can smell some delicious tunnel rat stewing here, a cave
-that is quite apparently the cooking area for the troglodytes living
-around here.  There are a few pots and pans here, though they are
-barely recognizable as such.  The small fire under the pot from which
-that yummy rat smell is being emitted is barely enough to see by,
-but you can detect some troglodyte matrons slaving over the cookery.
-They seem to think you'd make a nice addition to the meal they're
-preparing.  There is an exit to the south, and you hear what might
-be the clatter of weapons coming from the east. 
-~
-63 8 1
-D1
-~
-~
-0 -1 4375
-D2
-~
-~
-0 -1 4377
-S
-#4377
-Caves of the Troglodytes~
-  It's yet another troglodyte strong point.  From the density of these
-things, you'd have to think the troglodyte people were constantly
-under attack.  Who could be invading their homeland?  You realize
-it's probably adventurers like you they guard themselves against.
-The cave is large and has three exits, one each to the north, south,
-and east. There is a funny, slightly unpleasant smell coming from
-the north. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4376
-D1
-~
-~
-0 -1 4374
-D2
-~
-~
-0 -1 4378
-S
-#4378
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4374
-D1
-~
-~
-0 -1 4378
-D2
-~
-~
-0 -1 4379
-D3
-~
-~
-0 -1 4380
-S
-#4379
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4377
-D1
-~
-~
-0 -1 4380
-D2
-~
-~
-0 -1 4382
-D3
-~
-~
-0 -1 4390
-S
-#4380
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4379
-D1
-~
-~
-0 -1 4379
-D2
-~
-~
-0 -1 4381
-D3
-~
-~
-0 -1 4382
-S
-#4381
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4381
-D2
-~
-~
-0 -1 4382
-D3
-~
-~
-0 -1 4380
-S
-#4382
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4368
-D1
-~
-~
-0 -1 4383
-D2
-~
-~
-0 -1 4386
-D3
-~
-~
-0 -1 4384
-S
-#4383
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4390
-D1
-~
-~
-0 -1 4380
-D2
-~
-~
-0 -1 4384
-D3
-~
-~
-0 -1 4383
-S
-#4384
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4386
-D1
-~
-~
-0 -1 4380
-D2
-~
-~
-0 -1 4385
-D3
-~
-~
-0 -1 4383
-S
-#4385
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4377
-D1
-~
-~
-0 -1 4381
-D2
-~
-~
-0 -1 4385
-D3
-~
-~
-0 -1 4388
-S
-#4386
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4380
-D1
-~
-~
-0 -1 4386
-D2
-~
-~
-0 -1 4385
-D3
-~
-~
-0 -1 4379
-S
-#4387
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4388
-D1
-~
-~
-0 -1 4389
-D2
-~
-~
-0 -1 4385
-D3
-~
-~
-0 -1 4386
-S
-#4388
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4387
-D1
-~
-~
-0 -1 4381
-D2
-~
-~
-0 -1 4388
-D3
-~
-~
-0 -1 4380
-S
-#4389
-Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4387
-D1
-~
-~
-0 -1 4389
-D3
-~
-~
-0 -1 4389
-S
-#4390
-Caves of the Troglodytes~
-  This is the entrance of a large cave, that extends to the west
-and then branches out further to the north.  It is likely that you
-have found the beginning of the main troglodyte community, as they
-are quite numerous here.  From their reaction to you, you'd think
-they are of the opinion you are invading their privacy or something.
-There are two exits - east back into the tunnels, and west, deeper
-into the caves. 
-~
-63 9 1
-D1
-~
-~
-0 -1 4382
-D3
-~
-~
-0 -1 4391
-S
-#4391
-Caves of the Troglodytes~
-  You are in the southeastern-most arc of a large cave shaped
-approximately like a donut, with an extremely large column in the
-center of the cavern.  The diameter of the column, you estimate, is
-probably about two-thirds of that of the cave itself.  It makes for a
-very strange tunnel-like effect, but it looks natural though you have
-no idea what force of nature might have caused it.  This is where the
-troglodytes hone their weapons and repair their armor.  From the looks
-of things, it appears as if it's a skill they've been working on for
-some time; though their tools are limited their armor and weapons are
-in excellent shape.  Maybe the Repair Guy had some troglodyte blood,
-who knows?  As you enter the cave, the many troglodytes working in
-here eye your armor and weapons appreciatively. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4392
-D1
-~
-~
-0 -1 4390
-D3
-~
-~
-0 -1 4397
-S
-#4392
-Caves of the Troglodytes~
-  This is the northeastern cave of a linked set of four caves, which
-could also be characterized as a single cave with an awfully big
-column in the center.  From what you can tell, the cave is shaped
-more or less like a big donut.  In this section of the cave, female
-troglodytes are working on extracting those vital vitamins and minerals
-from recent kills, by crushing the bones into a powder which gets
-mixed into an occasional meal.  There are a couple of young trogs
-running around here, annoying those working.  All this activity ceases
-when you enter, and they turn to the task of defending their home.
-In addition to the exits along the cave to the west and south, there
-is also a passage leading north. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4393
-D1
-~
-~
-0 -1 4394
-D2
-~
-~
-0 -1 4391
-D3
-~
-~
-0 -1 4398
-S
-#4393
-Caves of the Troglodytes~
-  This cave appears to the the nursery.  Normally, the troglodyte
-young and their guardians are here, playing games and learning new
-skills. The cave is entirely unlit normally, and the presence of your
-light source appears to be the brightest thing some of the little trogs
-have ever seen.  Again, it strikes you that you might be trespassing.
-There is a larger cave off to the south, and there are also cavern
-to the north and west. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4395
-D1
-~
-~
-0 -1 4394
-D2
-~
-~
-0 -1 4392
-S
-#4394
-Caves of the Troglodytes~
-  This is a smaller cave than any of the others in this area.
-It appears to be a hidden twin strong point to the one directly east
-of here, from which the cave you are currently in is not clearly
-visible. Ordinarily, this position would be occupied by troglodytes
-watching over the other strong point to the east, preparing to reinforce
-them in case of any trouble. 
-~
-63 9 1
-D1
-~
-~
-0 -1 4377
-D3
-~
-~
-0 -1 4393
-S
-#4395
-Caves of the Troglodytes~
-  You are in the female troglodytes sleeping quarters - as nice a
-place as you think you've ever seen, for a cave.  It looks like the
-place has been cleaned with a toothbrush...  even the dirt on the cave
-floor looks clean.  The rocks are shiny and sparkle at you, hinting
-at worth in their glittering cleanliness, even though you know they
-are without value.  There are ordinarily several female troglodytes
-here, in serious discussion. 
-~
-63 9 1
-D2
-~
-~
-0 -1 4393
-S
-#4396
-Caves of the Troglodytes~
-  This large cave is the sleeping quarters of most of the male
-troglodytes, a fact that is evinced more than anything by the bad smell
-and the large mess.  How so many creatures who don't believe in bathing
-could live together in one room is beyond comprehension. Perhaps
-troglodytes have no sense of smell.  This place is such a mess, you
-imagine they must have bad vision, too, to tolerate it.  The cave
-is normally occupied by a few troglodyte soldiers, catching a nap
-between guard duties. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4397
-S
-#4397
-Caves of the Troglodytes~
-  The cave you are in resembles a tunnel more than anything, and might
-be labeled as such if it weren't so wide.  In fact, though, you are
-in a cavern with an extremely large column of natural stone in the
-middle, which blocks the view of the other side of the cavern from your
-current position.  This part of the cave is a practice area for adult
-troglodytes, as there are scraps of metal and wood scattered about the
-floor in silent testimony to past rites of supremacy that determine
-the clan chief.  There are exits to the north, south, and east. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4398
-D1
-~
-~
-0 -1 4391
-D2
-~
-~
-0 -1 4396
-S
-#4398
-Caves of the Troglodytes~
-  You are now in the northwest arc of a large, donut shaped cave.
-This is likely the place where the soldiers work out there strategy
-and formations, as you can see a bunch of rocks set on a stone "table"
-(really just a large, flat rock), ostensibly the staging grounds for
-mock battles and strategic plots by troglodytes here for many a year,
-given how smooth the top has now been worn.  There are also several
-crude drawings on the wall, though what they are of, it is hard to
-say for sure.  The cave continues to the south and east, and there
-are also passageways leading to the west and north. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4399
-D1
-~
-~
-0 -1 4392
-D2
-~
-~
-0 -1 4397
-D3
-~
-~
-0 -1 4400
-E
-drawing drawings~
-___| |________________
-|       |   |        |
-|       |      Vkrm  |
-| Gzk!      |        |
-|       |   |________|
-|_______|   |        |
-|           |        |
-|<<<<<<<       Xcwn  |
-|_______    |        |
-|       |   |________|
-|  \|/  |   |        |
-|  -o-  |   |        |
-|  /|\  |            |
-|___________|___ ____|
-              |   |
-              | : |
-              |___|
-~
-S
-#4399
-Caves of the Troglodytes~
-  This is the chief's "private" cave.  Apparently being the leader of
-these people has some privileges, at least.  The caves furnishings are
-only slightly more ornate here than anywhere else, though, so apparently
-the job isn't exactly loaded with perks.  The chief is here, talking with
-his top fighters about prospects of battle. They turn to you, knowing now
-the battle they had been anticipating is already upon them.  There is an
-exit to the south.
-~
-63 9 1
-D2
-~
-~
-0 -1 4398
-S
-#4400
-Caves of the Troglodytes~
-  This cave is apparently the place where the troglodyte chief receives
-his guests.  There is a large case filled with trophies from past
-victories of the troglodyte clan.  Among the trophies, you spot a
-battered Golden Shield, the skull of a cave fisher, with some dents and
-a big hole just over the right eye, a small crystal sphere, and dull
-grey helmet with a plume that was once probably white.  The mementos
-here range from the unexpected to the astounding.  You are impressed
-by the ability of such a seemingly limited people to have defeated
-such a large and varied set of opponents.  You can exit east 
-~
-63 9 1
-D1
-~
-~
-0 -1 4398
-S
-#4401
-Mountain Trail~
-  The end of the mountain trail is evident to your west from here; the
-trail drops steeply and the ground turns greener, as the elevation
-isn't sufficient to maintain the ice and snow of the higher ground.
-A freezing wind blows down the mountains through which this trail
-winds, and it makes you shiver in your boots.  The mountain trail
-leads to the south from here up and up again the mountain heights.
-You can also go west to more moderate climes. 
-~
-63 512 5
-D2
-~
-~
-0 -1 4402
-D3
-~
-~
-0 -1 4410
-S
-#4402
-Mountain Trail~
-  The trail turns again here, as it makes its way up and around
-the peaks the have started to appear around you in all directions.
-Though the path doesn't assault any actual peaks, you notice that the
-elevation here is significantly higher than it is to the north, and it
-rises even further as it continues it's journey to the east, since it
-moves of the valley floor up along the side of a mountain.  Up until
-now, the snow that has been adorning the mountains was higher up, but
-you have come to the point where the trail winds through the snow.
-Still, it is compact enough to permit travel, though the way is a
-bit slipperier. 
-~
-63 512 5
-D0
-~
-~
-0 -1 4401
-D1
-~
-~
-0 -1 4403
-S
-#4403
-Mountain Trail~
-  It is bitterly cold here.  The snow on the path is about ankle deep
-here, and it's fresh, which makes traveling on it a bit of a trial. The
-path is now making its way along a mountainside, rather than trying
-to slither between the peaks at their bases.  As a result, to the
-south there is an impressive drop to the valley floor far below.
-Fortunately, the path is wide enough to afford easy travel without
-worrying about slipping to one's death below.  The grade is quite
-steep going up to the east, though to the west the trail leaves the
-mountainside on it's way down to warmer places.  An icy wind blows
-from the southeast, chilling you to the bone. 
-~
-63 512 5
-D1
-~
-~
-0 -1 4404
-D3
-~
-~
-0 -1 4402
-S
-#4404
-Mountain Trail~
-  The trail curves along the side of a mountain here, leading to the
-west and south; ever rising to the south, dropping to the west. Across
-a valley far below you, you can see lesser peaks to the north. You
-are above them, and you can see they are just below the constant
-cloudline that glooms menacingly on the trail leading south into
-the mountains above you.  The snow is still shallow enough here for
-reasonable travel, though it is fresh, and your feet sink into up
-to the top of your ankles.  Unfortunately, it looks as if it only
-gets deeper to the south, where the trail rises further.  The wind
-is strong here, and it claws at your clothing, penetrating it to make
-you long for warmer climes. 
-~
-63 512 5
-D2
-~
-~
-0 -1 4405
-D3
-~
-~
-0 -1 4403
-S
-#4405
-Mountain Trail~
-  Your ears pop, and it is difficult to breathe normally here, as the
-elevation makes for a scarcity of oxygen in the atmosphere.  You hope
-to leave this place soon, as the elements are starting to wear on you.
-It is snowing lightly here, and the fresh snow on the ground makes
-travel difficult, as each step is a labor in which you submerge
-your feet into the knee deep snow and extract them again to plod on.
-Adding to the unpleasantness is a wind that you are really starting
-to resent, blowing down from the the south.  Visibility is restricted
-here by the cloud cover, so it is impossible to tell how much further
-the trail rises before it breaks through the worst part of mountains.
-You can go up to the south, or down to the north. 
-~
-63 512 5
-D0
-~
-~
-0 -1 4404
-D2
-~
-~
-0 -1 4406
-S
-#4406
-Mountain Trail~
-  The trail drops into a small crevice here, as it makes it's way
-up the side of yet another immense peak.  You can't tell how far
-up you are for sure, but given the practically waist deep snow and
-the difficulty you are having breathing, it is higher then humanoids
-were built to travel for very long.  The nice thing about the crevice
-is that it prevents the wind from doing further damage to you, for
-a while at least.  The snow here is on the heavy side; large flakes
-now fall around you silently. The crevice turns to the east, leading
-ever upward, and to the north it returns to the lands below. 
-~
-63 512 5
-D0
-~
-~
-0 -1 4405
-D1
-~
-~
-0 -1 4407
-S
-#4407
-Mountain Trail~
-  To say it is snowing here would be an understatement.  It is
-snowing *hard*, and combined with the strong cold wind the weather
-here could almost be characterized as a blizzard.  You have to bend
-over to present as little surface as possible to the constant force
-of the wind.  The mountain trail is now covered in hip deep snow
-and distinguishable only because the mountains to the north and east
-and southwest prevent passage in those directions.  You can barely
-breath, and the instant crystallization of what little air you expel
-tells you that continued travel here may be a fatal mistake.  To the
-extent the trail is visible, it leads to down the mountain to the
-west and up further still to the south. 
-~
-63 512 5
-D2
-~
-~
-0 -1 4408
-D3
-~
-~
-0 -1 4406
-S
-#4408
-Mountain Trail~
-  You are in a full force blizzard, traveling along a narrow pass
-near the top of the peaks in a vast mountain range.  You can just
-see the outlines of the pinnacles of the mountains to your east and
-west, and the ground seems to have entirely flattened out, though
-it is hard to be sure with the gale force wind buffeting you about
-and blowing snow in your eyes.  It is nearly impossible to breathe
-here, the air is so thin. You are now practically swimming in snow,
-and the exertion is exhausting you.  The mountain path leads further
-south, and to the north, where the trail descends. 
-~
-63 512 5
-D0
-~
-~
-0 -1 4407
-D2
-~
-~
-0 -1 4409
-S
-#4409
-Snowy Pass~
-  The wind screams in your ears here, as you enter a narrow mountain
-pass at the very apex of the mountain range.  From what little you can
-tell in the driving snow, the trail drops in elevation to the south,
-though it flattens out to the north.  Unfortunately, the further south
-you go, the deeper the snow gets.  Eventually, it reaches eye level,
-and you realize that further passage in this direction is impossible.
-The prospects of making your way to the north are not particularly
-attractive, but further travel to the south is right out, since
-wading through snow above your head would certainly result in a
-frozen, self-performed burial. 
-~
-63 512 5
-D0
-~
-~
-0 -1 4408
-S
-#4410
-Valley Trail~
-  The valley here is much greener than that to the north, and looking
-that way you are a bit surprised by the vast difference in temperature as
-well.  The gentle hills to the west become steeper to the east, which is
-the way the trail continues, in addition to it's sojourn through the
-dryer valley to the north.  You can see the great eastern desert
-stretching off to the northwest from here, as you look in that direction
-a pyramidical shape is evident.
-~
-63 512 4
-D0
-~
-~
-0 -1 4411
-D1
-~
-~
-0 -1 4401
-S
-#4411
-Valley Trail~
-  A narrow valley extends to the south here, and to the west you can
-see it ending in a riverbed, as there is a cliff apparently blocking
-further passage in that direction.  The landscape here is dotted with
-brown brush and other dry weather foliage, though as you look to the
-south things get a bit greener, probably the result of runoff from an
-extensive mountain range that has become visible to the southeast.
-From here, you can see the whitecaps standing starkly against the
-clear sky. The trail to the south looks like it's headed that way,
-as the trail has a pronounced rise in that direction.  You can also
-go west to the dry river bed. 
-~
-63 512 4
-D2
-~
-~
-0 -1 4410
-D3
-~
-~
-0 -1 4412
-S
-#4412
-The Dry Ford~
-  The river bed rises here slightly, and you can see that once upon
-a time someone forded the river here, as the cliff that normally runs
-parallel to you on the east is abated.  In that direction, through a
-split in the cliff walls, you can see a path winding its way through
-a dry hilly valley.  To the west, the trail rises up a series of
-switchbacks up the face of the cliff, probably emerging somewhere in
-the great eastern desert above.  The river bed also continues to the
-north, and slightly east. It is very hot here. 
-~
-63 512 2
-D0
-~
-~
-0 -1 2035
-D1
-~
-~
-0 -1 4411
-S
-#4413
-Rest Stop Entryway~
-  This area is little more than a wide tunnel bridging the rest stop
-commons and the road.  Once upon a time this passage and the rest stop
-were well- traveled, but given the amount of the dust on the floor,
-it is clear that like the road itself, it has been unused for ages.
-There are sconces in the walls for torches, but none are there now -
-your light source provides the only illumination.  You can exit east
-to the ancient road, or west, where the tunnel enters a larger area
-that once served as a common area. 
-~
-63 9 1
-D1
-~
-~
-0 -1 4414
-D3
-~
-~
-0 -1 4354
-S
-#4414
-Rest Stop Commons~
-  This is a sizeable room, approximately square in shape, and
-almost two hundred feet on a side.  From the shape and texture of
-the walls you surmise that a natural cave was enlarged to create
-the space you currently occupy.  The ground is flat, and unadorned.
-Once upon a time, weary travelers pitched their tents here to rest
-before continuing on to their destination.  There are no signs of
-recent use, however.  There are openings in the walls of this room in
-all four compass directions, though your light source isn't powerful
-enough to reveal where they lead. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4418
-D1
-~
-~
-0 -1 4415
-D2
-~
-~
-0 -1 4416
-D3
-~
-~
-0 -1 4413
-S
-#4415
-Rest Stop Stables~
-  Apparently not only could travelers rest here at the waystation,
-but their steeds could as well.  This medium sized room was clearly
-cut from the rock, as the sharpness of the corners and smoothness
-of the rock rules out the possibility of any natural cause for its
-formation. Little remains of the stables themselves, as the wood
-that was used to separate the animals has mostly rotted to dust.
-What remains is broken and useless for its original purpose.  There is
-only one exit from this room, which is through a passage to the west. 
-~
-63 9 1
-D3
-~
-~
-0 -1 4414
-S
-#4416
-Supply Center~
-  This area looks to have been a supply station for weary
-travelers. There is a small crack in the south wall through which water
-must have flowed at one time, given the elaborate apparatus of metal
-gutters that lead to a small hole in the southwestern corner of the
-room.  No water flows there now.  There are also stone biers jutting
-out of the floor in four rows, upon which foodstuffs, mount feed,
-and other supplies could have rested.  Nothing remains of whatever
-supplies were once kept here. There are two exits; back to the commons
-to the north, and also through a small passage to the east. 
-~
-63 9 1
-D0
-~
-~
-0 -1 4414
-D1
-~
-~
-0 -1 4417
-E
-bier biers~
-They come up out of the room's floor and are quite solid.
-~
-E
-gutter~
-It was clearly used to channel water from the crack to the hole in the floor.
-It is made of a strange black metal that seems to have entirely resisted the
-trials of time, and shows no signs of rust, either. It is securely fastened
-to the rock wall, however.
-~
-E
-hole~
-It is less than a foot in diameter, and appears to drop straight down for as
-far as you can tell by jutting your light source into it. The gutter leading
-up to it was doubtless used to channel the water to this outlet.
-~
-E
-crack~
-It is just above eye level for an average humanoid, and is only a few inches
-wide. You can't see very far into it, as it narrows and turns after a few feet.
-~
-S
-#4417
-Storage Room~
-  This is a very small room, less than ten feet on a side.  The roof,
-which in other places in the rest stop has been a comfortable
-twelve feet, here drops to seven feet, further reinforcing the sense
-claustrophobia one gets upon entering.  Once upon a time this place
-was probably used to store reserve goods for the supply area it
-is adjacent to.  Like the supply center itself, however, it is now
-completely devoid of anything of value.  In fact, it is bare of junk
-as well - this place is empty.  There is an exit to the west. 
-~
-63 9 1
-D3
-~
-~
-0 -1 4416
-S
-#4418
-The Pit~
-  This room is roundish, unlike the others in the rest stop area,
-which have been more orthogonal in shape.  In the center of the
-room is a small round pit, approximately four feet in diameter.
-Looking down it reveals that it drops away out of sight.  The stains
-along the walls tell you it was once used for waste disposal, though
-the lack of any running water makes you breath a sigh of relief
-that it has not been used recently.  This place must have *stunk*!
-You can exit to the south, back to the rest stop commons. 
-~
-63 9 1
-D2
-~
-~
-0 -1 4414
-S
 #MOBILES
 #4350
 troglodyte~
@@ -1651,7 +5,7 @@ the large troglodyte~
 A large troglodyte stands and pounces on you from behind a stone!
 ~
 An ugly troglodyte with large yellow teeth stands here, preparing to make
-you into a meal for the whole family. He eyes your weapons and armor
+you into a meal for the whole family.  He eyes your weapons and armor
 greedily.
 ~
 38 32768 -500 A 1
@@ -1689,7 +43,7 @@ the cave spider~
 The cave spider hangs nimbly from the web roof.
 ~
 The spider's hard exoskeleton is covered with an oily substance that
-keeps its sticky webs from clinging to it. It is large and quite
+keeps its sticky webs from clinging to it.  It is large and quite
 dangerous looking.
 ~
 34 0 0 A 0
@@ -1710,8 +64,8 @@ the evil troglodyte~
 The troglodyte attacks you with a yell!
 ~
 He is dirty, and covered in grime and dried blood, some of which is
-apparently his own. He doesn't look particularly well fed, but would like
-to take this opportunity to improve that situation.
+apparently his own.  He doesn't look particularly well fed, but would
+like to take this opportunity to improve that situation.
 ~
 32807 32768 -1000 A 1
 17 4 4 17d8+166 2d8+8
@@ -1731,7 +85,7 @@ the troglodyte guard~
 The troglodyte guardsman defends his post from all invaders.
 ~
 They guard their post diligently, fighting off all who would attack their
-homeland and pose a threat to the survival of their people. Each is
+homeland and pose a threat to the survival of their people.  Each is
 armored and carries a sharp weapon.
 ~
 35 32768 -500 A 1
@@ -1753,8 +107,8 @@ troglodyte teen~
 the adolescent troglodyte~
 The young troglodyte rests here between training sessions.
 ~
-He looks at you with alarm. He isn't sure whether he should stay and
-fight, or run. He scrambles for his weapons, just in case...
+He looks at you with alarm.  He isn't sure whether he should stay and
+fight, or run.  He scrambles for his weapons, just in case...
 ~
 2 32768 -200 A 0
 10 11 11 10d8+41 1d8+6
@@ -1788,7 +142,7 @@ troglodyte battlemaster~
 the troglodyte battlemaster~
 The battlemaster screams at his pupils to attack, then assaults you himself.
 ~
-He is extremely large, and is covered with battles cars. His armor is
+He is extremely large, and is covered with battles cars.  His armor is
 nice, and is finely polished, as is his sword, which is sharp and wicked
 looking.
 ~
@@ -1810,7 +164,7 @@ the troglodyte clansman~
 The troglodyte clansman cries for aid as he defends his homeland.
 ~
 He looks like an ordinary troglodyte, about six feet tall, weighing
-slightly less than two hundred pounds. He is well armored, and carries a
+slightly less than two hundred pounds.  He is well armored, and carries a
 sharp weapon.
 ~
 6 32768 -500 A 1
@@ -1829,7 +183,7 @@ the troglodyte clansman~
 The troglodyte clansman is here, foraging for food.
 ~
 He looks like an ordinary troglodyte, about six feet tall, weighing
-slightly less than two hundred pounds. He is well armored, and carries a
+slightly less than two hundred pounds.  He is well armored, and carries a
 sharp weapon.
 ~
 6 32768 -500 A 1
@@ -1848,7 +202,7 @@ the tunnel rat~
 There is a tunnel rat here, running for its life.
 ~
 It is trying desperately to avoid becoming a troglodyte meal, like others
-of its kind. It edges away as you approach.
+of its kind.  It edges away as you approach.
 ~
 64 32768 0 A 0
 1 20 20 1d4 1d3
@@ -1906,8 +260,8 @@ troglodyte chief~
 the troglodyte chief~
 The great chief of the troglodytes is here, regarding you dispassionately.
 ~
-He is the largest troglodyte you've ever seen. He is covered with battle
-scars. He looks at you with resignation, and slowly pulls out his great
+He is the largest troglodyte you've ever seen.  He is covered with battle
+scars.  He looks at you with resignation, and slowly pulls out his great
 sword for battle.
 ~
 35 32896 -700 A 2
@@ -1929,7 +283,7 @@ troglodyte clanswoman trog~
 the troglodyte clanswoman~
 The troglodyte clanswoman is here, crushing bone to paste.
 ~
-She doesn't appear to think much or your company.
+She doesn't appear to think much of your company.
 ~
 2 32768 -500 A 0
 10 11 11 10d8+41 1d8+6
@@ -2016,7 +370,7 @@ the yeti~
 A huge ape-like beast covered in white fur leaps to the attack!
 ~
 The yeti is a big, white, furry animal with very sharp claws and very
-long fangs. The yeti seems impervious to the icy cold.
+long fangs.  The yeti seems impervious to the icy cold.
 ~
 34 0 -200 A 0
 8 13 13 8d8+19 1d8+4
@@ -2123,7 +477,7 @@ A morning star lies here.
 #4355
 bracelet silver~
 a glinting silver bracelet~
-a glinting hoop of silvery metal is here
+a glinting hoop of silvery metal is here.
 ~
 ~
 9 64 4097 0
@@ -2152,7 +506,7 @@ A long sword has been left here.
 #4358
 battle axe~
 a battle axe~
-A battle axe rests here
+A battle axe rests here.
 ~
 ~
 5 0 8193 0
@@ -2350,7 +704,7 @@ A pair of studded leather sleeves is lying on the ground.
 #4380
 two two-handed sword~
 a two-handed sword~
-A two-handed sword lies here
+A two-handed sword lies here.
 ~
 ~
 5 536870912 8193 0
@@ -2359,8 +713,7 @@ A two-handed sword lies here
 #4381
 morning star morningstar~
 a morningstar~
-A small spiked metal ball connected to a rod by links of chain lies
-here.
+A small spiked metal ball connected to a rod by links of chain lies here.
 ~
 ~
 5 0 8193 0
@@ -2588,7 +941,7 @@ A
 #4405
 longsword noble~
 A noble's longsword~
-A drow noble's longsword made of adamantite lies here
+A drow noble's longsword made of adamantite lies here.
 ~
 slash~
 5 0 8193 0
@@ -2621,7 +974,7 @@ A large round shield has been left here.
 #4408
 short sword of speed~
 a Short sword of Speed~
-a Short sword of Speed lies here.
+A Short sword of Speed lies here.
 ~
 ~
 5 65 8193 0
@@ -2654,7 +1007,7 @@ A
 #4411
 mace small~
 the small mace~
-a small mace has been left here.
+A small mace has been left here.
 ~
 crush~
 5 64 8193 0
@@ -2683,7 +1036,7 @@ On the floor you see some leg plates.
 #4414
 spiked helm~
 a spiked helm~
-A helm with a large spike in the top, is abandoned here
+A helm with a large spike in the top, is abandoned here.
 ~
 ~
 9 0 17 107
@@ -2694,7 +1047,7 @@ A
 #4415
 drow chain shirt~
 A drow chain shirt~
-A drow chain shirt lies here
+A drow chain shirt lies here.
 ~
 ~
 9 64 9 0
@@ -2776,7 +1129,7 @@ A pair of metal leggings are lying here on the ground.
 #4423
 metal sleeves~
 a pair of metal sleeves~
-a pair of metal sleeves is lying here.
+A pair of metal sleeves is lying here.
 ~
 ~
 9 0 257 73
@@ -2831,7 +1184,7 @@ A
 #4428
 collar dog~
 collar~
-a leather spiked collar sits here.
+A leather spiked collar sits here.
 ~
 ~
 9 0 4101 0
@@ -2844,15 +1197,19 @@ A
 #4429
 sticky spider web~
 The sticky spider web~
-There are sticky spider webs all over the roof, with drained corpses
-inside.  The corpses look like those of troglodytes, tunnel rats, and
-adventurers like yourselves.  You might be able to pull a couple of them
-out.
+There are sticky spider webs all over the roof in here.
 ~
 ~
 15 0 0 0
 500 5 -1 0
 50 1000 1000
+E
+sticky spider web~
+  There are sticky spider webs all over the roof, with drained corpses
+inside.  The corpses look like those of troglodytes, tunnel rats, and
+adventurers like yourselves.  You might be able to pull a couple of them
+out.
+~
 #4430
 troglodyte corpse~
 The drained troglodyte corpse~
@@ -2865,9 +1222,7 @@ There is a corpse of a troglodyte here.
 #4431
 elf corpse~
 The corpse of an elven adventurer~
-An elven adventurer's corpse, covered with bite marks, is here.  It has
-been slightly drained of blood.  Apparently the cave spiders didn't like
-the taste of elven blood very much.  It is fully equipped.
+An elven adventurer's corpse, covered with bite marks, is here.  
 ~
 ~
 15 0 1 0
@@ -2887,7 +1242,7 @@ A
 #4433
 apron~
 the cook's apron~
-A checkered cook's apron is here
+A checkered cook's apron is here.
 ~
 It is an apron. It has grease stains on it, and smells bad.
 ~
@@ -2909,7 +1264,7 @@ It is hot, and covered with scratches. It must be two inches thick!
 #4435
 brown liquid~
 some murky brown liquid~
-Some murky brown liquid
+Some murky brown liquid.
 ~
 ~
 12 0 0 0
@@ -2918,8 +1273,7 @@ Some murky brown liquid
 #4436
 paladin shield antique~
 An Antique Golden Shield~
-An antique golden shield shield rests here, bearing the insignia of the
-guild of paladins.
+An antique golden shield lies here, showing an insignia of the paladin guild.
 ~
 ~
 9 257 513 1610612736
@@ -2932,7 +1286,7 @@ A
 #4437
 skull cave fisher~
 a beaten up cave fisher skull~
- The beaten up skull of a cave fisher hangs from a peg on the wall here.
+The beaten up skull of a cave fisher hangs from a peg on the wall here.
 ~
 ~
 12 16 16385 2147483648
@@ -3020,6 +1374,1691 @@ A
 34 3
 A
 35 1
+#ROOMS
+#4351
+Ancient Road~
+  Long ago, this road must have been a thoroughfare, as it is easily
+forty feet across.  The stones that form it are still in very good shape
+here, as the elements have not been able to abuse it here as they have
+where it is exposed to the open sky.  You are now in tunnel proper, this
+distinction being marked by the gradual reduction of light from the
+entrance to nearly nothing - it is now only a small semi-circle of light
+in the distance to the north.  At this point, the room is very dark.  The
+road, however, continues as before; straight, flat, and serviceable for
+travel. 
+~
+63 9 0
+D2
+~
+~
+0 -1 4352
+D3
+~
+~
+0 -1 4350
+S
+#4352
+Ancient Road~
+  Long ago, this road must have been a thoroughfare, as it is easily
+forty feet across.  The stones that form it are still in very good shape
+here, as the elements have not been able to abuse it here as they have
+where it is exposed to the open sky.  The road continues to the north and
+south here.  There are some skeletons in the middle of the road here,
+along with a small cart and a few broken arrows and a few other
+miscellaneous broken items.  They look like they were heading north,
+although it's hard to tell for sure.  Clearly, whoever these people were,
+they have been dead for a very long time. 
+~
+63 9 0
+D0
+~
+~
+0 -1 4351
+D2
+~
+~
+0 -1 4353
+E
+items broken~
+  There are fragments from a wooden shield, and several pieces of
+shattered pottery, plus scraps of armor and a broken dagger.
+~
+E
+skeleton skeletons bones~
+  They have been completely stripped, and are now quite brittle with age.
+The smaller one looks like it probably belonged to a humanoid female, the
+larger to a humanoid male. Possibly a husband and wife.  The bones of the
+male are broken in a few places.
+~
+S
+#4353
+Ancient Road~
+  Long ago, this road must have been a thoroughfare, as it is easily
+forty feet across.  The stones that form it are still in very good shape
+here, as the elements have not been able to abuse it here as they have
+where it is exposed to the open sky.  You are now well into a tunnel
+through a mountain range.  It is impossible to see an exit to the north
+or south, and you are now too far into the passage for the elements to
+reach in any form.  As a result, the air is stale and unpleasant.  It
+only becomes more so to the south, though it is better to the north. 
+~
+63 9 0
+D0
+~
+~
+0 -1 4352
+D2
+~
+~
+0 -1 4354
+S
+#4354
+Ancient Road~
+  Long ago, this road must have been a thoroughfare, as it is easily
+forty feet across.  The stones that form it are still in very good shape
+here, as the elements have not been able to abuse the road here as they
+have where it is exposed to the open sky.  There's a break in the
+monotony of the tunnel walls here, as there is a large hole in the east
+wall that was apparently a way-station for weary travelers many an age
+ago.  The road continues to the north and south; it is flat and smooth,
+shooting straight through the mountain's heart. 
+~
+63 9 0
+D0
+~
+~
+0 -1 4353
+D1
+~
+~
+0 -1 4413
+D2
+~
+~
+0 -1 4355
+S
+#4355
+Ancient Road~
+  Long ago, this road must have been a thoroughfare, as it is easily
+forty feet across.  The stones that form it are still in very good shape
+here, as the elements have not been able to abuse it here as they have
+where it is exposed to the open sky.  The air is musty here, like one
+would expect from an area that has not been traveled in ages untold.  The
+road continues to the north and south as far as your light can tell you. 
+You sense the oppressive weight of millions of tons of rocks hanging over
+your head, and marvel again at those who made this road so long ago. 
+~
+63 9 0
+D0
+~
+~
+0 -1 4354
+D2
+~
+~
+0 -1 4356
+S
+#4356
+Ancient Road~
+  Abruptly, the road ends here in a tremendous cave-in to the south.  It
+isn't clear how long ago the earth shifted and the roof of the tunnel
+collapsed, but it is clear that no further travel to the south is
+possible this way.  You spot a few bones and pieces of broken equipment
+here, and the shadows your light casts off the large stones among those
+that block your passage seem to dance and flicker evilly.  You have a
+strong urge to flee. 
+~
+63 9 -1 80 4357 1 0
+D0
+~
+~
+0 -1 4355
+D3
+~
+secret~
+1 -1 4358
+S
+#4357
+Ambush!~
+  Well, you've found an explanation for the broken bones.  A party of
+well armed troglodytes have marked your travel down the road and have
+been waiting patiently for you to arrive.  They seem to have come from a
+small hole in the west wall you hadn't noticed before, as it was
+partially hidden by one of the large rocks that has fallen from the
+ceiling. 
+~
+63 521 1
+D0
+~
+~
+0 -1 4355
+D3
+~
+~
+0 -1 4358
+S
+#4358
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4359
+D1
+~
+secret~
+1 -1 4356
+D2
+~
+~
+0 -1 4369
+D3
+~
+~
+0 -1 4369
+S
+#4359
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4360
+D1
+~
+~
+0 -1 4364
+D2
+~
+~
+0 -1 4362
+D3
+~
+~
+0 -1 4361
+S
+#4360
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4361
+D1
+~
+~
+0 -1 4364
+D2
+~
+~
+0 -1 4362
+D3
+~
+~
+0 -1 4363
+S
+#4361
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4361
+D1
+~
+~
+0 -1 4370
+D2
+~
+~
+0 -1 4363
+D3
+~
+~
+0 -1 4362
+S
+#4362
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in three of the four compass directions.  The
+tunnel floor has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4361
+D2
+~
+~
+0 -1 4364
+D3
+~
+~
+0 -1 4368
+S
+#4363
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4362
+D1
+~
+~
+0 -1 4371
+D2
+~
+~
+0 -1 4365
+D3
+~
+~
+0 -1 4363
+S
+#4364
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4364
+D1
+~
+~
+0 -1 4369
+D2
+~
+~
+0 -1 4366
+D3
+~
+~
+0 -1 4361
+S
+#4365
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet.
+~
+63 9 1
+D0
+~
+~
+0 -1 4362
+D1
+~
+~
+0 -1 4373
+D2
+~
+~
+0 -1 4363
+D3
+~
+~
+0 -1 4364
+S
+#4366
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4363
+D1
+~
+~
+0 -1 4364
+D2
+~
+~
+0 -1 4372
+D3
+~
+~
+0 -1 4358
+S
+#4367
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4366
+D1
+~
+~
+0 -1 4367
+D2
+~
+~
+0 -1 4369
+D3
+~
+~
+0 -1 4372
+S
+#4368
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate onepassage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4364
+D1
+~
+~
+0 -1 4372
+D2
+~
+~
+0 -1 4368
+D3
+~
+~
+0 -1 4361
+S
+#4369
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4358
+D1
+~
+~
+0 -1 4369
+D2
+~
+~
+0 -1 4367
+D3
+~
+~
+0 -1 4359
+S
+#4370
+Spider Cave~
+  This might have been a troglodyte cave at one time, but it is currently
+inhabited by a couple of really hungry looking cave spiders.  It's hard
+to read their expressions, but they seem to be looking at you in a manner
+that implies you are going to be lunch.  You notice a lot of broken bones
+on the floor here, and there are some partially drained troglodyte
+corpses up in the webbing that is suspended from the ceiling. 
+~
+63 9 1
+D3
+~
+~
+0 -1 4361
+S
+#4371
+Caves of the Troglodytes~
+  You have entered a small, smelly cave.  There are bits of junk
+scattered about the dirty floor, personal things of the cave's occupant -
+a large and particularly evil looking troglodyte.  The conditions he is
+living in are pitiful, and you turn your nose up in disgust at the
+remains of a rotted tunnel rat that he discards as you enter.  Looks like
+he's found a more appetizing meal. 
+~
+63 9 1
+D2
+~
+~
+0 -1 4363
+S
+#4372
+Caves of the Troglodytes~
+  This cave is really nothing more than a slightly larger tunnel than
+most, but it serves as an outpost for several troglodyte watchmen, who
+don't seem to think much of your visit.  They don't like your light very
+much.  In fact, from their behavior you might even think they don't like
+you! 
+~
+63 9 1
+D0
+~
+~
+0 -1 4368
+D1
+~
+~
+0 -1 4366
+D2
+~
+~
+0 -1 4367
+D3
+~
+~
+0 -1 4373
+S
+#4373
+Caves of the Troglodytes~
+  You seem to have stumbled upon an outpost of the troglodytes that live
+in this region.  In fact, from the sounds and glimpses to movement you
+see of the west, you might have stumbled upon a troglodyte settlement. 
+There are several large troglodytes here who will be glad to show you
+around.  Well, they might be willing to at least carry bits of you
+around, after they're done taking you apart. 
+~
+63 9 1
+D1
+~
+~
+0 -1 4368
+D3
+~
+~
+0 -1 4374
+S
+#4374
+Caves of the Troglodytes~
+  This cave is apparently home to a bunch of real slobs.  Not
+surprisingly, it is adolescent troglodytes that live here.  There are
+pieces of broken bone and little bits of metal and glass scattered about
+the floor, as well as the "valuables" of the cave's residents.  You can
+hear the sounds of metal hitting metal coming from the north, and there
+are also exits to the west and east. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4375
+D1
+~
+~
+0 -1 4373
+D3
+~
+~
+0 -1 4377
+E
+valuables~
+  There are bits of broken armor, the skull of a tunnel rat, pieces of
+string and other such items of little worth.
+~
+S
+#4375
+Caves of the Troglodytes~
+  This cave is clearly a practice area for young troglodytes to hone
+their skills of maiming and killing.  The cave wall is an impressive dark
+brown - dried blood from the less successful of those tutored here.
+Apparently they play-fight awfully rough.  The broken weapons and scraps
+of armor lying about testify to this fact as well.  There are exits to
+the south and west. 
+~
+63 9 1
+D2
+~
+~
+0 -1 4374
+D3
+~
+~
+0 -1 4376
+S
+#4376
+Caves of the Troglodytes~
+  Mmm, you can smell some delicious tunnel rat stewing here in a cave
+that is quite apparently the cooking area for the troglodytes living
+around here.  There are a few pots and pans here, though they are barely
+recognizable as such.  The small fire under the pot from which that yummy
+rat smell is being emitted is barely enough to see by, but you can detect
+some troglodyte matrons slaving over the cookery.  They seem to think
+you'd make a nice addition to the meal they're preparing.  There is an
+exit to the south, and you hear what might be the clatter of weapons
+coming from the east. 
+~
+63 8 1
+D1
+~
+~
+0 -1 4375
+D2
+~
+~
+0 -1 4377
+S
+#4377
+Caves of the Troglodytes~
+  It's yet another troglodyte strong point.  From the density of these
+things, you'd have to think the troglodyte people were constantly under
+attack.  Who could be invading their homeland?  You realize it's probably
+adventurers like you they guard themselves against.  The cave is large
+and has three exits, one each to the north, south, and east.  There is a
+funny, slightly unpleasant smell coming from the north. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4376
+D1
+~
+~
+0 -1 4374
+D2
+~
+~
+0 -1 4378
+S
+#4378
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4374
+D1
+~
+~
+0 -1 4378
+D2
+~
+~
+0 -1 4379
+D3
+~
+~
+0 -1 4380
+S
+#4379
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4377
+D1
+~
+~
+0 -1 4380
+D2
+~
+~
+0 -1 4382
+D3
+~
+~
+0 -1 4390
+S
+#4380
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4379
+D1
+~
+~
+0 -1 4379
+D2
+~
+~
+0 -1 4381
+D3
+~
+~
+0 -1 4382
+S
+#4381
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4381
+D2
+~
+~
+0 -1 4382
+D3
+~
+~
+0 -1 4380
+S
+#4382
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4368
+D1
+~
+~
+0 -1 4383
+D2
+~
+~
+0 -1 4386
+D3
+~
+~
+0 -1 4384
+S
+#4383
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4390
+D1
+~
+~
+0 -1 4380
+D2
+~
+~
+0 -1 4384
+D3
+~
+~
+0 -1 4383
+S
+#4384
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4386
+D1
+~
+~
+0 -1 4380
+D2
+~
+~
+0 -1 4385
+D3
+~
+~
+0 -1 4383
+S
+#4385
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4377
+D1
+~
+~
+0 -1 4381
+D2
+~
+~
+0 -1 4385
+D3
+~
+~
+0 -1 4388
+S
+#4386
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4380
+D1
+~
+~
+0 -1 4386
+D2
+~
+~
+0 -1 4385
+D3
+~
+~
+0 -1 4379
+S
+#4387
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4388
+D1
+~
+~
+0 -1 4389
+D2
+~
+~
+0 -1 4385
+D3
+~
+~
+0 -1 4386
+S
+#4388
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4387
+D1
+~
+~
+0 -1 4381
+D2
+~
+~
+0 -1 4388
+D3
+~
+~
+0 -1 4380
+S
+#4389
+Many Tunnels~
+  This is a twisty underground tunnel with many exits and entrances.  The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in three of the four compass directions.  The
+tunnel floor has been worn smooth by the passage of many feet. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4387
+D1
+~
+~
+0 -1 4389
+D3
+~
+~
+0 -1 4389
+S
+#4390
+Caves of the Troglodytes~
+  This is the entrance of a large cave, that extends to the west and then
+branches out further to the north.  It is likely that you have found the
+beginning of the main troglodyte community, as they are quite numerous
+here.  From their reaction to you, you'd think they are of the opinion
+you are invading their privacy or something.  There are two exits - east
+back into the tunnels, and west, deeper into the caves. 
+~
+63 9 1
+D1
+~
+~
+0 -1 4382
+D3
+~
+~
+0 -1 4391
+S
+#4391
+Caves of the Troglodytes~
+  You are in the southeastern-most arc of a large cave shaped
+approximately like a donut, with an extremely large column in the center
+of the cavern.  The diameter of the column, you estimate, is probably
+about two-thirds of that of the cave itself.  It makes for a very strange
+tunnel-like effect, but it looks natural though you have no idea what
+force of nature might have caused it.  This is where the troglodytes hone
+their weapons and repair their armor.  From the looks of things, it
+appears as if it's a skill they've been working on for some time; though
+their tools are limited their armor and weapons are in excellent shape. 
+Maybe the Repair Guy had some troglodyte blood, who knows?  As you enter
+the cave, the many troglodytes working in here eye your armor and weapons
+appreciatively. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4392
+D1
+~
+~
+0 -1 4390
+D3
+~
+~
+0 -1 4397
+S
+#4392
+Caves of the Troglodytes~
+  This is the northeastern cave of a linked set of four caves, which
+could also be characterized as a single cave with an awfully big column
+in the center.  From what you can tell, the cave is shaped more or less
+like a big donut.  In this section of the cave, female troglodytes are
+working on extracting those vital vitamins and minerals from recent
+kills, by crushing the bones into a powder which gets mixed into an
+occasional meal.  There are a couple of young trogs running around here,
+annoying those working.  All this activity ceases when you enter, and
+they turn to the task of defending their home.  In addition to the exits
+along the cave to the west and south, there is also a passage leading
+north. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4393
+D1
+~
+~
+0 -1 4394
+D2
+~
+~
+0 -1 4391
+D3
+~
+~
+0 -1 4398
+S
+#4393
+Caves of the Troglodytes~
+  This cave appears to the the nursery.  Normally, the troglodyte young
+and their guardians are here, playing games and learning new skills.  The
+cave is entirely unlit normally, and the presence of your light source
+appears to be the brightest thing some of the little trogs have ever
+seen.  Again, it strikes you that you might be trespassing.  There is a
+larger cave off to the south, and there are also cavern to the north and
+west. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4395
+D1
+~
+~
+0 -1 4394
+D2
+~
+~
+0 -1 4392
+S
+#4394
+Caves of the Troglodytes~
+  This is a smaller cave than any of the others in this area.  It appears
+to be a hidden twin strong point to the one directly east of here, from
+which the cave you are currently in is not clearly visible.  Ordinarily,
+this position would be occupied by troglodytes watching over the other
+strong point to the east, preparing to reinforce them in case of any
+trouble. 
+~
+63 9 1
+D1
+~
+~
+0 -1 4377
+D3
+~
+~
+0 -1 4393
+S
+#4395
+Caves of the Troglodytes~
+  You are in the female troglodytes sleeping quarters - as nice a place
+as you think you've ever seen, for a cave.  It looks like the place has
+been cleaned with a toothbrush... even the dirt on the cave floor looks
+clean.  The rocks are shiny and sparkle at you, hinting at worth in their
+glittering cleanliness, even though you know they are without value. 
+There are ordinarily several female troglodytes here, in serious
+discussion. 
+~
+63 9 1
+D2
+~
+~
+0 -1 4393
+S
+#4396
+Caves of the Troglodytes~
+  This large cave is the sleeping quarters of most of the male
+troglodytes, a fact that is evinced more than anything by the bad smell
+and the large mess.  How so many creatures who don't believe in bathing
+could live together in one room is beyond comprehension.  Perhaps
+troglodytes have no sense of smell.  This place is such a mess, you
+imagine they must have bad vision, too, to tolerate it.  The cave is
+normally occupied by a few troglodyte soldiers, catching a nap between
+guard duties. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4397
+S
+#4397
+Caves of the Troglodytes~
+  The cave you are in resembles a tunnel more than anything, and might be
+labeled as such if it weren't so wide.  In fact, though, you are in a
+cavern with an extremely large column of natural stone in the middle,
+which blocks the view of the other side of the cavern from your current
+position.  This part of the cave is a practice area for adult
+troglodytes, as there are scraps of metal and wood scattered about the
+floor in silent testimony to past rites of supremacy that determine the
+clan chief.  There are exits to the north, south, and east. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4398
+D1
+~
+~
+0 -1 4391
+D2
+~
+~
+0 -1 4396
+S
+#4398
+Caves of the Troglodytes~
+  You are now in the northwest arc of a large, donut shaped cave.  This
+is likely the place where the soldiers work out their strategy and
+formations.  You can see a bunch of rocks set on a stone "table" (really
+just a large, flat rock), ostensibly the staging grounds for mock battles
+and strategic plots by troglodytes here for many a year, given how smooth
+the top has now been worn.  There are also several crude drawings on the
+wall, though what they are of, it is hard to say for sure.  The cave
+continues to the south and east, and there are also passageways leading
+to the west and north. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4399
+D1
+~
+~
+0 -1 4392
+D2
+~
+~
+0 -1 4397
+D3
+~
+~
+0 -1 4400
+E
+drawing drawings~
+___| |________________
+|       |   |        |
+|       |      Vkrm  |
+| Gzk!      |        |
+|       |   |________|
+|_______|   |        |
+|           |        |
+|<<<<<<<       Xcwn  |
+|_______    |        |
+|       |   |________|
+|  \|/  |   |        |
+|  -o-  |   |        |
+|  /|\  |            |
+|___________|___ ____|
+              |   |
+              | : |
+              |___|
+~
+S
+#4399
+Caves of the Troglodytes~
+  This is the chief's "private" cave.  Apparently being the leader of
+these people has some privileges, at least.  The cave's furnishings are
+only slightly more ornate here than anywhere else, though, so apparently
+the job isn't exactly loaded with perks.  The chief is here, talking with
+his top fighters about prospects of battle.  They turn to you, knowing
+now the battle they had been anticipating is already upon them.  There is
+an exit to the south.
+~
+63 9 1
+D2
+~
+~
+0 -1 4398
+S
+#4400
+Caves of the Troglodytes~
+  This cave is apparently the place where the troglodyte chief receives
+his guests.  There is a large case filled with trophies from past
+victories of the troglodyte clan.  Among the trophies, you spot a
+battered Golden Shield, the skull of a cave fisher, with some dents and a
+big hole just over the right eye, a small crystal sphere, and dull grey
+helmet with a plume that was once probably white.  The mementos here
+range from the unexpected to the astounding.  You are impressed by the
+ability of such a seemingly limited people to have defeated such a large
+and varied set of opponents.  You can exit east.
+~
+63 9 1
+D1
+~
+~
+0 -1 4398
+S
+#4401
+Mountain Trail~
+  The end of the mountain trail is evident to your west from here; the
+trail drops steeply and the ground turns greener, as the elevation isn't
+sufficient to maintain the ice and snow of the higher ground.  A freezing
+wind blows down the mountains through which this trail winds, and it
+makes you shiver in your boots.  The mountain trail leads to the south
+from here up and up again the mountain heights.  You can also go west to
+more moderate climes. 
+~
+63 512 5
+D2
+~
+~
+0 -1 4402
+D3
+~
+~
+0 -1 4410
+S
+#4402
+Mountain Trail~
+  The trail turns again here, as it makes its way up and around the peaks
+the have started to appear around you in all directions.  Though the path
+doesn't assault any actual peaks, you notice that the elevation here is
+significantly higher than it is to the north, and it rises even further
+as it continues it's journey to the east, since it moves of the valley
+floor up along the side of a mountain.  Up until now, the snow that has
+been adorning the mountains was higher up, but you have come to the point
+where the trail winds through the snow.  Still, it is compact enough to
+permit travel, though the way is a bit slipperier. 
+~
+63 512 5
+D0
+~
+~
+0 -1 4401
+D1
+~
+~
+0 -1 4403
+S
+#4403
+Mountain Trail~
+  It is bitterly cold here.  The snow on the path is about ankle deep
+here, and it's fresh, which makes traveling on it a bit of a trial.  The
+path is now making its way along a mountainside, rather than trying to
+slither between the peaks at their bases.  As a result, to the south
+there is an impressive drop to the valley floor far below. Fortunately,
+the path is wide enough to afford easy travel without worrying about
+slipping to one's death below.  The grade is quite steep going up to the
+east, though to the west the trail leaves the mountainside on it's way
+down to warmer places.  An icy wind blows from the southeast, chilling
+you to the bone. 
+~
+63 512 5
+D1
+~
+~
+0 -1 4404
+D3
+~
+~
+0 -1 4402
+S
+#4404
+Mountain Trail~
+  The trail curves along the side of a mountain here, leading to the west
+and south; ever rising to the south, dropping to the west.  Across a
+valley far below you, you can see lesser peaks to the north.  You are
+above them, and you can see they are just below the constant cloudline
+that glooms menacingly on the trail leading south into the mountains
+above you.  The snow is still shallow enough here for reasonable travel,
+though it is fresh, and your feet sink into up to the top of your ankles. 
+Unfortunately, it looks as if it only gets deeper to the south, where the
+trail rises further.  The wind is strong here, and it claws at your
+clothing, penetrating it to make you long for warmer climes. 
+~
+63 512 5
+D2
+~
+~
+0 -1 4405
+D3
+~
+~
+0 -1 4403
+S
+#4405
+Mountain Trail~
+  Your ears pop, and it is difficult to breathe normally here, as the
+elevation makes for a scarcity of oxygen in the atmosphere.  You hope to
+leave this place soon, as the elements are starting to wear on you.  It
+is snowing lightly here, and the fresh snow on the ground makes travel
+difficult, as each step is a labor in which you submerge your feet into
+the knee deep snow and extract them again to plod on.  Adding to the
+unpleasantness is a wind that you are really starting to resent, blowing
+down from the the south.  Visibility is restricted here by the cloud
+cover, so it is impossible to tell how much further the trail rises
+before it breaks through the worst part of mountains.  You can go up to
+the south, or down to the north. 
+~
+63 512 5
+D0
+~
+~
+0 -1 4404
+D2
+~
+~
+0 -1 4406
+S
+#4406
+Mountain Trail~
+  The trail drops into a small crevice here, as it makes it's way up the
+side of yet another immense peak.  You can't tell how far up you are for
+sure, but given the practically waist deep snow and the difficulty you
+are having breathing, it is higher then humanoids were built to travel
+for very long.  The nice thing about the crevice is that it prevents the
+wind from doing further damage to you, for a while at least.  The snow
+here is on the heavy side; large flakes now fall around you silently. The
+crevice turns to the east, leading ever upward, and to the north it
+returns to the lands below. 
+~
+63 512 5
+D0
+~
+~
+0 -1 4405
+D1
+~
+~
+0 -1 4407
+S
+#4407
+Mountain Trail~
+  To say it is snowing here would be an understatement.  It is snowing
+*hard*, and combined with the strong cold wind the weather here could
+almost be characterized as a blizzard.  You have to bend over to present
+as little surface as possible to the constant force of the wind.  The
+mountain trail is now covered in hip deep snow and distinguishable only
+because the mountains to the north and east and southwest prevent passage
+in those directions.  You can barely breath, and the instant
+crystallization of what little air you expel tells you that continued
+travel here may be a fatal mistake.  To the extent the trail is visible,
+it leads to down the mountain to the west and up further still to the
+south. 
+~
+63 512 5
+D2
+~
+~
+0 -1 4408
+D3
+~
+~
+0 -1 4406
+S
+#4408
+Mountain Trail~
+  You are in a full force blizzard, traveling along a narrow pass near
+the top of the peaks in a vast mountain range.  You can just see the
+outlines of the pinnacles of the mountains to your east and west, and the
+ground seems to have entirely flattened out, though it is hard to be sure
+with the gale force wind buffeting you about and blowing snow in your
+eyes.  It is nearly impossible to breathe here, the air is so thin.  You
+are now practically swimming in snow, and the exertion is exhausting you.
+The mountain path leads further south, and to the north, where the trail
+descends. 
+~
+63 512 5
+D0
+~
+~
+0 -1 4407
+D2
+~
+~
+0 -1 4409
+S
+#4409
+Snowy Pass~
+  The wind screams in your ears here, as you enter a narrow mountain pass
+at the very apex of the mountain range.  From what little you can tell in
+the driving snow, the trail drops in elevation to the south, though it
+flattens out to the north.  Unfortunately, the further south you go, the
+deeper the snow gets.  Eventually, it reaches eye level, and you realize
+that further passage in this direction is impossible.  The prospects of
+making your way to the north are not particularly attractive, but further
+travel to the south is right out, since wading through snow above your
+head would certainly result in a frozen, self-performed burial. 
+~
+63 512 5
+D0
+~
+~
+0 -1 4408
+S
+#4410
+Valley Trail~
+  The valley here is much greener than that to the north, and looking
+that way you are a bit surprised by the vast difference in temperature as
+well.  The gentle hills to the west become steeper to the east, which is
+the way the trail continues, in addition to it's sojourn through the
+dryer valley to the north.  You can see the great eastern desert
+stretching off to the northwest from here, as you look in that direction
+a pyramidical shape is evident.
+~
+63 512 4
+D0
+~
+~
+0 -1 4411
+D1
+~
+~
+0 -1 4401
+S
+#4411
+Valley Trail~
+  A narrow valley extends to the south here, and to the west you can see
+it ending in a riverbed, as there is a cliff apparently blocking further
+passage in that direction.  The landscape here is dotted with brown brush
+and other dry weather foliage, though as you look to the south things get
+a bit greener, probably the result of runoff from an extensive mountain
+range that has become visible to the southeast.  From here, you can see
+the whitecaps standing starkly against the clear sky. The trail to the
+south looks like it's headed that way, as the trail has a pronounced rise
+in that direction.  You can also go west to the dry river bed. 
+~
+63 512 4
+D2
+~
+~
+0 -1 4410
+D3
+~
+~
+0 -1 4412
+S
+#4412
+The Dry Ford~
+  The river bed rises here slightly, and you can see that once upon a
+time someone forded the river here, as the cliff that normally runs
+parallel to you on the east is abated.  In that direction, through a
+split in the cliff walls, you can see a path winding its way through a
+dry hilly valley.  To the west, the trail rises up a series of
+switchbacks up the face of the cliff, probably emerging somewhere in the
+great eastern desert above.  The river bed also continues to the north,
+and slightly east.  It is very hot here. 
+~
+63 512 2
+D0
+~
+~
+0 -1 2035
+D1
+~
+~
+0 -1 4411
+S
+#4413
+Rest Stop Entryway~
+  This area is little more than a wide tunnel bridging the rest stop
+commons and the road.  Once upon a time this passage and the rest stop
+were well-traveled, but given the amount of the dust on the floor, it is
+clear that like the road itself, it has been unused for ages.  There are
+sconces in the walls for torches, but none are there now - your light
+source provides the only illumination.  You can exit east to the ancient
+road, or west, where the tunnel enters a larger area that once served as
+a common area. 
+~
+63 9 1
+D1
+~
+~
+0 -1 4414
+D3
+~
+~
+0 -1 4354
+S
+#4414
+Rest Stop Commons~
+  This is a sizeable room, approximately square in shape, and almost two
+hundred feet on a side.  From the shape and texture of the walls you
+surmise that a natural cave was enlarged to create the space you
+currently occupy.  The ground is flat, and unadorned.  Once upon a time,
+weary travelers pitched their tents here to rest before continuing on to
+their destination.  There are no signs of recent use, however.  There are
+openings in the walls of this room in all four compass directions, though
+your light source isn't powerful enough to reveal where they lead. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4418
+D1
+~
+~
+0 -1 4415
+D2
+~
+~
+0 -1 4416
+D3
+~
+~
+0 -1 4413
+S
+#4415
+Rest Stop Stables~
+  Apparently not only could travelers rest here at the waystation, but
+their steeds could as well.  This medium sized room was clearly cut from
+the rock, as the sharpness of the corners and smoothness of the rock
+rules out the possibility of any natural cause for its formation.  Little
+remains of the stables themselves, as the wood that was used to separate
+the animals has mostly rotted to dust.  What remains is broken and
+useless for its original purpose.  There is only one exit from this room,
+which is through a passage to the west. 
+~
+63 9 1
+D3
+~
+~
+0 -1 4414
+S
+#4416
+Supply Center~
+  This area looks to have been a supply station for weary travelers.
+There is a small crack in the south wall through which water must have
+flowed at one time, given the elaborate apparatus of metal gutters that
+lead to a small hole in the southwestern corner of the room.  No water
+flows there now.  There are also stone biers jutting out of the floor in
+four rows, upon which foodstuffs, mount feed, and other supplies could
+have rested.  Nothing remains of whatever supplies were once kept here.
+There are two exits; back to the commons to the north, and also through a
+small passage to the east. 
+~
+63 9 1
+D0
+~
+~
+0 -1 4414
+D1
+~
+~
+0 -1 4417
+E
+bier biers~
+  They come up out of the room's floor and are quite solid.
+~
+E
+gutter~
+  It was clearly used to channel water from the crack to the hole in the
+floor.  It is made of a strange black metal that seems to have entirely
+resisted the trials of time, and shows no signs of rust, either.  It is
+securely fastened to the rock wall, however.
+~
+E
+hole~
+  It is less than a foot in diameter, and appears to drop straight down
+for as far as you can tell by jutting your light source into it.  The
+gutter leading up to it was doubtless used to channel the water to this
+outlet.
+~
+E
+crack~
+  It is just above eye level for an average humanoid, and is only a few
+inches wide.  You can't see very far into it, as it narrows and turns
+after a few feet.
+~
+S
+#4417
+Storage Room~
+  This is a very small room, less than ten feet on a side.  The roof,
+which in other places in the rest stop has been a comfortable twelve
+feet, here drops to seven feet, further reinforcing the sense
+claustrophobia one gets upon entering.  Once upon a time this place was
+probably used to store reserve goods for the supply area it is adjacent
+to.  Like the supply center itself, however, it is now completely devoid
+of anything of value.  In fact, it is bare of junk as well - this place
+is empty.  There is an exit to the west. 
+~
+63 9 1
+D3
+~
+~
+0 -1 4416
+S
+#4418
+The Pit~
+  This room is roundish, unlike the others in the rest stop area, which
+have been more orthogonal in shape.  In the center of the room is a small
+round pit, approximately four feet in diameter.  Looking down it reveals
+that it drops away out of sight.  The stains along the walls tell you it
+was once used for waste disposal, though the lack of any running water
+makes you breath a sigh of relief that it has not been used recently. 
+This place must have *stunk*!  You can exit to the south, back to the
+rest stop commons. 
+~
+63 9 1
+D2
+~
+~
+0 -1 4414
+S
+#LAYOUT
+4351 1 100 2300 150 2350
+4352 1 300 2300 350 2350
+4353 1 500 2300 550 2350
+4354 1 700 2300 750 2350
+4355 1 900 2300 950 2350
+4356 1 1100 2300 1150 2350
+4357 1 1950 500 2000 550
+4358 1 1100 2100 1150 2150
+4359 1 900 2100 950 2150
+4360 1 700 2100 750 2150
+4361 1 1300 1700 1350 1750
+4362 1 1300 1500 1350 1550
+4363 1 1500 1700 1550 1750
+4364 1 1100 1900 1150 1950
+4365 1 1700 1700 1750 1750
+4366 1 1300 2100 1350 2150
+4367 1 1500 2100 1550 2150
+4368 1 1300 1900 1350 1950
+4369 1 1300 2100 1350 2150
+4370 1 1300 1900 1350 1950
+4371 1 1500 1900 1550 1950
+4372 1 1500 1900 1550 1950
+4373 1 1500 1700 1550 1750
+4374 1 1500 1500 1550 1550
+4375 1 1300 1500 1350 1550
+4376 1 1300 1300 1350 1350
+4377 1 1500 1300 1550 1350
+4378 1 1700 1300 1750 1350
+4379 1 1900 1300 1950 1350
+4380 1 1700 1100 1750 1150
+4381 1 1900 1100 1950 1150
+4382 1 1700 900 1750 950
+4383 1 1700 1100 1750 1150
+4384 1 1700 700 1750 750
+4385 1 1900 700 1950 750
+4386 1 1900 900 1950 950
+4387 1 1700 500 1750 550
+4388 1 1900 500 1950 550
+4389 1 1700 700 1750 750
+4390 1 1500 1100 1550 1150
+4391 1 1500 900 1550 950
+4392 1 1300 900 1350 950
+4393 1 1100 900 1150 950
+4394 1 1300 1100 1350 1150
+4395 1 900 900 950 950
+4396 1 1700 700 1750 750
+4397 1 1500 700 1550 750
+4398 1 1300 700 1350 750
+4399 1 1100 700 1150 750
+4400 1 1300 500 1350 550
+4401 1 2000 500 2050 550
+4402 1 2200 500 2250 550
+4403 1 2200 700 2250 750
+4404 1 2200 900 2250 950
+4405 1 2400 900 2450 950
+4406 1 2600 900 2650 950
+4407 1 2600 1100 2650 1150
+4408 1 2800 1100 2850 1150
+4409 1 3000 1100 3050 1150
+4410 1 2000 300 2050 350
+4411 1 1800 300 1850 350
+4412 1 1800 100 1850 150
+4413 1 700 2500 750 2550
+4414 1 700 2700 750 2750
+4415 1 700 2900 750 2950
+4416 1 900 2700 950 2750
+4417 1 900 2900 950 2950
+4418 1 500 2700 550 2750
+~
 #ZONE
 #212
 Troglodyte Caves~
@@ -3409,4 +3448,3 @@ P 3     4438     3     4442    ; crystal sphere
 P 4     4441     3     4442    ; helmet
 M 0     4369     3     4407    ; yeti
 S
-#SHOPS
