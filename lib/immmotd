@@ -1,9 +1,9 @@
 			 ** IMMORTAL MOTD **
-			     15 May 2002
+			     27 July 2002
 				   
 	      ** ALL PAGES MUST BE ANSWERED PROMPTLY **
 
-  Took test mud off of the NEW_AFFECT branch at least temporarily.
+  Judge should now properly clear hatred status as needed.
   "load file guilds" is now implemented so changes to lib/guilds can
 be imported without a reboot.
   Renting will no longer reset an immortals home room.  This also has
