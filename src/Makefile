@@ -2,15 +2,15 @@
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1999/03/05 17:47:13 $
-#  $Revision: 1.85 $
+#  $Date: 1999/03/05 18:43:39 $
+#  $Revision: 1.86 $
 #
 
 # options to be set either by uncommenting or on the command line
 #gc=true
 #prof=true
 #leaks=true
-#mudjava=true
+mudjava=true
 
 #
 # Basic Options
