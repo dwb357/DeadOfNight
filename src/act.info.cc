@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/08/22 06:20:00 $
-*  $Revision: 1.149 $
+*  $Date: 2000/10/17 21:12:20 $
+*  $Revision: 1.150 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2732,8 +2732,12 @@ void do_last(COMMAND_ARGS)
 	else if(!loaded)
 	    print_ch(ch, "%s is link dead\n\r", GET_NAME(target));
 	else 
+	{
 	    print_ch(ch, "%s was last seen %s\r",
 		    GET_NAME(target), ctime(&target->logon));
+	    if(IS_GOD(ch))
+		print_ch(ch, " from %s\n", target->hostname.data());
+	}
 
 	if(loaded)
 	    delete target;
