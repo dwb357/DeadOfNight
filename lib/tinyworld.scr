@@ -1,7 +1,31 @@
 #1
-nothing script~
+cmd script test~
+mobile
+on command say
+   say Shut up!  No one was asking you!
+   bonk %actor%
+end command
+#2
+idle script test~
+mobile
+on idle
+   if (%random.2% == 1)
+      snicker
+   end
+end idle
+#10
+nothing script test~
 mobile
 on huh goober
-   say This script does nothing!
+   say This script does nothing, %actor.name%!
+   wait 10
+   die
 end huh
+on pay
+   if (%actor.sex% == MALE)
+      say Bless you kind sir!
+   else
+      say Thank you Miss!
+   end
+end pay
 $~
