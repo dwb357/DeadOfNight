@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/06/04 06:56:17 $
-*  $Revision: 1.22 $
+*  $Date: 1996/07/09 22:48:44 $
+*  $Revision: 1.23 $
  */
 
 #include "config.h"
@@ -104,11 +104,11 @@ void obj_from_obj(struct obj_data *obj)
 void obj_to_room(struct obj_data *object, int room)
 {
     struct room_data* roomp;
-  
+
     if (room == -1)
 	room = 4;
 
-    assert(!object->equipped_by && object->eq_pos == -1);
+    assert(object && !object->equipped_by && object->eq_pos == -1);
 
     if(!(roomp = real_roomp(room)))
     {
@@ -116,9 +116,8 @@ void obj_to_room(struct obj_data *object, int room)
 	return;
     }
   
-    if (object->in_room > NOWHERE) {
+    if (object->in_room > NOWHERE) 
 	obj_from_room(object);
-    }
 
     object->next_content = roomp->contents;
     roomp->contents = object;
@@ -126,13 +125,13 @@ void obj_to_room(struct obj_data *object, int room)
     object->carried_by = 0;
     object->equipped_by = 0;	/* should be unnecessary */
 
-    if(object)
-    {
-	if(IS_SET(object->extra_flags, ITEM_GLOW))
-	    roomp->light += glow_brightness;
-	if(GET_ITEM_TYPE(object) == ITEM_LIGHT)
-	    roomp->light += object->value[3];
-    }
+    if(IS_SET(object->extra_flags, ITEM_GLOW))
+	roomp->light += glow_brightness;
+    if(GET_ITEM_TYPE(object) == ITEM_LIGHT)
+	roomp->light += object->value[3];
+
+    if(!object->loader)
+	object->loader = ss_make("system");
 }
 
 
