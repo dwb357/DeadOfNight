@@ -4,26 +4,38 @@ spider young~
 the young spider~
 The young spider is ballooning by you.
 ~
-  He looks freshly hatched and sprightly.  His young fangs are just
-growing in as of late.
+He looks freshly hatched and sprightly.  His young fangs are just growing
+in as of late.
 ~
 64 0 0 A 0
-1 19 20 1 1d1+1
+1 20 20 1d4 1d3
 -1 0 100 9
-8 8 2
+-1 -1 2
+S
+
+~
+F
+
+~
 #4051
-dragon Yevaud~
+dragon yevaud~
 Yevaud~
 Yevaud the dragon is here, grinning evilly at you.
 ~
   Old, scaly, but still with a lot of bite in him left.
 ~
-4194338 0 -1000 A 1
-22 2 3 388 3d3+14
--1 22000 65000 24
-8 8 1
+4194338 0 -1000 A 2
+22 -1 -1 22d8+299 3d8+9
+-1 10932 65000 24
+-1 -1 1
 P
 BreathWeapon
+S
+
+~
+F
+
+~
 #4052
 spider wolf~
 the wolf spider~
@@ -32,11 +44,17 @@ The wolf spider is here, licking its bloody fangs.
   The wolf spider is hairy, very hairy.
 ~
 34 0 -300 A 0
-3 17 18 8 1d1+2
+3 18 18 3d6 1d6
 -1 0 300 9
-8 8 2
+-1 -1 2
 P
 snake
+S
+
+~
+F
+
+~
 #4053
 orc~
 the orc~
@@ -45,23 +63,34 @@ The orc is stuck in the web and he can't get out.
   You notice an evil look in his eyes.
 ~
 2 0 -400 A 0
-2 18 19 4 1d1+2
+2 19 19 2d5 1d4
 -1 400 200 22
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #4054
 wasp queen~
 the queen wasp~
-The queen wasp is here, thinking that you would make a tasty offering to
-her master.
+The queen wasp is here, thinking that you would make a tasty offering to her master.
 ~
   You notice a glazed look in her eyes.
 ~
 34 0 -300 A 0
-10 12 12 80 2d2+6
+10 11 11 10d8+41 1d8+6
 -1 0 5000 9
 8 8 2
 P
 snake
+S
+
+~
+F
+
+~
 #4055
 spider drone~
 the drone spider~
@@ -70,11 +99,17 @@ The drone spider walks around doing her master's bidding.
   An ordinary drone spider.
 ~
 2 0 0 A 0
-2 18 19 4 1d1+2
+2 19 19 2d5 1d4
 -1 0 200 9
-8 8 1
+-1 -1 1
 P
 snake
+S
+
+~
+F
+
+~
 #4056
 spider ethereal~
 the ethereal spider~
@@ -83,11 +118,17 @@ The ethereal spider strides here, traveling to different worlds.
  She winks in and out.
 ~
 64 0 -100 A 0
-5 16 16 20 1d1+3
+5 16 16 20 1d8+1
 -1 0 500 9
-8 8 2
+-1 -1 2
 P
 blink
+S
+
+~
+F
+
+~
 #4057
 slave human~
 the slave of Arachnos~
@@ -96,9 +137,15 @@ The slave works here relentlessly.
   The slave does not mind you, but will fight like a warrior if attacked.
 ~
 64 0 0 A 0
-10 12 12 80 2d2+6
+10 11 11 10d8+41 1d8+6
 10 5000
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #4058
 quasit~
 the quasit~
@@ -108,11 +155,17 @@ The quasit blinks in and out, grinning at you.
 creates a magical treasure!
 ~
 64 0 -1000 A 0
-6 15 16 29 1d1+4
--1 0 1000 26
-8 8 1
+6 15 15 6d8+2 1d8+2
+-1 4322 1000 26
+-1 -1 1
 P
 blink
+S
+
+~
+F
+
+~
 #4059
 spider bird~
 the bird spider~
@@ -121,11 +174,17 @@ The bird spider snaps its powerful jaws.
   The bird spider has very powerful jaws.
 ~
 34 0 -800 A 0
-4 16 17 13 1d1+3
+4 17 17 13 1d8+0
 -1 0 400 9
-8 8 2
+-1 -1 2
 P
 snake
+S
+
+~
+F
+
+~
 #4060
 hermit~
 the hermit~
@@ -135,11 +194,17 @@ The hermit sits here and warns, "Go back before it's too late!".
 well.
 ~
 3 0 400 A 0
-7 14 15 40 1d1+5
+7 14 14 7d8+10 1d8+3
 1400 2000
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #4061
 donjonkeeper~
 the Donjonkeeper~
@@ -147,12 +212,18 @@ The Donjonkeeper eyes you and wonders how pure your soul is.
 ~
   He delves deeper into you as you stare at him.
 ~
-3 1073741824 -1000 A 0
-25 0 0 500 3d3+15
+3 1073741824 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
 5000 80000
-8 8 1
+-1 -1 1
 P
 generic_psi
+S
+
+~
+F
+
+~
 #4062
 guardian~
 the guardian~
@@ -161,9 +232,15 @@ The guardian is obviously not doing his job.
   He looks like a lazy bum who sleeps half the time.
 ~
 96 0 -250 A 1
-17 6 7 232 2d2+11
+17 4 4 17d8+166 2d8+8
 3400 40000
 4 4 1
+S
+
+~
+F
+
+~
 #4063
 spider empress arachnos~
 Arachnos~
@@ -174,12 +251,18 @@ into being one of her many slaves.  She does not possess the venomous
 fangs of normal spiders, but then, as you realize, she does not need
 them.
 ~
-3 8 -1000 A 0
-24 0 1 461 3d3+15
+3 8 -1000 A 2
+24 -3 -3 24d8+363 3d8+11
 -1 4800 75000 9
-8 8 2
+-1 -1 2
 P
 generic_mage
+S
+
+~
+F
+
+~
 #4064
 ki-rin~
 the Ki-Rin~
@@ -188,12 +271,18 @@ The Ki-Rin smiles good-naturedly to you.
   She is the last bastion of good in this realm.  Her mission is to
 someday free the slaves of the Empress.
 ~
-3 0 1000 A 0
-20 4 4 320 3d3+12
+3 0 1000 A 1
+20 1 1 20d8+241 2d8+11
 4000 55000
-8 8 1
+-1 -1 1
 P
 generic_cleric
+S
+
+~
+F
+
+~
 #4065
 dragon wormkin young~
 the young dragon wormkin~
@@ -202,11 +291,17 @@ A wormkin with no teeth plays here.
   Rather small, you almost feel sad in killing it.
 ~
 2 0 0 A 0
-5 16 16 20 1d1+3
+5 16 16 20 1d8+1
 -1 5000 500 24
-8 8 1
+-1 -1 1
 P
 BreathWeapon
+S
+
+~
+F
+
+~
 #4066
 dragon wormkin elder~
 the elder dragon wormkin~
@@ -215,11 +310,17 @@ A wormkin that has grown a bit stares at you inquisitively.
   A medium-sized dragon--seems it hasn't killed anything yet by itself.
 ~
 2 0 0 A 0
-9 12 13 65 1d1+6
+9 12 12 9d8+29 1d8+5
 -1 9000 4000 24
-8 8 1
+-1 -1 1
 P
 BreathWeapon
+S
+
+~
+F
+
+~
 #4067
 spider huge poisonous~
 the huge, poisonous spider~
@@ -229,10 +330,16 @@ A huge, poisonous spider is here.
 four.  It has eight hairy legs that gives it a tremendous speed on almost
 any surface and sharp poisonous fangs to paralyze or kill its prey.
 ~
-3 0 -350 A 1
-5 15 16 30 1d5+0
+3 0 -350 A 0
+5 16 16 30 1d8+1
 -1 0 833 9
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #4068
 queen spider~
 the Queen spider~
@@ -243,10 +350,16 @@ eight huge, hairy legs that would give it a tremendous speed on almost
 any surface if it wasn't so immensely fat.  Its large, bulbous eyes stare
 back at you.
 ~
-3 0 -1000 A 1
-8 12 14 60 1d8+0
+3 0 -1000 A 0
+8 13 13 8d8+19 1d8+4
 -1 0 3413 9
-8 8 2
+-1 -1 2
+S
+
+~
+F
+
+~
 #OBJECTS
 #4050
 potion healing golden~
@@ -281,28 +394,32 @@ a purple cloak~
 A purple cloak lies on the floor.
 ~
 ~
-12 64 5 0
+11 33554496 5 0
 0 0 0 0
-5 65000 20500
+5 65000 65000
 A
 25 -1
 A
 17 -10
+L
+30
 #4054
 knife thief~
 a very sharp knife~
 A very sharp knife lies here.
 ~
 ~
-5 64 24577 536871415
+5 33554496 24577 536871415
 0 6 1 11
-9 100000 36023
+9 100000 100000
 A
 2 2
 A
 18 3
 A
 34 2
+L
+55
 #4055
 hat wizard~
 a wizard's hat~
@@ -311,11 +428,13 @@ A blue wizard's hat lies here.
 ~
 9 96 17 14
 6 6 0 0
-5 20000 50000
+5 50000 50000
 A
 3 3
 A
 12 20
+L
+50
 #4056
 headdress pontiff~
 a pontiff's headdress~
@@ -324,11 +443,13 @@ A white cone-shaped head ornament with religious symbols lies here.
 ~
 9 96 17 12
 6 6 0 0
-5 60000 28000
+5 60000 60000
 A
 4 3
 A
 17 -2
+L
+25
 #4057
 visor black knight~
 a black knight's visor~
@@ -337,11 +458,13 @@ A black visor sits here.
 ~
 9 101 17 107
 10 10 0 0
-5 20000 40000
+5 40000 40000
 A
 18 1
 A
 19 2
+L
+34
 #4058
 ring blue electric~
 a blue ring~
@@ -350,9 +473,11 @@ An electric-blue ring lies here.
 ~
 9 0 3 0
 1 1 0 0
-1 55000 24000
+1 55000 55000
 A
 26 4
+L
+30
 #4059
 web spider silk~
 a bit of spider-web~

@@ -1,3 +1,135 @@
+#MOBILES
+#6500
+dwarven guard~
+a dwarven guard~
+A dwarven guard is here.
+~
+The guard looks very tough and mean.
+~
+3 32768 500 A 1
+12 9 9 12d8+70 2d8+3
+-1 2400 15000 2
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6501
+dwarven worker~
+a dwarven worker~
+A dwarven mining worker is here.
+~
+He is very dirty, and looks extremely over-worked.
+~
+68 32768 900 A 0
+8 13 13 8d8+19 1d8+4
+-1 1600 3000 2
+-1 -1 1
+S
+
+~
+F
+
+~
+#6506
+giant~
+the giant~
+A giant is here.
+~
+The giant is about 8 feet tall, with arms of steel.
+~
+68 0 0 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 20
+-1 -1 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#6504
+dwarven hammer~
+a hammer~
+There is a dwarven hammer laying here.
+~
+~
+5 0 8193 0
+0 1 9 6
+3 1750 375
+#6505
+dwarven plate~
+some dwarven plate mail~
+There is dwarven plate mail laying here.
+~
+~
+9 0 9 73
+10 10 0 0
+14 19500 9500
+#6507
+stick black~
+a long, black stick~
+There is a long, black stick here.
+~
+~
+1 0 81921 0
+0 0 -1 0
+1 0 0
+#6509
+two handed dwarven axe~
+a two-handed dwarven axe~
+A two-handed Dwarven axe is here.
+~
+~
+5 69 8193 107
+0 2 7 5
+20 25000 25000
+A
+18 2
+A
+1 2
+L
+38
+#6510
+helmet dwarf~
+a dwarven helmet~
+A dwarven helmet is here.
+~
+~
+9 0 17 73
+5 5 0 0
+4 250 30
+#6511
+gold ring dwarven~
+a golden dwarven ring~
+A golden dwarven ring is lying here.
+~
+~
+9 0 3 2
+1 1 0 0
+1 5000 2000
+A
+18 1
+#6512
+gloves dwarf~
+some Dwarven gloves~
+Thick dwarven gloves lay here.
+~
+~
+9 69 129 107
+3 3 0 0
+2 14000 14000
+A
+1 1
+A
+5 1
+L
+19
 #ROOMS
 #6500
 Path to Dwarven Village~
@@ -175,139 +307,28 @@ D3
 ~
 0 -1 6503
 S
-#MOBILES
-#6500
-dwarven guard~
-a dwarven guard~
-A dwarven guard is here.
-~
-The guard looks very tough and mean.
-~
-3 32768 500 A 0
-12 10 11 116 2d2+8
--1 2400 15000 2
-8 8 1
-P
-generic_warrior
-#6501
-dwarven worker~
-a dwarven worker~
-A dwarven mining worker is here.
-~
-He is very dirty, and looks extremely over-worked.
-~
-68 32768 900 A 0
-8 13 14 52 1d1+5
--1 1600 3000 2
-8 8 1
-#6506
-giant~
-the giant~
-A giant is here.
-~
-The giant is about 8 feet tall, with arms of steel.
-~
-68 0 0 A 0
-15 8 8 180 2d2+9
--1 3000 30000 20
-8 8 1
-#OBJECTS
-#6504
-dwarven hammer~
-a hammer~
-There is a dwarven hammer laying here.
-~
-~
-5 0 8193 0
-0 1 9 6
-3 1750 375
-#6505
-dwarven plate~
-some dwarven plate mail~
-There is dwarven plate mail laying here.
-~
-~
-9 0 9 73
-10 10 0 0
-14 19500 9500
-#6507
-stick black~
-a long, black stick~
-There is a long, black stick here.
-~
-~
-1 0 81921 0
-0 0 -1 0
-1 0 0
-#6509
-two handed dwarven axe~
-a two-handed dwarven axe~
-A two-handed Dwarven axe is here.
-~
-~
-5 69 8193 107
-0 2 7 5
-20 25000 12350
-A
-18 2
-A
-1 2
-#6510
-helmet dwarf~
-a dwarven helmet~
-A dwarven helmet is here.
-~
-~
-9 0 17 73
-5 5 0 0
-4 250 30
-#6511
-gold ring dwarven~
-a golden dwarven ring~
-A golden dwarven ring is lying here.
-~
-~
-9 0 3 2
-1 1 0 0
-1 5000 2000
-A
-18 1
-#6512
-gloves dwarf~
-some Dwarven gloves~
-Thick dwarven gloves lay here.
-~
-~
-9 69 129 107
-3 3 0 0
-2 14000 8300
-A
-1 1
-A
-5 1
 #ZONE
 #1200
 Dwarven Kingdom~
 6510 30 2
-M 0 6500 4 6505    guard
-E 1 6504 100 16
-E 2 6505 100 5		eq plate
-M 0 6500 4 6505    guard
-E 1 6504 100 16
-E 2 6505 100 5
-O 0 6507 2 6505
-O 0 6507 2 6503
-M 0 6501 9 6503   load in roam. dwv. worker
-M 0 6501 9 6502
-M 0 6501 9 6501
-M 0 6506 2 6508  Giant
-M 0 6500 6 6509
-E 1 6509 100 16
-E 2 6510 100 6
-E 3 6511 100 1
-M 0 6500 6 6509
-E 1 6512 100 9
-E 2 6509 100 16
-E 3 6505 100 5
+M 0     6500     4     6505    guard
+E 1     6504     100     16
+E 2     6505     100     5    eq plate
+M 0     6500     4     6505    guard
+E 1     6504     100     16
+E 2     6505     100     5
+O 0     6507     2     6505
+O 0     6507     2     6503
+M 0     6501     9     6503    load in roam. dwv. worker
+M 0     6501     9     6502
+M 0     6501     9     6501
+M 0     6506     2     6508    Giant
+M 0     6500     6     6509
+E 1     6509     100     16
+E 2     6510     100     6
+E 3     6511     100     1
+M 0     6500     6     6509
+E 1     6512     100     9
+E 2     6509     100     16
+E 3     6505     100     5
 S
-#SHOPS

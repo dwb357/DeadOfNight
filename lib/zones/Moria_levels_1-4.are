@@ -1,3 +1,576 @@
+#MOBILES
+#4250
+snake~
+the snake~
+A large dreadful snake.
+~
+It looks hungry.
+~
+34 0 -200 A 0
+2 19 19 2d5 1d4
+-1 0 200 8
+-1 -1 2
+P
+snake
+S
+
+~
+F
+
+~
+#4251
+snake~
+the green snake~
+A small green snake.
+~
+It looks harmless.
+~
+2 0 -100 A 0
+1 20 20 1d4 1d3
+-1 0 100 8
+-1 -1 1
+P
+snake
+S
+
+~
+F
+
+~
+#4252
+centipede~
+the centipede~
+A small centipede.
+~
+It looks completely harmless.
+~
+2 0 100 A 0
+1 20 20 1d4 1d3
+-1 0 100 9
+-1 -1 1
+S
+
+~
+F
+
+~
+#4253
+kobold~
+the kobold~
+A ugly kobold.
+~
+It looks ugly.
+~
+100 32768 -100 A 0
+4 17 17 13 1d8+0
+-1 800 400 45
+-1 -1 1
+S
+
+~
+F
+
+~
+#4254
+orc~
+the orc~
+The orc walks around, looking for someone to kill.
+~
+You notice an evil look in his eyes
+~
+100 32768 -400 A 0
+5 16 16 20 1d8+1
+-1 1000 500 22
+-1 -1 1
+S
+
+~
+F
+
+~
+#4255
+orc~
+the orc~
+A large orc, really mean.
+~
+He looks dreadful.
+~
+100 32768 -500 A 0
+6 15 15 6d8+2 1d8+2
+-1 1200 1000 22
+-1 -1 1
+S
+
+~
+F
+
+~
+#4256
+bugbear~
+the bugbear~
+A hairy bugbear stands here.
+~
+It looks like a walking carpet.
+~
+96 0 -100 A 0
+5 16 16 20 1d8+1
+-1 1000 500 45
+-1 -1 1
+S
+
+~
+F
+
+~
+#4257
+warrior~
+the warrior~
+A tall dangerous warrior. He has more scars than anyone you have seen before.
+~
+Well he looks like a strong, brainless fighter.
+~
+39 0 -300 A 0
+8 13 14 52 1d1+5
+1600 3000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4258
+warrior~
+the warrior~
+A tall warrior.
+~
+He seems to know his way with weapons.
+~
+101 0 -400 A 0
+9 12 13 65 1d1+6
+1800 4000
+-1 -1 1
+S
+
+~
+F
+
+~
+#4259
+hobgoblin~
+the hobgoblin~
+A small hobgoblin stands here.
+~
+The hobgoblin looks quite lost.
+~
+100 32768 -300 A 0
+4 16 17 13 1d1+3
+-1 800 400 23
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4260
+snake~
+the snake~
+A brown snake watches you.
+~
+The snake looks quite mean.
+~
+34 0 -600 A 0
+2 18 19 4 1d1+2
+-1 0 200 8
+-1 -1 2
+P
+snake
+S
+
+~
+F
+
+~
+#4261
+centipede~
+the centipede~
+A white centipede is here.
+~
+The centipede doesn't really seem to notice you.
+~
+2 0 -100 A 0
+1 19 20 1 1d1+1
+-1 0 100 9
+-1 -1 1
+S
+
+~
+F
+
+~
+#4262
+hobgoblin~
+the hobgoblin~
+A large hobgoblin is here.
+~
+The hobgoblin looks quite dangerous.
+~
+100 32768 -500 A 0
+5 16 16 20 1d1+3
+-1 1000 500 23
+-1 -1 1
+S
+
+~
+F
+
+~
+#4263
+orc~
+the orc~
+An orc is here, looking for something (or perhaps someone?) to eat.
+~
+Well he doesn't seem to be friendly.
+~
+100 0 -800 A 0
+6 15 16 29 1d1+4
+-1 1200 1000 22
+-1 -1 1
+S
+
+~
+F
+
+~
+#4264
+bugbear~
+the bugbear~
+A hairy bugbear stands here.
+~
+It looks like a walking carpet.
+~
+100 0 -100 A 0
+5 16 16 20 1d1+3
+-1 1000 500 45
+-1 -1 1
+S
+
+~
+F
+
+~
+#4265
+ogre~
+the ogre~
+An ogre stands here, grinning broadly.
+~
+It looks rather pleased with itself.
+~
+100 0 -200 A 0
+8 13 14 52 1d1+5
+-1 1600 3000 19
+-1 -1 1
+S
+
+~
+F
+
+~
+#4266
+mage~
+the mage~
+A small intelligent looking mage is standing here.
+~
+It looks like he knows his way with the magic. His IQ makes almost any
+dikumud player look stupid..
+~
+39 8 -400 A 0
+10 12 12 80 2d2+6
+2000 5000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4267
+troll~
+the troll~
+A large mean-looking troll is here.
+~
+Well, he looks dangerous!
+~
+38 0 -300 A 0
+9 12 13 65 1d1+6
+-1 1800 4000 21
+-1 -1 1
+S
+
+~
+F
+
+~
+#4268
+snake~
+the snake~
+A large green snake, looks like a guardian for an evil force.
+~
+You see a evil creature.
+~
+34 0 -700 A 0
+2 18 19 4 1d1+2
+-1 0 200 8
+-1 -1 1
+P
+snake
+S
+
+~
+F
+
+~
+#4269
+thief~
+a thief~
+A thief, all dressed in black.
+~
+Well, COUNT your money!
+~
+229 1048576 100 A 0
+10 12 12 80 2d2+6
+2000 5000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#4270
+centipede~
+a centipede~
+A small harmless centipede is here.
+~
+It doesn't seem to pay any attention to you.
+~
+2 0 300 A 0
+1 19 20 1 1d1+1
+-1 0 100 9
+-1 -1 1
+S
+
+~
+F
+
+~
+#4271
+warrior~
+a warrior~
+A human warrior is here. He has a evil grin in his face.
+~
+He doesn't look friendly at all...
+~
+101 0 -300 A 0
+10 12 12 80 2d2+6
+2000 5000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4272
+kobold~
+the kobold~
+A green kobold is here.
+~
+It looks slimy...
+~
+100 32768 -100 A 0
+7 14 15 40 1d1+5
+-1 1400 2000 45
+-1 -1 1
+S
+
+~
+F
+
+~
+#4273
+bugbear~
+the bugbear~
+A hairy bugbear stands here.
+~
+It looks like a walking carpet.
+~
+34 0 -100 A 0
+6 15 16 29 1d1+4
+-1 1200 1000 45
+-1 -1 1
+S
+
+~
+F
+
+~
+#4274
+ogre~
+the ogre~
+An ogre stands here, grinning broadly.
+~
+It looks rather pleased with itself.
+~
+38 0 -200 A 0
+9 12 12 9d8+29 1d8+5
+-1 1800 4000 19
+-1 -1 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#4250
+sword long~
+a long sword~
+A long sword lies here.
+~
+~
+5 64 8193 0
+0 1 8 3
+9 2000 1000
+A
+40 1
+#4251
+sword short~
+a short sword~
+A short sword lies here.
+~
+~
+5 64 8193 0
+0 1 6 3
+6 2000 1000
+A
+40 1
+#4252
+battle axe~
+a battle axe~
+A battle axe rests here
+~
+~
+5 0 8193 0
+0 1 10 5
+10 500 1
+#4253
+potion remove poison white~
+a white potion~
+A small white potion rests here.
+~
+~
+10 64 16385 0
+12 43 -1 -1
+1 1800 950
+#4254
+potion healing golden~
+a golden potion~
+A small golden potion rests here.
+~
+~
+10 64 16385 0
+12 15 -1 -1
+1 5500 950
+#4255
+potion healing silver~
+a silver potion~
+A small silver vial rests here.
+~
+~
+10 64 16385 0
+12 83 -1 -1
+1 3300 500
+#4256
+body~
+a body~
+A halfways decayed body of a goblin.
+~
+~
+15 0 1 0
+1 0 -1 0
+10 0 500
+#4257
+coins~
+some coins~
+A small pile of coins.
+~
+~
+-1 0 1 0
+500 0 0 0
+0 0 0
+#4258
+potion sanc purple~
+a purple potion~
+A purple potion is here.
+~
+~
+10 0 16385 0
+17 36 0 0
+1 500 200
+#4259
+helmet metal~
+a metal helmet~
+A metal helmet in here.
+~
+~
+9 0 16401 73
+7 7 0 0
+10 5000 1000
+A
+25 -2
+#4260
+mushroom~
+a mushroom~
+A small mushroom is here.
+~
+~
+19 0 16385 0
+2 0 0 0
+1 9 3
+#4261
+gloves swordsman~
+some swordsman's gloves~
+Some gloves are here. 
+~
+~
+9 0 129 2147483721
+5 5 0 0
+1 1500 500
+A
+18 2
+A
+19 1
+#4262
+scroll identify~
+a scroll which reads "ysafg"~
+A scroll which reads "ysafg", it looks very fragile and quite old.
+~
+~
+2 0 1 0
+1 53 0 0
+1 1500 500
 #ROOMS
 #4250
 The hills~
@@ -1293,676 +1866,251 @@ D4
 ~
 0 0 4310
 S
-#MOBILES
-#4250
-snake~
-the snake~
-A large dreadful snake.
-~
-It looks hungry.
-~
-34 0 -200 A 0
-2 18 19 4 1d1+2
--1 0 200 8
-8 8 2
-P
-snake
-#4251
-snake~
-the green snake~
-A small green snake.
-~
-It looks harmless.
-~
-2 0 -100 A 0
-1 19 20 1 1d1+1
--1 0 100 8
-8 8 1
-P
-snake
-#4252
-centipede~
-the centipede~
-A small centipede.
-~
-It looks completely harmless.
-~
-2 0 100 A 0
-1 19 20 1 1d1+1
--1 0 100 9
-8 8 1
-#4253
-kobold~
-the kobold~
-A ugly kobold.
-~
-It looks ugly.
-~
-100 32768 -100 A 0
-4 16 17 13 1d1+3
--1 800 400 45
-8 8 1
-#4254
-orc~
-the orc~
-The orc walks around, looking for someone to kill.
-~
-You notice an evil look in his eyes
-~
-100 32768 -400 A 0
-5 16 16 20 1d1+3
--1 1000 500 22
-8 8 1
-#4255
-orc~
-the orc~
-A large orc, really mean.
-~
-He looks dreadful.
-~
-100 32768 -500 A 0
-6 15 16 29 1d1+4
--1 1200 1000 22
-8 8 1
-#4256
-bugbear~
-the bugbear~
-A hairy bugbear stands here.
-~
-It looks like a walking carpet.
-~
-96 0 -100 A 0
-5 16 16 20 1d2+3
--1 1000 500 45
-8 8 1
-#4257
-warrior~
-the warrior~
-A tall dangerous warrior. He has more scars than anyone you have seen before.
-~
-Well he looks like a strong, brainless fighter.
-~
-39 0 -300 A 0
-8 13 14 52 1d1+5
-1600 3000
-8 8 1
-P
-generic_warrior
-#4258
-warrior~
-the warrior~
-A tall warrior.
-~
-He seems to know his way with weapons.
-~
-101 0 -400 A 0
-9 12 13 65 1d1+6
-1800 4000
-8 8 1
-#4259
-hobgoblin~
-the hobgoblin~
-A small hobgoblin stands here.
-~
-The hobgoblin looks quite lost.
-~
-100 32768 -300 A 0
-4 16 17 13 1d1+3
--1 800 400 23
-8 8 1
-P
-generic_warrior
-#4260
-snake~
-the snake~
-A brown snake watches you.
-~
-The snake looks quite mean.
-~
-34 0 -600 A 0
-2 18 19 4 1d1+2
--1 0 200 8
-8 8 2
-P
-snake
-#4261
-centipede~
-the centipede~
-A white centipede is here.
-~
-The centipede doesn't really seem to notice you.
-~
-2 0 -100 A 0
-1 19 20 1 1d1+1
--1 0 100 9
-8 8 1
-#4262
-hobgoblin~
-the hobgoblin~
-A large hobgoblin is here.
-~
-The hobgoblin looks quite dangerous.
-~
-100 32768 -500 A 0
-5 16 16 20 1d1+3
--1 1000 500 23
-8 8 1
-#4263
-orc~
-the orc~
-An orc is here, looking for something (or perhaps someone?) to eat.
-~
-Well he doesn't seem to be friendly.
-~
-100 0 -800 A 0
-6 15 16 29 1d1+4
--1 1200 1000 22
-8 8 1
-#4264
-bugbear~
-the bugbear~
-A hairy bugbear stands here.
-~
-It looks like a walking carpet.
-~
-100 0 -100 A 0
-5 16 16 20 1d1+3
--1 1000 500 45
-8 8 1
-#4265
-ogre~
-the ogre~
-An ogre stands here, grinning broadly.
-~
-It looks rather pleased with itself.
-~
-100 0 -200 A 0
-8 13 14 52 1d1+5
--1 1600 3000 19
-8 8 1
-#4266
-mage~
-the mage~
-A small intelligent looking mage is standing here.
-~
-It looks like he knows his way with the magic. His IQ makes almost any
-dikumud player look stupid..
-~
-39 8 -400 A 0
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-P
-generic_mage
-#4267
-troll~
-the troll~
-A large mean-looking troll is here.
-~
-Well, he looks dangerous!
-~
-38 0 -300 A 0
-9 12 13 65 1d1+6
--1 1800 4000 21
-8 8 1
-#4268
-snake~
-the snake~
-A large green snake, looks like a guardian for an evil force.
-~
-You see a evil creature.
-~
-34 0 -700 A 0
-2 18 19 4 1d1+2
--1 0 200 8
-8 8 1
-P
-snake
-#4269
-thief~
-a thief~
-A thief, all dressed in black.
-~
-Well, COUNT your money!
-~
-229 1048576 100 A 0
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-P
-generic_thief
-#4270
-centipede~
-a centipede~
-A small harmless centipede is here.
-~
-It doesn't seem to pay any attention to you.
-~
-2 0 300 A 0
-1 19 20 1 1d1+1
--1 0 100 9
-8 8 1
-#4271
-warrior~
-a warrior~
-A human warrior is here. He has a evil grin in his face.
-~
-He doesn't look friendly at all...
-~
-101 0 -300 A 0
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-P
-generic_warrior
-#4272
-kobold~
-the kobold~
-A green kobold is here.
-~
-It looks slimy...
-~
-100 32768 -100 A 0
-7 14 15 40 1d1+5
--1 1400 2000 45
-8 8 1
-#4273
-bugbear~
-the bugbear~
-A hairy bugbear stands here.
-~
-It looks like a walking carpet.
-~
-34 0 -100 A 0
-6 15 16 29 1d1+4
--1 1200 1000 45
-8 8 1
-#4274
-ogre~
-the ogre~
-An ogre stands here, grinning broadly.
-~
-It looks rather pleased with itself.
-~
-38 0 -200 A 0
-9 12 13 65 1d1+6
--1 1800 4000 19
-8 8 1
-#OBJECTS
-#4250
-sword long~
-a long sword~
-A long sword lies here.
-~
-~
-5 64 8193 0
-0 1 8 3
-9 2000 1000
-A
-40 1
-#4251
-sword short~
-a short sword~
-A short sword lies here.
-~
-~
-5 64 8193 0
-0 1 6 3
-6 2000 1000
-A
-40 1
-#4252
-battle axe~
-a battle axe~
-A battle axe rests here
-~
-~
-5 0 8193 0
-0 1 10 5
-10 500 1
-#4253
-potion remove poison white~
-a white potion~
-A small white potion rests here.
-~
-~
-10 64 16385 0
-12 43 -1 -1
-1 1800 950
-#4254
-potion healing golden~
-a golden potion~
-A small golden potion rests here.
-~
-~
-10 64 16385 0
-12 15 -1 -1
-1 5500 950
-#4255
-potion healing silver~
-a silver potion~
-A small silver vial rests here.
-~
-~
-10 64 16385 0
-12 83 -1 -1
-1 3300 500
-#4256
-body~
-a body~
-A halfways decayed body of a goblin.
-~
-~
-15 0 1 0
-1 0 -1 0
-10 0 500
-#4257
-coins~
-some coins~
-A small pile of coins.
-~
-~
-20 0 1 0
-500 0 0 0
-0 0 0
-#4258
-potion sanc purple~
-a purple potion~
-A purple potion is here.
-~
-~
-10 0 16385 0
-17 36 0 0
-1 500 200
-#4259
-helmet metal~
-a metal helmet~
-A metal helmet in here.
-~
-~
-9 0 16401 73
-7 7 0 0
-10 5000 1000
-A
-25 -2
-#4260
-mushroom~
-a mushroom~
-A small mushroom is here.
-~
-~
-19 0 16385 0
-2 0 0 0
-1 9 3
-#4261
-gloves swordsman~
-some swordsman's gloves~
-Some gloves are here.  They look like the right kind of equipment to use
-when fighting.
-~
-~
-9 0 129 2147483721
-5 5 0 0
-1 1500 500
-A
-18 2
-A
-19 1
-#4262
-scroll identify~
-a scroll which reads "ysafg"~
-A scroll which reads "ysafg", it looks very fragile and quite old.
-~
-~
-2 0 1 0
-1 53 0 0
-1 1500 500
 #ZONE
 #750
 Moria levels 1-4~
 4350 30 2
-M 0 4250 1 4273     The large snake
-G 1 4256 0 		Carry a goblin corpse
-G 2 4253 100 		white potion
-P 2 4257 5 4256		Which contains 500 coins.
-M 0 4251 10 4268     a green snake
-M 0 4251 10 4268     a green snake
-M 0 4251 10 4258     a green snake
-M 0 4251 10 4258     a green snake
-M 0 4252 9 4266     a centipede
-M 0 4252 9 4266     a centipede
-M 0 4252 9 4260     a centipede
-G 1 4253 100 		white potion
-M 0 4252 9 4260     a centipede
-M 0 4252 9 4260     a centipede
-M 0 4252 9 4260     a centipede
-M 0 4252 9 4260     a centipede
-M 0 4252 9 4263     a centipede
-M 0 4252 9 4263     a centipede
-M 0 4256 3 4263     a bugbear
-E 1 4251 20 16
-G 2 4257 5
-M 0 4253 19 4264     a kobold
-M 0 4253 19 4264     a kobold
-G 1 4254 100 		give him a golden potion
-M 0 4253 19 4264     a kobold
-M 0 4253 19 4264     a kobold
-M 0 4253 19 4264     a kobold
-M 0 4253 19 4256     a kobold
-M 0 4253 19 4256     a kobold
-G 1 4253 100 		white potion
-M 0 4253 19 4256     a kobold
-G 1 4257 5
-M 0 4253 19 4256     a kobold
-M 0 4253 19 4256     a kobold
-M 0 4253 19 4270     a kobold
-M 0 4253 19 4270     a kobold
-G 1 4255 100 		silver potion
-M 0 4253 19 4270     a kobold
-M 0 4253 19 4270     a kobold
-G 1 4253 100 		white potion
-M 0 4253 19 4270     a kobold
-M 0 4254 19 4258     an orc
-E 1 4250 20 16
-M 0 4254 19 4258     an orc
-G 1 4257 5
-M 0 4256 3 4258     a bugbear
-G 1 4253 100 		white potion
-M 0 4254 19 4258     an orc
-M 0 4254 19 4271     an orc
-M 0 4254 19 4271     an orc
-G 1 4255 100 		silver potion
-M 0 4254 19 4271     an orc
-M 0 4255 19 4265     a large orc
-M 0 4256 3 4265     a bugbear
-G 1 4257 5
-M 0 4255 19 4265     a large ork
-G 1 4257 5
-M 0 4255 19 4265     a large ork
-G 1 4255 100 		silver potion
-M 0 4255 19 4265     a large ork
-M 0 4257 3 4287     a warrior
-G 1 4255 100 		silver potion
-G 2 4257 5
-M 0 4264 6 4287     a bugbear
-G 1 4254 100 		give him a golden potion
-M 0 4257 3 4287     a warrior
-G 1 4254 100 		give him a golden potion
-M 0 4257 3 4287     a warrior
-G 1 4259 3 		give him a helmet of savin' throw
-M 0 4258 6 4295     a warrior
-G 1 4257 5
-M 0 4264 6 4295     a bugbear
-G 1 4253 100 		white potion
-M 0 4258 6 4295     a warrior
-M 0 4258 6 4275     a warrior
-M 0 4258 6 4275     a warrior
-G 1 4253 100 		white potion
-M 0 4258 6 4298     a warrior
-G 1 4255 100 		silver potion
-M 0 4258 6 4280     a warrior
-M 0 4265 2 4280     an ogre
-G 1 4257 5
-M 0 4258 6 4280     a warrior
-M 0 4259 18 4281     a hobgoblin
-E 1 4251 20 16
-M 0 4259 18 4281     a hobgoblin
-G 1 4254 100 		give him a golden potion
-M 0 4259 18 4281     a hobgoblin
-G 1 4257 5
-M 0 4259 18 4290     a hobgoblin
-M 0 4264 6 4290     a bugbear
-G 1 4253 100 		white potion
-M 0 4259 18 4290     a hobgoblin
-G 1 4257 5
-M 0 4259 18 4290     a hobgoblin
-M 0 4259 18 4284     a hobgoblin
-G 1 4255 100 		silver potion
-M 0 4259 18 4284     a hobgoblin
-M 0 4259 18 4284     a hobgoblin
-G 1 4253 100 		white potion
-M 0 4260 9 4283     a snake
-G 1 4257 5
-M 0 4260 9 4283     a snake
-M 0 4260 9 4283     a snake
-G 1 4254 100 		give him a golden potion
-M 0 4260 9 4283     a snake
-M 0 4260 9 4293     a snake
-M 0 4260 9 4293     a snake
-G 1 4255 100 		silver potion
-M 0 4260 9 4293     a snake
-M 0 4264 6 4293     a bugbear
-M 0 4260 9 4293     a snake
-M 0 4261 9 4285     a centipede
-M 0 4261 9 4285     a centipede
-G 1 4254 100 		give him a golden potion
-M 0 4261 9 4285     a centipede
-M 0 4261 9 4278     a centipede
-M 0 4261 9 4278     a centipede
-M 0 4261 9 4278     a centipede
-M 0 4261 9 4277     a centipede
-M 0 4261 9 4277     a centipede
-M 0 4261 9 4277     a centipede
-M 0 4262 19 4289     a hobgoblin
-M 0 4265 2 4289     an ogre
-G 1 4257 5
-M 0 4262 19 4289     a hobgoblin
-M 0 4262 19 4289     a hobgoblin
-G 1 4253 100 		white potion
-M 0 4262 19 4289     a hobgoblin
-M 0 4262 19 4289     a hobgoblin
-G 1 4258 100 		give him a purple potion
-M 0 4262 19 4296     a hobgoblin
-M 0 4262 19 4296     a hobgoblin
-G 1 4255 100 		silver potion
-M 0 4262 19 4296     a hobgoblin
-G 1 4257 5
-M 0 4264 6 4296     a bugbear
-M 0 4262 19 4296     a hobgoblin
-G 1 4258 100 		give him a purple potion
-M 0 4262 19 4296     a hobgoblin
-G 1 4258 100 		give him a purple potion
-M 0 4263 19 4292     an orc
-M 0 4263 19 4292     an orc
-M 0 4263 19 4292     an orc
-M 0 4263 19 4292     an orc
-M 0 4264 6 4292     a bugbear
-G 1 4254 100 		give him a golden potion
-M 0 4263 19 4292     an orc
-G 1 4257 5
-M 0 4263 19 4292     an orc
-M 0 4263 19 4282     an orc
-E 1 4252 0 16
-M 0 4263 19 4282     an orc
-M 0 4263 19 4282     an orc
-G 1 4255 100
-M 0 4263 19 4282     an orc
-M 0 4264 6 4282     a bugbear
-G 1 4257 5
-M 0 4263 19 4282     an orc
-G 1 4253 100 		white potion
-M 0 4263 19 4282     an orc
-O 0 4260 8 4293		plant a mushroom
-O 0 4260 8 4294		plant a mushroom
-O 0 4260 8 4295		plant a mushroom
-O 0 4260 8 4296		plant a mushroom
-M 0 4266 1 4314    The mage
-G 1 4262 2 		Scroll of identify.
-M 0 4273 5 4314
-E 1 4252 0 16
-M 0 4274 10 4314   An ogre.
-E 1 4250 20 16
-M 0 4273 5 4314
-E 1 4252 0 16
-M 0 4274 3 4314
-E 1 4252 0 16
-M 0 4267 8 4322    The troll
-E 1 4252 0 16
-M 0 4267 8 4322    The troll
-G 1 4253 100 		white potion
-M 0 4273 19 4322
-M 0 4267 8 4322    The troll
-E 1 4252 0 16
-M 0 4267 8 4322    The troll
-M 0 4268 5 4311    The snakes
-M 0 4273 19 4311
-M 0 4268 5 4311    The snakes
-M 0 4274 10 4311   An ogre.
-G 1 4253 100 		white potion
-M 0 4268 5 4311    The snakes
-M 0 4268 6 4303    A thief
-M 0 4273 19 4303
-E 1 4252 0 16
-M 0 4274 10 4303   An ogre.
-M 0 4268 6 4303    A thief
-G 1 4253 100 		white potion
-M 0 4268 6 4303    A thief
-M 0 4269 19 4324    A orc
-M 0 4269 19 4324    A orc
-E 1 4252 0 16
-M 0 4273 19 4324
-M 0 4274 10 4324   An ogre.
-M 0 4269 19 4324    A orc
-G 1 4252 0
-M 0 4269 19 4324    A orc
-G 1 4255 100
-M 0 4269 19 4324    A orc
-G 1 4253 100 		white potion
-M 0 4273 19 4324
-M 0 4270 5 4308    A centipede
-M 0 4270 5 4308    A centipede
-M 0 4273 19 4308
-M 0 4273 19 4308
-G 1 4253 100 		white potion
-M 0 4274 10 4308   An ogre.
-M 0 4270 5 4308    A centipede
-M 0 4270 5 4308    A centipede
-M 0 4270 5 4308    A centipede
-M 0 4271 6 4313    A warrior
-G 1 4261 15 		Some gloves
-G 1 4255 100
-M 0 4274 10 4313   An ogre.
-G 1 4253 100 		white potion
-M 0 4273 19 4313
-M 0 4272 19 4319    A kobold
-G 1 4252 99
-M 0 4273 19 4319
-G 1 4252 99
-M 0 4272 19 4319    A kobold
-G 1 4253 100 		white potion
-M 0 4273 19 4319
-M 0 4272 19 4319    A kobold
-M 0 4273 19 4319
-M 0 4272 19 4319    A kobold
-M 0 4273 19 4319
-M 0 4272 19 4319    A kobold
-M 0 4272 19 4319    A kobold
-G 1 4255 100
-M 0 4272 19 4319    A kobold
-M 0 4272 19 4319    A kobold
-M 0 4273 19 4319
-G 1 4253 100 		white potion
-M 0 4272 19 4319    A kobold
-M 0 4274 10 4319   An ogre.
+M 0     4250     1     4273    The large snake
+G 1     4256     0          Carry a goblin corpse
+G 2     4253     100          white potion
+P 2     4257     5     4256    Which contains 500 coins.
+M 0     4251     10     4268    a green snake
+M 0     4251     10     4268    a green snake
+M 0     4251     10     4258    a green snake
+M 0     4251     10     4258    a green snake
+M 0     4252     9     4266    a centipede
+M 0     4252     9     4266    a centipede
+M 0     4252     9     4260    a centipede
+G 1     4253     100          white potion
+M 0     4252     9     4260    a centipede
+M 0     4252     9     4260    a centipede
+M 0     4252     9     4260    a centipede
+M 0     4252     9     4260    a centipede
+M 0     4252     9     4263    a centipede
+M 0     4252     9     4263    a centipede
+M 0     4256     3     4263    a bugbear
+E 1     4251     20     16
+G 2     4257     5
+M 0     4253     19     4264    a kobold
+M 0     4253     19     4264    a kobold
+G 1     4254     100          give him a golden potion
+M 0     4253     19     4264    a kobold
+M 0     4253     19     4264    a kobold
+M 0     4253     19     4264    a kobold
+M 0     4253     19     4256    a kobold
+M 0     4253     19     4256    a kobold
+G 1     4253     100          white potion
+M 0     4253     19     4256    a kobold
+G 1     4257     5
+M 0     4253     19     4256    a kobold
+M 0     4253     19     4256    a kobold
+M 0     4253     19     4270    a kobold
+M 0     4253     19     4270    a kobold
+G 1     4255     100          silver potion
+M 0     4253     19     4270    a kobold
+M 0     4253     19     4270    a kobold
+G 1     4253     100          white potion
+M 0     4253     19     4270    a kobold
+M 0     4254     19     4258    an orc
+E 1     4250     20     16
+M 0     4254     19     4258    an orc
+G 1     4257     5
+M 0     4256     3     4258    a bugbear
+G 1     4253     100          white potion
+M 0     4254     19     4258    an orc
+M 0     4254     19     4271    an orc
+M 0     4254     19     4271    an orc
+G 1     4255     100          silver potion
+M 0     4254     19     4271    an orc
+M 0     4255     19     4265    a large orc
+M 0     4256     3     4265    a bugbear
+G 1     4257     5
+M 0     4255     19     4265    a large ork
+G 1     4257     5
+M 0     4255     19     4265    a large ork
+G 1     4255     100          silver potion
+M 0     4255     19     4265    a large ork
+M 0     4257     3     4287    a warrior
+G 1     4255     100          silver potion
+G 2     4257     5
+M 0     4264     6     4287    a bugbear
+G 1     4254     100          give him a golden potion
+M 0     4257     3     4287    a warrior
+G 1     4254     100          give him a golden potion
+M 0     4257     3     4287    a warrior
+G 1     4259     3          give him a helmet of savin' throw
+M 0     4258     6     4295    a warrior
+G 1     4257     5
+M 0     4264     6     4295    a bugbear
+G 1     4253     100          white potion
+M 0     4258     6     4295    a warrior
+M 0     4258     6     4275    a warrior
+M 0     4258     6     4275    a warrior
+G 1     4253     100          white potion
+M 0     4258     6     4298    a warrior
+G 1     4255     100          silver potion
+M 0     4258     6     4280    a warrior
+M 0     4265     2     4280    an ogre
+G 1     4257     5
+M 0     4258     6     4280    a warrior
+M 0     4259     18     4281    a hobgoblin
+E 1     4251     20     16
+M 0     4259     18     4281    a hobgoblin
+G 1     4254     100          give him a golden potion
+M 0     4259     18     4281    a hobgoblin
+G 1     4257     5
+M 0     4259     18     4290    a hobgoblin
+M 0     4264     6     4290    a bugbear
+G 1     4253     100          white potion
+M 0     4259     18     4290    a hobgoblin
+G 1     4257     5
+M 0     4259     18     4290    a hobgoblin
+M 0     4259     18     4284    a hobgoblin
+G 1     4255     100          silver potion
+M 0     4259     18     4284    a hobgoblin
+M 0     4259     18     4284    a hobgoblin
+G 1     4253     100          white potion
+M 0     4260     9     4283    a snake
+G 1     4257     5
+M 0     4260     9     4283    a snake
+M 0     4260     9     4283    a snake
+G 1     4254     100          give him a golden potion
+M 0     4260     9     4283    a snake
+M 0     4260     9     4293    a snake
+M 0     4260     9     4293    a snake
+G 1     4255     100          silver potion
+M 0     4260     9     4293    a snake
+M 0     4264     6     4293    a bugbear
+M 0     4260     9     4293    a snake
+M 0     4261     9     4285    a centipede
+M 0     4261     9     4285    a centipede
+G 1     4254     100          give him a golden potion
+M 0     4261     9     4285    a centipede
+M 0     4261     9     4278    a centipede
+M 0     4261     9     4278    a centipede
+M 0     4261     9     4278    a centipede
+M 0     4261     9     4277    a centipede
+M 0     4261     9     4277    a centipede
+M 0     4261     9     4277    a centipede
+M 0     4262     19     4289    a hobgoblin
+M 0     4265     2     4289    an ogre
+G 1     4257     5
+M 0     4262     19     4289    a hobgoblin
+M 0     4262     19     4289    a hobgoblin
+G 1     4253     100          white potion
+M 0     4262     19     4289    a hobgoblin
+M 0     4262     19     4289    a hobgoblin
+G 1     4258     100          give him a purple potion
+M 0     4262     19     4296    a hobgoblin
+M 0     4262     19     4296    a hobgoblin
+G 1     4255     100          silver potion
+M 0     4262     19     4296    a hobgoblin
+G 1     4257     5
+M 0     4264     6     4296    a bugbear
+M 0     4262     19     4296    a hobgoblin
+G 1     4258     100          give him a purple potion
+M 0     4262     19     4296    a hobgoblin
+G 1     4258     100          give him a purple potion
+M 0     4263     19     4292    an orc
+M 0     4263     19     4292    an orc
+M 0     4263     19     4292    an orc
+M 0     4263     19     4292    an orc
+M 0     4264     6     4292    a bugbear
+G 1     4254     100          give him a golden potion
+M 0     4263     19     4292    an orc
+G 1     4257     5
+M 0     4263     19     4292    an orc
+M 0     4263     19     4282    an orc
+E 1     4252     0     16
+M 0     4263     19     4282    an orc
+M 0     4263     19     4282    an orc
+G 1     4255     100
+M 0     4263     19     4282    an orc
+M 0     4264     6     4282    a bugbear
+G 1     4257     5
+M 0     4263     19     4282    an orc
+G 1     4253     100          white potion
+M 0     4263     19     4282    an orc
+O 0     4260     8     4293    plant a mushroom
+O 0     4260     8     4294    plant a mushroom
+O 0     4260     8     4295    plant a mushroom
+O 0     4260     8     4296    plant a mushroom
+M 0     4266     1     4314    The mage
+G 1     4262     2          Scroll of identify.
+M 0     4273     5     4314
+E 1     4252     0     16
+M 0     4274     10     4314    An ogre.
+E 1     4250     20     16
+M 0     4273     5     4314
+E 1     4252     0     16
+M 0     4274     3     4314
+E 1     4252     0     16
+M 0     4267     8     4322    The troll
+E 1     4252     0     16
+M 0     4267     8     4322    The troll
+G 1     4253     100          white potion
+M 0     4273     19     4322
+M 0     4267     8     4322    The troll
+E 1     4252     0     16
+M 0     4267     8     4322    The troll
+M 0     4268     5     4311    The snakes
+M 0     4273     19     4311
+M 0     4268     5     4311    The snakes
+M 0     4274     10     4311    An ogre.
+G 1     4253     100          white potion
+M 0     4268     5     4311    The snakes
+M 0     4268     6     4303    A thief
+M 0     4273     19     4303
+E 1     4252     0     16
+M 0     4274     10     4303    An ogre.
+M 0     4268     6     4303    A thief
+G 1     4253     100          white potion
+M 0     4268     6     4303    A thief
+M 0     4269     19     4324    A orc
+M 0     4269     19     4324    A orc
+E 1     4252     0     16
+M 0     4273     19     4324
+M 0     4274     10     4324    An ogre.
+M 0     4269     19     4324    A orc
+G 1     4252     0
+M 0     4269     19     4324    A orc
+G 1     4255     100
+M 0     4269     19     4324    A orc
+G 1     4253     100          white potion
+M 0     4273     19     4324
+M 0     4270     5     4308    A centipede
+M 0     4270     5     4308    A centipede
+M 0     4273     19     4308
+M 0     4273     19     4308
+G 1     4253     100          white potion
+M 0     4274     10     4308    An ogre.
+M 0     4270     5     4308    A centipede
+M 0     4270     5     4308    A centipede
+M 0     4270     5     4308    A centipede
+M 0     4271     6     4313    A warrior
+G 1     4261     15          Some gloves
+G 1     4255     100
+M 0     4274     10     4313    An ogre.
+G 1     4253     100          white potion
+M 0     4273     19     4313
+M 0     4272     19     4319    A kobold
+G 1     4252     99
+M 0     4273     19     4319
+G 1     4252     99
+M 0     4272     19     4319    A kobold
+G 1     4253     100          white potion
+M 0     4273     19     4319
+M 0     4272     19     4319    A kobold
+M 0     4273     19     4319
+M 0     4272     19     4319    A kobold
+M 0     4273     19     4319
+M 0     4272     19     4319    A kobold
+M 0     4272     19     4319    A kobold
+G 1     4255     100
+M 0     4272     19     4319    A kobold
+M 0     4272     19     4319    A kobold
+M 0     4273     19     4319
+G 1     4253     100          white potion
+M 0     4272     19     4319    A kobold
+M 0     4274     10     4319    An ogre.
 S
-#SHOPS

@@ -1,32 +1,44 @@
 #MOBILES
 #2350
-Silvanus~
+silvanus~
 Silvanus, god of forests and nature~
 The great forest god is here.
 ~
 You see a god of great strength and stature.
 ~
 71 33554560 1000 A 2
-30 -4 -4 720 4d4+18
+30 -9 -9 30d8+588 3d8+17
 -1 6000 110000 28
-8 8 1
+-1 -1 1
 P
 generic_druid
 P
 generic_ranger
+S
+
+~
+F
+
+~
 #2351
 wolf~
 a wolf~
 A large, grey wolf sits at Silvanus' side. 
 ~
 This wolf is roughly about four feet tall.  Its fur is grey and black in
-some spots.  He is extremely loyal to his master and will defend him to the
-death. 
+some spots.  He is extremely loyal to his master and will defend him to
+the death. 
 ~
 66 0 900 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 -1 0 55000 13
-8 6 1
+-1 6 1
+S
+
+~
+F
+
+~
 #2352
 black dragon~
 a black dragon~
@@ -37,25 +49,37 @@ are dulled with age and dirt but his eyes glow with an inner flame that
 makes your knees knock. 
 ~
 4194338 32768 -500 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 -1 20000 55000 24
-8 8 1
+-1 -1 1
 P
 BreathWeapon
+S
+
+~
+F
+
+~
 #2353
 myconoid warrior~
 a myconoid warrior~
 A myconoid warrior stands here. 
 ~
-This myconoid warrior resembles a walking toadstool in humanoid form.  His
-flesh is bloated and spongy and varies in color from purple to gray. 
+This myconoid warrior resembles a walking toadstool in humanoid form. 
+His flesh is bloated and spongy and varies in color from purple to gray. 
 ~
 69 1048576 -300 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 -1 4000 55000 16
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #2354
 guard manor~
 Loring's guard~
@@ -64,10 +88,16 @@ Loring's guard stand's here before the door.
 This guard has a crazed look in his eye.  Underneath the mud and grime
 you see the coat of arms of Loring Manor, a black panther.
 ~
-2 0 -300 A 1
-25 0 0 500 3d3+15
+2 0 -300 A 2
+25 -4 -4 25d8+396 3d8+12
 5000 80000
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #2355
 venus flytrap~
 a flytrap~
@@ -78,9 +108,15 @@ you catch a glimpse of razor-sharp teeth dripping with blood.  It snaps
 its bloodthirsty jaws at you. 
 ~
 32802 0 -500 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 -1 4000 55000 16
-8 8 2
+-1 -1 2
+S
+
+~
+F
+
+~
 #2356
 krell~
 Krell, master at arms~
@@ -89,12 +125,18 @@ Krell, master at arms, stands here guarding the way to his lord.
 Krell is a large man clad in once fine armor.  He looks haggard and
 doesn't fight with the same vigor he once had... 
 ~
-35 0 -400 A 1
-29 -4 -3 673 3d3+18
+35 0 -400 A 2
+29 -8 -8 29d8+547 3d8+16
 5800 100000
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #2357
 loring~
 Loring, the mad druid~
@@ -103,12 +145,18 @@ Loring, the mad druid, is here meditating.
 Loring is an old haggard druid.  He is thin and sallow but he gathers 
 energy and vitality from the plants around him.
 ~
-3 33554432 -800 A 0
-35 -8 -8 980 4d4+21
+3 33554432 -800 A 3
+35 -14 -14 35d8+816 4d8+17
 7000 160000
-8 8 1
+-1 -1 1
 P
 generic_druid
+S
+
+~
+F
+
+~
 #2358
 treant tree~
 a treant~
@@ -117,24 +165,36 @@ A majestic oak tree stands here as if it were guarding the river.
 A majestic oak stands here tall and proud.  You don't know how you are
 going to get around it. It is massive! 
 ~
-4194307 0 -300 A 0
-25 0 0 500 3d3+15
+4194307 0 -300 A 2
+25 -4 -4 25d8+396 3d8+12
 -1 5000 80000 48
-8 8 1
+-1 -1 1
 P
 generic_druid
+S
+
+~
+F
+
+~
 #2359
 wolf white~
 a huge white wolf~
 A huge white wolf jumps up and pounces on you!
 ~
-It's drooling at you.. better not let it get what it wants, would ruin your
-whole day.
+It's drooling at you.. better not let it get what it wants, would ruin
+your whole day.
 ~
 96 0 -1000 A 0
-4 16 17 13 1d1+3
+4 17 17 13 1d8+0
 -1 0 400 13
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #2360
 yellow mold~
 the yellow mold~
@@ -143,25 +203,29 @@ There is a spotted yellow-colored mold flourishing here.
 What did you expect? It's spores galore!
 ~
 34 0 0 A 0
-3 17 18 8 1d1+2
+3 18 18 3d6 1d6
 -1 0 300 16
-8 8 0
+-1 -1 0
+S
+
+~
+F
+
+~
 #OBJECTS
 #2350
 treasure coins gold shire~
 a small treasure~
 A small treasure has been forgotten.
-
 ~
 ~
-20 0 1 0
+-1 0 1 0
 40000 0 0 0
 5 0 0
 #2351
 scroll old~
 an old scroll~
 An old scroll has been left here.
-
 ~
 ~
 2 0 1 0
@@ -185,17 +249,19 @@ A tunic made of oak leaves has been left here.
 ~
 
 ~
-9 321 9 223
+9 33554753 9 223
 20 0 0 0
-5 10000 8000
+5 80000 80000
 A
 9 5
 A
 12 20
 A
-8 1
+14 10
 A
 40 5
+L
+64
 #2354
 whip leather~
 a leather whip~
@@ -204,7 +270,7 @@ A leather whip lies in the dirt here.
 ~
 5 323 8193 223
 0 10 5 2
-3 80000 20000
+3 80000 80000
 A
 40 5
 A
@@ -226,7 +292,7 @@ a pile of gold~
 A sack of gold sits in the corner gathering dust.
 ~
 ~
-20 0 1 0
+-1 0 1 0
 100000 0 0 0
 5 1 1
 #2357
@@ -301,7 +367,8 @@ A
 #2364
 key ebony~
 an engraved ebony key~
-A small, engraved ebony key is here.~
+A small, engraved ebony key is here.
+~
 ~
 18 0 16385 0
 30 0 0 0

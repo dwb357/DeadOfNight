@@ -7,9 +7,15 @@ A black Rook stands here, prepared for battle.
 It reminds of you a stone golem, but quite a bit smaller.
 ~
 2 0 -700 A 0
-5 16 16 20 1d1+3
+5 16 16 20 1d8+1
 -1 1000 500 30
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #1107
 knight black chess~
 the black Knight~
@@ -18,9 +24,15 @@ There is a scraggly Knight dressed in black here.
 This is most certainly not the black Knight of legendary fame.
 ~
 2 0 -500 A 0
-4 16 17 13 1d1+3
+4 17 17 13 1d8+0
 -1 800 400 30
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #1108
 bishop black chess~
 the black Bishop~
@@ -29,9 +41,15 @@ There is a Bishop dressed in black standing here.
 Hmm, maybe it's an arch bishop.  Or an arch arch bishop.
 ~
 2 0 -500 A 0
-4 16 17 13 1d1+3
+4 17 17 13 1d8+0
 -1 800 400 30
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #1109
 queen black chess~
 the black Queen~
@@ -40,11 +58,17 @@ There is a Queen dressed in black standing here.
 She looks rather fearsome.
 ~
 3 0 -1000 A 0
-7 14 15 40 1d1+5
+7 14 14 7d8+10 1d8+3
 -1 1400 2000 30
-8 8 2
+-1 -1 2
 P
 generic_mage
+S
+
+~
+F
+
+~
 #1110
 king black chess~
 the black King~
@@ -54,23 +78,35 @@ He is a far cry from the white haired wizened old man you might expect.
 It looks as though he could put up a good fight.
 ~
 3 0 -1000 A 0
-10 12 12 80 2d2+6
+10 11 11 10d8+41 1d8+6
 -1 2000 5000 30
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #1111
 pawn black chess~
 the black Pawn~
 A statuesque black Pawn stands here.
 ~
-Though this scrawny fighter is not an impressive sight, he is obedient
-to his master.
+Though this scrawny fighter is not an impressive sight, he is obedient to
+his master.
 ~
 130 0 -300 A 0
-2 18 19 4 1d1+2
+2 19 19 2d5 1d4
 -1 400 200 30
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #1112
 juggler jugglernaut~
 the jugglernaut~
@@ -80,15 +116,21 @@ It is kind of large, some 10 yds in length, walking on several hundred
 tiny legs.  It is metallic-looking, with large spots of corrosion marring
 its angular skin.  On its sides are large signs, written in a completely
 incomprehensible language.  On its top, a small eye cluster swivels back 
-and forth continually.  A number of tentacles are juggling a dizzying blur
-of objects.
+and forth continually.  A number of tentacles are juggling a dizzying
+blur of objects.
 ~
 69 0 0 A 0
-5 16 16 20 1d1+3
+5 16 16 20 1d8+1
 1000 500
-8 8 1
+-1 -1 1
 P
 jugglernaut
+S
+
+~
+F
+
+~
 #1113
 mutterfly butterfly fly~
 the mutterfly~
@@ -96,10 +138,10 @@ An ugly butterfly-like thing is here, muttering about its problems.
 ~
 It is ugly, and unfriendly.
 ~
-68 0 -1000 L 1
-5 16 16 20 1d1+3
+68 0 -1000 L 0
+5 16 16 20 1d8+1
 -1 1000 500 9
-8 8 2
+-1 -1 2
 The mutterfly mutters angrily.
 ~
 You hear angry muttering from nearby.
@@ -115,25 +157,37 @@ pawn white chess~
 the white Pawn~
 A statuesque white pawn stands here.
 ~
-Though this scrawny fighter is not an impressive sight, he is obedient
-to his master.
+Though this scrawny fighter is not an impressive sight, he is obedient to
+his master.
 ~
 130 0 300 A 0
-2 18 19 4 1d1+2
+2 19 19 2d5 1d4
 -1 400 200 30
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #1115
 rook white chess~
 the white Rook~
 A white Rook stands here, prepared for battle.
 ~
-It reminds of you a stone golem, but quite a bit smaller.  He matches
-the white marble quite nicely.
+It reminds of you a stone golem, but quite a bit smaller.  He matches the
+white marble quite nicely.
 ~
 2 0 700 A 0
-5 16 16 20 1d1+3
+5 16 16 20 1d8+1
 -1 1000 500 30
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #1116
 knight white chess~
 the white Knight~
@@ -142,9 +196,15 @@ There is a scraggly Knight dressed in white here.
 You're not so sure that you'd want *him* to come to your rescue.
 ~
 2 0 600 A 0
-4 16 17 13 1d1+3
+4 17 17 13 1d8+0
 -1 800 400 30
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #1117
 bishop white chess~
 the white Bishop~
@@ -153,9 +213,15 @@ There is a Bishop dressed in white standing here.
 Hmm, maybe it's an arch bishop.  Or an arch arch bishop.
 ~
 2 0 500 A 0
-4 16 17 13 1d1+3
+4 17 17 13 1d8+0
 -1 800 400 30
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #1118
 queen white chess~
 the white Queen~
@@ -164,11 +230,17 @@ There is a Queen dressed in white standing here.
 She looks rather fearsome.
 ~
 3 0 1000 A 0
-7 14 15 40 1d1+5
+7 14 14 7d8+10 1d8+3
 -1 1400 2000 30
-8 8 2
+-1 -1 2
 P
 generic_mage
+S
+
+~
+F
+
+~
 #1119
 king white chess~
 the white King~
@@ -178,11 +250,17 @@ He is a far cry from the white haired wizened old man you might expect.
 It looks as though he could put up a good fight.
 ~
 3 0 1000 A 0
-10 12 12 80 2d2+6
+10 11 11 10d8+41 1d8+6
 -1 2000 5000 30
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #1120
 jabberwocky~
 the jabberwocky~
@@ -190,10 +268,10 @@ The jabberwocky stands here, prepared to maul you.
 ~
 It is big, and alien in appearance.  Probably not here for a cup of tea.
 ~
-39 0 -900 L 1
-10 12 12 80 2d2+6
+39 0 -900 L 0
+10 11 11 10d8+41 1d8+6
 -1 2000 5000 13
-8 8 1
+-1 -1 1
 The jabberwocky burbles.
 ~
 You hear a burbling sound.
@@ -215,11 +293,17 @@ The flame flickers almost imperceptibly about you.  You can barely feel
 the warmth, so gentle is the flame.
 ~
 2 134217728 900 A 0
-10 12 12 80 2d2+6
+10 11 11 10d8+41 1d8+6
 -1 2000 5000 17
-8 8 0
+-1 -1 0
 P
 firecaster
+S
+
+~
+F
+
+~
 #1122
 oil beast~
 an oil beast~
@@ -228,8 +312,8 @@ An oil beast is here, sleeping on the job.
 Well, it looks beastly.  And oily.  It's black, and shiny, and oozes
 slime as it goes... hard to be more specific than that.
 ~
-2 0 800 L 1
-4 16 17 13 1d1+3
+2 0 800 L 0
+4 17 17 13 1d8+0
 -1 800 400 39
 4 4 1
 The oil beast snores loudly.
@@ -253,9 +337,15 @@ Well, it looks beastly.  And oily.  It's black, and shiny, and oozes
 slime as it goes... hard to be more specific than that.
 ~
 2 0 800 A 0
-4 16 17 13 1d1+3
+4 17 17 13 1d8+0
 -1 800 400 39
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #1124
 elf~
 the delivery elf~
@@ -264,11 +354,17 @@ An elf is here, making deliveries for the Market Place bakery.
 He's just your everyday kind of elf.
 ~
 3 0 800 A 0
-10 12 12 80 2d2+6
+10 11 11 10d8+41 1d8+6
 -1 2000 5000 1
-8 8 1
+-1 -1 1
 P
 delivery_elf
+S
+
+~
+F
+
+~
 #1125
 elf~
 an elf~
@@ -277,9 +373,15 @@ An elf is here, working diligently.
 He's just your everyday kind of elf.
 ~
 2 0 800 A 0
-7 14 15 40 1d1+5
+7 14 14 7d8+10 1d8+3
 -1 1400 2000 1
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #1126
 sisyphus~
 Sisyphus~

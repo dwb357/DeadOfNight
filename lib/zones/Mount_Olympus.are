@@ -1,3 +1,277 @@
+#MOBILES
+#6600
+zeus~
+Zeus~
+Zeus, ruler of the Gods, is standing here.
+~
+Zeus has a flowing white beard and is wearing gleaming white robes.  When
+he looks at you, you see lightning in his eyes, and you tremble before
+his mighty presence.
+~
+2 33554560 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 10000 500000 28
+-1 -1 1
+P
+eleccaster
+S
+
+~
+F
+
+~
+#6601
+aphrodite~
+Aphrodite~
+Aphrodite, the goddess of love, is standing here.
+~
+This is the most beautiful woman you have ever seen.  She is wearing a
+very close fitting dress, as as you look into her eyes you fill like
+melting like a lump of butter.
+~
+2 33554560 1000 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 6000 110000 28
+-1 -1 2
+S
+
+~
+F
+
+~
+#6602
+hera goddess~
+Hera~
+Hera, the wife of Zeus, is standing here.
+~
+This is one mean woman.  You better hope that she is not in a bad mood,
+otherwise she could really do some damage.  She his lines in her face
+that remind you of the stress Zeus places on her.
+~
+34 33554560 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 6000 110000 28
+-1 -1 2
+S
+
+~
+F
+
+~
+#6603
+apollo~
+Apollo~
+Apollo, god of the sun, is standing here.
+~
+Apollo is wearing only a pair of white shorts.  He wears a crown made on
+fire and he is holding a whistle in his left hand.  His eyes glow fiery
+red and and you can see flames coming from his mouth.
+~
+2 33554560 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 8000 220000 28
+-1 -1 1
+P
+firecaster
+S
+
+~
+F
+
+~
+#6604
+dionysus~
+Dionysus~
+Dionysus the god of wine is passing out here.
+~
+This man is really drunk, but he still looks like he could crush you if
+he desired.  He is holding a huge flagon that is constantly emptied and
+filled with wine.
+~
+2 33554560 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 8000 220000 28
+6 6 1
+S
+
+~
+F
+
+~
+#6605
+ares~
+Ares~
+Ares, the god of war, is preparing for battle
+~
+Ares is surely the strongest of the gods.  He is the prefect example of a
+warrior.  He has bulging muscles and is fitted with the finest armor
+possible.
+~
+35 33554560 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 9000 330000 28
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6606
+athena goddess~
+Athena~
+Athena, the goddess of wisdom, is standing here.
+~
+She is the wisest of all the gods and perhaps the most noble.  She is
+wearing very old armor and has a spear.  She smiles as you enter, but she
+knows why you have come here.
+~
+3 33554560 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 8000 220000 28
+-1 -1 2
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6607
+hermes~
+Hermes~
+Hermes, the god of thievery, is standing here
+~
+Hermes is a teenager, and has very odd clothing.  He is only wearing a
+pair of boots, and a tunic that fall to his thighs.  He looks very fast,
+and clever.
+~
+7 33554560 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 7000 160000 28
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#OBJECTS
+#6600
+shield zeus aegis~
+a huge shield~
+Aegis lies here.
+~
+~
+9 33554435 513 73
+0 0 0 0
+10 40000 40000
+A
+19 3
+A
+17 -50
+L
+65
+#6601
+mirror silver~
+a silver mirror~
+A shining mirror has been left here.
+~
+~
+8 0 16385 477
+0 0 0 0
+1 24000 24000
+A
+4 3
+A
+25 -3
+L
+43
+#6602
+necklace~
+a plain necklace~
+A pile of beads is lying here.
+~
+~
+9 64 5 0
+0 0 0 0
+2 20000 28000
+A
+17 -20
+A
+40 2
+L
+37
+#6603
+sword flaming~
+a flaming sword~
+A fiery hot blade is floating here.
+~
+~
+5 33554467 8193 0
+0 4 5 3
+20 40000 40000
+A
+40 3
+A
+27 2
+L
+35
+#6604
+helm battle~
+a battle helm~
+A runed helm made for battle lies here.
+~
+~
+9 33554435 17 107
+0 0 0 0
+10 36000 36000
+A
+40 2
+A
+1 2
+L
+38
+#6605
+spear athena~
+a spear~
+Athena's spear has been left here.
+~
+~
+5 33554433 8193 107
+0 2 13 0
+10 32000 32000
+A
+40 2
+#6606
+key god~
+a key~
+The Key of the Gods is here.
+~
+~
+18 0 1 0
+0 0 0 0
+1 0 -1
+#6607
+sandals old~
+a pair of old sandals~
+A pair of old sandals have been discarded here.
+~
+~
+9 0 65 0
+0 0 0 0
+5 24000 24000
+A
+17 -30
+A
+25 -2
+L
+53
 #ROOMS
 #6600
 Ascent to Mt Olympus~
@@ -418,241 +692,26 @@ D4
 secret~
 1 6606 6604
 S
-#MOBILES
-#6600
-zeus~
-Zeus~
-Zeus, ruler of the Gods, is standing here.
-~
-Zeus has a flowing white beard and is wearing gleaming white robes.  When
-he looks at you, you see lightning in his eyes, and you tremble before his
-mighty presence.
-~
-2 33554560 1000 A 3
-50 -20 -20 2000 6d6+30
--1 10000 500000 28
-8 8 1
-P
-eleccaster
-#6601
-Aphrodite~
-Aphrodite~
-Aphrodite, the goddess of love, is standing here.
-~
-This is the most beautiful woman you have ever seen.  She is wearing a
-very close fitting dress, as as you look into her eyes you fill like
-melting like a lump of butter.
-~
-2 33554560 1000 A 2
-30 -4 -4 720 4d4+18
--1 6000 110000 28
-8 8 2
-#6602
-hera goddess~
-Hera~
-Hera, the wife of Zeus, is standing here.
-~
-This is one mean woman.  You better hope that she is not in a bad mood,
-otherwise she could really do some damage.  She his lines in her face
-that remind you of the stress Zeus places on her.
-~
-34 33554560 0 A 2
-30 -4 -4 720 4d4+18
--1 6000 110000 28
-8 8 2
-#6603
-apollo~
-Apollo~
-Apollo, god of the sun, is standing here.
-~
-Apollo is wearing only a pair of white shorts.  He wears a crown made on
-fire and he is holding a whistle in his left hand.  His eyes glow fiery
-red and and you can see flames coming from his mouth.
-~
-2 33554560 0 A 2
-40 -12 -12 1280 5d5+24
--1 8000 220000 28
-8 8 1
-P
-firecaster
-#6604
-dionysus~
-Dionysus~
-Dionysus the god of wine is passing out here.
-~
-This man is really drunk, but he still looks like he could crush you if
-he desired.  He is holding a huge flagon that is constantly emptied and
-filled with wine.
-~
-2 33554560 0 A 2
-40 -12 -12 1280 5d5+24
--1 8000 220000 28
-6 6 1
-#6605
-ares~
-Ares~
-Ares, the god of war, is preparing for battle
-~
-Ares is surely the strongest of the gods.  He is the prefect example of
-a warrior.  He has bulging muscles and is fitted with the finest armor
-possible.
-~
-35 33554560 0 A 3
-45 -16 -16 1620 5d5+27
--1 9000 330000 28
-8 8 1
-P
-generic_warrior
-#6606
-athena goddess~
-Athena~
-Athena, the goddess of wisdom, is standing here.
-~
-She is the wisest of all the gods and perhaps the most noble.  She is
-wearing very old armor and has a spear.  She smiles as you enter, but
-she knows why you have come here.
-~
-3 33554560 0 A 2
-40 -12 -12 1280 5d5+24
--1 8000 220000 28
-8 8 2
-P
-generic_warrior
-#6607
-hermes~
-Hermes~
-Hermes, the god of thievery, is standing here
-~
-Hermes is a teenager, and has very odd clothing.  He is only wearing a
-pair of boots, and a tunic that fall to his thighs.  He looks very fast,
-and clever.
-~
-7 33554560 0 A 1
-35 -8 -8 980 4d4+21
--1 7000 160000 28
-8 8 1
-P
-generic_thief
-#OBJECTS
-#6600
-shield zeus aegis~
-a huge shield~
-Aegis lies here.
-~
-~
-9 33554435 513 73
-0 0 0 0
-10 40000 40000
-A
-19 3
-A
-17 -50
-#6601
-mirror silver~
-a silver mirror~
-A shining mirror has been left here.
-~
-~
-8 0 16385 477
-0 0 0 0
-1 24000 24000
-A
-4 3
-A
-25 -3
-#6602
-necklace~
-a plain necklace~
-A pile of beads is lying here.
-~
-~
-9 64 5 0
-0 0 0 0
-2 20000 28000
-A
-17 -20
-A
-40 2
-#6603
-sword flaming~
-a flaming sword~
-A fiery hot blade is floating here.
-~
-~
-5 33554467 8193 0
-0 4 5 3
-20 40000 40000
-A
-40 3
-A
-27 2
-#6604
-helm battle~
-a battle helm~
-A runed helm made for battle lies here.
-~
-~
-9 33554435 17 107
-0 0 0 0
-10 36000 36000
-A
-40 2
-A
-1 2
-#6605
-spear athena~
-a spear~
-Athena's spear has been left here.
-~
-~
-5 33554433 8193 107
-0 2 13 0
-10 32000 32000
-A
-40 2
-#6606
-key god~
-a key~
-The Key of the Gods is here.
-~
-~
-18 0 1 0
-0 0 0 0
-1 0 -1
-#6607
-sandals old~
-a pair of old sandals~
-A pair of old sandals have been discarded here.
-~
-~
-9 0 65 0
-0 0 0 0
-5 24000 24000
-A
-17 -30
-A
-25 -2
 #ZONE
 #138
 Mount Olympus~
 6649 25 2
-M 0 6600 1 6604
-E 1 6600 5 11
-E 2 6606 1 17
-M 0 6601 1 6605
-E 1 6601 0 17
-M 0 6602 1 6607
-E 1 6602 0 3
-M 0 6603 1 6609
-E 1 6603 0 16
-M 0 6604 1 6611
-M 0 6605 1 6613
-E 1 6604 0 6
-M 0 6606 1 6615
-E 1 6605 0 16
-M 0 6607 1 6617
-E 1 6607 0 8
-D 0 6604 5 2
-D 0 6618 4 2
+M 0     6600     1     6604
+E 1     6600     5     11
+E 2     6606     1     17
+M 0     6601     1     6605
+E 1     6601     0     17
+M 0     6602     1     6607
+E 1     6602     0     3
+M 0     6603     1     6609
+E 1     6603     0     16
+M 0     6604     1     6611
+M 0     6605     1     6613
+E 1     6604     0     6
+M 0     6606     1     6615
+E 1     6605     0     16
+M 0     6607     1     6617
+E 1     6607     0     8
+D 0     6604     5     2
+D 0     6618     4     2
 S
-#SHOPS

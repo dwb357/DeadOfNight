@@ -1,3 +1,281 @@
+#MOBILES
+#3650
+lord python~
+Lord Python of castle Python~
+Lord Python is resting on his great throne.
+~
+  Lord Python sits here contemplating higher realities and bad sketches. 
+However, Python has killed more people on the battlefield than you have
+ever seen.
+~
+3 128 500 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#3651
+guard guardsman~
+the guardsman~
+A guardsman is standing here, watching over the castle.
+~
+A big, strong, helpful, trustworthy guard.
+~
+64 0 1000 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+-1 -1 1
+S
+
+~
+F
+
+~
+#3652
+guard guardsman~
+the guardsman~
+A guardsman is standing here, guarding his post.
+~
+A big, strong, trustworthy guard. He will not abandon his post.
+~
+2 0 1000 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+-1 -1 1
+S
+
+~
+F
+
+~
+#3653
+guard guardsman~
+the guardsman~
+A guardsman is standing here, drinking lots of ale.
+~
+A big, strong, ale drinking guard. He will not abandon his ale.
+~
+2 0 500 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+-1 -1 1
+S
+
+~
+F
+
+~
+#3654
+guard guardsman~
+the guardsman~
+A guardsman is standing here, lifting weights.
+~
+A big, strong, guard. He is intent on his weightlifting.
+~
+3 0 500 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#3655
+commoner~
+a commoner~
+The commoner stands here, looking at the sheep.
+~
+You see an average commoner, not too bright.
+~
+68 0 0 L 0
+10 11 11 10d8+41 1d8+6
+2000 5000
+-1 -1 1
+The commoner says "Mighty strange animals, these sheep."
+~
+You hear someone talking nearby
+~
+S
+The commoner says "Mighty strange animals, these sheep."
+~
+F
+You hear someone talking nearby
+~
+#3656
+pantomime horse~
+the pantomime horse~
+A pantomime horse runs around, playing pranks.
+~
+The pantomime horse doesn't look that real.
+~
+64 0 -200 A 0
+7 14 14 7d8+10 1d8+3
+-1 0 2000 14
+-1 -1 1
+S
+
+~
+F
+
+~
+#3657
+pepperpot~
+the pepperpot~
+A pepperpot walks by, chatting annoyingly.
+~
+The pepperpot appears to be a housewife from Bristol.  However, you
+suspect that she is not a woman.
+~
+64 0 0 L 0
+1 20 20 1d4 1d3
+200 100
+8 8 2
+The pepperpot says "Excuse me, could you show me the way to the Ministry
+of Silly Walks?".
+~
+You hear some muttering nearby.
+~
+S
+The pepperpot says "Excuse me, could you show me the way to the Ministry
+of Silly Walks?".
+~
+F
+You hear some muttering nearby.
+~
+#3658
+cheeser shopkeeper~
+the cheeser~
+The cheeser is here, waiting for your order
+~
+He smiles happily while waiting for you to ask for something that he can
+sell you.
+~
+2 0 800 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+-1 -1 1
+S
+
+~
+F
+
+~
+#3659
+baker~
+The official, guaranteed genuine Python Castle baker~
+The official, guaranteed genuine Python Castle baker stands here.
+~
+He looks very real.
+~
+3 0 800 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+-1 -1 1
+P
+shop_keeper
+P
+citizen
+S
+
+~
+F
+
+~
+#3660
+receptionist maid~
+the maid~
+A buxom maid stands here, waiting to take you to your room.
+~
+She looks very healthy.
+~
+3 0 800 A 0
+10 11 11 10d8+41 1d8+6
+2000 5000
+-1 -1 2
+P
+receptionist -limited 29
+P
+citizen
+S
+
+~
+F
+
+~
+#OBJECTS
+#3650
+sword long~
+a long sword~
+A long sword has been left here.
+~
+~
+5 0 8193 0
+0 1 8 3
+6 250 35
+#3651
+breast plate~
+a breast plate~
+A breast plate is lying on the ground.
+~
+~
+9 0 9 73
+7 7 0 0
+32 2000 250
+#3652
+gauntlets plate~
+a pair of plate gauntlets~
+A pair of plate gauntlets is lying on the ground.
+~
+~
+9 0 129 73
+7 7 0 0
+8 500 70
+#3653
+steel helm~
+a steel helm~
+A steel helm is lying here on the ground.
+~
+~
+9 0 17 73
+7 7 0 0
+8 500 70
+#3654
+plate leggings~
+a pair of plate leggings~
+A pair of plate leggings is lying here on the ground.
+~
+~
+9 0 33 73
+7 7 0 0
+8 500 70
+#3655
+sleeves plate~
+a pair of plate sleeves~
+a pair of plate sleeves is lying here.
+~
+~
+9 0 257 73
+7 7 0 0
+8 500 70
+#3656
+mushroom~
+a mushroom~
+A small mushroom grows nearby.
+~
+~
+19 0 1 0
+6 0 0 0
+1 10 10
 #ROOMS
 #3650
 Throne Room~
@@ -570,247 +848,6 @@ You see the tavern below.
 ~
 0 -1 3672
 S
-#MOBILES
-#3650
-Lord Python~
-Lord Python of castle Python~
-Lord Python is resting on his great throne.
-~
-  Lord Python sits here contemplating higher realities and bad
-sketches.  However, Python has killed more people on the battlefield
-than you have ever seen.
-~
-3 128 500 A 1
-25 0 0 500 3d3+15
-5000 80000
-8 8 1
-P
-generic_warrior
-#3651
-guard guardsman~
-the guardsman~
-A guardsman is standing here, watching over the castle.
-~
-A big, strong, helpful, trustworthy guard.
-~
-64 0 1000 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-#3652
-guard guardsman~
-the guardsman~
-A guardsman is standing here, guarding his post.
-~
-A big, strong, trustworthy guard. He will not abandon his post.
-~
-2 0 1000 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-#3653
-guard guardsman~
-the guardsman~
-A guardsman is standing here, drinking lots of ale.
-~
-A big, strong, ale drinking guard. He will not abandon his ale.
-~
-2 0 500 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-#3654
-guard guardsman~
-the guardsman~
-A guardsman is standing here, lifting weights.
-~
-A big, strong, guard. He is intent on his weightlifting.
-~
-3 0 500 A 1
-20 4 4 320 3d3+12
-4000 55000
-8 8 1
-P
-generic_warrior
-#3655
-commoner~
-a commoner~
-The commoner stands here, looking at the sheep.
-~
-You see an average commoner, not too bright.
-~
-68 0 0 L 1
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-The commoner says "Mighty strange animals, these sheep."
-~
-You hear someone talking nearby
-~
-#3656
-pantomime horse~
-the pantomime horse~
-A pantomime horse runs around, playing pranks.
-~
-The pantomime horse doesn't look that real.
-~
-64 0 -200 A 0
-7 14 15 40 1d1+5
--1 0 2000 14
-8 8 1
-#3657
-pepperpot~
-the pepperpot~
-A pepperpot walks by, chatting annoyingly.
-~
-The pepperpot appears to be a housewife from Bristol.  However, you
-suspect that she is not a woman.
-~
-64 0 0 L 1
-1 19 20 1 1d1+1
-200 100
-8 8 2
-The pepperpot says "Excuse me, could you show me the way to the Ministry of
-Silly Walks?".
-~
-You hear some muttering nearby.
-~
-#3658
-cheeser shopkeeper~
-the cheeser~
-The cheeser is here, waiting for your order
-~
-He smiles happily while waiting for you to ask for something that he can
-sell you.
-~
-2 0 800 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-#3659
-baker~
-The official, guaranteed genuine Python Castle baker~
-The official, guaranteed genuine Python Castle baker stands here.
-~
-He looks very real.
-~
-3 0 800 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-P
-shop_keeper
-P
-citizen
-#3660
-receptionist maid~
-the maid~
-A buxom maid stands here, waiting to take you to your room.
-~
-She looks very healthy.
-~
-3 0 800 A 0
-10 12 12 80 2d2+6
-2000 5000
-8 8 2
-P
-receptionist -limited 29
-P
-citizen
-#OBJECTS
-#3650
-sword long~
-a long sword~
-A long sword has been left here.
-~
-~
-5 0 8193 0
-0 1 8 3
-6 250 35
-#3651
-breast plate~
-a breast plate~
-A breast plate is lying on the ground.
-~
-~
-9 0 9 73
-7 7 0 0
-32 2000 250
-#3652
-gauntlets plate~
-a pair of plate gauntlets~
-A pair of plate gauntlets is lying on the ground.
-~
-~
-9 0 129 73
-7 7 0 0
-8 500 70
-#3653
-steel helm~
-a steel helm~
-A steel helm is lying here on the ground.
-~
-~
-9 0 17 73
-7 7 0 0
-8 500 70
-#3654
-plate leggings~
-a pair of plate leggings~
-A pair of plate leggings is lying here on the ground.
-~
-~
-9 0 33 73
-7 7 0 0
-8 500 70
-#3655
-sleeves plate~
-a pair of plate sleeves~
-a pair of plate sleeves is lying here.
-~
-~
-9 0 257 73
-7 7 0 0
-8 500 70
-#3656
-mushroom~
-a mushroom~
-A small mushroom grows nearby.
-~
-~
-19 0 1 0
-6 0 0 0
-1 10 10
-#ZONE
-#1750
-Main Castle Python~
-3699 30 2
-M 0 3650 1 3650     Lord Python
-E 1 3650 500 16
-E 2 3651 500 5
-E 3 3653 500 6
-E 4 3654 500 7
-E 5 3652 500 9
-E 6 3655 500 10
-M 0 3651 4 3663     CastleGuard 1
-E 1 3650 500 16		wields a longsword
-M 0 3651 4 3653     CastleGuard 2
-E 1 3650 100 16		wields a longsword
-M 0 3652 4 3665     CastleGuard at 1st gate
-E 1 3650 100 16		wields a longsword
-M 0 3652 4 3657     CastleGuard at 2nd gate
-E 1 3650 100 16		wields a longsword
-M 0 3653 3 3658     DrunkGuard
-E 1 3650 100 16		wields a longsword
-M 0 3654 2 3654     WeightGuard
-M 0 3655 1 3661     Commoner
-M 0 3656 4 3662     Pantomime horse
-M 0 3657 3 3655     Pepperpot
-G 1 3656 50 		has a mushroom
-M 0 3658 1 3674     cheese shop owner
-M 0 3659 1 3668     baker
-M 0 3660 1 3675     receptionist
-S
 #SHOPS
 #3659
 -1
@@ -841,3 +878,33 @@ I'm afraid I can't take credit, %s~
 24
 0
 24
+#ZONE
+#1750
+Main Castle Python~
+3699 30 2
+M 0     3650     1     3650    Lord Python
+E 1     3650     500     16
+E 2     3651     500     5
+E 3     3653     500     6
+E 4     3654     500     7
+E 5     3652     500     9
+E 6     3655     500     10
+M 0     3651     4     3663    CastleGuard 1
+E 1     3650     500     16    wields a longsword
+M 0     3651     4     3653    CastleGuard 2
+E 1     3650     100     16    wields a longsword
+M 0     3652     4     3665    CastleGuard at 1st gate
+E 1     3650     100     16    wields a longsword
+M 0     3652     4     3657    CastleGuard at 2nd gate
+E 1     3650     100     16    wields a longsword
+M 0     3653     3     3658    DrunkGuard
+E 1     3650     100     16    wields a longsword
+M 0     3654     2     3654    WeightGuard
+M 0     3655     1     3661    Commoner
+M 0     3656     4     3662    Pantomime horse
+M 0     3657     3     3655    Pepperpot
+G 1     3656     50          has a mushroom
+M 0     3658     1     3674    cheese shop owner
+M 0     3659     1     3668    baker
+M 0     3660     1     3675    receptionist
+S

@@ -1,3 +1,414 @@
+#MOBILES
+#2184
+goblin slave~
+the goblin slave~
+A goblin slave lies here asleep.
+~
+The defenseless goblin seems to beg for mercy.
+~
+130 32768 100 A 0
+4 17 17 13 1d8+0
+-1 10 400 23
+4 4 1
+S
+
+~
+F
+
+~
+#2185
+drow commoner~
+the Drow commoner~
+A drow commoner walks around on guard duty.
+~
+I doubt he is the type to give directions.
+~
+100 32776 -1000 A 0
+10 11 11 10d8+41 1d8+6
+-1 2000 5000 29
+-1 -1 1
+S
+
+~
+F
+
+~
+#2186
+drow warrior~
+the drow warrior~
+The drow warrior stands here guarding his home.
+~
+He looks kind of p.o.ed!
+~
+39 32776 -1000 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 29
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#2187
+drow noble mage~
+the drow mage noble~
+The drow mage noble is here protecting his home.
+~
+The mage prepares to cast a spell... at you!!
+~
+39 32776 -1000 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 29
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#2188
+drow priestess~
+the drow priestess~
+The drow priestess is here shouting orders.
+~
+I wouldn't want go get on her bad side!
+~
+35 32776 -1000 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 29
+-1 -1 2
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#2189
+drow master~
+the drow master~
+The drow master stares at you angrily.
+~
+The drow master is ALWAYS ready for a fight.
+~
+39 32776 -1000 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 29
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#2190
+drow weaponsmaster~
+the drow weaponsmaster~
+The drow weaponsmaster is here shadow boxing.
+~
+He definitely know his way around in combat.
+~
+39 32776 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 4500 65000 29
+7 7 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#2191
+drow matron mother~
+the matron mother~
+The matron mother of the house is standing here.
+~
+She looks really p.o.ed!!!!
+~
+39 33554440 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 29
+-1 -1 2
+P
+rivendell_gandalf
+S
+
+~
+F
+
+~
+#2192
+drow matron mother~
+the matron mother~
+The matron mother of the 1st house is waiting for you.
+~
+She looks like she is about to rip your head of and eat it.
+~
+39 33554568 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 29
+-1 -1 2
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#2193
+yochlol~
+the yochlol~
+A yochlol forms out of a swirling mist.
+~
+The yochlol is not in a good mood.
+~
+35 32776 -1000 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 5000 70000 17
+-1 -1 3 0 4 0
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#OBJECTS
+#2184
+wand multicolored~
+a multicolored wand~
+A wand has carelessly been left here.
+~
+~
+3 64 16385 14
+7 25 25 109
+2 31600 31600
+#2185
+cloak minor distortion~
+a cloak of minor distortion~
+A cloak of distortion shimmers in front of you.
+~
+~
+9 0 5 76
+7 7 0 0
+2 8500 8500
+A
+17 -30
+L
+26
+#2186
+bracelet mithril~
+a mithril bracelet~
+A bracelet barely catches your eye.
+~
+~
+9 256 4097 0
+20 20 0 0
+1 8000 4000
+A
+40 1
+#2187
+potion white cure poison~
+a white potion~
+A small white potion rests here.
+~
+~
+10 64 16385 0
+12 43 -1 -1
+1 1800 950
+#2188
+potion healing golden~
+a golden potion~
+A small golden potion rests here.
+~
+~
+10 64 16385 0
+12 15 -1 -1
+1 5500 950
+#2189
+potion healing silver~
+a silver potion~
+A small silver vial rests here.
+~
+~
+10 64 16385 0
+12 83 -1 -1
+1 3300 500
+#2190
+longsword commoner~
+a commoner's longsword~
+A commoner's longsword made of adamantite has been left here.
+~
+slash~
+5 0 8193 0
+0 1 8 3
+2 2000 700
+A
+18 1
+A
+19 1
+#2191
+longsword noble~
+a noble's longsword~
+A drow noble's longsword made of adamantite lies here
+~
+slash~
+5 0 8193 0
+0 1 8 3
+2 7000 3500
+A
+40 2
+#2192
+whip snake twoheaded~
+a snake headed whip~
+A whip with two snakes heads lies here.
+~
+slash~
+5 65 24577 0
+0 2 12 2
+5 1750 600
+A
+18 1
+A
+19 1
+#2193
+whip snake threeheaded~
+a snake headed whip~
+A whip with three snake heads has been left here
+~
+slash~
+5 65 24577 0
+0 3 12 2
+5 3000 1500
+A
+40 2
+#2194
+whip snake fourheaded~
+a snake headed whip~
+A whip with four snake heads has been left here
+~
+slash~
+5 65 24577 0
+0 4 12 2
+5 10250 6400
+A
+40 2
+#2195
+longsword black~
+a black longsword~
+A black longsword has been carelessly left here
+~
+slash~
+5 65 8193 0
+0 1 8 3
+5 10250 5400
+A
+40 3
+#2196
+whip snake fiveheaded five~
+a snake headed whip~
+A whip with 5 snake heads is lying here
+~
+slash~
+5 65 24577 2147483648
+0 5 12 2
+5 18000 9000
+A
+1 -1
+A
+3 -1
+#2197
+whip snake sixheaded~
+a snake headed whip~
+A whip with six snake heads has been dropped here
+~
+slash~
+5 65 24577 2147483648
+0 6 12 2
+5 15000 5000
+A
+1 -2
+A
+3 -2
+#2198
+bracers iron~
+a pair of bracers~
+A pair of bracers has been dropped here
+~
+~
+9 65 257 0
+1 1 0 0
+3 2000 500
+A
+17 -10
+#2199
+gauntlets iron~
+a pair of gauntlets~
+A pair of gauntlets has been dropped
+~
+~
+9 70 129 107
+5 5 0 0
+2 5000 2500
+A
+1 3
+#2200
+wand lightning blue silver~
+a silvery blue wand~
+A silvery blue wand has been dropped in the dirt
+~
+~
+3 33554497 16385 14
+6 10 10 25
+1 80000 40000
+#2201
+helmet helm~
+a small helmet~
+A small helmet lies up against a rock
+~
+~
+9 33554496 17 477
+1 1 0 0
+5 48000 48000
+A
+3 3
+#2202
+hat green~
+a small bright green hat~
+A small bright green hat lies in the dirt
+~
+~
+11 128 17 0
+0 0 0 0
+1 2000 600
+A
+13 -5
+A
+17 -10
+#2203
+black onyx key~
+a black onyx key~
+A black onyx key rests here.
+~
+~
+18 2688 1 0
+0 0 0 0
+1 0 0
+E
+black onyx key~
+It's just a black onyx key, you moron.~
 #ROOMS
 #2184
 City Entrance~
@@ -896,548 +1307,199 @@ D1
 door~
 37 2203 2235
 S
-#MOBILES
-#2184
-goblin slave~
-the goblin slave~
-A goblin slave lies here asleep.
-~
-The defenseless goblin seems to beg for mercy.
-~
-130 32768 100 A 0
-4 16 17 13 1d1+3
--1 10 400 23
-4 4 1
-#2185
-drow commoner~
-the Drow commoner~
-A drow commoner walks around on guard duty.
-~
-I doubt he is the type to give directions.
-~
-100 32776 -1000 A 1
-10 12 12 80 2d10+6
--1 2000 5000 29
-8 8 1
-#2186
-drow warrior~
-the drow warrior~
-The drow warrior stands here guarding his home.
-~
-He looks kind of p.o.ed!
-~
-39 32776 -1000 A 2
-15 8 8 180 2d2+9
--1 3000 30000 29
-8 8 1
-P
-generic_warrior
-#2187
-drow noble mage~
-the drow mage noble~
-The drow mage noble is here protecting his home.
-~
-The mage prepares to cast a spell... at you!!
-~
-39 32776 -1000 A 0
-15 8 8 180 2d2+9
--1 3000 30000 29
-8 8 1
-P
-generic_mage
-#2188
-drow priestess~
-the drow priestess~
-The drow priestess is here shouting orders.
-~
-I wouldn't want go get on her bad side!
-~
-35 32776 -1000 A 0
-15 8 8 180 2d2+9
--1 3000 30000 29
-8 8 2
-P
-generic_cleric
-#2189
-drow master~
-the drow master~
-The drow master stares at you angrily.
-~
-The drow master is ALWAYS ready for a fight.
-~
-39 32776 -1000 A 1
-20 4 4 320 3d3+12
--1 4000 55000 29
-8 8 1
-P
-generic_warrior
-#2190
-drow weaponsmaster~
-the drow weaponsmaster~
-The drow weaponsmaster is here shadow boxing.
-~
-He definitely know his way around in combat.
-~
-39 32776 -1000 A 2
-25 0 0 340 4d4+15
--1 4500 65000 29
-7 7 1
-P
-generic_warrior
-#2191
-drow matron mother~
-the matron mother~
-The matron mother of the house is standing here.
-~
-She looks really p.o.ed!!!!
-~
-39 33554440 -1000 A 1
-25 0 0 500 3d3+15
--1 5000 80000 29
-8 8 2
-P
-rivendell_gandalf
-#2192
-drow matron mother~
-the matron mother~
-The matron mother of the 1st house is waiting for you.
-~
-She looks like she is about to rip your head of and eat it.
-~
-39 33554568 -1000 A 1
-25 0 0 500 3d3+15
--1 5000 80000 29
-8 8 2
-P
-generic_cleric
-#2193
-yochlol~
-the yochlol~
-A yochlol forms out of a swirling mist.
-~
-The yochlol is not in a good mood.
-~
-35 32776 -1000 A 2
-30 0 0 600 4d4+15
--1 5000 70000 17
-8 8 3 0 4 0
-P
-generic_cleric
-#OBJECTS
-#2184
-wand multicolored~
-a multicolored wand~
-A wand has carelessly been left here.
-~
-~
-3 64 16385 14
-7 25 25 109
-2 31600 19200
-#2185
-cloak minor distortion~
-a cloak of minor distortion~
-A cloak of distortion shimmers in front of you.
-~
-~
-9 0 5 76
-7 7 0 0
-2 8500 6200
-A
-17 -30
-#2186
-bracelet mithril~
-a mithril bracelet~
-A bracelet barely catches your eye.
-~
-~
-9 256 4097 0
-20 20 0 0
-1 8000 4000
-A
-40 1
-#2187
-potion white cure poison~
-a white potion~
-A small white potion rests here.
-~
-~
-10 64 16385 0
-12 43 -1 -1
-1 1800 950
-#2188
-potion healing golden~
-a golden potion~
-A small golden potion rests here.
-~
-~
-10 64 16385 0
-12 15 -1 -1
-1 5500 950
-#2189
-potion healing silver~
-a silver potion~
-A small silver vial rests here.
-~
-~
-10 64 16385 0
-12 83 -1 -1
-1 3300 500
-#2190
-longsword commoner~
-a commoner's longsword~
-A commoner's longsword made of adamantite has been left here.
-~
-slash~
-5 0 8193 0
-0 1 8 3
-2 2000 700
-A
-18 1
-A
-19 1
-#2191
-longsword noble~
-a noble's longsword~
-A drow noble's longsword made of adamantite lies here
-~
-slash~
-5 0 8193 0
-0 1 8 3
-2 7000 3500
-A
-40 2
-#2192
-whip snake twoheaded~
-a snake headed whip~
-A whip with two snakes heads lies here.
-~
-slash~
-5 65 24577 0
-0 2 12 2
-5 1750 600
-A
-18 1
-A
-19 1
-#2193
-whip snake threeheaded~
-a snake headed whip~
-A whip with three snake heads has been left here
-~
-slash~
-5 65 24577 0
-0 3 12 2
-5 3000 1500
-A
-40 2
-#2194
-whip snake fourheaded~
-a snake headed whip~
-A whip with four snake heads has been left here
-~
-slash~
-5 65 24577 0
-0 4 12 2
-5 10250 6400
-A
-40 2
-#2195
-longsword black~
-a black longsword~
-A black longsword has been carelessly left here
-~
-slash~
-5 65 8193 0
-0 1 8 3
-5 10250 5400
-A
-40 3
-#2196
-whip snake fiveheaded five~
-a snake headed whip~
-A whip with 5 snake heads is lying here
-~
-slash~
-5 65 24577 2147483648
-0 5 12 2
-5 18000 9000
-A
-1 -1
-A
-3 -1
-#2197
-whip snake sixheaded~
-a snake headed whip~
-A whip with six snake heads has been dropped here
-~
-slash~
-5 65 24577 2147483648
-0 6 12 2
-5 15000 5000
-A
-1 -2
-A
-3 -2
-#2198
-bracers iron~
-a pair of bracers~
-A pair of bracers has been dropped here
-~
-~
-9 65 257 0
-1 1 0 0
-3 2000 500
-A
-17 -10
-#2199
-gauntlets iron~
-a pair of gauntlets~
-A pair of gauntlets has been dropped
-~
-~
-9 70 129 107
-5 5 0 0
-2 5000 2500
-A
-1 3
-#2200
-wand lightning blue silver~
-a silvery blue wand~
-A silvery blue wand has been dropped in the dirt
-~
-~
-3 33554497 16385 14
-6 10 10 25
-1 80000 40000
-#2201
-helmet helm~
-a small helmet~
-A small helmet lies up against a rock
-~
-~
-9 33554496 17 477
-1 1 0 0
-5 48000 32000
-A
-3 3
-#2202
-hat green~
-a small bright green hat~
-A small bright green hat lies in the dirt
-~
-~
-11 128 17 0
-0 0 0 0
-1 2000 600
-A
-13 -5
-A
-17 -10
-#2203
-black onyx key~
-a black onyx key~
-A black onyx key rests here.~
-~
-18 2688 1 0
-0 0 0 0
-1 0 0
-E
-black onyx key~
-It's just a black onyx key, you moron.~
 #ZONE
 #900
 Drow city~
 2237 30 2
-M 0 2184 15 2206                        goblin slave
-M 0 2184 15 2206                        goblin slave
-M 0 2184 15 2206                        goblin slave
-M 0 2184 15 2206                        goblin slave
-M 0 2184 15 2206                        goblin slave
-M 0 2185 50 2202                        drow commoner
-E 1 2190 50 16
-M 0 2185 50 2202                        drow commoner
-E 1 2190 50 16
-M 0 2185 50 2202                        drow commoner
-E 1 2190 50 16
-M 0 2185 50 2202                        drow commoner
-G 1 2189 100
-E 2 2190 50 16
-M 0 2185 50 2217
-G 1 2187 0 		white potion
-E 2 2190 50 16
-M 0 2185 50 2217
-G 1 2189 100
-E 2 2190 50 16
-M 0 2185 50 2217
-E 1 2190 50 16
-M 0 2185 50 2217
-E 1 2190 50 16
-M 0 2185 50 2202                        drow commoner
-E 1 2190 50 16
-E 2 2186 3 14
-M 0 2185 50 2202                        drow commoner
-E 1 2190 50 16
-M 0 2185 50 2202                        drow commoner
-E 1 2190 50 16
-M 0 2185 50 2202                        drow commoner
-G 1 2189 100
-E 2 2190 50 16
-M 0 2185 20 2217
-E 1 2190 50 16
-M 0 2185 20 2217
-G 1 2189 100
-E 2 2190 50 16
-M 0 2185 20 2217
-E 1 2190 50 16
-M 0 2185 20 2217
-E 1 2190 50 16
-M 0 2186 34 2188                        drow commoner
-E 1 2191 12 16
-M 0 2186 34 2188                        drow warrior
-E 1 2191 12 16
-M 0 2186 34 2208
-G 1 2189 100
-E 2 2191 12 16
-M 0 2186 34 2208
-E 1 2191 12 16
-M 0 2186 34 2208
-E 1 2191 12 16
-M 0 2186 34 2192
-G 1 2189 100
-E 2 2191 12 16
-M 0 2186 34 2208
-E 1 2191 12 16
-G 2 2189 100
-M 0 2186 34 2192
-E 1 2191 12 16
-M 0 2186 34 2195
-G 1 2189 100
-E 2 2191 12 16
-M 0 2186 34 2195
-E 1 2191 12 16
-M 0 2186 34 2188                        drow warrior
-E 1 2191 12 16
-M 0 2186 34 2188                        drow warrior
-E 1 2191 12 16
-M 0 2186 34 2208
-G 1 2189 100
-E 2 2191 12 16
-M 0 2186 34 2208
-E 1 2191 12 16
-M 0 2186 34 2208
-E 1 2191 12 16
-M 0 2186 34 2192
-G 1 2189 100
-E 2 2191 12 16
-M 0 2186 34 2208
-E 1 2191 12 16
-G 2 2189 100
-M 0 2186 34 2192
-E 1 2191 12 16
-M 0 2186 34 2195
-G 1 2189 100
-E 2 2191 12 16
-M 0 2186 34 2195
-E 1 2191 12 16
-M 0 2187 8 2188                 drow mage
-E 1 2192 4 16
-G 2 2189 100
-G 3 2184 10 		wand of color spray
-M 0 2187 8 2208
-E 1 2192 4 16
-M 0 2187 8 2192
-G 1 2189 100
-E 2 2192 4 16
-M 0 2187 8 2195
-E 1 2192 4 16
-M 0 2188 8 2188                 drow priestess
-E 1 2193 4 16
-G 2 2189 100
-M 0 2188 8 2208
-E 1 2193 4 16
-E 2 2185 8 3
-M 0 2188 8 2192
-E 1 2193 4 16
-M 0 2188 8 2195
-E 1 2193 4 16
-M 0 2189 3 2202                 drow weaponsmaster
-E 1 2195 3 16
-E 2 2200 30 17
-G 3 2189 100
-M 0 2189 3 2204
-G 1 2187 100 		white potion
-E 2 2194 2 16
-E 3 2200 10 17
-G 4 2189 100
-M 0 2189 3 2200
-E 1 2194 2 16
-E 2 2200 10 17
-M 0 2190 3 2234                 drow weaponsmaster
-E 1 2195 3 16
-E 2 2199 0 9
-G 3 2189 100
-M 0 2190 3 2185                 drow weaponsmaster
-E 1 2195 3 16
-M 0 2191 3 2209                 4th matron mother
-E 1 2196 3 16
-G 2 2202 3
-G 3 2188 100
-M 0 2185 50 2209                        drow commoner
-E 1 2190 50 16
-M 0 2185 50 2209                        drow commoner
-E 1 2190 50 16
-M 0 2185 50 2209                        drow commoner
-E 1 2190 50 16
-M 0 2185 50 2209                        drow commoner
-M 0 2191 3 2189                 3rd matron mother
-E 1 2196 3 16
-G 2 2188 100
-E 3 2201 14 6
-M 0 2185 50 2189                        drow commoner
-E 1 2190 50 16
-M 0 2185 50 2189                        drow commoner
-E 1 2190 50 16
-M 0 2185 50 2189                        drow commoner
-E 1 2190 50 16
-M 0 2185 50 2189                        drow commoner
-M 0 2191 3 2193                 2nd matron mother
-E 1 2196 3 16
-E 2 2198 2 10
-M 0 2185 50 2193                        drow commoner
-E 1 2190 50 16
-M 0 2185 50 2193                        drow commoner
-E 1 2190 50 16
-M 0 2185 50 2193                        drow commoner
-E 1 2190 50 16
-M 0 2185 50 2193                        drow commoner
-E 1 2190 50 16
-M 0 2192 1 2197                 1st matron mother
-G 1 2188 100
-E 2 2197 0 16
-M 0 2185 50 2197                        drow commoner
-E 1 2190 50 16
-M 0 2185 50 2197                        drow commoner
-E 1 2190 50 16
-M 0 2185 50 2197                        drow commoner
-E 1 2190 50 16
-M 0 2185 50 2197                        drow commoner
-E 1 2190 50 16
-M 0 2193 6 2232                 yochlol
-G 1 2188 100
-G 2 2203 1
-M 0 2185 50 2232                        drow commoner
-E 1 2190 50 16
-M 0 2185 50 2232                        drow commoner
-E 1 2190 50 16
-M 0 2185 50 2232                        drow commoner
-E 1 2190 50 16
-M 0 2185 50 2232                        drow commoner
-E 1 2190 50 16
-D 0 2184 0 2
-D 0 2235 1 2
-D 0 2235 2 2
-D 0 2235 3 2
-D 0 2236 3 2
-D 0 2237 1 2
+M 0     2184     15     2206    goblin slave
+M 0     2184     15     2206    goblin slave
+M 0     2184     15     2206    goblin slave
+M 0     2184     15     2206    goblin slave
+M 0     2184     15     2206    goblin slave
+M 0     2185     50     2202    drow commoner
+E 1     2190     50     16
+M 0     2185     50     2202    drow commoner
+E 1     2190     50     16
+M 0     2185     50     2202    drow commoner
+E 1     2190     50     16
+M 0     2185     50     2202    drow commoner
+G 1     2189     100
+E 2     2190     50     16
+M 0     2185     50     2217
+G 1     2187     0          white potion
+E 2     2190     50     16
+M 0     2185     50     2217
+G 1     2189     100
+E 2     2190     50     16
+M 0     2185     50     2217
+E 1     2190     50     16
+M 0     2185     50     2217
+E 1     2190     50     16
+M 0     2185     50     2202    drow commoner
+E 1     2190     50     16
+E 2     2186     3     14
+M 0     2185     50     2202    drow commoner
+E 1     2190     50     16
+M 0     2185     50     2202    drow commoner
+E 1     2190     50     16
+M 0     2185     50     2202    drow commoner
+G 1     2189     100
+E 2     2190     50     16
+M 0     2185     20     2217
+E 1     2190     50     16
+M 0     2185     20     2217
+G 1     2189     100
+E 2     2190     50     16
+M 0     2185     20     2217
+E 1     2190     50     16
+M 0     2185     20     2217
+E 1     2190     50     16
+M 0     2186     34     2188    drow commoner
+E 1     2191     12     16
+M 0     2186     34     2188    drow warrior
+E 1     2191     12     16
+M 0     2186     34     2208
+G 1     2189     100
+E 2     2191     12     16
+M 0     2186     34     2208
+E 1     2191     12     16
+M 0     2186     34     2208
+E 1     2191     12     16
+M 0     2186     34     2192
+G 1     2189     100
+E 2     2191     12     16
+M 0     2186     34     2208
+E 1     2191     12     16
+G 2     2189     100
+M 0     2186     34     2192
+E 1     2191     12     16
+M 0     2186     34     2195
+G 1     2189     100
+E 2     2191     12     16
+M 0     2186     34     2195
+E 1     2191     12     16
+M 0     2186     34     2188    drow warrior
+E 1     2191     12     16
+M 0     2186     34     2188    drow warrior
+E 1     2191     12     16
+M 0     2186     34     2208
+G 1     2189     100
+E 2     2191     12     16
+M 0     2186     34     2208
+E 1     2191     12     16
+M 0     2186     34     2208
+E 1     2191     12     16
+M 0     2186     34     2192
+G 1     2189     100
+E 2     2191     12     16
+M 0     2186     34     2208
+E 1     2191     12     16
+G 2     2189     100
+M 0     2186     34     2192
+E 1     2191     12     16
+M 0     2186     34     2195
+G 1     2189     100
+E 2     2191     12     16
+M 0     2186     34     2195
+E 1     2191     12     16
+M 0     2187     8     2188    drow mage
+E 1     2192     4     16
+G 2     2189     100
+G 3     2184     10          wand of color spray
+M 0     2187     8     2208
+E 1     2192     4     16
+M 0     2187     8     2192
+G 1     2189     100
+E 2     2192     4     16
+M 0     2187     8     2195
+E 1     2192     4     16
+M 0     2188     8     2188    drow priestess
+E 1     2193     4     16
+G 2     2189     100
+M 0     2188     8     2208
+E 1     2193     4     16
+E 2     2185     8     3
+M 0     2188     8     2192
+E 1     2193     4     16
+M 0     2188     8     2195
+E 1     2193     4     16
+M 0     2189     3     2202    drow weaponsmaster
+E 1     2195     3     16
+E 2     2200     30     17
+G 3     2189     100
+M 0     2189     3     2204
+G 1     2187     100          white potion
+E 2     2194     2     16
+E 3     2200     10     17
+G 4     2189     100
+M 0     2189     3     2200
+E 1     2194     2     16
+E 2     2200     10     17
+M 0     2190     3     2234    drow weaponsmaster
+E 1     2195     3     16
+E 2     2199     0     9
+G 3     2189     100
+M 0     2190     3     2185    drow weaponsmaster
+E 1     2195     3     16
+M 0     2191     3     2209    4th matron mother
+E 1     2196     3     16
+G 2     2202     3
+G 3     2188     100
+M 0     2185     50     2209    drow commoner
+E 1     2190     50     16
+M 0     2185     50     2209    drow commoner
+E 1     2190     50     16
+M 0     2185     50     2209    drow commoner
+E 1     2190     50     16
+M 0     2185     50     2209    drow commoner
+M 0     2191     3     2189    3rd matron mother
+E 1     2196     3     16
+G 2     2188     100
+E 3     2201     14     6
+M 0     2185     50     2189    drow commoner
+E 1     2190     50     16
+M 0     2185     50     2189    drow commoner
+E 1     2190     50     16
+M 0     2185     50     2189    drow commoner
+E 1     2190     50     16
+M 0     2185     50     2189    drow commoner
+M 0     2191     3     2193    2nd matron mother
+E 1     2196     3     16
+E 2     2198     2     10
+M 0     2185     50     2193    drow commoner
+E 1     2190     50     16
+M 0     2185     50     2193    drow commoner
+E 1     2190     50     16
+M 0     2185     50     2193    drow commoner
+E 1     2190     50     16
+M 0     2185     50     2193    drow commoner
+E 1     2190     50     16
+M 0     2192     1     2197    1st matron mother
+G 1     2188     100
+E 2     2197     0     16
+M 0     2185     50     2197    drow commoner
+E 1     2190     50     16
+M 0     2185     50     2197    drow commoner
+E 1     2190     50     16
+M 0     2185     50     2197    drow commoner
+E 1     2190     50     16
+M 0     2185     50     2197    drow commoner
+E 1     2190     50     16
+M 0     2193     6     2232    yochlol
+G 1     2188     100
+G 2     2203     1
+M 0     2185     50     2232    drow commoner
+E 1     2190     50     16
+M 0     2185     50     2232    drow commoner
+E 1     2190     50     16
+M 0     2185     50     2232    drow commoner
+E 1     2190     50     16
+M 0     2185     50     2232    drow commoner
+E 1     2190     50     16
+D 0     2184     0     2
+D 0     2235     1     2
+D 0     2235     2     2
+D 0     2235     3     2
+D 0     2236     3     2
+D 0     2237     1     2
 S
-#SHOPS

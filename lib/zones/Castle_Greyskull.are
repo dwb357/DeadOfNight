@@ -7,10 +7,16 @@ Something slithers past your legs.
 You barely have time to see a snakelike creature with incredibly large
 teeth.
 ~
-32864 524296 -675 A 3
-35 -14 -14 35d8+816 4d8+17
+32864 1572874 -675 A 3
+40 -19 -19 40d8+1081 4d8+22
 -1 0 0 8
-7 7 0
+7 7 3 4352 0 2
+S
+
+~
+F
+
+~
 #8001
 gate guard~
 a gate guard~
@@ -27,6 +33,12 @@ P
 generic_mage
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #8002
 castle cook~
 the castle cook~
@@ -38,6 +50,12 @@ He is a portly man who obviously enjoys his work immensely.
 23 -2 -2 23d8+330 3d8+10
 1098 0
 7 7 1
+S
+
+~
+F
+
+~
 #8003
 servant woman~
 a servant~
@@ -51,6 +69,12 @@ task.
 15 6 6 15d8+123 2d8+6
 298 0
 7 7 2
+S
+
+~
+F
+
+~
 #8004
 castle maid~
 a maid~
@@ -63,6 +87,12 @@ very much.
 20 1 1 20d8+241 2d8+11
 392 0
 7 7 2
+S
+
+~
+F
+
+~
 #8005
 cellar rat~
 a large rat~
@@ -74,6 +104,12 @@ A large rat with menacing eyes stares back at you and bares its teeth.
 17 4 4 17d8+166 2d8+8
 -1 0 0 13
 7 7 0
+S
+
+~
+F
+
+~
 #8006
 castle guard~
 the burly guard~
@@ -89,6 +125,12 @@ P
 generic_mage
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #OBJECTS
 #8000
 elven bow~

@@ -7,17 +7,23 @@ A bodyguard stands here.
 A big, strong, helpful, trustworthy guard.
 ~
 0 0 1000 A 0
-10 12 12 80 2d2+6
+10 11 11 10d8+41 1d8+6
 2000 5000
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #1551
 receptionist~
 the receptionist~
 A dark skinned, veiled woman greets you from behind the desk.
 ~
 This arabian beauty is obviously the daughter of some high ranking
-official.  As you attempt to sneak a peek under her veil you notice
-a small moon-shaped birthmark on her left cheek.
+official.  As you attempt to sneak a peek under her veil you notice a
+small moon-shaped birthmark on her left cheek.
 ~
 3 0 800 A 0
 15 8 8 180 2d2+9
@@ -27,6 +33,12 @@ P
 receptionist -limited 27
 P
 citizen
+S
+
+~
+F
+
+~
 #1552
 mage bartender~
 the mage bartender~
@@ -37,28 +49,37 @@ He looks distracted as he pours five drinks at once without error.
 3 8 0 A 0
 25 0 0 500 3d3+15
 5000 80000
-8 8 1
+-1 -1 1
 P
 shop_keeper
 P
 generic_mage
+S
+
+~
+F
+
+~
 #1553
 john brother singer lead~
 Brother John~
 Brother John, lead singer for the Lokettes stands on stage.
 ~
-You see the lead singer of the Lokettes lip syncing to an old Zeppelin tune.
+You see the lead singer of the Lokettes lip syncing to an old Zeppelin
+tune.
 ~
 2 0 0 L 2
 25 0 0 500 3d3+15
 5000 80000
 8 8 1
-John sings "The prince of peace embraced the gloom and walked the night alone".
+John sings "The prince of peace embraced the gloom and walked the night
+alone".
 ~
 You hear some singing nearby.
 ~
 S
-John sings "The prince of peace embraced the gloom and walked the night alone".
+John sings "The prince of peace embraced the gloom and walked the night
+alone".
 ~
 F
 You hear some singing nearby.
@@ -70,10 +91,10 @@ A panhandler rests here.
 ~
 A small skinny man rests here hoping to find a warm heart.
 ~
-196 0 -20 L 1
-10 12 12 80 2d2+6
+196 0 -20 L 0
+10 11 11 10d8+41 1d8+6
 10 5000
-8 8 1
+-1 -1 1
 The panhandler says "Something for the lady?".
 ~
 You hear some talking nearby.
@@ -91,10 +112,10 @@ A panhandler rests here.
 ~
 A small skinny man rests here staring at your clothes.
 ~
-196 0 -20 L 1
-10 12 12 80 2d2+6
+196 0 -20 L 0
+10 11 11 10d8+41 1d8+6
 10 5000
-8 8 1
+-1 -1 1
 The panhandler says "Something for your mother?".
 ~
 You hear talking nearby.
@@ -112,10 +133,10 @@ A grubby beggar sits here in the filth.
 ~
 This poor soul seems down on his luck, perhaps you might spare a dime?
 ~
-196 0 -20 L 1
-10 12 12 80 2d2+6
+196 0 -20 L 0
+10 11 11 10d8+41 1d8+6
 10 5000
-8 8 1
+-1 -1 1
 a beggar says "Alms fer de poor?".
 ~
 You hear some groveling nearby.
@@ -132,17 +153,23 @@ Cassandra~
 Cassandra stands proudly over her selection.
 ~
 You see a happy weather-worn face whose lines suggest many years on the
-open sea. It is only through years of fishing that she is able to withstand
-the smell that permeates the air.
+open sea. It is only through years of fishing that she is able to
+withstand the smell that permeates the air.
 ~
 3 0 0 A 1
 25 0 0 500 3d3+15
 5000 80000
-8 8 2
+-1 -1 2
 P
 shop_keeper
 P
 citizen
+S
+
+~
+F
+
+~
 #1558
 foreman man~
 the foreman~
@@ -152,9 +179,9 @@ A worried working dwarf stands here constantly making notes in his book
 and looking at a nearby sundial.
 ~
 2 0 0 L 2
-25 0 0 500 3d3+15
+25 -4 -4 25d8+396 3d8+12
 -1 5000 80000 2
-8 8 1
+-1 -1 1
 The foreman yells obscenities at the workers.
 ~
 You hear shouting nearby.
@@ -175,7 +202,13 @@ A large sweaty looking man doesn't even return your glance.
 2 0 10 A 1
 20 4 4 320 3d3+12
 4000 55000
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #1560
 aziz~
 Aziz~
@@ -186,9 +219,15 @@ You see nothing special...
 69 0 0 A 0
 15 8 8 180 2d2+9
 3000 30000
-8 8 1
+-1 -1 1
 P
 generic_cleric
+S
+
+~
+F
+
+~
 #1561
 mustafah~
 Mustafah~
@@ -199,9 +238,15 @@ You see nothing special...
 69 0 0 A 0
 15 8 8 180 2d2+9
 3000 30000
-8 8 1
+-1 -1 1
 P
 generic_thief
+S
+
+~
+F
+
+~
 #1562
 fatima~
 Fatima~
@@ -209,12 +254,18 @@ Fatima the elven invoker stands here.
 ~
 You see nothing special...
 ~
-69 8 0 A 0
-15 8 8 180 2d2+9
+69 8 0 A 1
+15 6 6 15d8+123 2d8+6
 -1 3000 30000 1
-8 8 2
+-1 -1 2
 P
 generic_mage
+S
+
+~
+F
+
+~
 #1563
 kareem~
 Kareem~
@@ -225,9 +276,15 @@ You see nothing special...
 69 32768 0 A 0
 15 8 8 180 2d2+9
 -1 3000 30000 2
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #1564
 nomad merchant~
 a nomad merchant~
@@ -239,7 +296,13 @@ tells you not to trust him very far.
 196 0 -100 A 0
 15 8 8 180 2d2+9
 3000 30000
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #1565
 kid thief~
 a skinny kid~
@@ -250,9 +313,15 @@ This small child sees you looking at him and quickly looks away.
 197 0 100 A 0
 5 16 16 20 1d1+3
 1000 500
-8 8 1
+-1 -1 1
 P
 generic_thief
+S
+
+~
+F
+
+~
 #1566
 dockworker~
 a dockworker~
@@ -264,7 +333,13 @@ from the boats like so many lilies.
 64 0 0 A 1
 20 4 4 320 3d3+12
 4000 55000
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #1567
 man taxcollector~
 the new Thalos taxcollector~
@@ -276,7 +351,7 @@ fee for living in his grand city.
 192 0 0 L 1
 15 8 8 180 2d2+9
 3000 30000
-8 8 1
+-1 -1 1
 The small man says "Don't be caught paying late fees".
 ~
 You hear some talking nearby.
@@ -297,9 +372,15 @@ You see nothing special.
 69 0 -200 A 0
 15 8 8 180 2d2+9
 3000 30000
-8 8 1
+-1 -1 1
 P
 generic_thief
+S
+
+~
+F
+
+~
 #1569
 caramon~
 Caramon~
@@ -310,9 +391,15 @@ You see nothing special.
 69 0 800 A 0
 15 8 8 180 2d2+9
 3000 30000
-8 8 1
+-1 -1 1
 P
 generic_paladin
+S
+
+~
+F
+
+~
 #1570
 raistlin~
 Raistlin~
@@ -323,9 +410,15 @@ You see nothing special.
 69 8 200 A 0
 15 8 8 180 2d2+9
 3000 30000
-8 8 1
+-1 -1 1
 P
 generic_mage
+S
+
+~
+F
+
+~
 #1571
 curley greenleaf~
 Curley GreenLeaf~
@@ -336,21 +429,28 @@ You see nothing special.
 69 0 0 A 0
 15 8 8 180 2d2+9
 3000 30000
-8 8 1
+-1 -1 1
 P
 generic_druid
+S
+
+~
+F
+
+~
 #1572
 man wandering prophet~
 the wandering prophet~
 A small grey-haired man walks around spouting gospel.
 ~
-This sad case may have been an evangelist in another lifetime.  He is known
-to stand on corners and accost passers-by with his doomsday preaching.
+This sad case may have been an evangelist in another lifetime.  He is
+known to stand on corners and accost passers-by with his doomsday
+preaching.
 ~
 192 0 0 L 1
 10 12 12 80 2d2+6
 2000 5000
-8 8 1
+-1 -1 1
 The wandering prophet bellows "REPENT! The world is coming to an end!".
 ~
 You hear some preaching nearby.
@@ -371,7 +471,7 @@ You see a small starved cat.
 192 32768 -10 L 1
 1 19 20 1 1d1+1
 -1 0 100 13
-8 8 1
+-1 -1 1
 A cat hisses as you walk near.
 ~
 You hear the hissing of a cat nearby.
@@ -392,9 +492,15 @@ As you look up at this bird, you see the only thing it wants is a corpse.
 193 2048 -200 A 0
 2 18 19 4 1d1+2
 -1 0 200 10
-8 8 1
+-1 -1 1
 P
 fido
+S
+
+~
+F
+
+~
 #1575
 old man~
 an old man~
@@ -406,6 +512,12 @@ He seems intent on winning.
 5 16 16 20 1d1+3
 1000 500
 6 6 1
+S
+
+~
+F
+
+~
 #1576
 dirt devil~
 a dirt devil~
@@ -416,9 +528,15 @@ What you see before you is really a baby air elemental.
 96 264192 -1000 A 0
 5 16 16 20 1d1+3
 -1 0 500 17
-8 8 0
+-1 -1 0
 P
 air_elemental
+S
+
+~
+F
+
+~
 #1577
 lamia~
 a lamia~
@@ -429,7 +547,13 @@ A half snake half woman creature rears back to attack you.
 36 0 -500 A 0
 10 12 12 80 2d2+6
 -1 2000 5000 8
-8 8 2
+-1 -1 2
+S
+
+~
+F
+
+~
 #1578
 dervish~
 a ragged dervish~
@@ -437,12 +561,18 @@ A ragged dervish stands here.
 ~
 This man looks like he could use a lot of rest.
 ~
-101 0 -750 A 0
-15 8 8 180 2d2+9
+101 0 -750 A 1
+15 6 6 15d8+123 2d8+6
 3000 30000
-8 8 1
+-1 -1 1
 P
 generic_thief
+S
+
+~
+F
+
+~
 #1579
 sultans guard~
 the sultans guard~
@@ -451,13 +581,19 @@ The guard stands here, protecting the innocent.
 You see a trained fighter, ready to help those in need.
 ~
 65 0 1000 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 4000 55000
-8 8 1
+-1 -1 1
 P
 SultanGuard
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #1580
 sultans guard~
 the sultans guard~
@@ -468,11 +604,17 @@ You see a trained fighter, ready to defend the city.
 3 0 1000 A 1
 20 4 4 320 3d3+12
 4000 55000
-8 8 1
+-1 -1 1
 P
 SultanGuard
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #1581
 royal guard elite~
 the royal guard~
@@ -484,11 +626,17 @@ through some training.
 69 0 1000 A 2
 30 -4 -4 720 4d4+18
 6000 110000
-8 8 1
+-1 -1 1
 P
 SultanGuard
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #OBJECTS
 #1550
 steel helm~

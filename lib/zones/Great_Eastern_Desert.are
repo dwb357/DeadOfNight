@@ -1,3 +1,344 @@
+#MOBILES
+#2009
+dervish ragged~
+the dervish~
+The ragged dervish walks on aimlessly.
+~
+Dressed in loose fitting rags, this man looks like he could use some
+rest.
+~
+229 0 -1 A 0
+10 11 11 10d8+41 1d8+6
+2000 5000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#2010
+dervish large~
+the dervish~
+The large dervish watches for signs of trouble.
+~
+Dressed in loose fitting rags, this man looks like he could use LOTS of
+rest.
+~
+101 524288 100 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#2011
+snake coral~
+the coral snake~
+A brightly colored snake slithers along the sands.
+~
+This relatively harmless snake has bright alternating bands of red,
+yellow and black.
+~
+64 0 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 8
+-1 -1 1
+P
+snake
+S
+
+~
+F
+
+~
+#2012
+scorpion small~
+the small scorpion~
+A small, red scorpion scuttles away at your approach.
+~
+The little tail is mighty dangerous for such a small creature.
+~
+64 0 0 A 0
+3 18 18 3d6 1d6
+-1 0 300 9
+-1 -1 2
+P
+snake
+S
+
+~
+F
+
+~
+#2013
+worm giant~
+the giant, purple sand worm~
+A giant, purple sand worm thrusts up out of the sand and attacks!
+~
+He's EXTREMELY big, mean, and purple. Watch out!
+~
+4194338 1048576 -100 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 80000 8
+-1 -1 1
+S
+
+~
+F
+
+~
+#2014
+dracolich lich~
+the flaming dracolich~
+A fiery pile of bones rises up to form a skeletal dracolich.
+~
+The flaming dracolich is now only bone with pieces of flesh hanging from
+it. Obviously it no longer fears death.
+~
+34 134217736 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 25
+-1 -1 1
+P
+firecaster
+S
+
+~
+F
+
+~
+#2015
+drider drow~
+the drider~
+The drider looks at you with anger while it draws its sword.
+~
+This half-spider, half-drow creature is a formidable opponent.
+~
+96 32768 -1000 A 0
+8 13 13 8d8+19 1d8+4
+-1 1600 3000 9
+-1 -1 2
+S
+
+~
+F
+
+~
+#2016
+duergar dwarf~
+the dark dwarf~
+A duergar is here mining precious stones with his pick.
+~
+The duergar could crush your head as easily as it does those rocks.
+~
+96 32768 -850 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 2
+-1 -1 1
+S
+
+~
+F
+
+~
+#2017
+myconoid fungusman~
+the myconoid~
+A myconoid lumbers along peacefully.
+~
+The myconoid looks something like a giant mushroom, and probably has the
+same effect.
+~
+192 1048576 850 A 0
+10 11 11 10d8+41 1d8+6
+-1 2000 5000 16
+-1 -1 1
+S
+
+~
+F
+
+~
+#2018
+myconoid shaman unglemyelia~
+Unglemyelia~
+Unglemyelia, the myconoid shaman, is chanting in a strange tongue.
+~
+The shaman shoots spores into the air and waves three of his tentacles in
+an intricate pattern.
+~
+131 1048576 850 A 1
+12 9 9 12d8+70 2d8+3
+-1 2400 15000 16
+-1 -1 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#2019
+dustdigger~
+the dustdigger~
+A small oasis invites you to dive in.
+~
+You see nothing like that.
+~
+34 0 0 A 0
+7 14 14 7d8+10 1d8+3
+-1 0 2000 17
+-1 -1 0
+S
+
+~
+F
+
+~
+#2020
+sand worm young~
+the sand worm~
+The young sandworm launches out of the sand to attack you!
+~
+It is about 50 feet long, and looks very dangerous.  Better flee!
+~
+4194400 1048576 -100 A 1
+15 6 6 15d8+123 2d8+6
+-1 0 30000 8
+-1 -1 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#2009
+staff birch~
+a staff made of birch~
+A birch staff has carelessly been left here.
+~
+~
+4 64 16385 477
+12 10 10 16
+5 5000 2000
+#2010
+sword long~
+a long sword~
+A long sword has been left here.
+~
+~
+5 0 8193 0
+0 1 8 3
+6 250 35
+#2011
+potion cure poison white~
+a white potion~
+A small white potion rests here.
+~
+~
+10 64 16385 0
+12 43 -1 -1
+1 1800 950
+#2012
+potion healing golden~
+a golden potion~
+A small golden potion rests here.
+~
+~
+10 64 16385 0
+12 15 -1 -1
+1 5500 950
+#2013
+potion healing silver~
+a silver potion~
+A small silver vial rests here.
+~
+~
+10 64 16385 0
+12 83 -1 -1
+1 3300 500
+#2014
+pick~
+a small mining pick~
+A small mining pick made of what appears to be silver lies on the
+ground.
+~
+pierce~
+5 0 8193 2147483648
+0 1 6 11
+3 1600 500
+A
+18 1
+A
+19 1
+#2015
+amulet mushroom~
+the amulet~
+A mushroom shaped amulet lies on the ground.
+~
+~
+9 65 5 16777372
+15 15 0 0
+2 10000 5000
+A
+5 2
+#2016
+cactus cup~
+a small cactus cup~
+A small cactus cup lies on the ground.
+~
+~
+17 0 1 0
+5 5 0 0
+6 30 5
+#2017
+potion poison curse pink~
+a pink potion~
+A pink potion stands here.
+~
+~
+10 0 1 0
+25 33 17 -1
+1 1 10
+#2018
+wand platinum~
+a platinum wand~
+A platinum wand lies here.
+~
+~
+3 2 16385 14
+6 20 20 25
+8 35000 20000
+#2019
+bow energy strange~
+a strange bow~
+A strange golden bow lies here.
+~
+blast~
+5 259 8193 65
+0 3 12 4
+18 40500 21000
+#2020
+sword short~
+a short sword~
+There lies a short sword.
+~
+~
+5 0 8193 0
+0 1 6 11
+4 80 10
+A
+40 1
 #ROOMS
 #2009
 River of Lost Souls~
@@ -1120,318 +1461,50 @@ Sand as far as the eye can see.~
 ~
 0 0 2052
 S
-#MOBILES
-#2009
-dervish ragged~
-the dervish~
-The ragged dervish walks on aimlessly.
-~
-Dressed in loose fitting rags, this man looks like he could use some rest.
-~
-229 0 -1 A 0
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-P
-generic_thief
-#2010
-dervish large~
-the dervish~
-The large dervish watches for signs of trouble.
-~
-Dressed in loose fitting rags, this man looks like he could use LOTS of rest.
-~
-101 524288 100 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-P
-generic_thief
-#2011
-snake coral~
-the coral snake~
-A brightly colored snake slithers along the sands.
-~
-This relatively harmless snake has bright alternating bands of red, yellow
-and black.
-~
-64 0 0 A 0
-2 18 19 4 1d1+2
--1 0 200 8
-8 8 1
-P
-snake
-#2012
-scorpion small~
-the small scorpion~
-A small, red scorpion scuttles away at your approach.
-~
-The little tail is mighty dangerous for such a small creature.
-~
-64 0 0 A 0
-3 17 18 8 1d1+2
--1 0 300 9
-8 8 2
-P
-snake
-#2013
-worm giant~
-the giant, purple sand worm~
-A giant, purple sand worm thrusts up out of the sand and attacks!
-~
-He's EXTREMELY big, mean, and purple. Watch out!
-~
-4194338 1048576 -100 A 1
-25 0 0 500 3d3+15
--1 0 80000 8
-8 8 1
-#2014
-dracolich lich~
-the flaming dracolich~
-A fiery pile of bones rises up to form a skeletal dracolich.
-~
-The flaming dracolich is now only bone with pieces of flesh hanging from it.
-Obviously it no longer fears death.
-~
-34 134217736 -1000 A 0
-25 0 0 500 3d3+15
--1 5000 80000 25
-8 8 1
-P
-firecaster
-#2015
-drider drow~
-the drider~
-The drider looks at you with anger while it draws its sword.
-~
-This half-spider, half-drow creature is a formidable opponent.
-~
-96 32768 -1000 A 0
-8 13 14 52 1d1+5
--1 1600 3000 9
-8 8 2
-#2016
-duergar dwarf~
-the dark dwarf~
-A duergar is here mining precious stones with his pick.
-~
-The duergar could crush your head as easily as it does those rocks.
-~
-96 32768 -850 A 0
-15 8 8 180 2d2+9
--1 3000 30000 2
-8 8 1
-#2017
-myconoid fungusman~
-the myconoid~
-A myconoid lumbers along peacefully.
-~
-The myconoid looks something like a giant mushroom, and probably has the
-same effect.
-~
-192 1048576 850 A 0
-10 12 12 80 2d2+6
--1 2000 5000 16
-8 8 1
-#2018
-myconoid shaman Unglemyelia~
-Unglemyelia~
-Unglemyelia, the myconoid shaman, is chanting in a strange tongue.
-~
-The shaman shoots spores into the air and waves three of his tentacles in
-an intricate pattern.
-~
-131 1048576 850 A 0
-12 10 11 116 2d2+8
--1 2400 15000 16
-8 8 1
-P
-generic_cleric
-#2019
-dustdigger~
-the dustdigger~
-A small oasis invites you to dive in.
-~
-You see nothing like that.
-~
-34 0 0 A 0
-7 14 15 40 1d1+5
--1 0 2000 17
-8 8 0
-#2020
-sand worm young~
-the sand worm~
-The young sandworm launches out of the sand to attack you!
-~
-It is about 50 feet long, and looks very dangerous.  Better flee!
-~
-4194400 1048576 -100 A 0
-15 8 8 180 2d2+9
--1 0 30000 8
-8 8 1
-#OBJECTS
-#2009
-staff birch~
-a staff made of birch~
-A birch staff has carelessly been left here.
-~
-~
-4 64 16385 477
-12 10 10 16
-5 5000 2000
-#2010
-sword long~
-a long sword~
-A long sword has been left here.
-~
-~
-5 0 8193 0
-0 1 8 3
-6 250 35
-#2011
-potion cure poison white~
-a white potion~
-A small white potion rests here.
-~
-~
-10 64 16385 0
-12 43 -1 -1
-1 1800 950
-#2012
-potion healing golden~
-a golden potion~
-A small golden potion rests here.
-~
-~
-10 64 16385 0
-12 15 -1 -1
-1 5500 950
-#2013
-potion healing silver~
-a silver potion~
-A small silver vial rests here.
-~
-~
-10 64 16385 0
-12 83 -1 -1
-1 3300 500
-#2014
-pick~
-a small mining pick~
-A small mining pick made of what appears to be silver lies on the
-ground.
-~
-pierce~
-5 0 8193 2147483648
-0 1 6 11
-3 1600 500
-A
-18 1
-A
-19 1
-#2015
-amulet mushroom~
-the amulet~
-A mushroom shaped amulet lies on the ground.
-~
-~
-9 65 5 16777372
-15 15 0 0
-2 10000 5000
-A
-5 2
-#2016
-cactus cup~
-a small cactus cup~
-A small cactus cup lies on the ground.
-~
-~
-17 0 1 0
-5 5 0 0
-6 30 5
-#2017
-potion poison curse pink~
-a pink potion~
-A pink potion stands here.
-~
-~
-10 0 1 0
-25 33 17 -1
-1 1 10
-#2018
-wand platinum~
-a platinum wand~
-A platinum wand lies here.
-~
-~
-3 2 16385 14
-6 20 20 25
-8 35000 20000
-#2019
-bow energy strange~
-a strange bow~
-A strange golden bow lies here.
-~
-blast~
-5 259 8193 65
-0 3 12 4
-18 40500 21000
-#2020
-sword short~
-a short sword~
-There lies a short sword.
-~
-~
-5 0 8193 0
-0 1 6 11
-4 80 10
-A
-40 1
 #ZONE
 #850
 Great Eastern Desert~
 2064 30 2
-M 0 2015 1 2018          Driders
-E 1 2010 0 16		(long sword)
-G 2 2013 0
-M 0 2014 1 2020          Dracolich
-M 0 2016 3 2023                 Druegars
-E 1 2014 0 16		mining pick
-M 0 2017 9 2030                 myconoids
-M 0 2017 9 2030                 myconoids
-M 0 2017 9 2030                 myconoids
-M 0 2017 9 2030                 myconoids
-G 1 2011 0 		white potion
-M 0 2017 9 2030                 myconoids
-M 0 2017 9 2030                 myconoids
-M 0 2017 9 2030                 myconoids
-M 0 2017 9 2030                 myconoids
-M 0 2018 1 2030                 Unglemyelia - Fungus Shaman
-G 1 2012 0 		golden potion
-E 2 2015 0 3		CON amulet
-O 0 2016 0 2058		cactus cup
-O 0 2016 0 2040		cactus cup
-O 0 2016 0 2053		cactus cup
-M 0 2019 3 2048          Dustdigger
-M 0 2019 3 2042          Dustdigger
-M 0 2019 3 2058          Dustdigger
-M 0 2009 9 2056          Dervish
-E 1 2020 25 16		(short sword)
-M 0 2009 9 2042          Dervish
-E 1 2020 25 16		(short sword)
-M 0 2010 9 2049          Large Dervish
-G 1 2011 100 		white potion
-E 2 2010 25 16		(long sword)
-M 0 2011 9 2040          Snake, coral
-M 0 2012 9 2059          Scorpion, small
-M 0 2013 5 2059          Purple Worm
-M 0 2013 5 2040          Purple Worm
-M 0 2013 5 2045          Purple Worm
-G 1 2017 0 		(pink potion)
-E 2 2018 0 17		(platinum wand)
-E 3 2019 0 16		(energy bow)
-M 0 2020 1 2045          Young Sandworm
-G 1 2009 0
-G 2 2013 0
+M 0     2015     1     2018    Driders
+E 1     2010     0     16    (long sword)
+G 2     2013     0
+M 0     2014     1     2020    Dracolich
+M 0     2016     3     2023    Druegars
+E 1     2014     0     16    mining pick
+M 0     2017     9     2030    myconoids
+M 0     2017     9     2030    myconoids
+M 0     2017     9     2030    myconoids
+M 0     2017     9     2030    myconoids
+G 1     2011     0          white potion
+M 0     2017     9     2030    myconoids
+M 0     2017     9     2030    myconoids
+M 0     2017     9     2030    myconoids
+M 0     2017     9     2030    myconoids
+M 0     2018     1     2030    Unglemyelia - Fungus Shaman
+G 1     2012     0          golden potion
+E 2     2015     0     3    CON amulet
+O 0     2016     0     2058    cactus cup
+O 0     2016     0     2040    cactus cup
+O 0     2016     0     2053    cactus cup
+M 0     2019     3     2048    Dustdigger
+M 0     2019     3     2042    Dustdigger
+M 0     2019     3     2058    Dustdigger
+M 0     2009     9     2056    Dervish
+E 1     2020     25     16    (short sword)
+M 0     2009     9     2042    Dervish
+E 1     2020     25     16    (short sword)
+M 0     2010     9     2049    Large Dervish
+G 1     2011     100          white potion
+E 2     2010     25     16    (long sword)
+M 0     2011     9     2040    Snake, coral
+M 0     2012     9     2059    Scorpion, small
+M 0     2013     5     2059    Purple Worm
+M 0     2013     5     2040    Purple Worm
+M 0     2013     5     2045    Purple Worm
+G 1     2017     0          (pink potion)
+E 2     2018     0     17    (platinum wand)
+E 3     2019     0     16    (energy bow)
+M 0     2020     1     2045    Young Sandworm
+G 1     2009     0
+G 2     2013     0
 S
-#SHOPS

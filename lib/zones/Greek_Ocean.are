@@ -1,3 +1,347 @@
+#MOBILES
+#6200
+witch lady~
+a witch~
+A wrinkled old lady is cackling here.
+~
+This foul lady is evil down to the last bone.
+~
+35 8 -1000 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 2
+P
+generic_mage
+S
+
+~
+F
+
+~
+#6201
+cyclops~
+a cyclops~
+A one-eyed giant is standing here.
+~
+Looks like a giant except it has only one eye in the center of its head.
+~
+100 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 33
+-1 -1 1
+S
+
+~
+F
+
+~
+#6202
+cyclops leader king~
+the cyclops King~
+The cyclops King is resting here.
+~
+He looks like the others, except he is much stronger.
+~
+39 0 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 33
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6203
+serpent~
+a serpent~
+A huge serpent is hissing here.
+~
+This is one of the largest snakes that you have ever seen.
+~
+34 0 -1000 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 55000 8
+-1 -1 2
+P
+snake
+S
+
+~
+F
+
+~
+#6204
+mermaid~
+a mermaid~
+A lovely mermaid is singing here.
+~
+This beautiful woman has the lower body of a fish.
+~
+2 0 0 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 11
+-1 -1 2
+S
+
+~
+F
+
+~
+#6205
+gorgon~
+a gorgon~
+A hideous gorgon is slithering here.
+~
+This foul creature was once a beautiful maiden.
+~
+34 0 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 26
+-1 -1 2
+S
+
+~
+F
+
+~
+#6206
+golem~
+a golem~
+A massive golem is guarding the gate.
+~
+This golem is made from pure granite.
+~
+2 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 30
+-1 -1 0
+S
+
+~
+F
+
+~
+#6207
+harpy~
+a harpy~
+A harpy is singing here.
+~
+This creature has the head of a woman, wings of a bird, and razor sharp
+talons.
+~
+34 2048 -1000 A 0
+10 11 11 10d8+41 1d8+6
+-1 2000 5000 10
+-1 -1 2
+S
+
+~
+F
+
+~
+#6208
+pirate guard~
+a pirate~
+A pirate is waiting to kill you.
+~
+This man is cruel and wants to do nothing except hurt you.
+~
+38 0 -1000 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+-1 -1 1
+S
+
+~
+F
+
+~
+#6209
+medusa gorgon~
+Medusa~
+Medusa leaps from the shadows and tries to meet your gaze.
+~
+Medusa is the most evil of the three gorgon's.
+~
+38 0 -1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 8000 220000 26
+-1 -1 2
+S
+
+~
+F
+
+~
+#6210
+pirate guard~
+a pirate corporal~
+A mean looking pirate is ready to kill you.
+~
+This pirate is much larger than the rest and he looks quite tough.
+~
+38 0 -1000 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 1
+S
+
+~
+F
+
+~
+#6211
+leader pirate~
+a pirate leader~
+a pirate leader is trying to escape.
+~
+This pirate is responsible for the pillaging of the Graecian coast.
+~
+39 0 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6212
+minotaur~
+a minotaur~
+A minotaur tries to impale you.
+~
+The creature has the head of a bull and the lower body of a man.
+~
+34 0 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 32
+-1 -1 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#6200
+staff witch~
+a staff~
+The staff of witches has been discarded here.
+~
+~
+5 0 8193 0
+0 5 4 3
+2 3000 3000
+A
+12 20
+L
+20
+#6201
+belt shiny~
+a shiny belt~
+The Ancient Belt is lying here.
+~
+~
+9 0 2049 0
+0 0 0 0
+1 2500 2500
+A
+17 -10
+A
+18 1
+L
+19
+#6202
+key fleece~
+a key~
+A fleece key has been discarded here.
+~
+~
+18 0 16385 0
+0 0 0 0
+1 0 -1
+#6203
+fleece cloak golden~
+some golden fleece~
+A fine piece of golden wool is lying here.
+~
+~
+9 0 1025 0
+0 0 0 0
+2 3500 3500
+A
+17 -15
+A
+3 1
+L
+23
+#6204
+crown strange medusa~
+a crown~
+A strange crown
+~
+~
+9 0 17 0
+20 20 0 0
+5 5000 5000
+A
+1 1
+A
+40 3
+L
+38
+#6205
+sabre fine pirate~
+a sabre~
+A fine sabre is lying here.
+~
+~
+5 1 8193 0
+0 2 6 3
+20 2500 2500
+A
+40 1
+A
+9 2
+L
+32
+#6206
+shield buckler pirate~
+a buckler~
+A buckler is lying here
+~
+~
+9 0 513 0
+15 15 0 0
+5 3000 3000
+A
+18 1
+A
+5 1
+L
+19
+#6207
+bracelet minotaur~
+a bracelet~
+A worn bracelet has been left here.
+~
+~
+9 0 4097 0
+10 10 0 0
+1 2500 2500
+A
+40 1
+A
+1 1
+L
+21
 #ROOMS
 #6200
 Graecian Bay~
@@ -1221,307 +1565,54 @@ D3
 ~
 0 -1 6251
 S
-#MOBILES
-#6200
-witch lady~
-a witch~
-A wrinkled old lady is cackling here.
-~
-This foul lady is evil down to the last bone.
-~
-35 8 -1000 A 0
-20 4 4 320 3d3+12
-4000 55000
-8 8 2
-P
-generic_mage
-#6201
-cyclops~
-a cyclops~
-A one-eyed giant is standing here.
-~
-Looks like a giant except it has only one eye in the center of its head.
-~
-100 0 0 A 1
-20 4 4 320 3d3+12
--1 4000 55000 33
-8 8 1
-#6202
-cyclops leader king~
-the cyclops King~
-The cyclops King is resting here.
-~
-He looks like the others, except he is much stronger.
-~
-39 0 -1000 A 1
-25 0 0 500 3d3+15
--1 5000 80000 33
-8 8 1
-P
-generic_warrior
-#6203
-serpent~
-a serpent~
-A huge serpent is hissing here.
-~
-This is one of the largest snakes that you have ever seen.
-~
-34 0 -1000 A 1
-20 4 4 320 3d3+12
--1 0 55000 8
-8 8 2
-P
-snake
-#6204
-mermaid~
-a mermaid~
-A lovely mermaid is singing here.
-~
-This beautiful woman has the lower body of a fish.
-~
-2 0 0 A 0
-15 8 8 180 2d2+9
--1 3000 30000 11
-8 8 2
-#6205
-gorgon~
-a gorgon~
-A hideous gorgon is slithering here.
-~
-This foul creature was once a beautiful maiden.
-~
-34 0 0 A 1
-25 0 0 500 3d3+15
--1 5000 80000 26
-8 8 2
-#6206
-golem~
-a golem~
-A massive golem is guarding the gate.
-~
-This golem is made from pure granite.
-~
-2 0 0 A 1
-20 4 4 320 3d3+12
--1 4000 55000 30
-8 8 0
-#6207
-harpy~
-a harpy~
-A harpy is singing here.
-~
-This creature has the head of a woman, wings of a bird, and razor sharp
-talons.
-~
-34 2048 -1000 A 0
-10 12 12 80 2d2+6
--1 2000 5000 10
-8 8 2
-#6208
-pirate guard~
-a pirate~
-A pirate is waiting to kill you.
-~
-This man is cruel and wants to do nothing except hurt you.
-~
-38 0 -1000 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-#6209
-medusa gorgon~
-Medusa~
-Medusa leaps from the shadows and tries to meet your gaze.
-~
-Medusa is the most evil of the three gorgon's.
-~
-38 0 -1000 A 2
-40 -12 -12 1280 5d5+24
--1 8000 220000 26
-8 8 2
-#6210
-pirate guard~
-a pirate corporal~
-A mean looking pirate is ready to kill you.
-~
-This pirate is much larger than the rest and he looks quite tough.
-~
-38 0 -1000 A 1
-20 4 4 320 3d3+12
-4000 55000
-8 8 1
-#6211
-leader pirate~
-a pirate leader~
-a pirate leader is trying to escape.
-~
-This pirate is responsible for the pillaging of the Graecian coast.
-~
-39 0 -1000 A 1
-25 0 0 500 3d3+15
-5000 80000
-8 8 1
-P
-generic_warrior
-#6212
-minotaur~
-a minotaur~
-A minotaur tries to impale you.
-~
-The creature has the head of a bull and the lower body of a man.
-~
-34 0 -1000 A 1
-25 0 0 500 3d3+15
--1 5000 80000 32
-8 8 1
-#OBJECTS
-#6200
-staff witch~
-a staff~
-The staff of witches has been discarded here.
-~
-~
-5 0 8193 0
-0 5 4 3
-2 3000 3000
-A
-12 20
-#6201
-belt shiny~
-a shiny belt~
-The Ancient Belt is lying here.
-~
-~
-9 0 2049 0
-0 0 0 0
-1 2500 2500
-A
-17 -10
-A
-18 1
-#6202
-key fleece~
-a key~
-A fleece key has been discarded here.
-~
-~
-18 0 16385 0
-0 0 0 0
-1 0 -1
-#6203
-fleece cloak golden~
-some golden fleece~
-A fine piece of golden wool is lying here.
-~
-~
-9 0 1025 0
-0 0 0 0
-2 3500 3500
-A
-17 -15
-A
-3 1
-#6204
-crown strange medusa~
-a crown~
-A strange crown
-~
-~
-9 0 17 0
-20 20 0 0
-5 5000 5000
-A
-1 1
-A
-40 3
-#6205
-sabre fine pirate~
-a sabre~
-A fine sabre is lying here.
-~
-~
-5 1 8193 0
-0 2 6 3
-20 2500 2500
-A
-40 1
-A
-9 2
-#6206
-shield buckler pirate~
-a buckler~
-A buckler is lying here
-~
-~
-9 0 513 0
-15 15 0 0
-5 3000 3000
-A
-18 1
-A
-5 1
-#6207
-bracelet minotaur~
-a bracelet~
-A worn bracelet has been left here.
-~
-~
-9 0 4097 0
-10 10 0 0
-1 2500 2500
-A
-40 1
-A
-1 1
 #ZONE
 #2006
 Greek Ocean~
 6261 40 2
-M 0 6200 1 6206       witch
-E 1 6200 0 17		staff
-M 0 6201 3 6212       cyclops
-M 0 6201 3 6212
-M 0 6201 3 6213
-M 0 6202 1 6213       leader
-E 1 6201 0 13		belt
-M 0 6203 3 6216       serpents
-M 0 6203 3 6216       serpents
-M 0 6203 3 6216       serpents
-M 0 6204 2 6219   ; A mermaid
-M 0 6204 2 6219   ; A mermaid
-M 0 6205 3 6221       gorgons
-M 0 6205 3 6223
-M 0 6205 3 6223
-M 0 6206 1 6226       golem
-E 1 6202 1 17		key
-D 0 6226 1 2           gate
-O 0 6203 0 6227		golden fleece
-D 0 6227 3 2           gate (otherside)
-M 0 6207 4 6234       harpies
-M 0 6207 4 6234
-M 0 6208 12 6237       pirates
-M 0 6208 12 6237
-M 0 6208 12 6238
-M 0 6208 12 6238
-M 0 6208 12 6238
-M 0 6208 12 6238
-M 0 6208 12 6239
-M 0 6208 12 6239
-M 0 6208 12 6242
-M 0 6208 12 6242
-M 0 6208 12 6245
-M 0 6208 12 6245
-D 0 6242 3 1           wall (secret door)
-D 0 6245 1 1
-M 0 6209 1 6240       medusa
-E 1 6204 0 6		crown
-M 0 6210 2 6241       elite pirates
-M 0 6210 2 6241
-E 1 6205 0 16		sabre
-M 0 6211 2 6246       pirate leaders
-M 0 6211 2 6246
-E 1 6206 0 11		buckler (shield)
-M 0 6212 1 6249       Minotaur
-E 1 6207 0 14		Bracelet
+M 0     6200     1     6206    witch
+E 1     6200     0     17    staff
+M 0     6201     3     6212    cyclops
+M 0     6201     3     6212
+M 0     6201     3     6213
+M 0     6202     1     6213    leader
+E 1     6201     0     13    belt
+M 0     6203     3     6216    serpents
+M 0     6203     3     6216    serpents
+M 0     6203     3     6216    serpents
+M 0     6204     2     6219    ; A mermaid
+M 0     6204     2     6219    ; A mermaid
+M 0     6205     3     6221    gorgons
+M 0     6205     3     6223
+M 0     6205     3     6223
+M 0     6206     1     6226    golem
+E 1     6202     1     17    key
+D 0     6226     1     2    gate
+O 0     6203     0     6227    golden fleece
+D 0     6227     3     2    gate (otherside)
+M 0     6207     4     6234    harpies
+M 0     6207     4     6234
+M 0     6208     12     6237    pirates
+M 0     6208     12     6237
+M 0     6208     12     6238
+M 0     6208     12     6238
+M 0     6208     12     6238
+M 0     6208     12     6238
+M 0     6208     12     6239
+M 0     6208     12     6239
+M 0     6208     12     6242
+M 0     6208     12     6242
+M 0     6208     12     6245
+M 0     6208     12     6245
+D 0     6242     3     1    wall (secret door)
+D 0     6245     1     1
+M 0     6209     1     6240    medusa
+E 1     6204     0     6    crown
+M 0     6210     2     6241    elite pirates
+M 0     6210     2     6241
+E 1     6205     0     16    sabre
+M 0     6211     2     6246    pirate leaders
+M 0     6211     2     6246
+E 1     6206     0     11    buckler (shield)
+M 0     6212     1     6249    Minotaur
+E 1     6207     0     14    Bracelet
 S
-#SHOPS

@@ -7,12 +7,18 @@ The master cleric is here, ready to instruct you.
 The master cleric appears to have wisdom far beyond his years.  Perhaps
 he will enlighten you... for the right price of course.
 ~
-2049 0 0 A 3
-50 -20 -20 2000 6d6+30
+2049 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
 10000 500000
 -1 -1 1
 P
 dungeon_master
+S
+
+~
+F
+
+~
 #6901
 fire beetle~
 a fire beetle~
@@ -21,9 +27,15 @@ A fire beetle stands here.
 It is small, and has glowing red spots on its abdomen.
 ~
 128 0 0 A 0
-1 19 20 1 1d1+1
+1 20 20 1d4 1d3
 -1 200 100 9
-8 8 4 0 1 0
+-1 -1 4 0 1 0
+S
+
+~
+F
+
+~
 #6902
 lemure~
 a lemure~
@@ -32,21 +44,33 @@ A lemure stands here.
 It is mindless and looks pretty gross too!
 ~
 128 0 0 A 0
-1 19 20 1 1d1+1
+1 20 20 1d4 1d3
 -1 0 100 15
-8 8 2
+-1 -1 2
+S
+
+~
+F
+
+~
 #6903
 bugbear~
 a bugbear~
 A bugbear stands here.
 ~
-He is furry, and nasty.  He looks like a mean walking carpet. You probably
-don't want to piss him off.
+He is furry, and nasty.  He looks like a mean walking carpet. You
+probably don't want to piss him off.
 ~
 36 32768 -300 A 0
-5 16 16 20 1d1+3
+5 16 16 20 1d8+1
 -1 1000 500 45
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #6904
 ogre~
 an ogre~
@@ -56,11 +80,17 @@ He is rather large, and nasty looking.  You are well aware of his huge
 muscles.  Pissing him off is not a good idea.
 ~
 37 0 -400 A 0
-6 15 16 29 1d1+4
+6 15 15 6d8+2 1d8+2
 -1 1200 1000 19
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #6905
 spider huge~
 a huge spider~
@@ -70,11 +100,17 @@ It looks like this spider would have no problem carrying off small
 children.
 ~
 32 0 0 A 0
-2 18 19 4 1d1+2
+2 19 19 2d5 1d4
 -1 0 200 9
-8 8 2
+-1 -1 2
 P
 snake
+S
+
+~
+F
+
+~
 #6906
 tick giant~
 a giant tick~
@@ -84,9 +120,15 @@ It looks like a nasty bloodsucker.  Get many of them in the same room,
 and they will form a government.
 ~
 160 0 -100 A 0
-2 18 19 4 1d1+2
+2 19 19 2d5 1d4
 -1 0 200 9
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #6907
 blink dog~
 a blink dog~
@@ -95,11 +137,17 @@ A blink dog stand here, randomly teleporting.
 He doesn't stay still long enough to get a good look at him.
 ~
 128 0 500 A 0
-3 17 18 8 1d1+2
+3 18 18 3d6 1d6
 -1 0 300 13
-8 8 1
+-1 -1 1
 P
 blink
+S
+
+~
+F
+
+~
 #6908
 dragon blue~
 a blue dragon~
@@ -108,24 +156,37 @@ A very young blue dragon.
 She looks lost and confused.
 ~
 0 32768 0 A 0
-6 15 16 29 1d1+4
+6 15 15 6d8+2 1d8+2
 -1 6000 1000 24
-8 8 2
+-1 -1 2
 P
 BreathWeapon
+S
+
+~
+F
+
+~
 #6909
 white dragon~
 a white dragon~
 A young white dragon slithers about.
 ~
-A white, lizard like creature.  Looks fairly competent, and ready to kill.
+A white, lizard like creature.  Looks fairly competent, and ready to
+kill.
 ~
 0 32768 500 A 0
-7 14 15 40 1d1+5
+7 14 14 7d8+10 1d8+3
 -1 7000 2000 24
-8 8 2
+-1 -1 2
 P
 BreathWeapon
+S
+
+~
+F
+
+~
 #6910
 spider giant~
 a giant spider~
@@ -134,22 +195,35 @@ A giant spider scurries about.
 It is about 8 legs across, new measurement... not feet.
 ~
 32 0 0 A 0
-2 18 19 4 1d1+2
+2 19 19 2d5 1d4
 -1 0 200 9
-8 8 1
+-1 -1 1
 P
 snake
+S
+
+~
+F
+
+~
 #6911
 jackalwere~
 a jackalwere~
 A jackalwere looks at you.. You feel sleepy.
 ~
-It is a jackal-like creature, that has partially taken the shape of a man.
+It is a jackal-like creature, that has partially taken the shape of a
+man.
 ~
 96 32772 -400 A 0
-5 16 16 20 1d1+3
+5 16 16 20 1d8+1
 -1 0 500 5
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #6912
 ogre magi~
 an ogre magi~
@@ -158,11 +232,17 @@ An ogre magi stands here, feasting on human flesh.
 He is large, and vaguely oriental.
 ~
 37 0 -500 A 0
-6 15 16 29 1d1+4
+6 15 15 6d8+2 1d8+2
 -1 1200 1000 19
-8 8 1
+-1 -1 1
 P
 generic_mage
+S
+
+~
+F
+
+~
 #6913
 monk human mentor resting~
 the human monk~
@@ -172,9 +252,15 @@ A closer look reveals that this monk is obviously somewhat skilled though
 not quite a master in unarmed combat.
 ~
 2 0 200 A 0
-10 12 12 80 2d2+6
+10 11 11 10d8+41 1d8+6
 2000 5000
 5 5 1
+S
+
+~
+F
+
+~
 #6914
 monk human mentor librarian~
 the human monk~
@@ -184,47 +270,71 @@ This chap spends almost all of the time that he is not improving his
 skills in unarmed combat by copying fading manuscripts and books.
 ~
 2 0 200 A 0
-10 12 12 80 2d2+6
+10 11 11 10d8+41 1d8+6
 2000 5000
 6 6 1
+S
+
+~
+F
+
+~
 #6915
 monk dwarf dwarven mentor~
 the dwarven monk~
 A dwarven monk is quietly resting here.
 ~
-A closer look reveals that this monk is obviously somewhat skilled
-though not quite a master in unarmed combat.
+A closer look reveals that this monk is obviously somewhat skilled though
+not quite a master in unarmed combat.
 ~
 2 32768 100 A 0
-10 12 12 80 2d2+6
+10 11 11 10d8+41 1d8+6
 -1 2000 5000 2
 5 5 1
+S
+
+~
+F
+
+~
 #6916
 monk human female superior master~
 the female monk~
 A human female monk is sitting here praying and humming.
 ~
-A quite attractive female, however, from the callouses on her hands
-and feet, it would be advisable for you not to try anything on her that
-might get her upset.
+A quite attractive female, however, from the callouses on her hands and
+feet, it would be advisable for you not to try anything on her that might
+get her upset.
 ~
-2 0 300 A 0
-15 8 8 180 2d2+9
+2 0 300 A 1
+15 6 6 15d8+123 2d8+6
 3000 30000
 6 6 2
+S
+
+~
+F
+
+~
 #6917
 monk human layman~
 the human monk~
 A human monk is here going about his daily duties.
 ~
 From the way that this monk walks and carries himself you can tell that
-he is fairly new to being a monk as he seems too much like a normal person
-(except for the monk robes he is wearing).
+he is fairly new to being a monk as he seems too much like a normal
+person (except for the monk robes he is wearing).
 ~
 192 0 0 A 0
-5 16 16 20 1d1+3
+5 16 16 20 1d8+1
 1000 500
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #6918
 monk human layman praying~
 the human monk~
@@ -234,9 +344,15 @@ You think that this young man is probably fairly new to being a monk as
 occasionally he slightly stumbles over a difficult phrase in his prayers.
 ~
 192 0 0 A 0
-5 16 16 20 1d1+3
+5 16 16 20 1d8+1
 1000 500
 6 6 1
+S
+
+~
+F
+
+~
 #6919
 monk human layman resting~
 the human monk~
@@ -247,9 +363,15 @@ eating few small meals.  All he really wants to do is just stay here and
 rest for a week.
 ~
 192 0 0 A 0
-5 16 16 20 1d1+3
+5 16 16 20 1d8+1
 1000 500
 5 5 1
+S
+
+~
+F
+
+~
 #6920
 monk human layman librarian~
 the human monk~
@@ -260,22 +382,35 @@ tired body a rest while he goes through the books - sorting and dusting
 as he goes around.
 ~
 192 0 0 A 0
-5 16 16 20 1d1+3
+5 16 16 20 1d8+1
 1000 500
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #6921
 monk human layman janitor~
 the human monk~
 A human monk is here cleaning up the monastery.
 ~
-This poor guy gets the unenviable job of cleaning the monastery.  Not only
-does he have to clean the floors and walls, but he has to pick all of the
-loose trash and stuff that the occasional adventurer leaves lying around.
+This poor guy gets the unenviable job of cleaning the monastery.  Not
+only does he have to clean the floors and walls, but he has to pick all
+of the loose trash and stuff that the occasional adventurer leaves lying
+around.
 ~
 196 0 0 A 0
-5 16 16 20 1d1+3
+5 16 16 20 1d8+1
 1000 500
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #6922
 monk human female layman~
 the female monk~
@@ -286,34 +421,52 @@ so they come to the monastery to find out how to defend themselves.  This
 one is probably no exception to the majority.
 ~
 2 0 0 A 0
-5 16 16 20 1d1+3
+5 16 16 20 1d8+1
 1000 500
 5 5 2
+S
+
+~
+F
+
+~
 #6923
 monk dwarf dwarven immaculate~
 the dwarven monk~
 A dwarven monk is here going about his daily duties.
 ~
-From the way that this monk walks and acts, you can tell that he is
-still fairly new as he grumbles as much as most dwarves when looked at.
+From the way that this monk walks and acts, you can tell that he is still
+fairly new as he grumbles as much as most dwarves when looked at.
 ~
 64 32768 0 A 0
-5 16 16 20 1d1+3
+5 16 16 20 1d8+1
 -1 1000 500 2
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #6924
 monk dwarf dwarven immaculate sleeping~
 the dwarven monk~
 A dwarven monk is here snoring loudly.
 ~
-This tough little guy is all tired out from a full day of being a
-monk. Though no one could probably sleep through his snores, it would not
-be a good idea to wake him and tell him about it.
+This tough little guy is all tired out from a full day of being a monk.
+Though no one could probably sleep through his snores, it would not be a
+good idea to wake him and tell him about it.
 ~
 2 32768 0 A 0
-5 16 16 20 1d1+3
+5 16 16 20 1d8+1
 -1 1000 500 2
 4 4 1
+S
+
+~
+F
+
+~
 #6925
 monk human master~
 the human monk~
@@ -323,24 +476,35 @@ From the way that this monk walks and acts, you get the impression that
 this guy is quite confident in his abilities to handle any problems that
 might come his way.
 ~
-64 0 100 A 0
-15 8 8 180 2d2+9
+64 0 100 A 1
+15 6 6 15d8+123 2d8+6
 3000 30000
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #6926
 monk human master librarian~
 the human monk~
-A human monk is sitting here going over new acquisitions and
-making notes.
+A human monk is sitting here going over new acquisitions and making notes.
 ~
 Though very skilled in the arts of unarmed combat, this quiet fellow
 likes to spend a lot of his time taking care of the library and trying to
 increase the contents of the library.
 ~
-2 0 100 A 0
-15 8 8 180 2d2+9
+2 0 100 A 1
+15 6 6 15d8+123 2d8+6
 3000 30000
 6 6 1
+S
+
+~
+F
+
+~
 #6927
 monk human master praying~
 the human monk~
@@ -350,10 +514,16 @@ This monk has some noticeable callouses built up on his hands and feet
 and you get the impression that a lot of time went into getting them that
 way.
 ~
-2 0 100 A 0
-15 8 8 180 2d2+9
+2 0 100 A 1
+15 6 6 15d8+123 2d8+6
 3000 30000
 6 6 1
+S
+
+~
+F
+
+~
 #6928
 monk human locque~
 Locque~
@@ -363,9 +533,15 @@ This monk is quite strong looking and if he wasn't a monk, you would
 probably find this guy working as a bouncer at a bar.
 ~
 64 0 0 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 4000 55000
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #6929
 monk human delva~
 Delva~
@@ -374,23 +550,35 @@ Delva, a master monk, sits here drinking ale.
 This monk looks nasty!
 ~
 2 0 0 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 4000 55000
 6 6 1
+S
+
+~
+F
+
+~
 #6930
 monk grand master human~
 the grand master of monks~
 You see a human casually chopping up a few logs with... HIS HANDS!
 ~
-He calmly looks you over with a very impassive face. You also realize that
-this guy could easily rip you apart with his bare hands from the way that
-he can chop those logs. He also carries around a pouch with the money of the
-monastery... after all, can you think of a safer place?.
+He calmly looks you over with a very impassive face. You also realize
+that this guy could easily rip you apart with his bare hands from the way
+that he can chop those logs. He also carries around a pouch with the
+money of the monastery... after all, can you think of a safer place?.
 ~
 2 0 0 A 2
-30 -4 -4 720 4d4+18
+30 -9 -9 30d8+588 3d8+17
 25000 110000
-8 8 4 16 0 0
+-1 -1 4 16 0 0
+S
+
+~
+F
+
+~
 #6931
 vampire bat~
 a vampire bat~
@@ -399,11 +587,17 @@ A vampire bat is here.
 A vampire bat hovers here, ready to go for your neck.
 ~
 161 0 -200 A 0
-1 19 20 1 1d1+1
+1 20 20 1d4 1d3
 -1 0 100 46
-8 8 1
+-1 -1 1
 P
 fido
+S
+
+~
+F
+
+~
 #6932
 baby llama~
 the baby llama~
@@ -412,9 +606,15 @@ The baby llama is here, looking cute and petable.
 She just looks so darn CUTE!
 ~
 64 0 100 A 0
-1 19 20 1 1d1+1
+1 20 20 1d4 1d3
 -1 0 100 14
-8 8 2
+-1 -1 2
+S
+
+~
+F
+
+~
 #6933
 mutt scruffy~
 the scruffy mutt~
@@ -423,9 +623,15 @@ The scruffy mutt is here, digging for bones.
 He looks small and weak.
 ~
 2 0 0 A 0
-1 19 20 1 1d1+1
+1 20 20 1d4 1d3
 -1 0 100 13
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #OBJECTS
 #6900
 sword short~
@@ -469,6 +675,8 @@ A
 9 5
 A
 40 2
+L
+25
 #6904
 vial bless cure water holy potion~
 a vial of Holy water~
@@ -493,9 +701,9 @@ a saffron colored robe~
 A pile of saffron colored cloth lies on the ground here.
 ~
 ~
-9 0 1025 0
+9 33554432 1025 0
 10 10 0 0
-1 5000 1000
+1 50000 50000
 A
 17 15
 A
@@ -504,6 +712,8 @@ A
 35 20
 A
 40 1
+L
+56
 #6907
 fungus green~
 a piece of luminous green fungus~
@@ -539,7 +749,7 @@ A small metal nail is lying on the ground.
 ~
 5 66 8193 0
 0 3 3 1
-1 100 1000
+1 1000 1000
 A
 40 3
 #6911
@@ -548,7 +758,7 @@ the monastary's money pouch~
 WOW!  Some FOOL has just left a large pouch of GOLD lying here!
 ~
 ~
-20 0 1 0
+-1 0 1 0
 7500 0 0 0
 1 7501 1
 #6912
@@ -1310,494 +1520,4 @@ D3
 S
 #6932
 The Glowing Green Chamber~
-  You can hardly believe the amount of green fungi growing on the walls
-in this largish chamber.  Not only is the fungi abundant, it also gives
-off a decent light source-- probably enough to read by comfortably! 
-~
-10 8 0
-D0
-~
-~
-0 0 6933
-D1
-~
-~
-0 0 6935
-D3
-~
-~
-0 0 6931
-S
-#6933
-The Glowing Green Chamber~
-  You can hardly believe the amount of green fungi growing on the walls
-in this largish chamber.  Not only is the fungi abundant, it also gives
-off a decent light source-- probably enough to read by comfortably! 
-~
-10 8 0
-D1
-~
-~
-0 0 6934
-D2
-~
-~
-0 0 6932
-S
-#6934
-The Glowing Green Chamber~
-  You can hardly believe the amount of green fungi growing on the walls
-in this largish chamber.  Not only is the fungi abundant, it also gives
-off a decent light source-- probably enough to read by comfortably! 
-~
-10 8 0
-D2
-~
-~
-0 0 6935
-D3
-~
-~
-0 0 6933
-S
-#6935
-The Glowing Green Chamber~
-  You can hardly believe the amount of green fungi growing on the walls
-in this largish chamber.  Not only is the fungi abundant, it also gives
-off a decent light source-- probably enough to read by comfortably! 
-~
-10 8 0
-D0
-~
-~
-0 0 6934
-D2
-~
-~
-0 0 6936
-D3
-~
-~
-0 0 6932
-S
-#6936
-Glowing Green Passage~
-  This passage is as brightly lit as the Glowing Chamber to the North
-of here.  The light seems to be coming from a strange, green fungus
-that covers the walls and ceiling of the passage. 
-~
-10 8 0
-D0
-~
-~
-0 0 6935
-D2
-~
-~
-0 0 6937
-S
-#6937
-A Strangely Lit Passage~
-  This passage is illuminated in the most unusual color because there
-seems to be a bright, Green glow coming from the North and a not-quite
-as bright Red glow coming from the West.  There seems to be a small
-passage going to the East of here. 
-~
-10 8 0
-D0
-~
-~
-0 0 6936
-D1
-~
-~
-0 0 6949
-D3
-~
-~
-0 0 6938
-S
-#6938
-Red Glowing Passage~
-  This passage is fairly well lit by what seems to be some sort of
-strange fungus.  This paticular strain of fungi emits a bright Red
-glow.  You can see a chamber to the South that seems to be covered
-in this fungus. 
-~
-10 8 0
-D1
-~
-~
-0 0 6937
-D2
-~
-~
-0 0 6947
-S
-#6939
-A Dimly Lit Intersection~
-  You can hardly believe the amount of Red glowing fungus growing on
-the walls of this rather large chamber.  In fact, the Fungus is so
-abundant, you could probably read by the light it gives off. 
-~
-10 8 0
-D0
-~
-~
-0 0 6930
-D2
-~
-~
-0 0 6944
-D3
-~
-~
-0 0 6940
-S
-#6940
-A Dark Tunnel~
-  A rather boring tunnel really that leads East and West.  To the
-East, you notice that there is some strangely colored light while to
-the West is nothing but blackness. 
-~
-10 9 0
-D1
-~
-~
-0 0 6939
-D3
-~
-~
-0 0 6941
-S
-#6941
-Edge of a Deep, Dark Pit~
-  The tunnel ends abruptly at the steep side of a Deep, Dark Pit.
-You think to yourself, "This has GOT to be where all of the monsters
-are coming from!  " 
-~
-10 9 0
-D1
-~
-~
-0 0 6940
-D5
-Looking down, you feel that you should probably go down there and see if
-you can clear out the monster infestation.... then again, maybe someone else
-will do it for the monastary.
-~
-~
-0 0 6942
-S
-#6942
-You change you mind and go back!~
-  As you start down, you hear some strange growls and snorts from below
-and you suddenly think, "What if there is something down there that
-is MUCH tougher than the things that are up here?  What if the things
-up here are actually trying to get away from something down there?
-" You suddenly remember that you were supposed to be somewhere (well,
-anywhere besides here would do nicely) and decide to go back. 
-~
-10 9 -1 10 6941 1 0
-D4
-~
-~
-0 0 6941
-S
-#6943
-The Glowing Red Chamber~
-  You can hardly believe the amount of Red glowing fungus growing on
-the walls of this rather large chamber.  In fact, the Fungus is so
-abundant, you could probably read by the light it gives off. 
-~
-10 8 0
-D0
-~
-~
-0 0 6946
-D1
-~
-~
-0 0 6948
-S
-#6944
-A Glowing Red Tunnel~
-  This tunnel would be a rather unremarkable North-East tunnel if
-it wasn't for the very unusual fungus growing all over the ceiling
-and walls.  This fungus emits a bright Red glow that enables you to
-see quite well. 
-~
-10 8 0
-D0
-~
-~
-0 0 6939
-D1
-~
-~
-0 0 6945
-S
-#6945
-Bend in the Red Glowing Tunnel~
-  The tunnel bends to the West and South here.  As before, the walls
-and ceilings of the tunnel are covered with an unusual fungus that
-emits a bright red light that enables you to see. 
-~
-10 8 0
-D2
-~
-~
-0 0 6946
-D3
-~
-~
-0 0 6944
-S
-#6946
-The Glowing Red Chamber~
-  You can hardly believe the amount of Red glowing fungus growing on
-the walls of this rather large chamber.  In fact, the Fungus is so
-abundant, you could probably read by the light it gives off. 
-~
-10 8 0
-D0
-~
-~
-0 0 6945
-D1
-~
-~
-0 0 6947
-D2
-~
-~
-0 0 6943
-S
-#6947
-The Glowing Red Chamber~
-  You can hardly believe the amount of Red glowing fungus growing on
-the walls of this rather large chamber.  In fact, the Fungus is so
-abundant, you could probably read by the light it gives off. 
-~
-10 8 0
-D0
-~
-~
-0 0 6938
-D2
-~
-~
-0 0 6948
-D3
-~
-~
-0 0 6946
-S
-#6948
-The Glowing Red Chamber~
-  You can hardly believe the amount of Red glowing fungus growing on
-the walls of this rather large chamber.  In fact, the Fungus is so
-abundant, you could probably read by the light it gives off. 
-~
-10 8 0
-D0
-~
-~
-0 0 6947
-D3
-~
-~
-0 0 6943
-S
-#6949
-A Small Passage~
-  This seems to be a recently dug passage that seems to have broken
-through the wall to the South.  You are not sure, but you think that
-you can smell the wonderful odor of baking Pipeweed Bread coming from
-the hole to the South. 
-~
-10 13 0
-D2
-~
-~
-0 0 1147
-D3
-~
-~
-0 0 6937
-S
-#ZONE
-#576
-Monk Monastary~
-6949 30 2
-M 0     6930     1     6902    ; the Grand Master of Monks
-E 1     6906     9     12    ; a saffron colored robe
-G 2     6911     0          ; the monastary's money pouch
-M 0     6917     4     6905    ; the human monk
-M 0     6917     4     6906    ; the human monk
-M 0     6923     2     6907    ; the dwarven monk
-M 0     6925     1     6908    ; the human monk
-E 1     6906     9     12    ; a saffron colored robe
-D 0     6908     0     0    ; Outside the Library
-M 0     6923     2     6909    ; the dwarven monk
-D 0     6909     0     0    ; A Small Hallway
-D 0     6909     2     0    ; A Small Hallway
-M 0     6917     4     6910    ; the human monk
-D 0     6910     0     0    ; A Small Hallway
-D 0     6910     2     0    ; A Small Hallway
-M 0     6921     2     6911    ; the human monk
-D 0     6911     0     0    ; Turn in the Small Hallway
-D 0     6911     1     0    ; Turn in the Small Hallway
-M 0     6928     1     6912    ; Derek the monk
-E 1     6906     9     12    ; a saffron colored robe
-D 0     6912     1     1    ; End of a Small Hallway
-M 0     6922     1     6913    ; the female monk
-E 1     6906     9     12    ; a saffron colored robe
-D 0     6913     2     0    ; A Monk's Cell
-M 0     6919     4     6914    ; the human monk
-D 0     6914     2     0    ; A Monk's Cell
-M 0     6913     1     6915    ; the human monk
-D 0     6915     2     0    ; A Monk's Cell
-M 0     6919     4     6916    ; the human monk
-D 0     6916     2     0    ; A Monk's Cell
-M 0     6924     1     6917    ; the dwarven monk
-D 0     6917     0     0    ; A Monk's Cell
-M 0     6915     1     6918    ; the dwarven monk
-D 0     6918     0     0    ; A Monk's Cell
-M 0     6919     4     6919    ; the human monk
-D 0     6919     3     0    ; A Monk's Cell
-M 0     6919     4     6920    ; the human monk
-D 0     6920     3     1    ; A Monk's Cell
-M 0     6914     1     6921    ; the human monk
-E 1     6906     9     12    ; a saffron colored robe
-M 0     6926     1     6921    ; the human monk
-E 1     6906     9     12    ; a saffron colored robe
-M 0     6920     2     6922    ; the human monk
-M 0     6920     2     6923    ; the human monk
-M 0     6927     1     6924    ; the human monk
-E 1     6903     4     3    ; a string of prayer beads
-E 2     6906     9     12    ; a saffron colored robe
-G 3     6904     4          ; a vial of Holy water
-G 4     6905     4          ; a Holy wafer
-M 0     6916     1     6924    ; the female monk
-E 1     6903     4     3    ; a string of prayer beads
-E 2     6906     9     12    ; a saffron colored robe
-G 3     6904     4          ; a vial of Holy water
-G 4     6905     4          ; a Holy wafer
-M 0     6918     2     6924    ; the human monk
-E 1     6903     4     3    ; a string of prayer beads
-G 2     6904     4          ; a vial of Holy water
-G 3     6905     4          ; a Holy wafer
-M 0     6918     2     6924    ; the human monk
-E 1     6903     4     3    ; a string of prayer beads
-G 2     6904     4          ; a vial of Holy water
-G 3     6905     4          ; a Holy wafer
-M 0     6917     4     6926    ; the human monk
-M 0     6921     2     6927    ; the human monk
-M 0     6929     1     6927    ; Ron the monk
-E 1     6906     9     12    ; a saffron colored robe
-G 2     6912     2          ; a barrel
-D 0     6927     5     0    ; The Kitchen
-*                      cellar
-D 0     6928     4     0    ; Cellar Under the Monastary
-M 0     6903     9     6929    ; a bugbear
-E 1     6914     52     16    ; a long sword
-M 0     6912     7     6929    ; An ogre magi
-G 1     6927     2          ; a simmering crimson potion
-G 2     6910     0          ; an iron nail
-M 0     6933     6     6930    ; The scruffy mutt
-M 0     6903     9     6930    ; a bugbear
-E 1     6920     3     9    ; a pair of bronze gauntlets
-E 2     6923     3     10    ; a pair of bronze sleeves
-E 3     6900     6     16    ; a short sword
-G 4     6913     17          ; a bread
-M 0     6902     4     6931    ; A lemure
-G 1     6913     17          ; a bread
-M 0     6901     9     6931    ; a fire beetle
-G 1     6907     10          ; a piece of luminous green fungus
-M 0     6911     7     6932    ; The jackalwere
-G 1     6909     2          ; a cup
-G 2     6907     10          ; a piece of luminous green fungus
-G 3     6926     2          ; a glowing red potion
-M 0     6904     6     6932    ; An ogre
-E 1     6915     4     5    ; a bronze breast plate
-E 2     6921     4     6    ; a bronze helmet
-G 3     6917     27          ; a white potion
-M 0     6932     6     6933    ; The baby llama
-M 0     6901     9     6933    ; a fire beetle
-G 1     6913     17          ; a bread
-G 2     6907     10          ; a piece of luminous green fungus
-G 3     6907     10          ; a piece of luminous green fungus
-M 0     6909     6     6934    ; A white dragon
-G 1     6902     2          ; a milky white potion
-G 2     6918     14          ; a golden potion
-O 0     6907     10     6934    ; a piece of luminous green fungus
-O 0     6907     10     6934    ; a piece of luminous green fungus
-M 0     6907     7     6935    ; A blink dog
-G 1     6924     45          ; a cup
-G 2     6907     10          ; a piece of luminous green fungus
-G 3     6907     10          ; a piece of luminous green fungus
-G 4     6926     2          ; a glowing red potion
-*                      M 0 24 1 1735		High Cleric (WIS DM)
-M 0     6901     9     6936    ; a fire beetle
-M 0     6903     9     6936    ; a bugbear
-E 1     6923     3     10    ; a pair of bronze sleeves
-G 2     6913     17          ; a bread
-G 3     6924     45          ; a cup
-M 0     6903     9     6937    ; a bugbear
-E 1     6922     4     7    ; a pair of bronze leggings
-M 0     6907     7     6937    ; A blink dog
-G 1     6917     27          ; a white potion
-M 0     6911     7     6938    ; The jackalwere
-G 1     6913     17          ; a bread
-G 2     6919     41          ; a silver potion
-M 0     6912     7     6938    ; An ogre magi
-M 0     6904     6     6939    ; An ogre
-E 1     6922     4     7    ; a pair of bronze leggings
-E 2     6900     6     16    ; a short sword
-G 3     6924     45          ; a cup
-G 4     6917     27          ; a white potion
-M 0     6906     6     6939    ; A giant tick
-G 1     6919     41          ; a silver potion
-G 2     6927     2          ; a simmering crimson potion
-M 0     6902     4     6940    ; A lemure
-M 0     6931     10     6940    ; The vampire bat
-O 0     6924     45     6940    ; a cup
-M 0     6905     7     6941    ; A huge spider
-M 0     6905     7     6941    ; A huge spider
-M 0     6910     6     6941    ; A giant spider
-G 1     6919     41          ; a silver potion
-M 0     6910     6     6941    ; A giant spider
-G 1     6919     41          ; a silver potion
-M 0     6908     7     6943    ; A blue dragon
-G 1     6925     0          ; a deep-green potion
-G 2     6901     2          ; an efervecent potion
-M 0     6908     7     6943    ; A blue dragon
-G 1     6916     4          ; a yellow potion of see invisible
-O 0     6913     17     6943    ; a bread
-O 0     6908     8     6943    ; a piece of luminous red fungus
-O 0     6908     8     6943    ; a piece of luminous red fungus
-M 0     6903     9     6944    ; a bugbear
-E 1     6921     4     6    ; a bronze helmet
-E 2     6914     52     16    ; a long sword
-M 0     6901     9     6944    ; a fire beetle
-M 0     6901     9     6945    ; a fire beetle
-M 0     6902     4     6946    ; A lemure
-M 0     6906     6     6946    ; A giant tick
-G 1     6908     8          ; a piece of luminous red fungus
-G 2     6908     8          ; a piece of luminous red fungus
-G 3     6919     41          ; a silver potion
-M 0     6933     6     6947    ; The scruffy mutt
-M 0     6904     6     6947    ; An ogre
-E 1     6920     3     9    ; a pair of bronze gauntlets
-E 2     6914     52     16    ; a long sword
-G 3     6924     45          ; a cup
-G 4     6913     17          ; a bread
-G 5     6908     8          ; a piece of luminous red fungus
-G 6     6908     8          ; a piece of luminous red fungus
-M 0     6932     6     6948    ; The baby llama
-M 0     6931     10     6948    ; The vampire bat
-O 0     6924     45     6948    ; a cup
-O 0     6908     8     6948    ; a piece of luminous red fungus
-O 0     6908     8     6948    ; a piece of luminous red fungus
-S
+  You can hardly believe the amount of green fu

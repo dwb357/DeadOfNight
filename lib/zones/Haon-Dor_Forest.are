@@ -1,3 +1,98 @@
+#MOBILES
+#3000
+john lumberjack~
+John the lumberjack~
+John the lumberjack is here, looking for some trees to chop down.
+~
+He is six feet tall and looks quite strong, muscles bulging under his
+heavy, checkered shirt.  His features are worn with hard work and his
+expression is one of a peaceful man leading a simple life.
+~
+64 0 350 L 0
+10 11 11 10d8+41 1d8+6
+2000 5000
+-1 -1 1
+John says "I'm a lumberjack, and I'm ok".
+~
+You hear someone singing nearby.
+~
+S
+John says "I'm a lumberjack, and I'm ok".
+~
+F
+You hear someone singing nearby.
+~
+#3001
+rabbit~
+a cute rabbit~
+A cute rabbit is here.
+~
+It is a small, furry creature with long ears and big feet.
+~
+192 0 0 A 0
+1 20 20 1d4 1d3
+-1 0 100 46
+-1 -1 2
+S
+
+~
+F
+
+~
+#3002
+bear~
+a brown bear~
+A big, brown, angry-looking bear is here.
+~
+The bear is a big, brown, furry animal with very large claws and very
+sharp teeth.  It doesn't resemble those cute little things from toy shops
+at all.
+~
+96 0 0 A 1
+12 9 9 12d8+70 2d8+3
+-1 0 15000 13
+4 -1 1
+S
+
+~
+F
+
+~
+#3003
+deer~
+a fallow deer~
+A fallow deer is grazing peacefully here.
+~
+She is a graceful creature on long, slender legs, and with large, brown
+eyes looking back at you with an air of watchful interest.
+~
+194 0 0 A 0
+5 16 16 20 1d8+1
+-1 0 500 14
+-1 -1 2
+S
+
+~
+F
+
+~
+#3004
+fox~
+a brown fox~
+A brown fox is here, looking for some rodents to chew up.
+~
+It is a large fox with beautiful, red-brown fur and a long, thick brush.
+~
+64 0 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 13
+-1 -1 1
+S
+
+~
+F
+
+~
 #ROOMS
 #3000
 The edge of the forest~
@@ -820,83 +915,17 @@ D2
 ~
 0 -1 3027
 S
-#MOBILES
-#3000
-john lumberjack~
-John the lumberjack~
-John the lumberjack is here, looking for some trees to chop down.
-~
-He is six feet tall and looks quite strong, muscles bulging under his heavy,
-checkered shirt.  His features are worn with hard work and his expression is
-one of a peaceful man leading a simple life.
-~
-64 0 350 L 1
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-John says "I'm a lumberjack, and I'm ok".
-~
-You hear someone singing nearby.
-~
-#3001
-rabbit~
-a cute rabbit~
-A cute rabbit is here.
-~
-It is a small, furry creature with long ears and big feet.
-~
-192 0 0 A 0
-1 19 20 1 1d1+1
--1 0 100 46
-8 8 2
-#3002
-bear~
-a brown bear~
-A big, brown, angry-looking bear is here.
-~
-The bear is a big, brown, furry animal with very large claws and very sharp
-teeth.  It doesn't resemble those cute little things from toy shops at all.
-~
-96 0 0 A 0
-12 10 11 116 2d2+8
--1 0 15000 13
-4 8 1
-#3003
-deer~
-a fallow deer~
-A fallow deer is grazing peacefully here.
-~
-She is a graceful creature on long, slender legs, and with large, brown eyes
-looking back at you with an air of watchful interest.
-~
-194 0 0 A 0
-5 16 16 20 1d1+3
--1 0 500 14
-8 8 2
-#3004
-fox~
-a brown fox~
-A brown fox is here, looking for some rodents to chew up.
-~
-It is a large fox with beautiful, red-brown fur and a long, thick brush.
-~
-64 0 0 A 0
-2 18 19 4 1d1+2
--1 0 200 13
-8 8 1
-#OBJECTS
 #ZONE
 #1050
 Haon-Dor Forest~
 3028 45 2
-M 0 3000 1 3009  John the Lumberjack
-D 0 3009 0 1     Cabin door must be closed
-M 0 3001 5 3012  Rabbit 1
-M 0 3001 5 3015         2
-M 0 3001 5 3017         3
-M 0 3001 5 3019         4
-M 0 3002 1 3022  Brown bear
-M 0 3003 1 3023  Fallow deer
-M 0 3004 2 3014  Brown fox
+M 0     3000     1     3009    John the Lumberjack
+D 0     3009     0     1    Cabin door must be closed
+M 0     3001     5     3012    Rabbit 1
+M 0     3001     5     3015    2
+M 0     3001     5     3017    3
+M 0     3001     5     3019    4
+M 0     3002     1     3022    Brown bear
+M 0     3003     1     3023    Fallow deer
+M 0     3004     2     3014    Brown fox
 S
-#SHOPS

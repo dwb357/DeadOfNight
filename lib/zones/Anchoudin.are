@@ -386,7 +386,7 @@ A large cabinet with an intricate keyhole.
 use~
 15 0 0 0
 50 0 0 0
-2000 0 0
+100 0 0
 #10416
 small cabinet key~
 key~
@@ -395,7 +395,7 @@ A small key with a intricate crest carved in the side.
 use~
 18 0 16385 0
 0 0 0 0
-0 0 0
+1 0 0
 L
 20
 #10417
@@ -404,7 +404,7 @@ boots~
 A pair of razor tipped boots lay on the floor.
 ~
 use~
-9 33554721 65 1744830957
+9 33554721 65 1610613229
 15 15 0 0
 4 150000 150000
 A
@@ -427,7 +427,7 @@ use~
 #10419
 sword of asha~
 sword~
- It is a razor sharp blade, with a golden hilt, lays here.
+It is a razor sharp blade, with a golden hilt, lays here.
 ~
 use~
 5 33554465 24577 1073742153
@@ -451,7 +451,7 @@ use~
 0 4 4 3
 15 53000 53000
 A
-28 66
+26 66
 L
 30
 #10421
@@ -462,7 +462,7 @@ You see a small knife used to carve fruits.
 use~
 5 33554432 24577 0
 0 5 5 11
-2 50000 50000
+4 50000 50000
 A
 32 20
 A
@@ -530,7 +530,7 @@ A
 A
 12 1
 L
-56
+62
 #10426
 collar brace neckbrace~
 the neck brace~
@@ -581,9 +581,8 @@ A
 12 30
 A
 29 56
-E
-rare~
-~
+L
+71
 #10429
 crested sword~
 sword~
@@ -594,18 +593,18 @@ use~
 0 4 4 3
 15 3400 3400
 A
-28 66
+26 66
 L
-15
+30
 #10430
- small pear~
+small pear~
 pear~
 It's just a little pear.
 ~
 use~
 19 0 49153 0
 5 0 0 0
-0 15 15
+1 15 15
 #10431
 shield of asha~
 shield~

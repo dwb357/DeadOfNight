@@ -7,18 +7,24 @@ A mean owl sits in the tree.
 You look at a black owl.  His eyes glow yellow in the dark.
 ~
 72 33554432 -1000 A 1
-17 6 6 15d8+123 2d8+6
+17 4 4 17d8+166 2d8+8
 -1 0 132990 10
 7 7 0
+S
+
+~
+F
+
+~
 #1001
-Dark bear~
+dark bear~
 an evil bear~
 A huge black bear growls at you.
 ~
 You see a 6 foot tall black bear and boy does he look mad.
 ~
 96 2097152 -1000 A 2
-26 -1 -1 22d8+299 3d8+9
+26 -5 -5 26d8+432 3d8+13
 -1 0 209021 13
 7 7 0
 S
@@ -28,18 +34,24 @@ F
 
 ~
 #1002
-Dark badger~
+dark badger~
 an evil looking badger~
 An evil looking badger meanders around.
 ~
 It looks like a badger, only meaner.
 ~
 72 0 -1000 A 1
-17 6 6 15d8+123 2d8+6
+17 4 4 17d8+166 2d8+8
 -1 0 65004 15
 7 7 0
+S
+
+~
+F
+
+~
 #1003
-Dark bear~
+dark bear~
 a large black bear~
 A large black bear rears up at you.
 ~
@@ -50,8 +62,14 @@ back and forth as he growls.
 25 -4 -4 25d8+396 3d8+12
 -1 0 324212 13
 7 7 0
+S
+
+~
+F
+
+~
 #1004
-Dark deer buck~
+dark deer buck~
 A large buck~
 A large deer trots about.
 ~
@@ -62,8 +80,14 @@ spikes on them.  He grunts at you when he sees you.
 17 4 4 17d8+166 2d8+8
 -1 0 254902 14
 7 7 0
+S
+
+~
+F
+
+~
 #1005
-Dark bat~
+dark bat~
 a large bat~
 A large bat flies about your head.
 ~
@@ -74,8 +98,14 @@ you can really see are a bunch of teeth.
 15 6 6 15d8+123 2d8+6
 -1 0 154094 13
 7 7 0
+S
+
+~
+F
+
+~
 #1006
-Dark snake~
+dark snake~
 a large snake~
 A large snake slithers about the tree.
 ~
@@ -86,8 +116,14 @@ the tree branches.
 20 1 1 20d8+241 2d8+11
 -1 0 321349 13
 7 7 0
+S
+
+~
+F
+
+~
 #1007
-Dark fox~
+dark fox~
 a sleek fox~
 A sleek fox runs through the woods.
 ~
@@ -98,8 +134,14 @@ woods.
 20 1 1 20d8+241 2d8+11
 -1 0 346432 13
 7 7 0
+S
+
+~
+F
+
+~
 #1008
-Dark aardvark~
+dark aardvark~
 an odd looking animal~
 An odd looking animal, maybe it's an aardvark, sits on a rock.
 ~
@@ -109,10 +151,17 @@ You see a small critter with lots of scales.
 18 3 3 18d8+190 2d8+9
 -1 0 256783 13
 7 7 0
+S
+
+~
+F
+
+~
 #1009
-Dark eagle~
+dark eagle~
 a gigantic eagle~
-A gigantic eagle is roosting here.~
+A gigantic eagle is roosting here.
+~
 You look at a huge eagle.  His beak and claws look as though they could
 rip you in two.
 ~
@@ -120,6 +169,12 @@ rip you in two.
 24 -3 -3 24d8+363 3d8+11
 -1 0 450909 10
 7 7 0
+S
+
+~
+F
+
+~
 #1010
 dark mouse~
 a small mouse~
@@ -131,6 +186,12 @@ You look at a nice little mouse.  He looks so cute!
 18 3 3 18d8+190 2d8+9
 -1 0 345673 15
 7 7 0
+S
+
+~
+F
+
+~
 #1011
 dark mother fox~
 a large female fox~
@@ -143,6 +204,12 @@ Boy does she look pissed.
 21 0 0 21d8+270 3d8+8
 -1 0 0 13
 6 6 2
+S
+
+~
+F
+
+~
 #ROOMS
 #1000
 The Dark Forest~

@@ -7,51 +7,69 @@ A weary traveler wanders about.
 He looks as though he has walked many miles.
 ~
 64 0 0 A 0
-3 17 18 8 1d1+2
+3 18 18 3d6 1d6
 600 300
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #5951
 father dagon~
 Father Dagon~
 Father Dagon is sitting on his aquatic throne.
 ~
-It is Father Dagon, the mythical founder of the Deep Ones.  He is sitting on
-his aquatic throne.  He looks strong enough to defeat anything that becomes
-a problem.
+It is Father Dagon, the mythical founder of the Deep Ones.  He is sitting
+on his aquatic throne.  He looks strong enough to defeat anything that
+becomes a problem.
 ~
-35 65664 -1000 A 3
-45 -16 -16 1620 5d5+27
+35 65664 -1000 A 4
+45 -20 -20 45d8+1383 5d8+23
 9000 330000
 6 6 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #5952
 mother hydra~
 Mother Hydra~
 Mother Hydra is here, sitting on her aquatic throne.
 ~
-It is Mother Hydra, the mythical mother of all the Deep Ones.  She is sitting
-one her throne next to Father Dagon.  She look just as tough and demanding
-as her husband.
+It is Mother Hydra, the mythical mother of all the Deep Ones.  She is
+sitting one her throne next to Father Dagon.  She look just as tough and
+demanding as her husband.
 ~
-35 65664 -1000 A 3
-45 -16 -16 1620 5d5+27
+35 65664 -1000 A 4
+45 -20 -20 45d8+1383 5d8+23
 9000 330000
 6 6 2
 P
 generic_cleric
+S
+
+~
+F
+
+~
 #5953
 deep one~
 a deep one~
 A deep one is swimming here.
 ~
-It is a deep one.  It looks somewhat like a cross between a fish and a human.
-It looks QUITE strong.
+It is a deep one.  It looks somewhat like a cross between a fish and a
+human. It looks QUITE strong.
 ~
 100 65536 -350 L 2
-25 0 0 500 3d3+15
+25 -4 -4 25d8+396 3d8+12
 5000 80000
-8 8 1
+-1 -1 1
 Strange and sinister prayers are being uttered all around you.
 ~
 You hear strange glubbering sounds all around.
@@ -67,35 +85,44 @@ human deep~
 a strange looking human~
 A strange looking human is here, muttering blasphemies.
 ~
-The human is strangely warped, as if his features have been mixed with some
-other demonic race.  You turn away in disgust.
+The human is strangely warped, as if his features have been mixed with
+some other demonic race.  You turn away in disgust.
 ~
 100 65536 -350 A 0
-10 12 12 80 2d2+6
+10 11 11 10d8+41 1d8+6
 2000 5000
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #5955
 cthulhu great one~
 the great Outer God, Cthulhu~
 The great Outer God, Cthulhu, is rising from his slumber.
 ~
-It is the great Outer God, Cthulhu.  You tremble in fear as he awakens.  He 
-is a vaguely anthropoidal creature with a jumble of tentacles where he mouth
-should be.  His skin is vaguely rubber-like and covered in oozing sores.  The
-great Outer God, Cthulhu, roars in rage and prepares to destroy the cosmos.
+It is the great Outer God, Cthulhu.  You tremble in fear as he awakens. 
+He  is a vaguely anthropoidal creature with a jumble of tentacles where
+he mouth should be.  His skin is vaguely rubber-like and covered in
+oozing sores.  The great Outer God, Cthulhu, roars in rage and prepares
+to destroy the cosmos.
 ~
 97 1073807360 -1000 L 4
-50 -20 -20 2000 6d6+30
+50 -20 -20 50d8+1721 5d8+28
 -1 10000 500000 28
 8 8 1
-The great Outer God, Cthulhu, roars in rage and prepares to destroy the cosmos.
+The great Outer God, Cthulhu, roars in rage and prepares to destroy the
+cosmos.
 ~
 You are overcome with fear as you hear the roar of Cthulhu.
 ~
 P
 generic_warrior
 S
-The great Outer God, Cthulhu, roars in rage and prepares to destroy the cosmos.
+The great Outer God, Cthulhu, roars in rage and prepares to destroy the
+cosmos.
 ~
 F
 You are overcome with fear as you hear the roar of Cthulhu.
@@ -107,50 +134,74 @@ The spawn of Cthulhu is here, doing its master bidding.
 ~
 You see a miniature version of the great Outer God, Cthulhu.
 ~
-100 65536 -1000 A 2
-35 -8 -8 980 4d4+21
+100 65536 -1000 A 3
+35 -14 -14 35d8+816 4d8+17
 -1 7000 160000 28
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #5957
 priest deep one~
 a priest of the deep ones~
 A priest of the deep ones is here, muttering blasphemies.
 ~
-He is dressed in a rotting green robe.  His face is twisted into a hideous
-grimace.  He seems to be quite insane.
+He is dressed in a rotting green robe.  His face is twisted into a
+hideous grimace.  He seems to be quite insane.
 ~
-3 65536 -500 A 0
-20 4 4 320 3d3+12
+3 65536 -500 A 1
+20 1 1 20d8+241 2d8+11
 4000 55000
-8 8 1
+-1 -1 1
 P
 generic_cleric
+S
+
+~
+F
+
+~
 #5958
 police constable~
 the local constable~
 The local constable is here, twitching and eating doughnuts.
 ~
-He is the guardian of law and order here in this town.  Obviously, he wishes
-he wasn't.  He would leap at the opportunity to leave this town.
+He is the guardian of law and order here in this town.  Obviously, he
+wishes he wasn't.  He would leap at the opportunity to leave this town.
 ~
 2 0 200 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 4000 55000
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #5959
 guardian deep one~
 the guardian of the deep ones~
 The guardian of the deep ones is here, guarding his city against land dwellers.
 ~
-It is a deep one.  It seems to be a bit larger and stronger than a normal deep
-one.  It is carefully watching every movement anyone makes.
+It is a deep one.  It seems to be a bit larger and stronger than a normal
+deep one.  It is carefully watching every movement anyone makes.
 ~
 97 65536 -500 A 2
-30 -4 -4 720 4d4+18
+30 -9 -9 30d8+588 3d8+17
 6000 110000
 8 8 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #5960
 high priest deep one~
 the high priest of the deep ones~
@@ -160,12 +211,18 @@ It is the high priest of the deep ones.  It is versed in the ancient lore
 found in the Necronomicon and the Pnakotic Manuscripts.  It looksvery
 powerful.
 ~
-97 33619968 -1000 A 0
-40 -12 -12 1280 5d5+24
+97 33619968 -1000 A 3
+40 -19 -19 40d8+1081 4d8+22
 8000 220000
-8 8 1
+-1 -1 1
 P
 generic_cleric
+S
+
+~
+F
+
+~
 #OBJECTS
 #5950
 tentacle cthulhu~
@@ -182,6 +239,8 @@ A
 30 67
 A
 5 -1
+L
+56
 #5951
 tuxedo funeral~
 a black tuxedo~
@@ -218,6 +277,8 @@ A
 19 1
 A
 29 65536
+L
+43
 #5953
 amulet hydra~
 the amulet of Mother Hydra~
@@ -233,6 +294,8 @@ A
 4 1
 A
 18 1
+L
+20
 #5954
 figurine deep one~
 a Figurine of the Deep Ones~
@@ -250,6 +313,8 @@ A
 32 1
 A
 4 1
+L
+45
 #5955
 glob goo~
 a glob of sticky goo~

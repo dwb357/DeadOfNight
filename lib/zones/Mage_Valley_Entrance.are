@@ -1,3 +1,382 @@
+#MOBILES
+#2065
+desert coyote~
+a desert coyote~
+A coyote is here, it looks at you wisely.
+~
+The coyote seems to be surprised to see you. It warily keeps its distance
+when you approach.
+~
+64 0 0 A 0
+4 17 17 13 1d8+0
+-1 0 400 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#2066
+grass snake~
+a grass snake~
+There is something slithering about in the tall grass.
+~
+You notice the grass snake has a small lump in it's midsection.  Scratch
+one rabbit! It doesn't look particularly hungry.
+~
+2 0 0 A 0
+3 18 18 3d6 1d6
+-1 0 300 8
+-1 -1 1
+P
+snake
+S
+
+~
+F
+
+~
+#2067
+stallion horse~
+a large stallion~
+A large stallion runs freely in the tall grass.
+~
+It is a magnificent beast. It would make a fine steed, if you could only
+ride.
+~
+2 0 0 A 0
+9 12 12 9d8+29 1d8+5
+-1 0 4000 14
+-1 -1 1
+S
+
+~
+F
+
+~
+#2068
+mountain goat~
+a mountain goat~
+There is a large mountain goat here. She thinks you look like a target.
+~
+She has big curved horns. It's likely she's just being playful.
+~
+34 0 0 A 0
+5 16 16 20 1d8+1
+-1 0 500 14
+-1 -1 2
+S
+
+~
+F
+
+~
+#2069
+bat~
+the dark bat~
+The bat hangs from the roof, swaying slightly.
+~
+It's hard to distinguish one bat from another, there are so many.
+~
+2 0 0 A 0
+1 20 20 1d4 1d3
+-1 0 100 46
+-1 -1 1
+S
+
+~
+F
+
+~
+#2070
+cave fisher~
+the cave fisher~
+A large cave fisher is here, reeling you in for a welcome meal.
+~
+It's a big ugly squat beast, on four legs, with a hard exoskeleton and a
+long sticky tongue-like appendage with which it lifts its prey into its
+formidable looking jaws. Flee if you can!
+~
+34 0 -500 A 1
+13 8 8 13d8+86 2d8+4
+-1 0 20000 9
+-1 -1 1
+S
+
+~
+F
+
+~
+#2071
+yellow mold~
+the yellow mold~
+There is a spotted yellow-colored mold flourishing here. 
+~
+What did you expect? It's spores galore!
+~
+34 0 0 A 0
+3 18 18 3d6 1d6
+-1 0 300 16
+-1 -1 0
+S
+
+~
+F
+
+~
+#2072
+red mold~
+the red mold~
+There is bit of red mold growing near the water. 
+~
+It is a rusty reddish color. Sort of like rusted metal.
+~
+34 0 0 A 0
+4 17 17 13 1d8+0
+-1 0 400 16
+-1 -1 0
+S
+
+~
+F
+
+~
+#2073
+cave wight~
+the cave wight~
+A shadowy cave wight eyes you hungrily.
+~
+It is difficult to make out precisely, as it blends in with the shadows,
+but from what you can see, you realize this is a fearsome creature, and
+its undead claws twitch in anticipation as it closes in on you.
+~
+34 0 -1000 A 0
+10 11 11 10d8+41 1d8+6
+-1 2000 5000 25
+-1 -1 1
+S
+
+~
+F
+
+~
+#2074
+fish~
+a blind fish~
+A blind fish swims about in the dark water, searching for food.
+~
+It isn't very big, and it doesn't look very appetizing. 
+~
+64 65536 0 A 0
+1 20 20 1d4 1d3
+-1 0 100 11
+-1 -1 1
+S
+
+~
+F
+
+~
+#2075
+eel mud~
+the mud eel~
+There is an a dark eel swimming along the lake bottom.
+~
+It's hard to get a good look at it with all the mud, but you'd estimate
+it as being a good four inches in diameter. As it turns, you get a brief
+glimpse of some sharp and nasty looking teeth.
+~
+34 65536 0 A 0
+6 15 15 6d8+2 1d8+2
+-1 0 1000 11
+-1 -1 1
+P
+eleccaster
+S
+
+~
+F
+
+~
+#2076
+crayfish~
+a lake crayfish~
+A small crayfish scuttles along the lake floor.
+~
+It is barely visible, what with all the mud and darkness.
+~
+2 65536 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 11
+-1 -1 1
+S
+
+~
+F
+
+~
+#2077
+gar fish~
+a humongous lake gar~
+A really big fish with lots of sharp teeth has lucked into its next meal.
+~
+This fresh water whopper must weigh half a ton. It is shaped like a cigar
+tube, and has the same silver coloring. It's fins are small, but its
+teeth more than make up for its lack of maneuverability.
+~
+34 65536 0 A 1
+13 8 8 13d8+86 2d8+4
+-1 0 20000 11
+-1 -1 1
+S
+
+~
+F
+
+~
+#2078
+troll cave~
+the cave troll~
+A gangly cave troll grins at you hungrily, showing lots of bug teeth.
+~
+He grins when you look at him. Good thing you came along, as he was just
+starting to get hungry.
+~
+97 0 -700 A 0
+10 11 11 10d8+41 1d8+6
+-1 2000 5000 21
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#2079
+cobra snake~
+a cobra~
+A cobra is staying cool in the shade here.
+~
+It erects itself and flattens out its neck as you approach, warning you
+to keep a safe distance. It looks quite deadly.
+~
+2 0 0 A 0
+3 18 18 3d6 1d6
+-1 0 300 8
+-1 -1 1
+P
+snake
+S
+
+~
+F
+
+~
+#2080
+demon frost~
+the frost daemon~
+An evil frost demon is spewing ice and snow into the air.
+~
+It's hard to believe this creature could be the cause of all this snow,
+but at the rate it's generating ice and snow, it may well be a
+possibility.
+~
+34 0 -800 A 2
+22 -1 -1 22d8+299 3d8+9
+-1 4400 65000 26
+-1 -1 4 0 2 0
+P
+coldcaster
+S
+
+~
+F
+
+~
+#OBJECTS
+#2065
+fungus green~
+a piece of luminous green fungus~
+A piece of luminous green fungus is lying here.
+~
+~
+1 1 65537 0
+0 0 50 0
+1 20 5
+#2066
+bag~
+a bag~
+A small bag.
+~
+~
+15 0 16385 0
+50 0 0 0
+2 2 1
+#2068
+circlet plated chrome~
+a large shiny chrome-plated hoop of metal~
+A chrome-plated hoop of metal glints from a spot on the floor.
+~
+~
+9 352 17 0
+10 10 0 0
+2 60009 60009
+A
+28 2048
+A
+26 128
+L
+56
+#2069
+bones broken pile~
+a pile of broken bones~
+A collection of broken bones from past meals lies here.
+~
+~
+12 0 0 0
+0 0 0 0
+70 1 1
+#2070
+fist hand~
+a clenched skeletal fist~
+A clenched fist is here!
+~
+~
+15 0 1 0
+3 5 -1 0
+1 1 1
+E
+fist hand~
+It is clenched very tightly about the ring. The skeletal digits have been
+rigidly fixed by the passage of time.
+~
+L
+13
+#2071
+ring sapphire gold~
+a ring with a sapphire set in gold~
+A dazzling sapphire shines from the golden ring in which it is set.
+~
+~
+9 320 3 0
+1 1 0 0
+1 50000 50000
+A
+9 50
+L
+50
+#2072
+bones broken pile~
+a pile of broken bones~
+A collection of broken bones from past meals lies here.
+~
+~
+15 0 0 0
+50 0 0 0
+20 1 1
 #ROOMS
 #2065
 The Great Eastern Desert~
@@ -2124,352 +2503,72 @@ D0
 ~
 0 -1 2163
 S
-#MOBILES
-#2065
-desert coyote~
-a desert coyote~
-A coyote is here, it looks at you wisely.
-~
-The coyote seems to be surprised to see you. It warily keeps its distance
-when you approach.
-~
-64 0 0 A 0
-4 16 17 13 1d1+3
--1 0 400 13
-8 8 1
-#2066
-grass snake~
-a grass snake~
-There is something slithering about in the tall grass.
-~
-You notice the grass snake has a small lump in it's midsection.  Scratch
-one rabbit! It doesn't look particularly hungry.
-~
-2 0 0 A 0
-3 17 18 8 1d1+2
--1 0 300 8
-8 8 1
-P
-snake
-#2067
-stallion horse~
-a large stallion~
-A large stallion runs freely in the tall grass.
-~
-It is a magnificent beast. It would make a fine steed, if you could only ride.
-~
-2 0 0 A 0
-9 12 13 65 1d1+6
--1 0 4000 14
-8 8 1
-#2068
-mountain goat~
-a mountain goat~
-There is a large mountain goat here. She thinks you look like a target.
-~
-She has big curved horns. It's likely she's just being playful.
-~
-34 0 0 A 0
-5 16 16 20 1d1+3
--1 0 500 14
-8 8 2
-#2069
-bat~
-the dark bat~
-The bat hangs from the roof, swaying slightly.
-~
-It's hard to distinguish one bat from another, there are so many.
-~
-2 0 0 A 0
-1 19 20 1 1d1+1
--1 0 100 46
-8 8 1
-#2070
-cave fisher~
-the cave fisher~
-A large cave fisher is here, reeling you in for a welcome meal.
-~
-It's a big ugly squat beast, on four legs, with a hard exoskeleton and a
-long sticky tongue-like appendage with which it lifts its prey into its
-formidable looking jaws. Flee if you can!
-~
-34 0 -500 A 0
-13 9 10 136 2d2+8
--1 0 20000 9
-8 8 1
-#2071
-yellow mold~
-the yellow mold~
-There is a spotted yellow-colored mold flourishing here. 
-~
-What did you expect? It's spores galore!
-~
-34 0 0 A 0
-3 17 18 8 1d1+2
--1 0 300 16
-8 8 0
-#2072
-red mold~
-the red mold~
-There is bit of red mold growing near the water. 
-~
-It is a rusty reddish color. Sort of like rusted metal.
-~
-34 0 0 A 0
-4 16 17 13 1d1+3
--1 0 400 16
-8 8 0
-#2073
-cave wight~
-the cave wight~
-A shadowy cave wight eyes you hungrily.
-~
-It is difficult to make out precisely, as it blends in with the shadows,
-but from what you can see, you realize this is a fearsome creature, and
-its undead claws twitch in anticipation as it closes in on you.
-~
-34 0 -1000 A 0
-10 12 12 80 2d2+6
--1 2000 5000 25
-8 8 1
-#2074
-fish~
-a blind fish~
-A blind fish swims about in the dark water, searching for food.
-~
-It isn't very big, and it doesn't look very appetizing. 
-~
-64 65536 0 A 0
-1 19 20 1 1d1+1
--1 0 100 11
-8 8 1
-#2075
-eel mud~
-the mud eel~
-There is an a dark eel swimming along the lake bottom.
-~
-It's hard to get a good look at it with all the mud, but you'd estimate it as
-being a good four inches in diameter. As it turns, you get a brief glimpse of
-some sharp and nasty looking teeth.
-~
-34 65536 0 A 0
-6 15 16 29 1d1+4
--1 0 1000 11
-8 8 1
-P
-eleccaster
-#2076
-crayfish~
-a lake crayfish~
-A small crayfish scuttles along the lake floor.
-~
-It is barely visible, what with all the mud and darkness.
-~
-2 65536 0 A 0
-2 18 19 4 1d1+2
--1 0 200 11
-8 8 1
-#2077
-gar fish~
-a humongous lake gar~
-A really big fish with lots of sharp teeth has lucked into its next meal.
-~
-This fresh water whopper must weigh half a ton. It is shaped like a cigar
-tube, and has the same silver coloring. It's fins are small, but its teeth
-more than make up for its lack of maneuverability.
-~
-34 65536 0 A 0
-13 9 10 136 2d2+8
--1 0 20000 11
-8 8 1
-#2078
-troll cave~
-the cave troll~
-A gangly cave troll grins at you hungrily, showing lots of bug teeth.
-~
-He grins when you look at him. Good thing you came along, as he was just
-starting to get hungry.
-~
-97 0 -700 A 0
-10 12 12 80 2d2+6
--1 2000 5000 21
-8 8 1
-P
-generic_warrior
-#2079
-cobra snake~
-a cobra~
-A cobra is staying cool in the shade here.
-~
-It erects itself and flattens out its neck as you approach, warning you to
-keep a safe distance. It looks quite deadly.
-~
-2 0 0 A 0
-3 17 18 8 1d1+2
--1 0 300 8
-8 8 1
-P
-snake
-#2080
-demon frost~
-the frost daemon~
-An evil frost demon is spewing ice and snow into the air.
-~
-It's hard to believe this creature could be the cause of all this snow, but
-at the rate it's generating ice and snow, it may well be a possibility.
-~
-34 0 -800 A 0
-22 2 3 388 3d3+14
--1 4400 65000 26
-8 8 4 0 2 0
-P
-coldcaster
-#OBJECTS
-#2065
-fungus green~
-a piece of luminous green fungus~
-A piece of luminous green fungus is lying here.
-~
-~
-1 1 65537 0
-0 0 50 0
-1 20 5
-#2066
-bag~
-a bag~
-A small bag.
-~
-~
-15 0 16385 0
-50 0 0 0
-2 2 1
-#2068
-circlet plated chrome~
-a large shiny chrome-plated hoop of metal~
-A chrome-plated hoop of metal glints from a spot on the floor.
-~
-~
-9 352 17 0
-10 10 0 0
-2 6000 4000
-A
-28 2048
-A
-26 128
-#2069
-bones broken pile~
-a pile of broken bones~
-A collection of broken bones from past meals lies here.
-~
-~
-12 0 0 0
-0 0 0 0
-70 1 1
-#2070
-fist hand~
-a clenched skeletal fist~
-A clenched fist is here!
-~
-~
-15 0 1 0
-3 5 -1 0
-1 1 1
-E
-fist hand~
-It is clenched very tightly about the ring. The skeletal digits have been
-rigidly fixed by the passage of time.
-~
-L
-13
-#2071
-ring sapphire gold~
-a ring with a sapphire set in gold~
-A dazzling sapphire shines from the golden ring in which it is set.
-~
-~
-9 320 3 0
-1 1 0 0
-1 50000 23500
-A
-9 50
-L
-50
-#2072
-bones broken pile~
-a pile of broken bones~
-A collection of broken bones from past meals lies here.
-~
-~
-15 0 0 0
-50 0 0 0
-20 1 1
 #ZONE
 #211
 Mage Valley Entrance~
 2164 40 2
-M 0 2065 3 2076    ; a desert coyote
-M 0 2065 3 2075    ; a desert coyote
-M 0 2066 1 2077    ; a large green grass snake
-M 0 2067 1 2078    ; a large stallion
-M 0 2068 1 2091    ; a mountain goat
-D 0 2095 1 1        ; close the stone
-M 0 2078 7 2098    ; cave troll
-M 0 2069 26 2098   ; The dark bat
-M 0 2069 26 2098   ; The dark bat
-M 0 2069 26 2098   ; The dark bat
-M 0 2069 26 2098   ; The dark bat
-M 0 2069 26 2098   ; The dark bat
-M 0 2069 26 2100   ; The dark bat
-M 0 2069 26 2100   ; The dark bat
-M 0 2069 26 2100   ; The dark bat
-M 0 2069 26 2100   ; The dark bat
-M 0 2069 26 2100   ; The dark bat
-M 0 2069 26 2100   ; The dark bat
-M 0 2069 26 2100   ; The dark bat
-M 0 2069 26 2101   ; The dark bat
-M 0 2069 26 2101   ; The dark bat
-M 0 2069 26 2101   ; The dark bat
-M 0 2069 26 2101   ; The dark bat
-M 0 2069 26 2101   ; The dark bat
-M 0 2069 26 2102   ; The dark bat
-M 0 2069 26 2102   ; The dark bat
-M 0 2069 26 2102   ; The dark bat
-M 0 2069 26 2102   ; The dark bat
-M 0 2069 26 2102   ; The dark bat
-M 0 2069 26 2102   ; The dark bat
-M 0 2069 26 2102   ; The dark bat
-M 0 2069 26 2102   ; The dark bat
-M 0 2069 26 2102   ; The dark bat
-M 0 2071 1 2105    ; the yellow mold
-M 0 2072 1 2105    ; the red mold
-X 0 2069 2106
-O 0 2069 0 2106		; broken bones
-M 0 2070 3 2106    ; the cave fisher
-M 0 2070 3 2106    ; the cave fisher
-M 0 2070 3 2106    ; the cave fisher
-X 0 2070 2106
-O 0 2070 0 2106		; fist
-P 1 2071 30 2070	; sapphire ring
-M 0 2078 7 2107    ; cave troll
-M 0 2073 1 2110    ; the cave wight
-M 0 2078 7 2130    ; cave troll
-M 0 2074 12 2140   ; blind fish
-M 0 2074 12 2142   ; blind fish
-M 0 2075 2 2142    ; mud eel
-M 0 2076 3 2143    ; crayfish
-M 0 2074 12 2143   ; blind fish
-M 0 2074 12 2144   ; blind fish
-M 0 2076 3 2145    ; crayfish
-M 0 2074 12 2145   ; blind fish
-M 0 2077 2 2146    ; gar
-M 0 2077 2 2146    ; gar
-X 0 2072 2146
-O 0 2072 0 2146		; broken bones
-P 1 2068 0 2072		; chrome-hoop
-M 0 2078 7 2155    ; cave troll
-M 0 2079 2 2161    ; deadly cobra
-M 0 2080 1 2122    ; frost demon
-E 1 2066 50 17		; holding bag
-O 0 2065 99 2135		; green fungus
+M 0     2065     3     2076    ; a desert coyote
+M 0     2065     3     2075    ; a desert coyote
+M 0     2066     1     2077    ; a large green grass snake
+M 0     2067     1     2078    ; a large stallion
+M 0     2068     1     2091    ; a mountain goat
+D 0     2095     1     1    ; close the stone
+M 0     2078     7     2098    ; cave troll
+M 0     2069     26     2098    ; The dark bat
+M 0     2069     26     2098    ; The dark bat
+M 0     2069     26     2098    ; The dark bat
+M 0     2069     26     2098    ; The dark bat
+M 0     2069     26     2098    ; The dark bat
+M 0     2069     26     2100    ; The dark bat
+M 0     2069     26     2100    ; The dark bat
+M 0     2069     26     2100    ; The dark bat
+M 0     2069     26     2100    ; The dark bat
+M 0     2069     26     2100    ; The dark bat
+M 0     2069     26     2100    ; The dark bat
+M 0     2069     26     2100    ; The dark bat
+M 0     2069     26     2101    ; The dark bat
+M 0     2069     26     2101    ; The dark bat
+M 0     2069     26     2101    ; The dark bat
+M 0     2069     26     2101    ; The dark bat
+M 0     2069     26     2101    ; The dark bat
+M 0     2069     26     2102    ; The dark bat
+M 0     2069     26     2102    ; The dark bat
+M 0     2069     26     2102    ; The dark bat
+M 0     2069     26     2102    ; The dark bat
+M 0     2069     26     2102    ; The dark bat
+M 0     2069     26     2102    ; The dark bat
+M 0     2069     26     2102    ; The dark bat
+M 0     2069     26     2102    ; The dark bat
+M 0     2069     26     2102    ; The dark bat
+M 0     2071     1     2105    ; the yellow mold
+M 0     2072     1     2105    ; the red mold
+X 0     2069     2106
+O 0     2069     0     2106    ; broken bones
+M 0     2070     3     2106    ; the cave fisher
+M 0     2070     3     2106    ; the cave fisher
+M 0     2070     3     2106    ; the cave fisher
+X 0     2070     2106
+O 0     2070     0     2106    ; fist
+P 1     2071     30     2070    ; sapphire ring
+M 0     2078     7     2107    ; cave troll
+M 0     2073     1     2110    ; the cave wight
+M 0     2078     7     2130    ; cave troll
+M 0     2074     12     2140    ; blind fish
+M 0     2074     12     2142    ; blind fish
+M 0     2075     2     2142    ; mud eel
+M 0     2076     3     2143    ; crayfish
+M 0     2074     12     2143    ; blind fish
+M 0     2074     12     2144    ; blind fish
+M 0     2076     3     2145    ; crayfish
+M 0     2074     12     2145    ; blind fish
+M 0     2077     2     2146    ; gar
+M 0     2077     2     2146    ; gar
+X 0     2072     2146
+O 0     2072     0     2146    ; broken bones
+P 1     2068     0     2072    ; chrome-hoop
+M 0     2078     7     2155    ; cave troll
+M 0     2079     2     2161    ; deadly cobra
+M 0     2080     1     2122    ; frost demon
+E 1     2066     50     17    ; holding bag
+O 0     2065     99     2135    ; green fungus
 S
-#SHOPS

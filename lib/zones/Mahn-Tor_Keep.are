@@ -1,3 +1,1658 @@
+#MOBILES
+#5850
+mule gibbous condm~
+Mule Gibbous~
+Mule Gibbous is here, picking squirrels from trees.
+~
+Healthy as a horse, the local folk claim that Mule Gibbous is several
+hundred years old.  Perhaps he will reveal the secrets of his longevity
+to you... for the right price of course.
+~
+2049 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 500000
+-1 -1 1
+P
+dungeon_master
+S
+
+~
+F
+
+~
+#5851
+knight ethereal~
+a dark ethereal knight~
+A dark ethereal knight hovers silently here.
+~
+The ethereal knight is clad in shadowy black armor.  It appears as though
+he was involved in the carnage that occurred here.  His soul is trapped
+here, as he waits for release.
+~
+38 32898 -1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 8000 220000 25
+-1 -1 1
+S
+
+~
+F
+
+~
+#5852
+treant tree~
+the old treant~
+A huge, gnarled tree stands here, battered by age and nature.
+~
+The old tree looks as though the wind has battered and torn at it for
+years.  Very few leaves remain.  Its limbs are crooked and gnarled.  It
+moans as the wind pushes it back and forth.
+~
+4194404 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 7000 160000 48
+-1 -1 4 0 0 1
+S
+
+~
+F
+
+~
+#5853
+dweller cave~
+the cave dweller~
+A slimy, gross creature is here munching on a corpse.
+~
+The cave dweller looks like a mixture of several disgusting monsters. It
+has a bird's beak, huge white eyes, a furry body, and long clawed hands
+and feet.  It sees you and snarls.
+~
+100 32768 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#5854
+toad rock~
+a rock toad~
+A rather large rock toad sits here, croaking loudly.
+~
+It's about the size of a cow. Small horns grow all over its body.
+~
+128 0 0 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 12
+6 6 1
+S
+
+~
+F
+
+~
+#5855
+willow tree~
+the weeping willow~
+A large willow tree stands here, weeping.
+~
+The weeping willow has long thins branches.  These branches seem to droop
+in anguish and dismay.  You hear a faint sound of crying.
+~
+4194306 0 1000 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 7000 160000 16
+-1 -1 5 0 0 1
+S
+
+~
+F
+
+~
+#5856
+mist mistling~
+a mistling~
+A mistling emerges from the mist surrounding you.
+~
+It looks like a thin wisp of mist that has gained substance and size.
+~
+32864 1310720 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 80000 17
+-1 -1 3 0 0 2
+S
+
+~
+F
+
+~
+#5857
+swamp wraith~
+the swamp wraith~
+A swamp wraith emerges from the mist here.
+~
+The swamp wraith is made of mist and is in the image of a great warrior.
+He appears to emerge from the mist.  You feel the cold radiating from his
+form as he nears you.
+~
+101 0 -1000 A 3
+33 -12 -12 33d8+721 4d8+15
+-1 6600 140000 17
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#5858
+ogre villager~
+the ogre villager~
+The ogre villager is here, going about its chores.
+~
+You see a pitifully overworked ogre.  It is dressed in rags and shuffles
+along with its head hung low.  It sees you and cringes in mortal terror.
+~
+128 0 0 A 1
+17 4 4 17d8+166 2d8+8
+-1 3400 40000 19
+-1 -1 2
+S
+
+~
+F
+
+~
+#5859
+warrior ogre~
+the ogre warrior~
+The ogre warrior stands here, growling fiercely.
+~
+The ogre warrior is dressed in thick fur armor.  He looks quite large and
+formidable.
+~
+101 0 -100 A 2
+23 -2 -2 23d8+330 3d8+10
+-1 4600 70000 19
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#5860
+guard ogre~
+the ogre guard~
+The ogre guard is here manning his post faithfully.
+~
+The ogre guard stands here manning his post. It appears as though he
+would fight to the death before abandoning his post.
+~
+35 0 -500 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 19
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#5861
+shaman ogre~
+the ogre shaman~
+The ogre shaman is here chanting arcane words and waving his arms.
+~
+The ogre shaman is draped in thick fur cloaks and pelts.  He has all
+types of charms and holy symbols draped about him.  He looks at you and
+snarls.
+~
+35 8 -400 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 6000 110000 19
+-1 -1 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#5862
+chief chieftain ogre~
+the ogre chieftain~
+The ogre chieftain is here, observing his subjects.
+~
+This is the biggest ogre you have ever seen.  He is heavily equipped and
+looks quite formidable.  He towers high above you and growls menacingly.
+~
+32803 0 -1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 8000 220000 19
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#5863
+barbarian~
+the plains barbarian~
+A plains barbarian is here, clad in heavy furs.
+~
+The plains barbarian is clad in heavy furs. He seems used to the chilling
+cold and icy wastes.
+~
+69 0 0 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#5864
+yeti white~
+the white yeti~
+The white yeti crouches here snarling.
+~
+The white yeti looks like huge white snow ape.  Its long arms end in
+sharp curved talons and its mouth is full of sharp teeth.
+~
+162 1048576 -350 A 1
+17 4 4 17d8+166 2d8+8
+-1 3400 40000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#5865
+worm ice white~
+the ice worm~
+A huge ice worm burrows through the snow here. It rears up and attacks!
+~
+The huge worm is almost 50 feet long. Its huge gaping mouth spews ice and
+snow as it charges directly at you.
+~
+4194400 0 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 8
+-1 -1 4 0 2 1
+S
+
+~
+F
+
+~
+#5866
+citizen minotaur~
+the minotaur citizen~
+A minotaur citizen is here, hurrying through the icy streets.
+~
+You see a rather ragged and cold minotaur.  It appears to be looking for
+a warm place to seek refuge from the cold.
+~
+68 0 0 A 2
+27 -6 -6 27d8+469 3d8+14
+-1 5400 90000 32
+-1 -1 1
+S
+
+~
+F
+
+~
+#5867
+guard minotaur~
+the minotaur guard~
+A minotaur guard catches you trespassing and attacks!
+~
+The minotaur is clad in heavy furs.  Beneath these furs, you see the
+gleam of his armor.
+~
+38 0 -330 A 2
+29 -8 -8 29d8+547 3d8+16
+-1 5800 100000 32
+-1 -1 1
+S
+
+~
+F
+
+~
+#5868
+warrior minotaur~
+the minotaur warrior~
+A minotaur warrior is here looking for intruders.
+~
+You see a huge minotaur that is dressed in thick furs and armor.  He has
+black fur and red eyes.  He looks quite capable of protecting the city.
+~
+39 0 -330 A 3
+31 -10 -10 31d8+631 4d8+13
+-1 6200 120000 32
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#5869
+minotaur gatekeeper~
+the minotaur gatekeeper~
+A minotaur is here guarding the Keep of Mahn-Tor.
+~
+The minotaur stands rigidly before the gates of the keep.  It looks quite
+miserable standing in the driven snow and ice.
+~
+35 0 -1000 A 4
+43 -20 -20 43d8+1258 5d8+21
+-1 8600 280000 32
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#5870
+minotaur high guard~
+the high minotaur guard~
+The minotaur high guard is here guarding the Keep.
+~
+The high guard is dressed in blue plate armor.  He looks quite dangerous
+and skilled.
+~
+35 0 -1000 A 3
+37 -16 -16 37d8+918 4d8+19
+-1 7400 180000 32
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#5871
+minotaur royal guard~
+the royal minotaur guard~
+The royal minotaur guard considers you an intruder and attacks!
+~
+The royal guard is quite huge. He is dressed in heavy red armor and
+wields a huge glaive.  He looks quite capable of protecting the keep.
+~
+35 0 -1000 A 3
+39 -18 -18 39d8+1025 4d8+21
+-1 7800 200000 32
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#5872
+guard minotaur elite~
+the elite minotaur guard~
+The elite minotaur guard sees you and attacks!
+~
+This minotaur wields a huge morningstar and is clad in heavy crimson
+plate and furs.
+~
+35 0 -1000 A 4
+41 -20 -20 41d8+1138 5d8+19
+-1 8200 240000 32
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#5873
+girl harem slave~
+the harem girl~
+A harem girl cowers here in fear.
+~
+She looks quite attractive.  Her low cut gown reveals why she was chosen
+to be in the harem.
+~
+130 0 1000 A 0
+5 16 16 20 1d8+1
+1000 500
+-1 -1 2
+S
+
+~
+F
+
+~
+#5874
+butler minotaur~
+the minotaur butler~
+A minotaur butler stands here rigidly, awaiting orders.
+~
+He looks quite regal and refined to be a minotaur.
+~
+100 0 0 A 3
+31 -10 -10 31d8+631 4d8+13
+-1 6200 120000 32
+-1 -1 1
+S
+
+~
+F
+
+~
+#5875
+keeper minotaur ring~
+the minotaur ring-keeper~
+The minotaur ring-keeper stands guarding his post.
+~
+The ring-keeper is a huge minotaur.  You notice a huge ring of
+multicolored keys hanging from his belt.  He wears huge, spiked brass
+knuckles.
+~
+35 0 1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 8000 220000 32
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#5876
+gorak minotaur warrior master~
+Gorak~
+Gorak, the minotaur master warrior, is here practicing his skills.
+~
+Gorak is huge!  His bulging muscles are confined beneath heavy armor. He
+is the master of the warrior guild of Mahn-Tor.
+~
+32803 0 -300 A 4
+46 -20 -20 46d8+1447 5d8+24
+-1 9200 360000 32
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#5877
+darkoth minotaur psionist master~
+Darkoth~
+Darkoth, the minotaur psionist, stands here grinning wickedly.
+~
+Darkoth is a living incarnation of evil.  He radiates a dark aura,
+sending a cold chill down your spine.  He is the evil psionist master of
+Mahn-Tor.
+~
+32803 1073741824 -1000 A 4
+46 -20 -20 46d8+1447 5d8+24
+-1 9200 360000 32
+-1 -1 1
+P
+generic_psi
+S
+
+~
+F
+
+~
+#5878
+tyrgoth minotaur paladin master~
+Tyrgoth~
+Tyrgoth, the minotaur paladin, is here worshipping silently.
+~
+Tyrgoth is the minotaur incarnation of good.  You feel safe and at ease
+in his presence.  He is the leader of the Mahn-Tor paladins.
+~
+32803 0 1000 A 4
+46 -20 -20 46d8+1447 5d8+24
+-1 9200 360000 32
+-1 -1 1
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#5879
+amyrok minotaur mage master~
+Amyrok~
+Amyrok, the minotaur arch mage, is here chanting arcane spells.
+~
+Amyrok is a small minotaur.  He is clad in loose robes and emits an aura
+of power.  He appears quite dangerous, despite his size.  He is the
+leader of the mage's of Mahn-Tor.
+~
+32803 8 300 A 4
+46 -20 -20 46d8+1447 5d8+24
+-1 9200 360000 32
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#5880
+sumaron minotaur cleric master~
+Sumaron~
+Sumaron, master cleric of Mahn-Tor, is here looking holy.
+~
+Sumaron is clad in white glowing robes.  He is goodness incarnate.  He is
+the master of all the clerics of Mahn-Tor.
+~
+32803 33554432 1000 A 4
+46 -20 -20 46d8+1447 5d8+24
+-1 9200 360000 32
+-1 -1 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#5881
+nasturn minotaur druid master~
+Nasturn~
+Nasturn, the minotaur druid, is here studying the arts of nature.
+~
+Nasturn is quite a natural looking minotaur.  He is dressed in leather
+and wears no metal of any type.  He looks at you and smiles.
+~
+32803 33554432 500 A 4
+46 -20 -20 46d8+1447 5d8+24
+-1 9200 360000 32
+-1 -1 1
+P
+generic_druid
+S
+
+~
+F
+
+~
+#5882
+belrak minotaur ranger master~
+Belrak~
+Belrak, the minotaur ranger, looks unhappy about having visitors.
+~
+Belrak is clad in green and brown leather.  He looks quite agile and
+thin, when compared to the normal minotaur.  He looks at you with a
+slight smirk.
+~
+32803 0 500 A 4
+46 -20 -20 46d8+1447 5d8+24
+-1 9200 360000 32
+-1 -1 1
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#5883
+dorgar minotaur thief master~
+Dorgar~
+Dorgar, the minotaur thief, is here hiding in the shadows.
+~
+Dorgar is clad all in black.  He is tall and slender, unlike most
+minotaur's. He appears to be quite a skilled thief.
+~
+32803 0 -500 A 4
+46 -20 -20 46d8+1447 5d8+24
+-1 9200 360000 32
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#5884
+mahn-tor minotaur grand master~
+Mahn-Tor~
+Mahn-Tor, the minotaur grand master, is looking warily at you.
+~
+Mahn-Tor towers above you. He is simply huge.  Mahn-Tor is clad in the
+best of armor and robes.  He wields the largest axe you have ever seen. 
+You can see why Mahn-Tor is the leader of the minotaur's.  He is
+awe-inspiring.
+~
+32803 128 -500 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 25000 500000 32
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#OBJECTS
+#5850
+gloves combat~
+some minotaur combat gloves~
+A pair of metal plated gloves lie here.
+~
+~
+9 0 129 0
+10 10 0 0
+6 10000 2500
+A
+40 1
+#5851
+spiked armor garde~
+a suit of spiked garde armor~
+Spiked chainmail armor lies here.
+~
+~
+9 0 9 0
+10 10 0 0
+8 25000 5000
+A
+19 2
+#5852
+greaves black~
+some black minotaur greaves~
+Some black metal greaves lie here.
+~
+~
+9 0 33 0
+10 10 0 0
+9 25000 5000
+#5853
+vambraces black~
+some black minotaur vambraces~
+Some black metal vambraces lie here.
+~
+~
+9 0 257 0
+10 10 0 0
+9 25000 5000
+#5854
+rod weaponry~
+a rod of weaponry~
+A shiny metal rod lies here.
+~
+~
+5 321 8193 65
+0 5 5 6
+24 50000 10000
+A
+40 3
+L
+30
+#5855
+cloak midnight black~
+a midnight black cloak~
+A pile of black cloth lies here.
+~
+~
+15 0 1025 0
+150 0 0 0
+3 25000 2500
+A
+23 -3
+L
+30
+#5856
+neckguard collar black~
+a black metal neckguard~
+A black metal collar rests here.
+~
+~
+9 64 5 2684354560
+10 10 0 0
+10 10000 1500
+A
+4 1
+#5857
+spiked gauntlets~
+some spiked gauntlets~
+A pair of spiked gauntlets lie here.
+~
+~
+9 0 129 0
+13 13 0 0
+10 15000 2500
+A
+19 3
+#5858
+shield shadow~
+a shadow shield~
+A shadowy shield rests here.
+~
+~
+9 0 513 0
+15 15 0 0
+15 50000 7500
+A
+23 -3
+L
+30
+#5859
+nightbringer sword shortsword~
+a shortsword named 'NightBringer'~
+A very evil looking shortsword lies here.
+~
+~
+5 0 8193 0
+0 5 4 11
+9 75000 10000
+A
+40 3
+#5860
+helm golden~
+a golden helm~
+A helm pure gold rests here.
+~
+~
+9 0 17 0
+15 15 0 0
+15 25000 5000
+A
+4 1
+A
+3 1
+#5861
+breast golden plate~
+a golden breast plate~
+A golden breast plate lies here.
+~
+~
+9 0 9 0
+15 15 0 0
+18 35000 6500
+A
+13 25
+#5862
+cape white silk~
+a billowing white cape ~
+A pile of white silk lies here.
+~
+~
+9 0 5 0
+15 15 0 0
+5 15000 3500
+A
+9 20
+#5863
+shield tower~
+a huge tower shield~
+A huge shield lies here.
+~
+~
+9 0 513 0
+10 10 0 0
+14 10000 1500
+#5864
+dawnbringer mace huge~
+a huge mace named 'DawnBringer'~
+A huge mace lies here.
+~
+~
+5 0 8193 0
+0 5 5 6
+24 50000 10000
+A
+40 3
+#5865
+spectacles rimmed~
+a pair of wire rimmed spectacles~
+A pair of wire rimmed spectacles rests here.
+~
+~
+9 0 17 0
+10 10 0 0
+2 25000 2500
+A
+3 4
+#5866
+ring banded gold~
+a gold silver banded ring~
+A small ring made of gold and silver bands lies here.
+~
+~
+9 33554497 3 0
+10 10 0 0
+2 25000 25000
+A
+12 30
+A
+9 10
+A
+17 -15
+L
+55
+#5867
+globe minor~
+a minor globe of invulnerability~
+A small globe rests here.
+~
+~
+9 33554432 16385 0
+35 35 0 0
+1 50000 75000
+A
+25 -5
+A
+23 -5
+L
+66
+#5868
+staff gnarled oaken~
+a gnarled oaken staff~
+A gnarled staff lies here.
+~
+~
+5 0 8193 0
+0 4 4 6
+10 35000 5000
+A
+40 3
+#5869
+girdle pouches many~
+a girdle of many pouches~
+A girdle lies here.
+~
+~
+15 0 2049 0
+500 0 0 0
+5 15000 1500
+#5870
+robe woolen~
+a heavy woolen robe~
+A robe lies here.
+~
+~
+9 0 1025 0
+15 15 0 0
+10 15000 1000
+#5871
+broach ivory~
+an ivory broach of life~
+A small ivory broach lies here.
+~
+~
+9 33554432 5 67109012
+12 12 0 0
+5 51200 51200
+A
+13 100
+#5872
+manual book~
+a manual of healing arts~
+A small book lies here.
+~
+~
+2 0 16385 0
+30 103 65 28
+5 15000 2500
+#5873
+mace huge mithril~
+a huge mithril mace~
+A huge mithril  mace.
+~
+~
+5 0 8193 0
+0 4 4 6
+13 25000 5000
+A
+40 2
+#5874
+symbol holy golden~
+a golden holy symbol~
+A small holy symbol on a golden chain lies here.
+~
+~
+9 0 5 0
+10 10 0 0
+3 10000 1000
+#5875
+ring marble thick~
+a thick marble ring~
+A thick ring made of marble lies here.
+~
+~
+9 64 3 0
+20 20 0 0
+5 10000 1000
+#5876
+bracelet thick marble~
+a thick marble bracelet~
+A thick bracelet made of marble lies here.
+~
+~
+9 64 4097 0
+20 20 0 0
+8 30000 3000
+A
+5 1
+A
+17 -15
+#5877
+boots striding~
+boots of striding~
+A pair of leather boots have been left here.
+~
+~
+9 64 65 0
+15 15 0 0
+5 45000 45000
+A
+14 70
+#5878
+cloak icy~
+an icy white cloak~
+An icy pile of white cloth lies here.
+~
+~
+9 65 1025 0
+10 10 0 0
+5 25000 2500
+A
+25 -4
+#5879
+staff ice~
+an ice staff~
+A staff made of ice rests here.
+~
+~
+5 64 8193 0
+0 6 3 6
+13 45000 7500
+A
+18 2
+A
+12 20
+#5880
+ring carved wooden~
+a carved wooden ring~
+A wooden ring lies here.
+~
+~
+9 0 3 0
+10 10 0 0
+3 25000 2500
+A
+40 2
+#5881
+horn life~
+the horn of life~
+A severed minotaur horn lies here.
+~
+~
+3 0 16385 0
+30 15 15 103
+5 25000 2500
+#5882
+belt life~
+the belt of life~
+A strange belt lies here.
+~
+~
+9 0 2049 0
+13 13 0 0
+9 50000 5500
+A
+5 3
+#5883
+stone blood red~
+a blood red stone~
+A blood red stone lies here collecting dust.
+~
+~
+11 0 1064961 0
+0 0 0 0
+2 45000 4500
+A
+13 20
+#5884
+bow stick~
+a huge bow stick~
+A huge bow stick rests here.
+~
+~
+5 0 8193 0
+0 3 7 7
+15 35000 3500
+A
+40 3
+#5885
+pack leather~
+a small leather pack~
+A small leather pack rests here.
+~
+~
+15 0 131073 0
+200 0 0 0
+9 1000 250
+#5886
+hood black leather~
+a black leather hood~
+A hood made of black leather rests here.
+~
+~
+9 0 17 0
+15 15 0 0
+5 25000 2500
+#5887
+sleeves black leather~
+a pair of black leather sleeves~
+Some leather sleeves lie here.
+~
+~
+9 0 257 0
+17 17 0 0
+5 3500 1000
+#5888
+pants black leather~
+a pair of black leather pants~
+Some leather pants lie here.
+~
+~
+9 0 33 0
+17 17 0 0
+5 15000 1500
+#5889
+sword shortsword~
+a wicked shortsword~
+A wicked looking shortsword lies here.
+~
+~
+5 0 8193 0
+0 3 5 11
+11 50000 5000
+A
+40 2
+#5890
+globe major~
+a major globe of invulnerability~
+A large globe rests here, pulsing uneasily.
+~
+~
+11 33554497 16385 65
+0 0 0 0
+1 100000 100000
+A
+17 -20
+A
+24 -5
+#5891
+chainmail suit~
+a suit of black minotaur chainmail~
+A huge pile of black chainmail rests here.
+~
+~
+9 0 9 0
+20 20 0 0
+12 100000 100000
+A
+1 2
+A
+5 2
+#5892
+buckler spiked~
+a spiked buckler~
+A small spiked buckler rests here.
+~
+~
+9 0 513 0
+10 10 0 0
+5 22500 5000
+A
+19 3
+#5893
+ring studded~
+a jewel studded ring~
+A small studded ring lies here.
+~
+~
+9 64 3 0
+10 10 0 0
+1 5000 1000
+A
+17 -15
+#5894
+helm horned~
+a horned minotaur helm~
+A small horned helm rests here.
+~
+~
+9 0 17 0
+10 10 0 0
+8 20000 20000
+#5895
+axe great mahntor~
+Mahn-Tor's great axe~
+An extremely huge axe is resting here.
+~
+~
+5 66 8193 65
+0 6 5 3
+26 100000 100000
+A
+40 4
+L
+40
+#5896
+armor ethereal~
+a suit of ethereal plate~
+A suit of shimmering plate armor rests here.
+~
+~
+9 33554432 9 0
+15 15 0 0
+1 125000 125000
+A
+25 -5
+A
+40 3
+L
+74
+#5897
+helm ethereal~
+an ethereal helm~
+A shimmering helm rests here.
+~
+~
+9 0 17 0
+10 10 0 0
+5 75000 75000
+A
+2 3
+#5898
+blade ethereal~
+an ethereal blade~
+A shimmering blade lies here.
+~
+~
+5 0 8193 0
+0 8 4 3
+1 10000 1000
+A
+40 2
+#5899
+branch willow~
+a willow branch~
+A small willow branch lies here.
+~
+~
+3 64 16385 0
+20 20 20 110
+3 10000 1000
+#5900
+key keep~
+the keep key~
+A small key lies here.
+~
+~
+18 0 1 0
+2 0 0 0
+1 0 -1
+#5901
+key red~
+a red key~
+A small red key lies here.
+~
+~
+18 0 1 0
+2 0 0 0
+1 0 -1
+#5902
+key black~
+a black key~
+A small black key lies here.
+~
+~
+18 0 1 0
+2 0 0 0
+1 0 -1
+#5903
+key white~
+a white key~
+A small white key lies here.
+~
+~
+18 0 1 0
+2 0 0 0
+1 0 -1
+#5904
+key brown~
+a brown key~
+A small brown key lies here.
+~
+~
+18 0 1 0
+2 0 0 0
+1 0 -1
+#5905
+key yellow~
+a yellow key~
+A small yellow key lies here.
+~
+~
+18 0 1 0
+2 0 0 0
+1 0 -1
+#5906
+key maroon~
+a maroon key~
+A small maroon key lies here.
+~
+~
+18 0 1 0
+2 0 0 0
+1 0 -1
+#5907
+key green~
+a green key~
+A small green key lies here.
+~
+~
+18 0 1 0
+2 0 0 0
+1 0 -1
+#5908
+key grey~
+a grey key~
+A small grey key lies here.
+~
+~
+18 0 1 0
+2 0 0 0
+1 0 -1
+#5909
+key royal runed~
+a runed key~
+A small runed key lies here.
+~
+~
+18 0 1 0
+2 0 0 0
+1 0 -1
+#5910
+boots fur lined~
+a pair of fur lined boots~
+Some boots lie here.
+~
+~
+9 64 65 0
+10 10 0 0
+5 10000 1500
+A
+14 10
+#5911
+pelt yeti white~
+the white pelt of a yeti~
+A white pelt lies here.
+~
+~
+9 0 1025 0
+10 10 0 0
+9 5000 750
+A
+17 -8
+#5912
+sword kopesh~
+a kopesh sword~
+A sword with a curved blade lies here.
+~
+~
+5 0 8193 0
+0 5 3 3
+13 10000 1000
+#5913
+vambraces steel~
+a pair of steel vambraces~
+A gleaming pair of vambraces lies here.
+~
+~
+9 0 256 0
+10 10 0 0
+7 5000 450
+#5914
+greaves steel~
+a pair of steel greaves~
+A gleaming pair of greaves lie here.
+~
+~
+9 0 33 0
+10 10 0 0
+7 5000 450
+#5915
+axe battle battleaxe~
+a battle axe~
+A dangerous looking battle axe rests here.
+~
+~
+5 0 8193 0
+0 4 4 3
+18 7500 1250
+#5916
+plate steel breast~
+a steel breast plate~
+A fine piece of armor, breast plate, lies here.
+~
+~
+9 0 9 0
+10 10 0 0
+10 8000 1000
+#5917
+helm steel~
+a steel helm~
+A steel helm has been left here.
+~
+~
+9 0 17 0
+10 10 0 0
+6 3000 450
+#5918
+halberd huge~
+a huge halberd~
+A huge halberd has been left here.
+~
+~
+5 64 8193 0
+0 9 2 3
+18 20000 20000
+A
+40 3
+#5919
+visor blue steel helm~
+a blue steel helm and visor~
+A helm and visor of blue steel rests here.
+~
+~
+9 0 17 0
+10 10 0 0
+8 10000 10000
+#5920
+greaves blue steel~
+a pair of blue steel greaves~
+Some greaves made of blue steel rest here.
+~
+~
+9 0 33 0
+10 10 0 0
+8 10000 10000
+#5921
+vambraces blue steel~
+a pair of blue steel vambraces~
+Some vambraces made of blue steel rest here.
+~
+~
+9 0 257 0
+10 10 0 0
+8 10000 10000
+#5922
+sword two two-handed~
+a two-handed sword~
+A large sword lies here.
+~
+~
+5 64 8193 0
+0 6 3 3
+18 20000 20000
+A
+40 2
+#5923
+visor helm steel red~
+a red steel helm and visor~
+A helm and visor made of red steel rests here.
+~
+~
+9 0 17 0
+10 10 0 0
+8 20000 20000
+#5924
+greaves red steel~
+a pair of red steel greaves~
+Some greaves made of red steel rest here.
+~
+~
+9 0 33 0
+10 10 0 0
+8 20000 20000
+#5925
+vambraces red steel~
+a pair of red steel vambraces~
+Some vambraces made of red steel rest here.
+~
+~
+9 0 257 0
+10 10 0 0
+8 20000 20000
+#5926
+glaive~
+a minotaur glaive~
+A very large glaive rests here.
+~
+~
+5 0 8193 0
+0 5 4 3
+19 45000 45000
+A
+40 1
+#5927
+helm crimson steel~
+a crimson steel helm and visor~
+A helm and visor made of crimson steel rests here.
+~
+~
+9 0 17 0
+10 10 0 0
+8 40000 40000
+#5928
+greaves crimson steel~
+a pair of crimson steel greaves~
+Some greaves made of crimson steel rest here.
+~
+~
+9 0 33 0
+10 10 0 0
+8 40000 40000
+#5929
+vambraces crimson steel~
+a pair of crimson steel vambraces~
+Some vambraces made of crimson steel rest here.
+~
+~
+9 0 257 0
+10 10 0 0
+8 40000 40000
+#5930
+mace morningstar~
+a huge morningstar~
+A huge mace rests here.
+~
+~
+5 0 8193 0
+0 7 3 6
+20 65000 65000
+A
+40 2
+#5931
+seste huge spiked brass knuckles~
+some huge spiked brass knuckles~
+A set of spiked brass knuckles lies here.
+~
+~
+5 0 8193 0
+0 4 3 1
+9 15000 15000
+#5932
+ring key multi~
+a multi-colored key ring~
+A ring of multi-colored keys rests here.
+~
+~
+15 0 5 0
+10 0 0 0
+3 500 -1
+#5933
+maul huge wooden~
+a huge wooden maul~
+A huge wooden maul rests here.
+~
+~
+5 0 8193 0
+0 5 5 6
+22 100000 100000
+#5934
+potion true site misty~
+a misty potion~
+A small misty potion rests here.
+~
+~
+10 65 1 65
+20 94 0 0
+3 5000 5000
+#5935
+pouch belt~
+a belt pouch~
+A belt pouch lies here.
+~
+~
+15 0 2049 0
+75 0 0 0
+5 3500 3500
+#5936
+spear ogre~
+an ogre spear~
+A crude spear rests here.
+~
+~
+5 0 8193 0
+0 2 5 11
+8 1000 1000
+#5937
+club ogre war~
+an ogre war club~
+A large, crude club rests here.
+~
+~
+5 0 8193 0
+0 2 6 6
+10 2500 2500
+#5938
+cloak bear skin bearskin~
+a bearskin cloak~
+A rough bearskin rests here.
+~
+~
+9 0 1025 0
+10 10 0 0
+12 3500 3500
+A
+17 -8
+#5939
+ear ring earring feathered~
+a pair of feathered earrings~
+Some feathered earrings rest here.
+~
+~
+9 0 262145 0
+10 10 0 0
+2 15000 15000
+#5940
+gauntlets ogre power~
+gauntlets of ogre power~
+Some heavy gauntlets lie here.
+~
+~
+9 33554432 129 0
+10 10 0 0
+13 75000 75000
+A
+1 2
+A
+18 5
+A
+19 5
+L
+65
+#5941
+club massive~
+a massive club~
+A massive club lies here, discarded.
+~
+~
+5 0 8193 0
+0 5 13 6
+19 15000 15000
+#5942
+cape thick fur~
+a thick fur cape~
+A thick pile of fur lies here.
+~
+~
+9 0 5 0
+10 10 0 0
+5 2500 2500
+#5943
+tunic fur lined~
+a fur lined tunic~
+A fur lined tunic rests here.
+~
+~
+9 0 9 0
+10 10 0 0
+6 1500 1500
 #ROOMS
 #5850
 The dark woods~
@@ -2057,1661 +3712,236 @@ D1
 brown door~
 33 5904 5947
 S
-#MOBILES
-#5850
-mule gibbous condm~
-Mule Gibbous~
-Mule Gibbous is here, picking squirrels from trees.
-~
-Healthy as a horse, the local folk claim that Mule Gibbous is several
-hundred years old.  Perhaps he will reveal the secrets of his longevity
-to you... for the right price of course.
-~
-2049 0 0 A 3
-50 -20 -20 2000 6d6+30
-10000 500000
-8 8 1
-P
-dungeon_master
-#5851
-knight ethereal~
-a dark ethereal knight~
-A dark ethereal knight hovers silently here.
-~
-The ethereal knight is clad in shadowy black armor.  It appears as though
-he was involved in the carnage that occurred here.  His soul is trapped
-here, as he waits for release.
-~
-38 32898 -1000 A 2
-40 -12 -12 1280 5d5+24
--1 8000 220000 25
-8 8 1
-#5852
-treant tree~
-the old treant~
-A huge, gnarled tree stands here, battered by age and nature.
-~
-The old tree looks as though the wind has battered and torn at it for
-years.  Very few leaves remain.  Its limbs are crooked and gnarled.  It
-moans as the wind pushes it back and forth.
-~
-4194404 0 0 A 2
-35 -8 -8 980 4d4+21
--1 7000 160000 48
-8 8 4 0 0 1
-#5853
-dweller cave~
-the cave dweller~
-A slimy, gross creature is here munching on a corpse.
-~
-The cave dweller looks like a mixture of several disgusting monsters.
-It has a bird's beak, huge white eyes, a furry body, and long clawed
-hands and feet.  It sees you and snarls.
-~
-100 32768 0 A 1
-25 0 0 500 3d3+15
--1 5000 80000 13
-8 8 1
-#5854
-toad rock~
-a rock toad~
-A rather large rock toad sits here, croaking loudly.
-~
-It's about the size of a cow. Small horns grow all over its body.
-~
-128 0 0 A 0
-15 8 8 180 2d2+9
--1 3000 30000 12
-6 6 1
-#5855
-willow tree~
-the weeping willow~
-A large willow tree stands here, weeping.
-~
-The weeping willow has long thins branches.  These branches seem to droop
-in anguish and dismay.  You hear a faint sound of crying.
-~
-4194306 0 1000 A 2
-35 -8 -8 980 4d4+21
--1 7000 160000 16
-8 8 5 0 0 1
-#5856
-mist mistling~
-a mistling~
-A mistling emerges from the mist surrounding you.
-~
-It looks like a thin wisp of mist that has gained substance and size.
-~
-32864 1310720 0 A 1
-25 0 0 500 3d3+15
--1 0 80000 17
-8 8 3 0 0 2
-#5857
-swamp wraith~
-the swamp wraith~
-A swamp wraith emerges from the mist here.
-~
-The swamp wraith is made of mist and is in the image of a great warrior.
-He appears to emerge from the mist.  You feel the cold radiating from his
-form as he nears you.
-~
-101 0 -1000 A 2
-33 -7 -6 872 4d4+20
--1 6600 140000 17
-8 8 1
-P
-generic_warrior
-#5858
-ogre villager~
-the ogre villager~
-The ogre villager is here, going about its chores.
-~
-You see a pitifully overworked ogre.  It is dressed in rags and shuffles
-along with its head hung low.  It sees you and cringes in mortal terror.
-~
-128 0 0 A 1
-17 6 7 232 2d2+11
--1 3400 40000 19
-8 8 2
-#5859
-warrior ogre~
-the ogre warrior~
-The ogre warrior stands here, growling fiercely.
-~
-The ogre warrior is dressed in thick fur armor.  He looks quite large and
-formidable.
-~
-101 0 -100 A 1
-23 1 2 424 3d3+14
--1 4600 70000 19
-8 8 1
-P
-generic_warrior
-#5860
-guard ogre~
-the ogre guard~
-The ogre guard is here manning his post faithfully.
-~
-The ogre guard stands here manning his post. It appears as though he would
-fight to the death before abandoning his post.
-~
-35 0 -500 A 1
-25 0 0 500 3d3+15
--1 5000 80000 19
-8 8 1
-P
-generic_warrior
-#5861
-shaman ogre~
-the ogre shaman~
-The ogre shaman is here chanting arcane words and waving his arms.
-~
-The ogre shaman is draped in thick fur cloaks and pelts.  He has all types
-of charms and holy symbols draped about him.  He looks at you and snarls.
-~
-35 8 -400 A 0
-30 -4 -4 720 4d4+18
--1 6000 110000 19
-8 8 1
-P
-generic_cleric
-#5862
-chief chieftain ogre~
-the ogre chieftain~
-The ogre chieftain is here, observing his subjects.
-~
-This is the biggest ogre you have ever seen.  He is heavily equipped and
-looks quite formidable.  He towers high above you and growls menacingly.
-~
-32803 0 -1000 A 2
-40 -12 -12 1280 5d5+24
--1 8000 220000 19
-8 8 1
-P
-generic_warrior
-#5863
-barbarian~
-the plains barbarian~
-A plains barbarian is here, clad in heavy furs.
-~
-The plains barbarian is clad in heavy furs. He seems used to the chilling
-cold and icy wastes.
-~
-69 0 0 A 1
-20 4 4 320 3d3+12
-4000 55000
-8 8 1
-P
-generic_warrior
-#5864
-yeti white~
-the white yeti~
-The white yeti crouches here snarling.
-~
-The white yeti looks like huge white snow ape.  Its long arms end in sharp
-curved talons and its mouth is full of sharp teeth.
-~
-162 1048576 -350 A 1
-17 6 7 232 2d2+11
--1 3400 40000 13
-8 8 1
-#5865
-worm ice white~
-the ice worm~
-A huge ice worm burrows through the snow here. It rears up and attacks!
-~
-The huge worm is almost 50 feet long. Its huge gaping mouth spews ice and
-snow as it charges directly at you.
-~
-4194400 0 0 A 1
-25 0 0 500 3d3+15
--1 5000 80000 8
-8 8 4 0 2 1
-#5866
-citizen minotaur~
-the minotaur citizen~
-A minotaur citizen is here, hurrying through the icy streets.
-~
-You see a rather ragged and cold minotaur.  It appears to be looking for
-a warm place to seek refuge from the cold.
-~
-68 0 0 A 1
-27 -2 -1 584 3d3+17
--1 5400 90000 32
-8 8 1
-#5867
-guard minotaur~
-the minotaur guard~
-A minotaur guard catches you trespassing and attacks!
-~
-The minotaur is clad in heavy furs.  Beneath these furs, you see the
-gleam of his armor.
-~
-38 0 -330 A 1
-29 -4 -3 673 3d3+18
--1 5800 100000 32
-8 8 1
-#5868
-warrior minotaur~
-the minotaur warrior~
-A minotaur warrior is here looking for intruders.
-~
-You see a huge minotaur that is dressed in thick furs and armor.  He has
-black fur and red eyes.  He looks quite capable of protecting the city.
-~
-39 0 -330 A 2
-31 -5 -4 769 4d4+19
--1 6200 120000 32
-8 8 1
-P
-generic_warrior
-#5869
-minotaur gatekeeper~
-the minotaur gatekeeper~
-A minotaur is here guarding the Keep of Mahn-Tor.
-~
-The minotaur stands rigidly before the gates of the keep.  It looks quite
-miserable standing in the driven snow and ice.
-~
-35 0 -1000 A 3
-43 -15 -14 1480 5d5+26
--1 8600 280000 32
-8 8 1
-P
-generic_warrior
-#5870
-minotaur high guard~
-the high minotaur guard~
-The minotaur high guard is here guarding the Keep.
-~
-The high guard is dressed in blue plate armor.  He looks quite dangerous
-and skilled.
-~
-35 0 -1000 A 2
-37 -10 -9 1096 4d4+23
--1 7400 180000 32
-8 8 1
-P
-generic_warrior
-#5871
-minotaur royal guard~
-the royal minotaur guard~
-The royal minotaur guard considers you an intruder and attacks!
-~
-The royal guard is quite huge. He is dressed in heavy red armor and wields
-a huge glaive.  He looks quite capable of protecting the keep.
-~
-35 0 -1000 A 2
-39 -12 -11 1217 4d4+24
--1 7800 200000 32
-8 8 1
-P
-generic_warrior
-#5872
-guard minotaur elite~
-the elite minotaur guard~
-The elite minotaur guard sees you and attacks!
-~
-This minotaur wields a huge morningstar and is clad in heavy crimson plate
-and furs.
-~
-35 0 -1000 A 3
-41 -13 -12 1345 5d5+25
--1 8200 240000 32
-8 8 1
-P
-generic_warrior
-#5873
-girl harem slave~
-the harem girl~
-A harem girl cowers here in fear.
-~
-She looks quite attractive.  Her low cut gown reveals why she was chosen
-to be in the harem.
-~
-130 0 1000 A 0
-5 16 16 20 1d1+3
-1000 500
-8 8 2
-#5874
-butler minotaur~
-the minotaur butler~
-A minotaur butler stands here rigidly, awaiting orders.
-~
-He looks quite regal and refined to be a minotaur.
-~
-100 0 0 A 2
-31 -5 -4 769 4d4+19
--1 6200 120000 32
-8 8 1
-#5875
-keeper minotaur ring~
-the minotaur ring-keeper~
-The minotaur ring-keeper stands guarding his post.
-~
-The ring-keeper is a huge minotaur.  You notice a huge ring of multicolored
-keys hanging from his belt.  He wears huge, spiked brass knuckles.
-~
-35 0 2224 A 2
-40 -12 -12 1280 5d5+24
--1 8000 220000 32
-8 8 1
-P
-generic_warrior
-#5876
-gorak minotaur warrior master~
-Gorak~
-Gorak, the minotaur master warrior, is here practicing his skills.
-~
-Gorak is huge!  His bulging muscles are confined beneath heavy armor.
-He is the master of the warrior guild of Mahn-Tor.
-~
-32803 0 -300 A 3
-46 -17 -16 1693 5d5+28
--1 9200 360000 32
-8 8 1
-P
-generic_warrior
-#5877
-darkoth minotaur psionist master~
-Darkoth~
-Darkoth, the minotaur psionist, stands here grinning wickedly.
-~
-Darkoth is a living incarnation of evil.  He radiates a dark aura, sending
-a cold chill down your spine.  He is the evil psionist master of Mahn-Tor.
-~
-32803 1073741824 -1000 A 0
-46 -17 -16 1693 5d5+28
--1 9200 360000 32
-8 8 1
-P
-generic_psi
-#5878
-tyrgoth minotaur paladin master~
-Tyrgoth~
-Tyrgoth, the minotaur paladin, is here worshipping silently.
-~
-Tyrgoth is the minotaur incarnation of good.  You feel safe and at ease
-in his presence.  He is the leader of the Mahn-Tor paladins.
-~
-32803 0 1000 A 3
-46 -17 -16 1693 5d5+28
--1 9200 360000 32
-8 8 1
-P
-generic_paladin
-#5879
-amyrok minotaur mage master~
-Amyrok~
-Amyrok, the minotaur arch mage, is here chanting arcane spells.
-~
-Amyrok is a small minotaur.  He is clad in loose robes and emits an aura
-of power.  He appears quite dangerous, despite his size.  He is the leader
-of the mage's of Mahn-Tor.
-~
-32803 8 300 A 0
-46 -17 -16 1693 5d5+28
--1 9200 360000 32
-8 8 1
-P
-generic_mage
-#5880
-sumaron minotaur cleric master~
-Sumaron~
-Sumaron, master cleric of Mahn-Tor, is here looking holy.
-~
-Sumaron is clad in white glowing robes.  He is goodness incarnate.  He is
-the master of all the clerics of Mahn-Tor.
-~
-32803 33554432 1000 A 0
-46 -17 -16 1693 5d5+28
--1 9200 360000 32
-8 8 1
-P
-generic_cleric
-#5881
-nasturn minotaur druid master~
-Nasturn~
-Nasturn, the minotaur druid, is here studying the arts of nature.
-~
-Nasturn is quite a natural looking minotaur.  He is dressed in leather and
-wears no metal of any type.  He looks at you and smiles.
-~
-32803 33554432 500 A 0
-46 -17 -16 1693 5d5+28
--1 9200 360000 32
-8 8 1
-P
-generic_druid
-#5882
-belrak minotaur ranger master~
-Belrak~
-Belrak, the minotaur ranger, looks unhappy about having visitors.
-~
-Belrak is clad in green and brown leather.  He looks quite agile and thin,
-when compared to the normal minotaur.  He looks at you with a slight smirk.
-~
-32803 0 500 A 2
-46 -17 -16 1693 5d5+28
--1 9200 360000 32
-8 8 1
-P
-generic_ranger
-#5883
-dorgar minotaur thief master~
-Dorgar~
-Dorgar, the minotaur thief, is here hiding in the shadows.
-~
-Dorgar is clad all in black.  He is tall and slender, unlike most minotaur's.
-He appears to be quite a skilled thief.
-~
-32803 0 -500 A 1
-46 -17 -16 1693 5d5+28
--1 9200 360000 32
-8 8 1
-P
-generic_thief
-#5884
-mahn-tor minotaur grand master~
-Mahn-Tor~
-Mahn-Tor, the minotaur grand master, is looking warily at you.
-~
-Mahn-Tor towers above you. He is simply huge.  Mahn-Tor is clad in the best
-of armor and robes.  He wields the largest axe you have ever seen.  You can
-see why Mahn-Tor is the leader of the minotaur's.  He is awe-inspiring.
-~
-32803 128 -500 A 3
-50 -20 -20 2000 6d6+50
--1 25000 500000 32
-8 8 1
-P
-generic_warrior
-#OBJECTS
-#5850
-gloves combat~
-some minotaur combat gloves~
-A pair of metal plated gloves lie here.
-~
-~
-9 0 129 0
-10 10 0 0
-6 10000 2500
-A
-40 1
-#5851
-spiked armor garde~
-a suit of spiked garde armor~
-Spiked chainmail armor lies here.
-~
-~
-9 0 9 0
-10 10 0 0
-8 25000 5000
-A
-19 2
-#5852
-greaves black~
-some black minotaur greaves~
-Some black metal greaves lie here.
-~
-~
-9 0 33 0
-10 10 0 0
-9 25000 5000
-#5853
-vambraces black~
-some black minotaur vambraces~
-Some black metal vambraces lie here.
-~
-~
-9 0 257 0
-10 10 0 0
-9 25000 5000
-#5854
-rod weaponry~
-a rod of weaponry~
-A shiny metal rod lies here.
-~
-~
-5 321 8193 65
-0 5 5 6
-24 50000 10000
-A
-40 3
-#5855
-cloak midnight black~
-a midnight black cloak~
-A pile of black cloth lies here.
-~
-~
-15 0 1025 0
-150 0 0 0
-3 25000 2500
-A
-23 -3
-#5856
-neckguard collar black~
-a black metal neckguard~
-A black metal collar rests here.
-~
-~
-9 64 5 2684354560
-10 10 0 0
-10 10000 1500
-A
-4 1
-#5857
-spiked gauntlets~
-some spiked gauntlets~
-A pair of spiked gauntlets lie here.
-~
-~
-9 0 129 0
-13 13 0 0
-10 15000 2500
-A
-19 3
-#5858
-shield shadow~
-a shadow shield~
-A shadowy shield rests here.
-~
-~
-9 0 513 0
-15 15 0 0
-15 50000 7500
-A
-23 -3
-#5859
-nightbringer sword shortsword~
-a shortsword named 'NightBringer'~
-A very evil looking shortsword lies here.
-~
-~
-5 0 8193 0
-0 5 4 11
-9 75000 10000
-A
-40 3
-#5860
-helm golden~
-a golden helm~
-A helm pure gold rests here.
-~
-~
-9 0 17 0
-15 15 0 0
-15 25000 5000
-A
-4 1
-A
-3 1
-#5861
-breast golden plate~
-a golden breast plate~
-A golden breast plate lies here.
-~
-~
-9 0 9 0
-15 15 0 0
-18 35000 6500
-A
-13 25
-#5862
-cape white silk~
-a billowing white cape ~
-A pile of white silk lies here.
-~
-~
-9 0 5 0
-15 15 0 0
-5 15000 3500
-A
-9 20
-#5863
-shield tower~
-a huge tower shield~
-A huge shield lies here.
-~
-~
-9 0 513 0
-10 10 0 0
-14 10000 1500
-#5864
-dawnbringer mace huge~
-a huge mace named 'DawnBringer'~
-A huge mace lies here.
-~
-~
-5 0 8193 0
-0 5 5 6
-24 50000 10000
-A
-40 3
-#5865
-spectacles rimmed~
-a pair of wire rimmed spectacles~
-A pair of wire rimmed spectacles rests here.
-~
-~
-9 0 17 0
-10 10 0 0
-2 25000 2500
-A
-3 4
-#5866
-ring banded gold~
-a gold silver banded ring~
-A small ring made of gold and silver bands lies here.
-~
-~
-9 65 3 0
-10 10 0 0
-2 25000 2500
-A
-12 30
-A
-9 10
-A
-17 -15
-#5867
-globe minor~
-a minor globe of invulnerability~
-A small globe rests here.
-~
-~
-9 0 16385 0
-35 35 0 0
-1 50000 7500
-A
-25 -5
-A
-23 -5
-#5868
-staff gnarled oaken~
-a gnarled oaken staff~
-A gnarled staff lies here.
-~
-~
-5 0 8193 0
-0 4 4 6
-10 35000 5000
-A
-40 3
-#5869
-girdle pouches many~
-a girdle of many pouches~
-A girdle lies here.
-~
-~
-15 0 2049 0
-500 0 0 0
-5 15000 1500
-#5870
-robe woolen~
-a heavy woolen robe~
-A robe lies here.
-~
-~
-9 0 1025 0
-15 15 0 0
-10 15000 1000
-#5871
-broach ivory~
-an ivory broach of life~
-A small ivory broach lies here.
-~
-~
-9 0 5 67109012
-12 12 0 0
-5 51200 25600
-A
-13 100
-#5872
-manual book~
-a manual of healing arts~
-A small book lies here.
-~
-~
-2 0 16385 0
-30 103 65 28
-5 15000 2500
-#5873
-mace huge mithril~
-a huge mithril mace~
-A huge mithril  mace.
-~
-~
-5 0 8193 0
-0 4 4 6
-13 25000 5000
-A
-40 2
-#5874
-symbol holy golden~
-a golden holy symbol~
-A small holy symbol on a golden chain lies here.
-~
-~
-9 0 5 0
-10 10 0 0
-3 10000 1000
-#5875
-ring marble thick~
-a thick marble ring~
-A thick ring made of marble lies here.
-~
-~
-9 64 3 0
-20 20 0 0
-5 10000 1000
-#5876
-bracelet thick marble~
-a thick marble bracelet~
-A thick bracelet made of marble lies here.
-~
-~
-9 64 4097 0
-20 20 0 0
-8 30000 3000
-A
-5 1
-A
-17 -15
-#5877
-boots striding~
-boots of striding~
-A pair of leather boots have been left here.
-~
-~
-9 64 65 0
-15 15 0 0
-5 45000 4500
-A
-14 70
-#5878
-cloak icy~
-an icy white cloak~
-An icy pile of white cloth lies here.
-~
-~
-9 65 1025 0
-10 10 0 0
-5 25000 2500
-A
-15 -8
-#5879
-staff ice~
-an ice staff~
-A staff made of ice rests here.
-~
-~
-5 64 8193 0
-0 6 3 6
-13 45000 7500
-A
-18 2
-A
-12 20
-#5880
-ring carved wooden~
-a carved wooden ring~
-A wooden ring lies here.
-~
-~
-9 0 3 0
-10 10 0 0
-3 25000 2500
-A
-40 2
-#5881
-horn life~
-the horn of life~
-A severed minotaur horn lies here.
-~
-~
-3 0 16385 0
-30 15 15 103
-5 25000 2500
-#5882
-belt life~
-the belt of life~
-A strange belt lies here.
-~
-~
-9 0 2049 0
-13 13 0 0
-9 50000 5500
-A
-5 3
-#5883
-stone blood red~
-a blood red stone~
-A blood red stone lies here collecting dust.
-~
-~
-11 0 1064961 0
-0 0 0 0
-2 45000 4500
-A
-13 20
-#5884
-bow stick~
-a huge bow stick~
-A huge bow stick rests here.
-~
-~
-5 0 8193 0
-0 3 7 7
-15 35000 3500
-A
-40 3
-#5885
-pack leather~
-a small leather pack~
-A small leather pack rests here.
-~
-~
-15 0 131073 0
-200 0 0 0
-9 1000 250
-#5886
-hood black leather~
-a black leather hood~
-A hood made of black leather rests here.
-~
-~
-9 0 17 0
-15 15 0 0
-5 25000 2500
-#5887
-sleeves black leather~
-a pair of black leather sleeves~
-Some leather sleeves lie here.
-~
-~
-9 0 257 0
-17 17 0 0
-5 3500 1000
-#5888
-pants black leather~
-a pair of black leather pants~
-Some leather pants lie here.
-~
-~
-9 0 33 0
-17 17 0 0
-5 15000 1500
-#5889
-sword shortsword~
-a wicked shortsword~
-A wicked looking shortsword lies here.
-~
-~
-5 0 8193 0
-0 3 5 11
-11 50000 5000
-A
-40 2
-#5890
-globe major~
-a major globe of invulnerability~
-A large globe rests here, pulsing uneasily.
-~
-~
-11 65 16385 65
-0 0 0 0
-1 100000 25000
-A
-17 -20
-A
-24 -5
-#5891
-chainmail suit~
-a suit of black minotaur chainmail~
-A huge pile of black chainmail rests here.
-~
-~
-9 0 9 0
-20 20 0 0
-12 100000 10000
-A
-1 2
-A
-5 2
-#5892
-buckler spiked~
-a spiked buckler~
-A small spiked buckler rests here.
-~
-~
-9 0 513 0
-10 10 0 0
-5 22500 5000
-A
-19 3
-#5893
-ring studded~
-a jewel studded ring~
-A small studded ring lies here.
-~
-~
-9 64 3 0
-10 10 0 0
-1 5000 1000
-A
-17 -15
-#5894
-helm horned~
-a horned minotaur helm~
-A small horned helm rests here.
-~
-~
-9 0 17 0
-10 10 0 0
-8 20000 2000
-#5895
-axe great mahntor~
-Mahn-Tor's great axe~
-An extremely huge axe is resting here.
-~
-~
-5 66 8193 65
-0 6 5 3
-26 100000 25000
-A
-40 4
-#5896
-armor ethereal~
-a suit of ethereal plate~
-A suit of shimmering plate armor rests here.
-~
-~
-9 33554432 9 0
-15 15 0 0
-1 125000 45000
-A
-25 -5
-A
-40 3
-#5897
-helm ethereal~
-an ethereal helm~
-A shimmering helm rests here.
-~
-~
-9 0 17 0
-10 10 0 0
-5 75000 23500
-A
-2 3
-#5898
-blade ethereal~
-an ethereal blade~
-A shimmering blade lies here.
-~
-~
-5 0 8193 0
-0 8 4 3
-1 10000 1000
-A
-40 2
-#5899
-branch willow~
-a willow branch~
-A small willow branch lies here.
-~
-~
-3 64 16385 0
-20 20 20 110
-3 10000 1000
-#5900
-key keep~
-the keep key~
-A small key lies here.
-~
-~
-18 0 1 0
-2 0 0 0
-1 0 -1
-#5901
-key red~
-a red key~
-A small red key lies here.
-~
-~
-18 0 1 0
-2 0 0 0
-1 0 -1
-#5902
-key black~
-a black key~
-A small black key lies here.
-~
-~
-18 0 1 0
-2 0 0 0
-1 0 -1
-#5903
-key white~
-a white key~
-A small white key lies here.
-~
-~
-18 0 1 0
-2 0 0 0
-1 0 -1
-#5904
-key brown~
-a brown key~
-A small brown key lies here.
-~
-~
-18 0 1 0
-2 0 0 0
-1 0 -1
-#5905
-key yellow~
-a yellow key~
-A small yellow key lies here.
-~
-~
-18 0 1 0
-2 0 0 0
-1 0 -1
-#5906
-key maroon~
-a maroon key~
-A small maroon key lies here.
-~
-~
-18 0 1 0
-2 0 0 0
-1 0 -1
-#5907
-key green~
-a green key~
-A small green key lies here.
-~
-~
-18 0 1 0
-2 0 0 0
-1 0 -1
-#5908
-key grey~
-a grey key~
-A small grey key lies here.
-~
-~
-18 0 1 0
-2 0 0 0
-1 0 -1
-#5909
-key royal runed~
-a runed key~
-A small runed key lies here.
-~
-~
-18 0 1 0
-2 0 0 0
-1 0 -1
-#5910
-boots fur lined~
-a pair of fur lined boots~
-Some boots lie here.
-~
-~
-9 64 65 0
-10 10 0 0
-5 10000 1500
-A
-14 10
-#5911
-pelt yeti white~
-the white pelt of a yeti~
-A white pelt lies here.
-~
-~
-9 0 1025 0
-10 10 0 0
-9 5000 750
-A
-17 -8
-#5912
-sword kopesh~
-a kopesh sword~
-A sword with a curved blade lies here.
-~
-~
-5 0 8193 0
-0 5 3 3
-13 10000 1000
-#5913
-vambraces steel~
-a pair of steel vambraces~
-A gleaming pair of vambraces lies here.
-~
-~
-9 0 256 0
-10 10 0 0
-7 5000 450
-#5914
-greaves steel~
-a pair of steel greaves~
-A gleaming pair of greaves lie here.
-~
-~
-9 0 33 0
-10 10 0 0
-7 5000 450
-#5915
-axe battle battleaxe~
-a battle axe~
-A dangerous looking battle axe rests here.
-~
-~
-5 0 8193 0
-0 4 4 3
-18 7500 1250
-#5916
-plate steel breast~
-a steel breast plate~
-A fine piece of armor, breast plate, lies here.
-~
-~
-9 0 9 0
-10 10 0 0
-10 8000 1000
-#5917
-helm steel~
-a steel helm~
-A steel helm has been left here.
-~
-~
-9 0 17 0
-10 10 0 0
-6 3000 450
-#5918
-halberd huge~
-a huge halberd~
-A huge halberd has been left here.
-~
-~
-5 64 8193 0
-0 9 2 3
-18 20000 5000
-A
-40 3
-#5919
-visor blue steel helm~
-a blue steel helm and visor~
-A helm and visor of blue steel rests here.
-~
-~
-9 0 17 0
-10 10 0 0
-8 10000 2500
-#5920
-greaves blue steel~
-a pair of blue steel greaves~
-Some greaves made of blue steel rest here.
-~
-~
-9 0 33 0
-10 10 0 0
-8 10000 2500
-#5921
-vambraces blue steel~
-a pair of blue steel vambraces~
-Some vambraces made of blue steel rest here.
-~
-~
-9 0 257 0
-10 10 0 0
-8 10000 2500
-#5922
-sword two two-handed~
-a two-handed sword~
-A large sword lies here.
-~
-~
-5 64 8193 0
-0 6 3 3
-18 20000 2000
-A
-40 2
-#5923
-visor helm steel red~
-a red steel helm and visor~
-A helm and visor made of red steel rests here.
-~
-~
-9 0 17 0
-10 10 0 0
-8 20000 5000
-#5924
-greaves red steel~
-a pair of red steel greaves~
-Some greaves made of red steel rest here.
-~
-~
-9 0 33 0
-10 10 0 0
-8 20000 5000
-#5925
-vambraces red steel~
-a pair of red steel vambraces~
-Some vambraces made of red steel rest here.
-~
-~
-9 0 257 0
-10 10 0 0
-8 20000 5000
-#5926
-glaive~
-a minotaur glaive~
-A very large glaive rests here.
-~
-~
-5 0 8193 0
-0 5 4 3
-19 45000 5000
-A
-40 1
-#5927
-helm crimson steel~
-a crimson steel helm and visor~
-A helm and visor made of crimson steel rests here.
-~
-~
-9 0 17 0
-10 10 0 0
-8 40000 7500
-#5928
-greaves crimson steel~
-a pair of crimson steel greaves~
-Some greaves made of crimson steel rest here.
-~
-~
-9 0 33 0
-10 10 0 0
-8 40000 7500
-#5929
-vambraces crimson steel~
-a pair of crimson steel vambraces~
-Some vambraces made of crimson steel rest here.
-~
-~
-9 0 257 0
-10 10 0 0
-8 40000 7500
-#5930
-mace morningstar~
-a huge morningstar~
-A huge mace rests here.
-~
-~
-5 0 8193 0
-0 7 3 6
-20 65000 8500
-A
-40 2
-#5931
-seste huge spiked brass knuckles~
-some huge spiked brass knuckles~
-A set of spiked brass knuckles lies here.
-~
-~
-5 0 8193 0
-0 4 3 1
-9 15000 1500
-#5932
-ring key multi~
-a multi-colored key ring~
-A ring of multi-colored keys rests here.
-~
-~
-15 0 5 0
-10 0 0 0
-3 500 -1
-#5933
-maul huge wooden~
-a huge wooden maul~
-A huge wooden maul rests here.
-~
-~
-5 0 8193 0
-0 5 5 6
-22 100000 20000
-#5934
-potion true site misty~
-a misty potion~
-A small misty potion rests here.
-~
-~
-10 65 1 65
-20 94 0 0
-3 5000 650
-#5935
-pouch belt~
-a belt pouch~
-A belt pouch lies here.
-~
-~
-15 0 2049 0
-75 0 0 0
-5 3500 850
-#5936
-spear ogre~
-an ogre spear~
-A crude spear rests here.
-~
-~
-5 0 8193 0
-0 2 5 11
-8 1000 500
-#5937
-club ogre war~
-an ogre war club~
-A large, crude club rests here.
-~
-~
-5 0 8193 0
-0 2 6 6
-10 2500 750
-#5938
-cloak bear skin bearskin~
-a bearskin cloak~
-A rough bearskin rests here.
-~
-~
-9 0 1025 0
-10 10 0 0
-12 3500 900
-A
-17 -8
-#5939
-ear ring earring feathered~
-a pair of feathered earrings~
-Some feathered earrings rest here.
-~
-~
-9 0 262145 0
-10 10 0 0
-2 15000 5000
-#5940
-gauntlets ogre power~
-gauntlets of ogre power~
-Some heavy gauntlets lie here.
-~
-~
-9 33554432 129 0
-10 10 0 0
-13 75000 50000
-A
-1 2
-A
-18 5
-A
-19 5
-#5941
-club massive~
-a massive club~
-A massive club lies here, discarded.
-~
-~
-5 0 8193 0
-0 5 13 6
-19 15000 3500
-#5942
-cape thick fur~
-a thick fur cape~
-A thick pile of fur lies here.
-~
-~
-9 0 5 0
-10 10 0 0
-5 2500 550
-#5943
-tunic fur lined~
-a fur lined tunic~
-A fur lined tunic rests here.
-~
-~
-9 0 9 0
-10 10 0 0
-6 1500 450
 #ZONE
 #580
 Mahn-Tor Keep~
 5949 30 2
-M 0 5851 3 5857     Ethereal Knight
-E 1 5898 6 16		Ethereal Blade
-E 2 5896 6 5		Ethereal Plate
-E 3 5897 6 6		Ethereal Helm
-M 0 5852 3 5864     Evil Treant
-M 0 5853 10 5866    Cave Dweller
-M 0 5854 8 5861     Rock Toad
-M 0 5854 8 5862     Rock Toad
-M 0 5854 8 5863     Rock Toad
-M 0 5854 8 5869     Rock Toad
-M 0 5855 1 5880     Weeping Willow
-G 1 5899 15 		Willow Branch
-M 0 5856 6 5882     Mistling
-M 0 5856 6 5887     Mistling
-M 0 5856 6 5883     Mistling
-M 0 5857 1 5886     Swamp Wraith
-G 1 5934 250 		Misty Potion
-M 0 5858 10 5896    Ogre Villager
-E 1 5935 15 13		Belt Pouch
-M 0 5858 10 5893    Ogre Villager
-E 1 5935 15 13		Belt Pouch
-M 0 5858 10 5895    Ogre Villager
-M 0 5858 10 5898    Ogre Villager
-M 0 5858 10 5894    Ogre Villager
-M 0 5859 4 5897     Ogre Warrior
-E 1 5936 25 16		Ogre Spear
-M 0 5859 4 5892     Ogre Warrior
-E 1 5936 25 16		Ogre Spear
-M 0 5859 4 5898     Ogre Warrior
-E 1 5936 25 16		Ogre Spear
-M 0 5859 4 5896     Ogre Warrior
-E 1 5936 25 16		Ogre Spear
-M 0 5860 4 5898     Ogre Guard
-E 1 5937 25 16		Ogre Club
-M 0 5860 4 5892     Ogre Guard
-E 1 5937 25 16		Ogre Club
-M 0 5860 4 5891     Ogre Guard
-E 1 5937 25 16		Ogre Club
-M 0 5860 4 5891     Ogre Guard
-E 1 5937 25 16		Ogre Club
-M 0 5861 1 5899     Ogre Shaman
-E 1 5938 0 12		Bearskin Cloak
-E 2 5939 0 6		Feathered Earings
-M 0 5862 1 5900     Ogre Chieftain
-E 1 5940 0 9		Gauntlets of Ogre Power
-E 2 5941 0 16		Massive Club
-M 0 5863 3 5901     Plains Barbarian
-E 1 5942 20 4		Thick Fur Cape
-E 2 5943 20 5		Fur Lined Tunic
-E 3 5910 20 8		Fur Lined Boots
-M 0 5863 3 5904     Plains Barbarian
-E 1 5942 20 4		Thick Fur Cape
-E 2 5943 20 5		Fur Lined Tunic
-E 3 5910 20 8		Fur Lined Boots
-M 0 5863 3 5909     Plains Barbarian
-E 1 5942 20 4		Thick Fur Cape
-E 2 5943 20 5		Fur Lined Tunic
-E 3 5910 20 8		Fur Lined Boots
-M 0 5864 3 5907     White Yeti
-E 1 5911 20 12		Pelt of the Yeti
-M 0 5864 3 5909     White Yeti
-E 1 5911 20 12		Pelt of the Yeti
-M 0 5864 3 5905     White Yeti
-E 1 5911 20 12		Pelt of the Yeti
-M 0 5865 3 5902     White Ice Worm
-M 0 5865 3 5904     White Ice Worm
-M 0 5865 3 5906     White Ice Worm
-M 0 5866 5 5913     Minotaur Citizen
-E 1 5912 20 16		Kopesh Sword
-M 0 5866 5 5917     Minotaur Citizen
-E 1 5912 20 16		Kopesh Sword
-M 0 5866 5 5915     Minotaur Citizen
-E 1 5912 20 16		Kopesh Sword
-M 0 5866 5 5914     Minotaur Citizen
-E 1 5912 20 16		Kopesh Sword
-M 0 5866 5 5920     Minotaur Citizen
-E 1 5912 20 16		Kopesh Sword
-M 0 5867 3 5918     Minotaur Guard
-E 1 5913 0 10		Steel Vambraces
-E 2 5914 0 7		Steel Greaves
-E 3 5915 0 16		Battle Axe
-M 0 5867 3 5916     Minotaur Guard
-E 1 5913 0 10		Steel Vambraces
-E 2 5914 0 7		Steel Greaves
-E 3 5915 0 16		Battle Axe
-M 0 5867 3 5912     Minotaur Guard
-E 1 5913 0 10		Steel Vambraces
-E 2 5914 0 7		Steel Greaves
-E 3 5915 0 16		Battle Axe
-M 0 5868 3 5917     Minotaur Warrior
-E 1 5916 0 5		Steel Plate
-E 2 5917 0 6		Steel Helm
-E 3 5918 0 16		Huge Halberd
-M 0 5868 3 5926     Minotaur Warrior
-E 1 5916 0 5		Steel Plate
-E 2 5917 0 6		Steel Helm
-E 3 5918 0 16		Huge Halberd
-M 0 5868 3 5928     Minotaur Warrior
-E 1 5916 0 5		Steel Plate
-E 2 5917 0 6		Steel Helm
-E 3 5918 0 16		Huge Halberd
-M 0 5869 1 5927     Minotaur GateKeeper
-G 1 5900 1 		Keep Key
-M 0 5870 2 5930     Minotaur High Guard
-E 1 5919 0 6		Blue Steel Visor
-E 2 5920 0 7		Blue Steel Greaves
-E 3 5921 0 10		Blue Steel Vambraces
-E 4 5916 0 5		Steel Plate
-E 5 5922 0 16		Two-Handed Sword
-M 0 5870 2 5929     Minotaur High Guard
-E 1 5919 0 6		Blue Steel Visor
-E 2 5920 0 7		Blue Steel Greaves
-E 3 5921 0 10		Blue Steel Vambraces
-E 4 5916 0 5		Steel Plate
-E 5 5922 0 16		Two-Handed Sword
-M 0 5871 2 5933     Minotaur Royal Guard
-E 1 5923 0 6		Red Steel Visor
-E 2 5924 0 7		Red Steel Greaves
-E 3 5925 0 10		Red Steel Vambraces
-E 4 5916 0 5		Steel Plate
-E 5 5926 0 16		Glaive
-M 0 5871 2 5932     Minotaur Royal Guard
-E 1 5923 0 6		Red Steel Visor
-E 2 5924 0 7		Red Steel Greaves
-E 3 5925 0 10		Red Steel Vambraces
-E 4 5916 0 5		Steel Plate
-E 5 5926 0 16		Glaive
-M 0 5872 2 5935     Minotaur Elite Guard
-E 1 5927 0 6		Crimson Steel Visor
-E 2 5928 0 7		Crimson Steel Greaves
-E 3 5929 0 10		Crimson Steel Vambraces
-E 4 5916 0 5		Steel Plate
-E 5 5930 0 16		Morning Star
-M 0 5872 2 5935     Minotaur Elite Guard
-E 1 5927 0 6		Crimson Steel Visor
-E 2 5928 0 7		Crimson Steel Greaves
-E 3 5929 0 10		Crimson Steel Vambraces
-E 4 5916 0 5		Steel Plate
-E 5 5930 0 16		Morning Star
-G 6 5909 1 		Royal Key
-M 0 5873 5 5943     Harem Girl
-M 0 5873 5 5943     Harem Girl
-M 0 5873 5 5943     Harem Girl
-M 0 5873 5 5943     Harem Girl
-M 0 5873 5 5943     Harem Girl
-M 0 5874 1 5945     Minotaur Butler
-M 0 5875 1 5937     Minotaur Key Holder
-E 1 5931 0 17		Huge Spiked Seste
-E 2 5932 1 13		Multi-Colored Key Ring
-P 1 5901 1 5932		Red Key
-P 2 5902 1 5932		Black Key
-P 3 5903 1 5932		White Key
-P 4 5904 1 5932		Brown Key
-P 5 5905 1 5932		Yellow Key
-P 6 5906 1 5932		Maroon Key
-P 7 5907 1 5932		Green Key
-P 8 5908 1 5932		Grey Key
-E 10 5933 0 16		Huge Maul
-M 0 5876 1 5922     Gorak (Minotaur Warrior)
-E 1 5850 0 9		Minotaur Combat Gloves
-E 2 5851 0 5		Spiked Garde Armor
-E 3 5852 0 7		Black Minotaur Greaves
-E 4 5853 0 10		Black Minotaur Vambraces
-E 5 5854 0 16		Rod of Weaponry
-M 0 5877 1 5923     Darkoth (Minotaur Anti-Paladin)
-E 1 5855 0 12		Pitch Black Cloak
-E 2 5856 0 4		Black Plate Neckguard
-E 3 5857 0 9		Spiked Gauntlets
-E 4 5858 0 11		Shadow Shield
-E 5 5859 0 16		NightBringer
-M 0 5878 1 5924     Tyrgoth (Minotaur Paladin)
-E 1 5860 0 6		Gold Helm and Visor
-E 2 5861 0 5		Gilded Gold Breast Plate
-E 3 5862 0 4		Billowing White Cape
-E 4 5863 0 11		Huge Tower Shield
-E 5 5864 0 16		DawnBringer
-M 0 5879 1 5941     Amyrok (Minotaur Mage)
-E 1 5865 0 1		Gold Rimmed Specs
-E 2 5866 0 2		Banded Ring
-E 3 5867 0 12		Minor Globe of Invulnerability
-E 4 5868 0 16		Gnarled Magius Staff
-E 5 5869 0 13		Girdle of Many Pouches
-M 0 5880 1 5940     Sumaron (Minotaur Cleric)
-E 1 5870 0 12		Heavy Woolen Robe
-E 2 5871 0 3		Broach of Life
-E 3 5872 0 17		Manual of Healing Arts
-E 4 5873 0 16		Mithril Mace
-E 5 5874 0 4		Holy Symbol
-M 0 5881 1 5944     Nasturn (Minotaur Druid)
-E 1 5875 0 1		Marble Ring
-E 2 5876 0 15		Marble Bracelet
-E 3 5877 0 8		Boots of Striding
-E 4 5878 0 12		Icy White Cloak
-E 5 5879 0 16		Ice Staff
-M 0 5882 1 5949     Belrak (Minotaur Ranger)
-E 1 5880 0 2		Carved Wooden Ring
-E 2 5881 0 17		Horn of Life
-E 3 5882 0 13		Belt of Life
-G 4 5883 0 		Blood Red Stone
-E 5 5884 0 16		Huge CrossBow
-M 0 5883 1 5948     Dorgar (Minotaur Thief)
-E 1 5885 0 12		Small Leather Pack
-E 2 5886 0 6		Black Leather Hood
-E 3 5887 0 10		Black Leather Sleeves
-E 4 5888 0 7		Black Leather Pants
-E 5 5889 0 16		Wicked Short Sword
-M 0 5884 1 5946     Mahn-Tor (Minotaur King)
-E 1 5890 0 12		Major Globe of Invulnerability
-E 2 5891 0 5		Black Minotaur Chainmail
-E 3 5892 0 14		Spiked Buckler
-E 4 5893 0 2		Studded Ring
-E 5 5894 0 6		Horned Minotaur Helm
-E 6 5895 0 16		Mahn-Tor's Great Axe
-*M 0 26 1 2215		Mule Gibbous (CON DM)
-D 0 5927 1 2        Set Door States at Reset
-D 0 5929 3 2
-D 0 5933 1 1
-D 0 5935 1 2
-D 0 5936 3 2
-D 0 5938 1 2
-D 0 5938 3 2
-D 0 5939 1 2
-D 0 5939 3 2
-D 0 5942 1 2
-D 0 5942 3 2
-D 0 5947 1 2
-D 0 5948 3 2
-D 0 5912 2 1
+M 0     5851     3     5857    Ethereal Knight
+E 1     5898     6     16    Ethereal Blade
+E 2     5896     6     5    Ethereal Plate
+E 3     5897     6     6    Ethereal Helm
+M 0     5852     3     5864    Evil Treant
+M 0     5853     10     5866    Cave Dweller
+M 0     5854     8     5861    Rock Toad
+M 0     5854     8     5862    Rock Toad
+M 0     5854     8     5863    Rock Toad
+M 0     5854     8     5869    Rock Toad
+M 0     5855     1     5880    Weeping Willow
+G 1     5899     15          Willow Branch
+M 0     5856     6     5882    Mistling
+M 0     5856     6     5887    Mistling
+M 0     5856     6     5883    Mistling
+M 0     5857     1     5886    Swamp Wraith
+G 1     5934     250          Misty Potion
+M 0     5858     10     5896    Ogre Villager
+E 1     5935     15     13    Belt Pouch
+M 0     5858     10     5893    Ogre Villager
+E 1     5935     15     13    Belt Pouch
+M 0     5858     10     5895    Ogre Villager
+M 0     5858     10     5898    Ogre Villager
+M 0     5858     10     5894    Ogre Villager
+M 0     5859     4     5897    Ogre Warrior
+E 1     5936     25     16    Ogre Spear
+M 0     5859     4     5892    Ogre Warrior
+E 1     5936     25     16    Ogre Spear
+M 0     5859     4     5898    Ogre Warrior
+E 1     5936     25     16    Ogre Spear
+M 0     5859     4     5896    Ogre Warrior
+E 1     5936     25     16    Ogre Spear
+M 0     5860     4     5898    Ogre Guard
+E 1     5937     25     16    Ogre Club
+M 0     5860     4     5892    Ogre Guard
+E 1     5937     25     16    Ogre Club
+M 0     5860     4     5891    Ogre Guard
+E 1     5937     25     16    Ogre Club
+M 0     5860     4     5891    Ogre Guard
+E 1     5937     25     16    Ogre Club
+M 0     5861     1     5899    Ogre Shaman
+E 1     5938     0     12    Bearskin Cloak
+E 2     5939     0     6    Feathered Earings
+M 0     5862     1     5900    Ogre Chieftain
+E 1     5940     0     9    Gauntlets of Ogre Power
+E 2     5941     0     16    Massive Club
+M 0     5863     3     5901    Plains Barbarian
+E 1     5942     20     4    Thick Fur Cape
+E 2     5943     20     5    Fur Lined Tunic
+E 3     5910     20     8    Fur Lined Boots
+M 0     5863     3     5904    Plains Barbarian
+E 1     5942     20     4    Thick Fur Cape
+E 2     5943     20     5    Fur Lined Tunic
+E 3     5910     20     8    Fur Lined Boots
+M 0     5863     3     5909    Plains Barbarian
+E 1     5942     20     4    Thick Fur Cape
+E 2     5943     20     5    Fur Lined Tunic
+E 3     5910     20     8    Fur Lined Boots
+M 0     5864     3     5907    White Yeti
+E 1     5911     20     12    Pelt of the Yeti
+M 0     5864     3     5909    White Yeti
+E 1     5911     20     12    Pelt of the Yeti
+M 0     5864     3     5905    White Yeti
+E 1     5911     20     12    Pelt of the Yeti
+M 0     5865     3     5902    White Ice Worm
+M 0     5865     3     5904    White Ice Worm
+M 0     5865     3     5906    White Ice Worm
+M 0     5866     5     5913    Minotaur Citizen
+E 1     5912     20     16    Kopesh Sword
+M 0     5866     5     5917    Minotaur Citizen
+E 1     5912     20     16    Kopesh Sword
+M 0     5866     5     5915    Minotaur Citizen
+E 1     5912     20     16    Kopesh Sword
+M 0     5866     5     5914    Minotaur Citizen
+E 1     5912     20     16    Kopesh Sword
+M 0     5866     5     5920    Minotaur Citizen
+E 1     5912     20     16    Kopesh Sword
+M 0     5867     3     5918    Minotaur Guard
+E 1     5913     0     10    Steel Vambraces
+E 2     5914     0     7    Steel Greaves
+E 3     5915     0     16    Battle Axe
+M 0     5867     3     5916    Minotaur Guard
+E 1     5913     0     10    Steel Vambraces
+E 2     5914     0     7    Steel Greaves
+E 3     5915     0     16    Battle Axe
+M 0     5867     3     5912    Minotaur Guard
+E 1     5913     0     10    Steel Vambraces
+E 2     5914     0     7    Steel Greaves
+E 3     5915     0     16    Battle Axe
+M 0     5868     3     5917    Minotaur Warrior
+E 1     5916     0     5    Steel Plate
+E 2     5917     0     6    Steel Helm
+E 3     5918     0     16    Huge Halberd
+M 0     5868     3     5926    Minotaur Warrior
+E 1     5916     0     5    Steel Plate
+E 2     5917     0     6    Steel Helm
+E 3     5918     0     16    Huge Halberd
+M 0     5868     3     5928    Minotaur Warrior
+E 1     5916     0     5    Steel Plate
+E 2     5917     0     6    Steel Helm
+E 3     5918     0     16    Huge Halberd
+M 0     5869     1     5927    Minotaur GateKeeper
+G 1     5900     1          Keep Key
+M 0     5870     2     5930    Minotaur High Guard
+E 1     5919     0     6    Blue Steel Visor
+E 2     5920     0     7    Blue Steel Greaves
+E 3     5921     0     10    Blue Steel Vambraces
+E 4     5916     0     5    Steel Plate
+E 5     5922     0     16    Two-Handed Sword
+M 0     5870     2     5929    Minotaur High Guard
+E 1     5919     0     6    Blue Steel Visor
+E 2     5920     0     7    Blue Steel Greaves
+E 3     5921     0     10    Blue Steel Vambraces
+E 4     5916     0     5    Steel Plate
+E 5     5922     0     16    Two-Handed Sword
+M 0     5871     2     5933    Minotaur Royal Guard
+E 1     5923     0     6    Red Steel Visor
+E 2     5924     0     7    Red Steel Greaves
+E 3     5925     0     10    Red Steel Vambraces
+E 4     5916     0     5    Steel Plate
+E 5     5926     0     16    Glaive
+M 0     5871     2     5932    Minotaur Royal Guard
+E 1     5923     0     6    Red Steel Visor
+E 2     5924     0     7    Red Steel Greaves
+E 3     5925     0     10    Red Steel Vambraces
+E 4     5916     0     5    Steel Plate
+E 5     5926     0     16    Glaive
+M 0     5872     2     5935    Minotaur Elite Guard
+E 1     5927     0     6    Crimson Steel Visor
+E 2     5928     0     7    Crimson Steel Greaves
+E 3     5929     0     10    Crimson Steel Vambraces
+E 4     5916     0     5    Steel Plate
+E 5     5930     0     16    Morning Star
+M 0     5872     2     5935    Minotaur Elite Guard
+E 1     5927     0     6    Crimson Steel Visor
+E 2     5928     0     7    Crimson Steel Greaves
+E 3     5929     0     10    Crimson Steel Vambraces
+E 4     5916     0     5    Steel Plate
+E 5     5930     0     16    Morning Star
+G 6     5909     1          Royal Key
+M 0     5873     5     5943    Harem Girl
+M 0     5873     5     5943    Harem Girl
+M 0     5873     5     5943    Harem Girl
+M 0     5873     5     5943    Harem Girl
+M 0     5873     5     5943    Harem Girl
+M 0     5874     1     5945    Minotaur Butler
+M 0     5875     1     5937    Minotaur Key Holder
+E 1     5931     0     17    Huge Spiked Seste
+E 2     5932     1     13    Multi-Colored Key Ring
+P 1     5901     1     5932    Red Key
+P 2     5902     1     5932    Black Key
+P 3     5903     1     5932    White Key
+P 4     5904     1     5932    Brown Key
+P 5     5905     1     5932    Yellow Key
+P 6     5906     1     5932    Maroon Key
+P 7     5907     1     5932    Green Key
+P 8     5908     1     5932    Grey Key
+E 10     5933     0     16    Huge Maul
+M 0     5876     1     5922    Gorak (Minotaur Warrior)
+E 1     5850     0     9    Minotaur Combat Gloves
+E 2     5851     0     5    Spiked Garde Armor
+E 3     5852     0     7    Black Minotaur Greaves
+E 4     5853     0     10    Black Minotaur Vambraces
+E 5     5854     0     16    Rod of Weaponry
+M 0     5877     1     5923    Darkoth (Minotaur Anti-Paladin)
+E 1     5855     0     12    Pitch Black Cloak
+E 2     5856     0     4    Black Plate Neckguard
+E 3     5857     0     9    Spiked Gauntlets
+E 4     5858     0     11    Shadow Shield
+E 5     5859     0     16    NightBringer
+M 0     5878     1     5924    Tyrgoth (Minotaur Paladin)
+E 1     5860     0     6    Gold Helm and Visor
+E 2     5861     0     5    Gilded Gold Breast Plate
+E 3     5862     0     4    Billowing White Cape
+E 4     5863     0     11    Huge Tower Shield
+E 5     5864     0     16    DawnBringer
+M 0     5879     1     5941    Amyrok (Minotaur Mage)
+E 1     5865     0     1    Gold Rimmed Specs
+E 2     5866     0     2    Banded Ring
+E 3     5867     0     12    Minor Globe of Invulnerability
+E 4     5868     0     16    Gnarled Magius Staff
+E 5     5869     0     13    Girdle of Many Pouches
+M 0     5880     1     5940    Sumaron (Minotaur Cleric)
+E 1     5870     0     12    Heavy Woolen Robe
+E 2     5871     0     3    Broach of Life
+E 3     5872     0     17    Manual of Healing Arts
+E 4     5873     0     16    Mithril Mace
+E 5     5874     0     4    Holy Symbol
+M 0     5881     1     5944    Nasturn (Minotaur Druid)
+E 1     5875     0     1    Marble Ring
+E 2     5876     0     15    Marble Bracelet
+E 3     5877     0     8    Boots of Striding
+E 4     5878     0     12    Icy White Cloak
+E 5     5879     0     16    Ice Staff
+M 0     5882     1     5949    Belrak (Minotaur Ranger)
+E 1     5880     0     2    Carved Wooden Ring
+E 2     5881     0     17    Horn of Life
+E 3     5882     0     13    Belt of Life
+G 4     5883     0          Blood Red Stone
+E 5     5884     0     16    Huge CrossBow
+M 0     5883     1     5948    Dorgar (Minotaur Thief)
+E 1     5885     0     12    Small Leather Pack
+E 2     5886     0     6    Black Leather Hood
+E 3     5887     0     10    Black Leather Sleeves
+E 4     5888     0     7    Black Leather Pants
+E 5     5889     0     16    Wicked Short Sword
+M 0     5884     1     5946    Mahn-Tor (Minotaur King)
+E 1     5890     0     12    Major Globe of Invulnerability
+E 2     5891     0     5    Black Minotaur Chainmail
+E 3     5892     0     14    Spiked Buckler
+E 4     5893     0     2    Studded Ring
+E 5     5894     0     6    Horned Minotaur Helm
+E 6     5895     0     16    Mahn-Tor's Great Axe
+*                      M 0 26 1 2215		Mule Gibbous (CON DM)
+D 0     5927     1     2    Set Door States at Reset
+D 0     5929     3     2
+D 0     5933     1     1
+D 0     5935     1     2
+D 0     5936     3     2
+D 0     5938     1     2
+D 0     5938     3     2
+D 0     5939     1     2
+D 0     5939     3     2
+D 0     5942     1     2
+D 0     5942     3     2
+D 0     5947     1     2
+D 0     5948     3     2
+D 0     5912     2     1
 S
-#SHOPS

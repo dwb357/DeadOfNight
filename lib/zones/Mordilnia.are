@@ -1,3 +1,1132 @@
+#MOBILES
+#1450
+jinchin mid mage guildmaster~
+Jinchin the mage~
+Jinchin, the mage guildmaster, floats over an arcane pentagram.
+~
+Even though your guildmaster looks old and tired, you can clearly see the
+vast amount of knowledge she possesses.  She is wearing fine magic
+clothing, and is surrounded by a blue shimmering aura.
+~
+3 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+7000 160000
+-1 -1 2
+P
+mage_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#1451
+fzoul mid cleric guildmaster~
+Fzoul the cleric~
+Fzoul, the cleric guildmaster, stands here reciting a prayer.
+~
+You have no doubt that this guildmaster is truly close to your god. Fzoul
+has a peaceful loving look, and is surrounded by a white aura.
+~
+3 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+7000 160000
+-1 -1 1
+P
+cleric_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#1452
+balhiir mid thief guildmaster~
+Balhiir the thief~
+Balhiir, the thief guildmaster, was just here a second ago?!?
+~
+You realize that whenever Balhiir moves, you fail to notice it until it's
+already happened... the way of the true thief.  She is dressed in poor
+clothing, giving the appearance of a dirty beggar.
+~
+3 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+7000 160000
+-1 -1 2
+P
+thief_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#1453
+durnan mid warrior guildmaster~
+Durnan the warrior~
+Durnan, the warrior guildmaster, is here swinging an enormous axe!
+~
+This is the great Durnan, huge and strong, and bulging with muscle.
+Several scars across his body attest to the might warrior life Durnan has
+led.
+~
+3 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+7000 160000
+-1 -1 1
+P
+warrior_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#1454
+zrie mid druid guildmaster~
+Zrie the druid~
+Zrie, the druid guildmaster, stands here milking syrup from a tree.
+~
+This is Zrie, a master druid.  Though he was banished from the high
+council of druids, many still seek him out for his wisdom and knowledge.
+~
+3 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+7000 160000
+-1 -1 1
+P
+druid_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#1455
+daryth mid ranger guildmaster~
+Daryth the ranger~
+Daryth, the ranger guildmaster, is here climbing a tree.
+~
+You have stumbled upon Daryth the master ranger, he looks very mighty and
+strong.  He turns to meet your gaze and then continues his climb with
+great agility.
+~
+3 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+7000 160000
+-1 -1 1
+P
+ranger_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#1456
+strom mid paladin guildmaster~
+Strom the paladin~
+Strom, the paladin guildmaster, stands here polishing his armor.
+~
+Pure of heart and noble in cause are the simple edicts to which Strom has
+devoted much of his life.  He now trains followers of the paladin faith
+with vigor and devotion.
+~
+3 0 1000 A 3
+35 -14 -14 35d8+816 4d8+17
+7000 160000
+-1 -1 1
+P
+paladin_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#1457
+arunsun mid psionist guildmaster~
+Arunsun the psionist~
+Arunsun, the psionist guildmaster, sits here in the lotus position.
+~
+The mental capacity of Arunsun extends far beyond those of the average
+man.  He has spent a lifetime training and developing the powers of his
+mind.  In battle he needs not a sword, for his psionic powers are far
+more devastating.
+~
+3 0 1000 A 3
+35 -14 -14 35d8+816 4d8+17
+7000 160000
+-1 -1 1
+P
+psi_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#1458
+emilither~
+Emilither~
+Emilither paces the room, trying to remember what he's brewing.
+~
+Emilither is a stately old mage, garbed in mouse-colored robes, and the
+tattered remnants of a graying beard.  His puzzled expression is that of
+undiscovered bewilderment.
+~
+3 8 1000 L 1
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 1
+Emilither says "Hrm...healing potions require belladonna, no?".
+~
+Off in the distance, someone babbles random confusions.
+~
+P
+generic_mage
+P
+shop_keeper
+S
+Emilither says "Hrm...healing potions require belladonna, no?".
+~
+F
+Off in the distance, someone babbles random confusions.
+~
+#1459
+belmirek jeweller~
+Belmirek~
+Belmirek the Jeweller stands here, appraising you with his beady eyes.
+~
+He looks like a fink.
+~
+6 0 900 A 1
+23 1 2 424 3d3+14
+4600 70000
+-1 -1 1
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#1460
+heimslan~
+Heimslan~
+Heimslan stands at the counter, taking inventory.
+~
+A tall, brooding man.  He looks around, then smiles at you.
+~
+6 0 900 A 1
+23 1 2 424 3d3+14
+4600 70000
+-1 -1 1
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#1461
+damathar~
+Damathar~
+Damathar the Blacksmith is standing here.
+~
+Damathar is a man of great muscular strength; ideal for his work of
+forging metals.  His long, fiery red hair falls over one eye as he peers
+at you, inspecting your manner.
+~
+7 0 900 A 1
+23 1 2 424 3d3+14
+4600 70000
+-1 -1 1
+P
+generic_warrior
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#1462
+syrathen~
+Syrathen~
+Syrathen the Healer stands here.
+~
+You see before you a young, bright cleric.
+~
+7 0 900 A 0
+23 1 2 424 3d3+14
+4600 70000
+-1 -1 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#1463
+illyari innkeeper~
+Illyari~
+Illyari sits here, at a desk.  She appears to be filing papers.
+~
+Illyari is a small, elven maiden.  Her long, dark hair seems to flow down
+her shoulders.  Best not to look too long, as she may become offended,
+and unpredictable.
+~
+3 0 900 A 1
+23 1 2 424 3d3+14
+4600 70000
+-1 -1 2
+P
+receptionist -limited 29
+P
+citizen
+S
+
+~
+F
+
+~
+#1464
+guildguard mid level paladin tardeth~
+Tardeth~
+Tardeth, the paladin guildguard, stands here silently.
+~
+He is a specially trained warrior belonging to the military order of the
+faith.  His duty is to protect the faithful from persecution and infidel
+attacks and his religious devotion combined with his superior skill makes
+him a deadly opponent.
+~
+3 0 800 A 1
+23 1 2 424 3d3+14
+4600 70000
+-1 -1 1
+P
+blocker guild up paladin
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#1465
+guildguard mid level ranger lawantha~
+Lawantha~
+Lawantha, the ranger guildguard, is here stringing his bow.
+~
+He is a specially trained forest warrior, whose superior combat abilities
+make him a deadly opponent.
+~
+3 0 800 A 1
+23 1 2 424 3d3+14
+4600 70000
+-1 -1 1
+P
+blocker guild south ranger
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#1466
+guildguard mid level druid kappiyan~
+Kappiyan~
+Kappiyan, the druid guildguard, is resting under a tree.
+~
+He is a druid who has specialized in offensive natural forces.  His
+wisdom and cunning make him a deadly opponent. 
+~
+3 0 800 A 0
+23 1 2 424 3d3+14
+4600 70000
+-1 -1 1
+P
+blocker guild sout druid
+P
+generic_druid
+S
+
+~
+F
+
+~
+#1467
+guildguard mid level psionist manshoon~
+Manshoon~
+Manshoon, the psionist guildguard, stands here levitating stones.
+~
+He is an expert psionist who has attained this position by his mental
+prowess in combat.  His superior psychic powers make him a deadly
+opponent.
+~
+3 1073741824 800 A 0
+23 1 2 424 3d3+14
+4600 70000
+-1 -1 1
+P
+blocker guild down psi
+P
+generic_psi
+S
+
+~
+F
+
+~
+#1468
+guildguard mid level mage shazilmira~
+Shazilmira~
+Shazilmira, the mage guildguard, sits here reading a book.
+~
+He is an experienced mage who has specialized in the field of combat
+magic. He is here to guard the mage's Guild and his superior knowledge of
+offensive as well as defensive spells make him a deadly opponent.
+~
+3 8 800 A 0
+23 1 2 424 3d3+14
+4600 70000
+-1 -1 1
+P
+blocker guild west mage
+P
+generic_mage
+S
+
+~
+F
+
+~
+#1469
+guildguard mid level cleric grenath~
+Grenath~
+Grenath, the cleric guildguard, kneels here deep in prayer.
+~
+He is a cleric who has been trained to guard the cleric's guild with the
+ferocity of a warrior.  His magic is strong, making him a deadly
+opponent.
+~
+3 0 800 A 0
+23 1 2 424 3d3+14
+4600 70000
+-1 -1 1
+P
+blocker guild east cleric
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#1470
+guildguard mid level thief hyiastrin~
+Hyiastrin~
+Hyiastrin, the thief guildguard, guards the entrance.
+~
+He is a thief who has specialized in killing others as effectively as
+possible, using all sorts of weapons.  His superior knowledge of how and
+where to use them combined with his extraordinary stealth makes him a
+deadly opponent.
+~
+3 0 800 A 1
+23 1 2 424 3d3+14
+4600 70000
+-1 -1 1
+P
+blocker guild north thief
+P
+generic_thief
+S
+
+~
+F
+
+~
+#1471
+guildguard mid level warrior melchar~
+Melchar~
+Melchar, the warrior guildguard, guards the entrance.
+~
+He is an expert warrior who has attained this position through his
+prowess in warfare.  His duty is to protect the guild of warriors and his
+extreme skill combined with his combat experience makes him a deadly
+opponent.
+~
+3 0 800 A 1
+23 1 2 424 3d3+14
+4600 70000
+-1 -1 1
+P
+blocker guild south warrior
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#1472
+adair~
+Adair~
+Adair Bladebreakers stands behind the bar, mixing drinks.
+~
+A longtime Mercenary, Adair Bladebreakers has retired to a good life as
+owner and barkeeper of Der Ratskeller's Bar and Grille.  He is of medium
+height, of stocky build, and has long, black hair.  His left eye is
+obscured by an ornate red eye patch.
+~
+3 0 900 A 1
+23 1 2 424 3d3+14
+4600 70000
+-1 -1 1
+P
+generic_warrior
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#1473
+patrolman guard~
+the city patrolman~
+A city patrolman stands here, watching for trouble.
+~
+You see a well-trained soldier of the peace.
+~
+68 0 1000 A 0
+10 12 12 80 2d2+6
+2000 5000
+-1 -1 1
+S
+
+~
+F
+
+~
+#1474
+streetsweeper janitor~
+the streetsweeper~
+A streetsweeper is walking around, sweeping the streets.
+~
+He has a look of pure bored content on his face.
+~
+65 0 900 A 0
+2 18 19 4 1d1+2
+400 200
+-1 -1 1
+P
+janitor
+S
+
+~
+F
+
+~
+#1475
+dog rabid cur~
+the rabid cur dog~
+A cur dog is here, foaming at the mouth.
+~
+Perhaps you should stay away from it?
+~
+97 0 -200 A 0
+2 18 19 4 1d1+2
+-1 0 200 13
+-1 -1 1
+P
+fido
+S
+
+~
+F
+
+~
+#1476
+gladiator~
+the gladiator~
+A gladiator stands here, taking a break from the arena.
+~
+He looks pretty scarred to you.
+~
+65 0 -200 A 0
+5 16 16 20 1d1+3
+1000 500
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#1477
+citizen~
+the citizen~
+A wandering citizen is standing here.
+~
+Nothing spectacular here.
+~
+64 0 400 A 0
+3 17 18 8 1d1+2
+600 300
+-1 -1 1
+S
+
+~
+F
+
+~
+#1478
+pauper~
+the pauper~
+A pauper is here, bedraggled and filthy.
+~
+The pauper looks like she has never eaten in her life.
+~
+6 0 400 L 1
+2 18 19 4 1d1+2
+10 200
+-1 -1 2
+The pauper says "Dost thou have a moment, kind one?  Alms for the poor?".
+~
+You hear someone begging nearby.
+~
+S
+The pauper says "Dost thou have a moment, kind one?  Alms for the poor?".
+~
+F
+You hear someone begging nearby.
+~
+#1479
+sylira~
+Sylira~
+Sylira the swordpupil is standing here.
+~
+You see nothing special about her... but she does have an evil glint in
+her eye...
+~
+97 0 -200 A 0
+7 14 15 40 1d1+5
+1400 2000
+-1 -1 2
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#1480
+gateguard guard~
+the gateguard~
+A gateguard stands here, alertly doing his job.
+~
+A hulking, armor-encrusted guard.  He has a look of helpfulness about
+him.
+~
+3 0 1000 A 0
+10 12 12 80 2d2+6
+2000 5000
+-1 -1 1
+P
+MordGuard
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#1481
+watchman guard~
+the city watchman~
+A city watchman is here, patrolling the area.
+~
+You see a large, grim guard of the Watch standing before you, glancing in
+various directions for lawbreakers of every sort.
+~
+65 0 1000 A 1
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 1
+P
+MordGuard
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#1482
+evil rogue~
+the evil rogue~
+An evil-looking rogue crouches here in the shadows.
+~
+He is a scruffy-looking character, with a nasty scar on his face.  His
+clothes are all black, and he carries an assortment of knives with him.
+~
+7 1048576 1000 A 0
+15 8 8 180 2d2+9
+3000 30000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#1483
+fence~
+the guild fence~
+A fence-of-all-goods is standing here rubbing his hands and grinning.
+~
+The fence scratches his chin and looks at you warily.
+~
+132 0 0 A 1
+10 9 12 90 1d10+2
+200 6666
+7 7 1
+S
+
+~
+F
+
+~
+#1484
+eldor mid shifter guildmaster~
+Eldor~
+Eldor, the shifter guildmaster, melds in and out of the background.
+~
+Your guildmaster looks remarkably normal, though you know this plain
+exterior hides a master of the art of skin change. He is wearing a woven
+tunic made of fine animal hair, and you notice a subtle altering of his
+features as he turns to face you.
+~
+3 0 1000 A 1
+35 -8 -8 980 4d4+21
+-1 7000 160000 5
+-1 -1 2
+P
+shifter_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#OBJECTS
+#1450
+tool picks lock~
+a set of lock picks~
+A bunch of small, thin pieces of metal lie on the ground.
+~
+~
+18 0 16385 0
+101 0 0 0
+1 1000 -1
+A
+37 15
+L
+1
+#1451
+sack large~
+a large sack~
+A large sack lies here at your feet.
+~
+~
+15 66 1 0
+100 0 0 0
+1 5000 200
+L
+1
+#1452
+bag large~
+a large bag~
+A large bag is here.
+~
+~
+15 0 16385 0
+200 0 0 0
+5 2000 1000
+L
+1
+#1453
+dragon leg grilled~
+a grilled dragon leg~
+A grilled dragon's leg lies here.
+~
+~
+19 0 1 0
+24 0 0 0
+1 13 2
+L
+1
+#1454
+beer barrel~
+a barrel~
+A beer barrel has been left here.
+~
+~
+17 0 1 0
+50 50 1 0
+65 300 10
+L
+1
+#1455
+beer bottle~
+a bottle~
+A beer bottle has been left here.
+~
+~
+17 0 1 0
+8 8 1 0
+1 20 10
+L
+1
+#1456
+torch~
+a torch~
+A large torch lies here.
+~
+~
+1 0 65537 0
+0 0 24 0
+1 10 5
+L
+1
+#1457
+lantern hooded~
+a lantern~
+A hooded lantern lies here.
+~
+~
+1 0 65537 0
+0 0 96 0
+1 70 35
+L
+1
+#1458
+bag beige~
+a beige bag~
+A beige bag lies here.
+~
+~
+15 0 16385 0
+50 0 0 0
+2 10 5
+L
+1
+#1459
+metal plate breast~
+a metal breast plate~
+A metal breast plate is lying on the ground.
+~
+~
+9 0 9 73
+7 7 0 0
+32 2000 250
+L
+5
+#1460
+gauntlets metal~
+a pair of metal gauntlets~
+A pair of metal gauntlets is lying on the ground.
+~
+~
+9 0 129 73
+7 7 0 0
+8 500 70
+L
+5
+#1461
+helm metal~
+a metal helm~
+A metal helm is lying here on the ground.
+~
+~
+9 0 17 73
+7 7 0 0
+8 500 70
+L
+5
+#1462
+leggings metal~
+a pair of metal leggings~
+A pair of metal leggings are lying here on the ground.
+~
+~
+9 0 33 73
+7 7 0 0
+8 500 70
+L
+5
+#1463
+metal sleeves~
+a pair of metal sleeves~
+a pair of metal sleeves is lying here.
+~
+~
+9 0 257 73
+7 7 0 0
+8 500 70
+L
+5
+#1464
+sack~
+a sack~
+A sack lies here
+~
+~
+15 0 16385 0
+50 0 0 0
+1 20 2
+L
+1
+#1465
+backpack back pack~
+a backpack~
+A backpack lies here
+~
+~
+15 0 131073 0
+75 1 0 0
+8 500 100
+L
+1
+#1466
+pouch belt~
+a belt pouch~
+A belt pouch lies here
+~
+~
+15 0 2049 0
+25 0 0 0
+3 300 20
+L
+1
+#1467
+cheese round~
+a round of cheese~
+A round of cheese lies here.
+~
+~
+19 0 1 0
+5 0 0 0
+1 5 1
+L
+1
+#1468
+rations iron~
+some iron rations~
+A tin of iron rations lie here.
+~
+~
+19 0 1 0
+25 0 0 0
+3 25 5
+L
+1
+#1469
+herring salted~
+a salted herring~
+A salted herring lies here.
+~
+~
+19 0 1 0
+8 0 0 0
+1 8 1
+L
+1
+#1470
+potion sanc bubbly blue~
+a bubbly blue potion~
+A bubbly blue potion is here.
+~
+~
+10 0 16385 0
+17 36 0 0
+1 500 200
+#1471
+pearl black~
+a black pearl~
+A black pearl lies here on the ground.
+~
+~
+8 192 1 0
+20 0 0 0
+1 4000 400
+L
+1
+#1472
+gem diamond black~
+a glittering black diamond~
+A glittering black diamond lies at your feet.
+~
+~
+8 64 1 0
+21 0 0 0
+1 9500 950
+L
+1
+#1473
+gem sapphire~
+a small sapphire~
+A small sapphire lies here.
+~
+~
+8 64 1 0
+22 0 0 0
+1 3500 350
+L
+1
+#1474
+stone white onyx~
+a white onyx stone~
+A white onyx stone lies here.
+~
+~
+8 64 1064961 0
+24 0 0 0
+1 8500 850
+L
+1
+#1475
+jewel sparkling~
+a sparkling jewel~
+You see a sparkling jewel at your feet.
+~
+~
+8 256 16385 0
+0 0 0 0
+1 5000 2500
+A
+2 1
+L
+1
+#1476
+jewel crimson~
+a crimson jewel~
+A crimson jewel lies here.
+~
+~
+8 128 16385 0
+0 0 0 0
+1 5000 100
+A
+3 -2
+L
+1
+#1477
+emerald~
+an emerald~
+An emerald sits here.
+~
+~
+8 64 1 0
+23 0 0 0
+1 5500 550
+L
+1
+#1478
+stone spotted~
+a spotted stone~
+A spotted stone sits here.
+~
+~
+8 64 1064961 0
+0 0 0 0
+10 5500 2000
+A
+1 1
+L
+1
+#1479
+stone pulsing scarlet~
+a pulsing scarlet stone~
+A pulsing scarlet stone has been dropped here.
+~
+~
+8 64 1064961 0
+0 0 0 0
+10 5500 2000
+A
+3 1
+L
+1
+#1480
+shield blue iron~
+a blue-tinted iron shield~
+A large, blue-tinted iron shield has been left here.
+~
+~
+9 0 513 73
+15 15 0 0
+10 100 8
+L
+5
+#1481
+staff runed glowing~
+a runed, glowing staff~
+A glowing staff lies on the ground, nearly blinding you.
+~
+~
+1 64 81921 0
+0 0 -1 0
+10 500 150
+L
+1
+#1482
+key dark metallic~
+a dark metallic key~
+A dark metallic key is lying here, barely noticable.~
+~
+18 0 16385 0
+1 0 0 0
+2 0 -1
 #ROOMS
 #1450
 Entrance to Paladin's Guild~
@@ -1826,1144 +2955,6 @@ D1
 ~
 1 -1 1542
 S
-#MOBILES
-#1450
-jinchin mid mage guildmaster~
-Jinchin the mage~
-Jinchin, the mage guildmaster, floats over an arcane pentagram.
-~
-Even though your guildmaster looks old and tired, you can clearly see
-the vast amount of knowledge she possesses.  She is wearing fine magic
-clothing, and is surrounded by a blue shimmering aura.
-~
-3 0 0 A 0
-35 -8 -8 980 4d4+21
-7000 160000
-8 8 2
-P
-mage_guildmasters
-P
-death_knell
-#1451
-fzoul mid cleric guildmaster~
-Fzoul the cleric~
-Fzoul, the cleric guildmaster, stands here reciting a prayer.
-~
-You have no doubt that this guildmaster is truly close to your god.
-Fzoul has a peaceful loving look, and is surrounded by a white aura.
-~
-3 0 0 A 1
-35 -8 -8 980 4d4+21
-7000 160000
-8 8 1
-P
-cleric_guildmasters
-P
-death_knell
-#1452
-balhiir mid thief guildmaster~
-Balhiir the thief~
-Balhiir, the thief guildmaster, was just here a second ago?!?
-~
-You realize that whenever Balhiir moves, you fail to notice it until
-it's already happened... the way of the true thief.  She is dressed
-in poor clothing, giving the appearance of a dirty beggar.
-~
-3 0 0 A 1
-35 -8 -8 980 4d4+21
-7000 160000
-8 8 2
-P
-thief_guildmasters
-P
-death_knell
-#1453
-durnan mid warrior guildmaster~
-Durnan the warrior~
-Durnan, the warrior guildmaster, is here swinging an enormous axe!
-~
-This is the great Durnan, huge and strong, and bulging with muscle.
-Several scars across his body attest to the might warrior life Durnan
-has led.
-~
-3 0 0 A 2
-35 -8 -8 980 4d4+21
-7000 160000
-8 8 1
-P
-warrior_guildmasters
-P
-death_knell
-#1454
-zrie mid druid guildmaster~
-Zrie the druid~
-Zrie, the druid guildmaster, stands here milking syrup from a tree.
-~
-This is Zrie, a master druid.  Though he was banished from the high
-council of druids, many still seek him out for his wisdom and knowledge.
-~
-3 0 0 A 0
-35 -8 -8 980 4d4+21
-7000 160000
-8 8 1
-P
-druid_guildmasters
-P
-death_knell
-#1455
-daryth mid ranger guildmaster~
-Daryth the ranger~
-Daryth, the ranger guildmaster, is here climbing a tree.
-~
-You have stumbled upon Daryth the master ranger, he looks very mighty
-and strong.  He turns to meet your gaze and then continues his climb
-with great agility.
-~
-3 0 0 A 2
-35 -8 -8 980 4d4+21
-7000 160000
-8 8 1
-P
-ranger_guildmasters
-P
-death_knell
-#1456
-strom mid paladin guildmaster~
-Strom the paladin~
-Strom, the paladin guildmaster, stands here polishing his armor.
-~
-Pure of heart and noble in cause are the simple edicts to which Strom
-has devoted much of his life.  He now trains followers of the paladin
-faith with vigor and devotion.
-~
-3 0 1000 A 2
-35 -8 -8 980 4d4+21
-7000 160000
-8 8 1
-P
-paladin_guildmasters
-P
-death_knell
-#1457
-arunsun mid psionist guildmaster~
-Arunsun the psionist~
-Arunsun, the psionist guildmaster, sits here in the lotus position.
-~
-The mental capacity of Arunsun extends far beyond those of the average
-man.  He has spent a lifetime training and developing the powers of his
-mind.  In battle he needs not a sword, for his psionic powers are far
-more devastating.
-~
-3 0 1000 A 0
-35 -8 -8 980 4d4+21
-7000 160000
-8 8 1
-P
-psi_guildmasters
-P
-death_knell
-#1458
-emilither~
-Emilither~
-Emilither paces the room, trying to remember what he's brewing.
-~
-Emilither is a stately old mage, garbed in mouse-colored robes, and the
-tattered remnants of a graying beard.  His puzzled expression is that of
-undiscovered bewilderment.
-~
-3 8 1000 L 1
-20 4 4 320 3d3+12
-4000 55000
-8 8 1
-Emilither says "Hrm...healing potions require belladonna, no?".
-~
-Off in the distance, someone babbles random confusions.
-~
-P
-generic_mage
-P
-shop_keeper
-S
-Emilither says "Hrm...healing potions require belladonna, no?".
-~
-F
-Off in the distance, someone babbles random confusions.
-~
-#1459
-belmirek jeweller~
-Belmirek~
-Belmirek the Jeweller stands here, appraising you with his beady eyes.
-~
-He looks like a fink.
-~
-6 0 900 A 1
-23 1 2 424 3d3+14
-4600 70000
-8 8 1
-P
-shop_keeper
-#1460
-heimslan~
-Heimslan~
-Heimslan stands at the counter, taking inventory.
-~
-A tall, brooding man.  He looks around, then smiles at you.
-~
-6 0 900 A 1
-23 1 2 424 3d3+14
-4600 70000
-8 8 1
-P
-shop_keeper
-#1461
-damathar~
-Damathar~
-Damathar the Blacksmith is standing here.
-~
-Damathar is a man of great muscular strength; ideal for his work of forging
-metals.  His long, fiery red hair falls over one eye as he peers at you,
-inspecting your manner.
-~
-7 0 900 A 1
-23 1 2 424 3d3+14
-4600 70000
-8 8 1
-P
-generic_warrior
-P
-shop_keeper
-#1462
-syrathen~
-Syrathen~
-Syrathen the Healer stands here.
-~
-You see before you a young, bright cleric.
-~
-7 0 900 A 0
-23 1 2 424 3d3+14
-4600 70000
-8 8 1
-P
-generic_cleric
-#1463
-illyari innkeeper~
-Illyari~
-Illyari sits here, at a desk.  She appears to be filing papers.
-~
-Illyari is a small, elven maiden.  Her long, dark hair seems to flow down
-her shoulders.  Best not to look too long, as she may become offended, and
-unpredictable.
-~
-3 0 900 A 1
-23 1 2 424 3d3+14
-4600 70000
-8 8 2
-P
-receptionist -limited 29
-P
-citizen
-#1464
-guildguard mid level paladin Tardeth~
-Tardeth~
-Tardeth, the paladin guildguard, stands here silently.
-~
-He is a specially trained warrior belonging to the military order of the
-faith.  His duty is to protect the faithful from persecution and infidel
-attacks and his religious devotion combined with his superior skill makes
-him a deadly opponent.
-~
-3 0 800 A 1
-23 1 2 424 3d3+14
-4600 70000
-8 8 1
-P
-blocker guild up paladin
-P
-generic_paladin
-#1465
-guildguard mid level ranger Lawantha~
-Lawantha~
-Lawantha, the ranger guildguard, is here stringing his bow.
-~
-He is a specially trained forest warrior, whose superior combat abilities
-make him a deadly opponent.
-~
-3 0 800 A 1
-23 1 2 424 3d3+14
-4600 70000
-8 8 1
-P
-blocker guild south ranger
-P
-generic_ranger
-#1466
-guildguard mid level druid Kappiyan~
-Kappiyan~
-Kappiyan, the druid guildguard, is resting under a tree.
-~
-He is a druid who has specialized in offensive natural forces.  His wisdom
-and cunning make him a deadly opponent. 
-~
-3 0 800 A 0
-23 1 2 424 3d3+14
-4600 70000
-8 8 1
-P
-blocker guild sout druid
-P
-generic_druid
-#1467
-guildguard mid level psionist Manshoon~
-Manshoon~
-Manshoon, the psionist guildguard, stands here levitating stones.
-~
-He is an expert psionist who has attained this position by his mental
-prowess in combat.  His superior psychic powers make him a deadly opponent.
-~
-3 1073741824 800 A 0
-23 1 2 424 3d3+14
-4600 70000
-8 8 1
-P
-blocker guild down psi
-P
-generic_psi
-#1468
-guildguard mid level mage Shazilmira~
-Shazilmira~
-Shazilmira, the mage guildguard, sits here reading a book.
-~
-He is an experienced mage who has specialized in the field of combat magic.
-He is here to guard the mage's Guild and his superior knowledge of
-offensive as well as defensive spells make him a deadly opponent.
-~
-3 8 800 A 0
-23 1 2 424 3d3+14
-4600 70000
-8 8 1
-P
-blocker guild west mage
-P
-generic_mage
-#1469
-guildguard mid level cleric Grenath~
-Grenath~
-Grenath, the cleric guildguard, kneels here deep in prayer.
-~
-He is a cleric who has been trained to guard the cleric's guild with
-the ferocity of a warrior.  His magic is strong, making him a deadly
-opponent.
-~
-3 0 800 A 0
-23 1 2 424 3d3+14
-4600 70000
-8 8 1
-P
-blocker guild east cleric
-P
-generic_cleric
-#1470
-guildguard mid level thief Hyiastrin~
-Hyiastrin~
-Hyiastrin, the thief guildguard, guards the entrance.
-~
-He is a thief who has specialized in killing others as effectively as
-possible, using all sorts of weapons.  His superior knowledge of how and
-where to use them combined with his extraordinary stealth makes him a
-deadly opponent.
-~
-3 0 800 A 1
-23 1 2 424 3d3+14
-4600 70000
-8 8 1
-P
-blocker guild north thief
-P
-generic_thief
-#1471
-guildguard mid level warrior Melchar~
-Melchar~
-Melchar, the warrior guildguard, guards the entrance.
-~
-He is an expert warrior who has attained this position through his prowess
-in warfare.  His duty is to protect the guild of warriors and his extreme
-skill combined with his combat experience makes him a deadly opponent.
-~
-3 0 800 A 1
-23 1 2 424 3d3+14
-4600 70000
-8 8 1
-P
-blocker guild south warrior
-P
-generic_warrior
-#1472
-adair~
-Adair~
-Adair Bladebreakers stands behind the bar, mixing drinks.
-~
-A longtime Mercenary, Adair Bladebreakers has retired to a good life as
-owner and barkeeper of Der Ratskeller's Bar and Grille.  He is of medium
-height, of stocky build, and has long, black hair.  His left eye is
-obscured by an ornate red eye patch.
-~
-3 0 900 A 1
-23 1 2 424 3d3+14
-4600 70000
-8 8 1
-P
-generic_warrior
-P
-shop_keeper
-#1473
-patrolman guard~
-the city patrolman~
-A city patrolman stands here, watching for trouble.
-~
-You see a well-trained soldier of the peace.
-~
-68 0 1000 A 0
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-#1474
-streetsweeper janitor~
-the streetsweeper~
-A streetsweeper is walking around, sweeping the streets.
-~
-He has a look of pure bored content on his face.
-~
-65 0 900 A 0
-2 18 19 4 1d1+2
-400 200
-8 8 1
-P
-janitor
-#1475
-dog rabid cur~
-the rabid cur dog~
-A cur dog is here, foaming at the mouth.
-~
-Perhaps you should stay away from it?
-~
-97 0 -200 A 0
-2 18 19 4 1d1+2
--1 0 200 13
-8 8 1
-P
-fido
-#1476
-gladiator~
-the gladiator~
-A gladiator stands here, taking a break from the arena.
-~
-He looks pretty scarred to you.
-~
-65 0 -200 A 0
-5 16 16 20 1d1+3
-1000 500
-8 8 1
-P
-generic_warrior
-#1477
-citizen~
-the citizen~
-A wandering citizen is standing here.
-~
-Nothing spectacular here.
-~
-64 0 400 A 0
-3 17 18 8 1d1+2
-600 300
-8 8 1
-#1478
-pauper~
-the pauper~
-A pauper is here, bedraggled and filthy.
-~
-The pauper looks like she has never eaten in her life.
-~
-6 0 400 L 1
-2 18 19 4 1d1+2
-10 200
-8 8 2
-The pauper says "Dost thou have a moment, kind one?  Alms for the poor?".
-~
-You hear someone begging nearby.
-~
-S
-The pauper says "Dost thou have a moment, kind one?  Alms for the poor?".
-~
-F
-You hear someone begging nearby.
-~
-#1479
-sylira~
-Sylira~
-Sylira the swordpupil is standing here.
-~
-You see nothing special about her... but she does have an evil glint in her
-eye...
-~
-97 0 -200 A 0
-7 14 15 40 1d1+5
-1400 2000
-8 8 2
-P
-generic_warrior
-#1480
-gateguard guard~
-the gateguard~
-A gateguard stands here, alertly doing his job.
-~
-A hulking, armor-encrusted guard.  He has a look of helpfulness about him.
-~
-3 0 1000 A 0
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-P
-MordGuard
-P
-generic_warrior
-#1481
-watchman guard~
-the city watchman~
-A city watchman is here, patrolling the area.
-~
-You see a large, grim guard of the Watch standing before you, glancing in
-various directions for lawbreakers of every sort.
-~
-65 0 1000 A 1
-20 4 4 320 3d3+12
-4000 55000
-8 8 1
-P
-MordGuard
-P
-generic_warrior
-#1482
-evil rogue~
-the evil rogue~
-An evil-looking rogue crouches here in the shadows.
-~
-He is a scruffy-looking character, with a nasty scar on his face.  His
-clothes are all black, and he carries an assortment of knives with him.
-~
-7 1048576 1000 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-P
-generic_thief
-#1483
-fence~
-the guild fence~
-A fence-of-all-goods is standing here rubbing his hands and grinning.
-~
-The fence scratches his chin and looks at you warily.
-~
-132 0 0 A 1
-10 9 12 90 1d10+2
-200 6666
-7 7 1
-#1484
-Eldor mid shifter guildmaster~
-Eldor~
-Eldor, the shifter guildmaster, melds in and out of the background.
-~
-Your guildmaster looks remarkably normal, though you know this plain
-exterior hides a master of the art of skin change. He is wearing a
-woven tunic made of fine animal hair, and you notice a subtle altering
-of his features as he turns to face you.
-~
-3 0 1000 A 1
-35 -8 -8 980 4d4+21
--1 7000 160000 5
-8 8 2
-P
-shifter_guildmasters
-P
-death_knell
-#OBJECTS
-#1450
-tool picks lock~
-a set of lock picks~
-A bunch of small, thin pieces of metal lie on the ground.
-~
-~
-18 0 16385 0
-101 0 0 0
-1 1000 -1
-A
-37 15
-L
-1
-#1451
-sack large~
-a large sack~
-A large sack lies here at your feet.
-~
-~
-15 66 1 0
-100 0 0 0
-1 5000 200
-L
-1
-#1452
-bag large~
-a large bag~
-A large bag is here.
-~
-~
-15 0 16385 0
-200 0 0 0
-5 2000 1000
-L
-1
-#1453
-dragon leg grilled~
-a grilled dragon leg~
-A grilled dragon's leg lies here.
-~
-~
-19 0 1 0
-24 0 0 0
-1 13 2
-L
-1
-#1454
-beer barrel~
-a barrel~
-A beer barrel has been left here.
-~
-~
-17 0 1 0
-50 50 1 0
-65 300 10
-L
-1
-#1455
-beer bottle~
-a bottle~
-A beer bottle has been left here.
-~
-~
-17 0 1 0
-8 8 1 0
-1 20 10
-L
-1
-#1456
-torch~
-a torch~
-A large torch lies here.
-~
-~
-1 0 65537 0
-0 0 24 0
-1 10 5
-L
-1
-#1457
-lantern hooded~
-a lantern~
-A hooded lantern lies here.
-~
-~
-1 0 65537 0
-0 0 96 0
-1 70 35
-L
-1
-#1458
-bag beige~
-a beige bag~
-A beige bag lies here.
-~
-~
-15 0 16385 0
-50 0 0 0
-2 10 5
-L
-1
-#1459
-metal plate breast~
-a metal breast plate~
-A metal breast plate is lying on the ground.
-~
-~
-9 0 9 73
-7 7 0 0
-32 2000 250
-L
-5
-#1460
-gauntlets metal~
-a pair of metal gauntlets~
-A pair of metal gauntlets is lying on the ground.
-~
-~
-9 0 129 73
-7 7 0 0
-8 500 70
-L
-5
-#1461
-helm metal~
-a metal helm~
-A metal helm is lying here on the ground.
-~
-~
-9 0 17 73
-7 7 0 0
-8 500 70
-L
-5
-#1462
-leggings metal~
-a pair of metal leggings~
-A pair of metal leggings are lying here on the ground.
-~
-~
-9 0 33 73
-7 7 0 0
-8 500 70
-L
-5
-#1463
-metal sleeves~
-a pair of metal sleeves~
-a pair of metal sleeves is lying here.
-~
-~
-9 0 257 73
-7 7 0 0
-8 500 70
-L
-5
-#1464
-sack~
-a sack~
-A sack lies here
-~
-~
-15 0 16385 0
-50 0 0 0
-1 20 2
-L
-1
-#1465
-backpack back pack~
-a backpack~
-A backpack lies here
-~
-~
-15 0 131073 0
-75 1 0 0
-8 500 100
-L
-1
-#1466
-pouch belt~
-a belt pouch~
-A belt pouch lies here
-~
-~
-15 0 2049 0
-25 0 0 0
-3 300 20
-L
-1
-#1467
-cheese round~
-a round of cheese~
-A round of cheese lies here.
-~
-~
-19 0 1 0
-5 0 0 0
-1 5 1
-L
-1
-#1468
-rations iron~
-some iron rations~
-A tin of iron rations lie here.
-~
-~
-19 0 1 0
-25 0 0 0
-3 25 5
-L
-1
-#1469
-herring salted~
-a salted herring~
-A salted herring lies here.
-~
-~
-19 0 1 0
-8 0 0 0
-1 8 1
-L
-1
-#1470
-potion sanc bubbly blue~
-a bubbly blue potion~
-A bubbly blue potion is here.
-~
-~
-10 0 16385 0
-17 36 0 0
-1 500 200
-#1471
-pearl black~
-a black pearl~
-A black pearl lies here on the ground.
-~
-~
-8 192 1 0
-20 0 0 0
-1 4000 400
-L
-1
-#1472
-gem diamond black~
-a glittering black diamond~
-A glittering black diamond lies at your feet.
-~
-~
-8 64 1 0
-21 0 0 0
-1 9500 950
-L
-1
-#1473
-gem sapphire~
-a small sapphire~
-A small sapphire lies here.
-~
-~
-8 64 1 0
-22 0 0 0
-1 3500 350
-L
-1
-#1474
-stone white onyx~
-a white onyx stone~
-A white onyx stone lies here.
-~
-~
-8 64 1064961 0
-24 0 0 0
-1 8500 850
-L
-1
-#1475
-jewel sparkling~
-a sparkling jewel~
-You see a sparkling jewel at your feet.
-~
-~
-8 256 16385 0
-0 0 0 0
-1 5000 2500
-A
-2 1
-L
-1
-#1476
-jewel crimson~
-a crimson jewel~
-A crimson jewel lies here.
-~
-~
-8 128 16385 0
-0 0 0 0
-1 5000 100
-A
-3 -2
-L
-1
-#1477
-emerald~
-an emerald~
-An emerald sits here.
-~
-~
-8 64 1 0
-23 0 0 0
-1 5500 550
-L
-1
-#1478
-stone spotted~
-a spotted stone~
-A spotted stone sits here.
-~
-~
-8 64 1064961 0
-0 0 0 0
-10 5500 2000
-A
-1 1
-L
-1
-#1479
-stone pulsing scarlet~
-a pulsing scarlet stone~
-A pulsing scarlet stone has been dropped here.
-~
-~
-8 64 1064961 0
-0 0 0 0
-10 5500 2000
-A
-3 1
-L
-1
-#1480
-shield blue iron~
-a blue-tinted iron shield~
-A large, blue-tinted iron shield has been left here.
-~
-~
-9 0 513 73
-15 15 0 0
-10 100 8
-L
-5
-#1481
-staff runed glowing~
-a runed, glowing staff~
-A glowing staff lies on the ground, nearly blinding you.
-~
-~
-1 64 81921 0
-0 0 -1 0
-10 500 150
-L
-1
-#1482
-key dark metallic~
-a dark metallic key~
-A dark metallic key is lying here, barely noticable.~
-~
-18 0 16385 0
-1 0 0 0
-2 0 -1
-#ZONE
-#2350
-Mordilnia~
-1549 64  2
-M 0 1480 12 1459                      Gateguard
-M 0 1480 12 1459                      Gateguard
-E 1 1459 27 5		metal breast plate
-E 2 1461 27 6		metal helm
-E 3 1462 27 7		pair of metal leggings
-E 4 1460 26 9		pair of metal gauntlets
-E 5 1463 27 10		pair of metal sleeves
-E 6 1480 24 11		large, blue-tinted iron shield
-D 0 1459 3 1                           Inside the MidWest Gate of Mordilnia
-D 0 1458 1 1
-M 0 1480 12 1465                      Gateguard
-E 1 1459 27 5		metal breast plate
-E 2 1461 27 6		metal helm
-E 3 1462 27 7		pair of metal leggings
-E 4 1460 26 9		pair of metal gauntlets
-E 5 1463 27 10		pair of metal sleeves
-E 6 1480 24 11		large, blue-tinted iron shield
-M 0 1480 12 1465                      Gateguard
-M 0 1459 1 1469                       Belmirek
-G 1 1476 999 		crimson jewel
-G 2 1475 999 		sparkling jewel
-G 3 1471 999 		black pearl
-G 4 1477 999 		emerald
-G 5 1472 999 		glittering black diamond
-G 6 1473 999 		small sapphire
-G 7 1474 999 		white onyx stone
-G 8 1478 999 		spotted stone
-G 9 1479 999 		pulsing scarlet stone
-M 0 1473 14 1470                      City Patrolman
-M 0 1473 14 1470                      City Patrolman
-M 0 1473 14 1471                      City Patrolman
-M 0 1473 14 1471                      City Patrolman
-M 0 1473 14 1471                      City Patrolman
-M 0 1461 1 1471                       Damathar
-G 1 1480 24 		large, blue-tinted iron shield
-G 2 1461 27 		metal helm
-G 3 1459 27 		metal breast plate
-G 4 1462 27 		pair of metal leggings
-G 5 1460 26 		pair of metal gauntlets
-G 6 1463 27 		pair of metal sleeves
-M 0 1477 12 1472                      Citizen
-M 0 1477 12 1473                      Citizen
-M 0 1476 9 1475                       Gladiator
-M 0 1472 1 1475                       Adair
-G 1 1468 999 		iron rations
-G 2 1455 999 		bottle
-G 3 1454 999 		barrel
-G 4 1467 999 		round of cheese
-G 5 1469 999 		salted herring
-G 6 1453 999 		grilled dragon leg
-M 0 1481 11 1476                      City Watchman
-M 0 1479 1 1476                       Sylira
-M 0 1473 14 1476                      City Patrolman
-M 0 1463 1 1476                       Illyari - receptionist
-M 0 1476 9 1477                       Gladiator
-M 0 1473 14 1477                      City Patrolman
-M 0 1481 11 1478                      City Watchman
-E 1 1459 27 5		metal breast plate
-E 2 1461 27 6		metal helm
-E 3 1462 27 7		pair of metal leggings
-E 4 1460 26 9		pair of metal gauntlets
-E 5 1463 27 10		pair of metal sleeves
-E 6 1480 24 11		large, blue-tinted iron shield
-M 0 1475 7 1478                       rabid cur dog
-M 0 1462 1 1478                       Syrathen
-M 0 1474 7 1479                       Streetsweeper
-M 0 1474 7 1479                       Streetsweeper
-M 0 1481 11 1480                      City Watchman
-M 0 1478 2 1480                       Pauper
-M 0 1460 1 1493                       Heimslan
-G 1 1450 999 		lock-picks
-G 2 1456 999 		torch
-G 3 1457 999 		lantern
-G 4 1465 999 		backpack
-G 5 1466 999 		belt pouch
-G 6 1481 999 		runed, glowing staff
-G 7 1451 999 		large sack
-G 8 1464 999 		sack
-G 9 1452 999 		large bag
-G 10 1458 999 		beige bag
-M 0 1476 19 1494                       Gladiator
-M 0 1473 14 1494                      City Patrolman
-M 0 1474 7 1494                       Streetsweeper
-M 0 1475 7 1495                       rabid cur dog
-M 0 1481 11 1495                      City Watchman
-E 1 1459 27 5		metal breast plate
-E 2 1461 27 6		metal helm
-E 3 1462 27 7		pair of metal leggings
-E 4 1460 26 9		pair of metal gauntlets
-E 5 1463 27 10		pair of metal sleeves
-E 6 1480 24 11		large, blue-tinted iron shield
-M 0 1477 12 1495              Citizen
-M 0 1481 11 1496                      City Watchman
-M 0 1476 9 1497                       Gladiator
-M 0 1480 12 1497                      Gateguard
-E 1 1459 27 5		metal breast plate
-E 2 1461 27 6		metal helm
-E 3 1462 27 7		pair of metal leggings
-E 4 1460 26 9		pair of metal gauntlets
-E 5 1463 27 10		pair of metal sleeves
-E 6 1480 24 11		large, blue-tinted iron shield
-M 0 1480 12 1497                      Gateguard
-M 0 1477 12 1500                      Citizen
-M 0 1477 12 1501                      Citizen
-M 0 1477 12 1501                      Citizen
-M 0 1473 14 1501                      City Patrolman
-M 0 1481 11 1501                      City Watchman
-E 1 1459 27 5		metal breast plate
-E 2 1461 27 6		metal helm
-E 3 1462 27 7		pair of metal leggings
-E 4 1460 26 9		pair of metal gauntlets
-E 5 1463 27 10		pair of metal sleeves
-M 0 1474 7 1501                       Streetsweeper
-M 0 1476 9 1501                       Gladiator
-M 0 1473 14 1502                      City Patrolman
-M 0 1477 12 1502                      Citizen
-M 0 1477 12 1503                      Citizen
-M 0 1477 12 1503                      Citizen
-M 0 1476 9 1503                       Gladiator
-M 0 1458 1 1503                       Emilither
-G 1 1470 0 		bubbly blue potion
-M 0 1473 14 1509                      City Patrolman
-M 0 1480 12 1511                      Gateguard
-E 1 1459 27 5		metal breast plate
-E 2 1461 27 6		metal helm
-E 3 1462 27 7		pair of metal leggings
-E 4 1460 26 9		pair of metal gauntlets
-E 5 1463 27 10		pair of metal sleeves
-E 6 1480 24 11		large, blue-tinted iron shield
-M 0 1480 12 1511                      Gateguard
-D 0 1511 1 0                           Inside the SouthEast Gate of Mordilnia
-M 0 1475 7 1512                       rabid cur dog
-M 0 1478 2 1515                       Pauper
-M 0 1475 7 1516                       rabid cur dog
-M 0 1481 11 1516                      City Watchman
-E 1 1459 27 5		metal breast plate
-E 2 1461 27 6		metal helm
-E 3 1462 27 7		pair of metal leggings
-E 4 1460 26 9		pair of metal gauntlets
-E 5 1463 27 10		pair of metal sleeves
-E 6 1480 24 11		large, blue-tinted iron shield
-M 0 1476 9 1520                       Gladiator
-M 0 1476 9 1522                       Gladiator
-M 0 1474 7 1522                       Streetsweeper
-M 0 1474 7 1524                       Streetsweeper
-M 0 1477 12 1524                      Citizen
-M 0 1480 12 1525                      Gateguard
-M 0 1480 12 1525                      Gateguard
-E 1 1459 27 5		metal breast plate
-E 2 1461 27 6		metal helm
-E 3 1462 27 7		pair of metal leggings
-E 4 1460 26 9		pair of metal gauntlets
-E 5 1463 27 10		pair of metal sleeves
-E 6 1480 24 11		large, blue-tinted iron shield
-M 0 1481 11 1529                      City Watchman
-M 0 1475 7 1528                       rabid cur dog
-M 0 1474 7 1528                       Streetsweeper
-M 0 1475 7 1528                       rabid cur dog
-M 0 1481 11 1529                      City Watchman
-E 1 1459 27 5		metal breast plate
-E 2 1461 27 6		metal helm
-E 3 1462 27 7		pair of metal leggings
-E 4 1460 26 9		pair of metal gauntlets
-E 5 1463 27 10		pair of metal sleeves
-E 6 1480 24 11		large, blue-tinted iron shield
-M 0 1473 14 1530                      City Patrolman
-M 0 1473 14 1530                      City Patrolman
-M 0 1476 9 1531                       Gladiator
-M 0 1477 12 1531                      Citizen
-M 0 1481 11 1531                      City Watchman
-M 0 1477 12 1505                      Citizen
-M 0 1475 7 1539                       rabid cur dog
-M 0 1481 11 1539                      City Watchman
-M 0 1480 12 1539                      Gateguard
-M 0 1480 12 1539                      Gateguard
-E 1 1459 27 5		metal breast plate
-E 2 1461 27 6		metal helm
-E 3 1462 27 7		pair of metal leggings
-E 4 1460 26 9		pair of metal gauntlets
-E 5 1463 27 10		pair of metal sleeves
-E 6 1480 24 11		large, blue-tinted iron shield
-D 0 1539 2 0                           Inside the Southern Gate of Mordilnia
-M 0 1473 14 1540                      City Patrolman
-D 0 1540 0 0                           Outside the Southern Gate of Mordilnia
-D 0 1541 3 0                           Outside the SouthEast Gate of Mordilnia
-M 0 1453 1 1536                  Durnan - warrior guildmaster
-M 0 1471 1 1517                       Melchar - warrior guildguard
-M 0 1451 1 1538                  Fzoul - cleric guildmaster
-M 0 1469 1 1537                       Grenath - cleric guildguard
-M 0 1452 1 1534                  Balhiir - thief guildmaster
-M 0 1470 1 1533                       Hyiastrin - thief guildguard
-M 0 1450 1 1535                  Jinchin - mage guildmaster
-M 0 1468 1 1527                       Shazilmira - mage guildguard
-M 0 1456 1 1451                  Strom - paladin guildmaster
-M 0 1464 1 1450                       Tardeth - paladin guildguard
-M 0 1455 1 1453                  Daryth - ranger guildmaster
-M 0 1465 1 1452                       Lawantha - ranger guildguard
-M 0 1454 1 1455                  Zrie - druid guildmaster
-M 0 1466 1 1454                       Kappiyan - druid guildguard
-M 0 1457 1 1457                  Arunsun - psionist guildmaster
-M 0 1467 1 1456                       Manshoon - psionist guildguard
-D 0 1494 0 2		Door to Thieves Guild
-M 0 1483 1 1494       Fence
-E 1 1482 1 17          holds dark metal key
-M 0 1484 1 1543                         Eldor - shifter guildmaster
-S
 #SHOPS
 #1458
 0
@@ -3110,3 +3101,213 @@ S
 28
 0
 0
+#ZONE
+#2350
+Mordilnia~
+1549 64 2
+M 0     1480     12     1459    Gateguard
+M 0     1480     12     1459    Gateguard
+E 1     1459     27     5    metal breast plate
+E 2     1461     27     6    metal helm
+E 3     1462     27     7    pair of metal leggings
+E 4     1460     26     9    pair of metal gauntlets
+E 5     1463     27     10    pair of metal sleeves
+E 6     1480     24     11    large, blue-tinted iron shield
+D 0     1459     3     1    Inside the MidWest Gate of Mordilnia
+D 0     1458     1     1
+M 0     1480     12     1465    Gateguard
+E 1     1459     27     5    metal breast plate
+E 2     1461     27     6    metal helm
+E 3     1462     27     7    pair of metal leggings
+E 4     1460     26     9    pair of metal gauntlets
+E 5     1463     27     10    pair of metal sleeves
+E 6     1480     24     11    large, blue-tinted iron shield
+M 0     1480     12     1465    Gateguard
+M 0     1459     1     1469    Belmirek
+G 1     1476     999          crimson jewel
+G 2     1475     999          sparkling jewel
+G 3     1471     999          black pearl
+G 4     1477     999          emerald
+G 5     1472     999          glittering black diamond
+G 6     1473     999          small sapphire
+G 7     1474     999          white onyx stone
+G 8     1478     999          spotted stone
+G 9     1479     999          pulsing scarlet stone
+M 0     1473     14     1470    City Patrolman
+M 0     1473     14     1470    City Patrolman
+M 0     1473     14     1471    City Patrolman
+M 0     1473     14     1471    City Patrolman
+M 0     1473     14     1471    City Patrolman
+M 0     1461     1     1471    Damathar
+G 1     1480     24          large, blue-tinted iron shield
+G 2     1461     27          metal helm
+G 3     1459     27          metal breast plate
+G 4     1462     27          pair of metal leggings
+G 5     1460     26          pair of metal gauntlets
+G 6     1463     27          pair of metal sleeves
+M 0     1477     12     1472    Citizen
+M 0     1477     12     1473    Citizen
+M 0     1476     9     1475    Gladiator
+M 0     1472     1     1475    Adair
+G 1     1468     999          iron rations
+G 2     1455     999          bottle
+G 3     1454     999          barrel
+G 4     1467     999          round of cheese
+G 5     1469     999          salted herring
+G 6     1453     999          grilled dragon leg
+M 0     1481     11     1476    City Watchman
+M 0     1479     1     1476    Sylira
+M 0     1473     14     1476    City Patrolman
+M 0     1463     1     1476    Illyari - receptionist
+M 0     1476     9     1477    Gladiator
+M 0     1473     14     1477    City Patrolman
+M 0     1481     11     1478    City Watchman
+E 1     1459     27     5    metal breast plate
+E 2     1461     27     6    metal helm
+E 3     1462     27     7    pair of metal leggings
+E 4     1460     26     9    pair of metal gauntlets
+E 5     1463     27     10    pair of metal sleeves
+E 6     1480     24     11    large, blue-tinted iron shield
+M 0     1475     7     1478    rabid cur dog
+M 0     1462     1     1478    Syrathen
+M 0     1474     7     1479    Streetsweeper
+M 0     1474     7     1479    Streetsweeper
+M 0     1481     11     1480    City Watchman
+M 0     1478     2     1480    Pauper
+M 0     1460     1     1493    Heimslan
+G 1     1450     999          lock-picks
+G 2     1456     999          torch
+G 3     1457     999          lantern
+G 4     1465     999          backpack
+G 5     1466     999          belt pouch
+G 6     1481     999          runed, glowing staff
+G 7     1451     999          large sack
+G 8     1464     999          sack
+G 9     1452     999          large bag
+G 10     1458     999          beige bag
+M 0     1476     19     1494    Gladiator
+M 0     1473     14     1494    City Patrolman
+M 0     1474     7     1494    Streetsweeper
+M 0     1475     7     1495    rabid cur dog
+M 0     1481     11     1495    City Watchman
+E 1     1459     27     5    metal breast plate
+E 2     1461     27     6    metal helm
+E 3     1462     27     7    pair of metal leggings
+E 4     1460     26     9    pair of metal gauntlets
+E 5     1463     27     10    pair of metal sleeves
+E 6     1480     24     11    large, blue-tinted iron shield
+M 0     1477     12     1495    Citizen
+M 0     1481     11     1496    City Watchman
+M 0     1476     9     1497    Gladiator
+M 0     1480     12     1497    Gateguard
+E 1     1459     27     5    metal breast plate
+E 2     1461     27     6    metal helm
+E 3     1462     27     7    pair of metal leggings
+E 4     1460     26     9    pair of metal gauntlets
+E 5     1463     27     10    pair of metal sleeves
+E 6     1480     24     11    large, blue-tinted iron shield
+M 0     1480     12     1497    Gateguard
+M 0     1477     12     1500    Citizen
+M 0     1477     12     1501    Citizen
+M 0     1477     12     1501    Citizen
+M 0     1473     14     1501    City Patrolman
+M 0     1481     11     1501    City Watchman
+E 1     1459     27     5    metal breast plate
+E 2     1461     27     6    metal helm
+E 3     1462     27     7    pair of metal leggings
+E 4     1460     26     9    pair of metal gauntlets
+E 5     1463     27     10    pair of metal sleeves
+M 0     1474     7     1501    Streetsweeper
+M 0     1476     9     1501    Gladiator
+M 0     1473     14     1502    City Patrolman
+M 0     1477     12     1502    Citizen
+M 0     1477     12     1503    Citizen
+M 0     1477     12     1503    Citizen
+M 0     1476     9     1503    Gladiator
+M 0     1458     1     1503    Emilither
+G 1     1470     0          bubbly blue potion
+M 0     1473     14     1509    City Patrolman
+M 0     1480     12     1511    Gateguard
+E 1     1459     27     5    metal breast plate
+E 2     1461     27     6    metal helm
+E 3     1462     27     7    pair of metal leggings
+E 4     1460     26     9    pair of metal gauntlets
+E 5     1463     27     10    pair of metal sleeves
+E 6     1480     24     11    large, blue-tinted iron shield
+M 0     1480     12     1511    Gateguard
+D 0     1511     1     0    Inside the SouthEast Gate of Mordilnia
+M 0     1475     7     1512    rabid cur dog
+M 0     1478     2     1515    Pauper
+M 0     1475     7     1516    rabid cur dog
+M 0     1481     11     1516    City Watchman
+E 1     1459     27     5    metal breast plate
+E 2     1461     27     6    metal helm
+E 3     1462     27     7    pair of metal leggings
+E 4     1460     26     9    pair of metal gauntlets
+E 5     1463     27     10    pair of metal sleeves
+E 6     1480     24     11    large, blue-tinted iron shield
+M 0     1476     9     1520    Gladiator
+M 0     1476     9     1522    Gladiator
+M 0     1474     7     1522    Streetsweeper
+M 0     1474     7     1524    Streetsweeper
+M 0     1477     12     1524    Citizen
+M 0     1480     12     1525    Gateguard
+M 0     1480     12     1525    Gateguard
+E 1     1459     27     5    metal breast plate
+E 2     1461     27     6    metal helm
+E 3     1462     27     7    pair of metal leggings
+E 4     1460     26     9    pair of metal gauntlets
+E 5     1463     27     10    pair of metal sleeves
+E 6     1480     24     11    large, blue-tinted iron shield
+M 0     1481     11     1529    City Watchman
+M 0     1475     7     1528    rabid cur dog
+M 0     1474     7     1528    Streetsweeper
+M 0     1475     7     1528    rabid cur dog
+M 0     1481     11     1529    City Watchman
+E 1     1459     27     5    metal breast plate
+E 2     1461     27     6    metal helm
+E 3     1462     27     7    pair of metal leggings
+E 4     1460     26     9    pair of metal gauntlets
+E 5     1463     27     10    pair of metal sleeves
+E 6     1480     24     11    large, blue-tinted iron shield
+M 0     1473     14     1530    City Patrolman
+M 0     1473     14     1530    City Patrolman
+M 0     1476     9     1531    Gladiator
+M 0     1477     12     1531    Citizen
+M 0     1481     11     1531    City Watchman
+M 0     1477     12     1505    Citizen
+M 0     1475     7     1539    rabid cur dog
+M 0     1481     11     1539    City Watchman
+M 0     1480     12     1539    Gateguard
+M 0     1480     12     1539    Gateguard
+E 1     1459     27     5    metal breast plate
+E 2     1461     27     6    metal helm
+E 3     1462     27     7    pair of metal leggings
+E 4     1460     26     9    pair of metal gauntlets
+E 5     1463     27     10    pair of metal sleeves
+E 6     1480     24     11    large, blue-tinted iron shield
+D 0     1539     2     0    Inside the Southern Gate of Mordilnia
+M 0     1473     14     1540    City Patrolman
+D 0     1540     0     0    Outside the Southern Gate of Mordilnia
+D 0     1541     3     0    Outside the SouthEast Gate of Mordilnia
+M 0     1453     1     1536    Durnan - warrior guildmaster
+M 0     1471     1     1517    Melchar - warrior guildguard
+M 0     1451     1     1538    Fzoul - cleric guildmaster
+M 0     1469     1     1537    Grenath - cleric guildguard
+M 0     1452     1     1534    Balhiir - thief guildmaster
+M 0     1470     1     1533    Hyiastrin - thief guildguard
+M 0     1450     1     1535    Jinchin - mage guildmaster
+M 0     1468     1     1527    Shazilmira - mage guildguard
+M 0     1456     1     1451    Strom - paladin guildmaster
+M 0     1464     1     1450    Tardeth - paladin guildguard
+M 0     1455     1     1453    Daryth - ranger guildmaster
+M 0     1465     1     1452    Lawantha - ranger guildguard
+M 0     1454     1     1455    Zrie - druid guildmaster
+M 0     1466     1     1454    Kappiyan - druid guildguard
+M 0     1457     1     1457    Arunsun - psionist guildmaster
+M 0     1467     1     1456    Manshoon - psionist guildguard
+D 0     1494     0     2    Door to Thieves Guild
+M 0     1483     1     1494    Fence
+E 1     1482     1     17    holds dark metal key
+M 0     1484     1     1543    Eldor - shifter guildmaster
+S

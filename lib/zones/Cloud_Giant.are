@@ -8,38 +8,57 @@ This guy looks strong enough to wrestle with dragons.  Perhaps he will
 share the secrets of his strength with you... for the right price of
 course.
 ~
-2049 0 0 A 3
-50 -20 -20 2000 6d6+30
+2049 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
 10000 500000
-8 8 1
+-1 -1 1
 P
 dungeon_master
+S
+
+~
+F
+
+~
 #4851
 balrog~
 the Balrog~
 The Balrog stands here, ready to clean his claws on your corpse!
 ~
-He is a huge, bat-like creature with fire in his eyes, and a nasty looking
-blade in his hand.  Black from head to toe, he stands about 20 feet tall.
+He is a huge, bat-like creature with fire in his eyes, and a nasty
+looking blade in his hand.  Black from head to toe, he stands about 20
+feet tall.
 ~
-32806 134217728 -1000 A 3
-50 -20 -20 2000 6d6+30
+32806 134217728 -1000 A 4
+50 -20 -20 50d8+1721 5d8+28
 -1 10000 500000 26
-8 8 4 0 1 0
+-1 -1 4 0 1 0
 P
 firecaster
+S
+
+~
+F
+
+~
 #4852
 cloud giant citizen~
 a cloud giant citizen~
 A cloud giant citizen stands here, enjoying the weather.
 ~
-He is 20 feet tall and wearing only a giant toga and sandals for clothing.
-He probably could crush you with his bare hands.
+He is 20 feet tall and wearing only a giant toga and sandals for
+clothing. He probably could crush you with his bare hands.
 ~
-196 0 -500 A 0
-15 8 8 180 2d2+9
+196 0 -500 A 1
+15 6 6 15d8+123 2d8+6
 -1 3000 30000 20
-8 8 4 0 4 0
+-1 -1 4 0 4 0
+S
+
+~
+F
+
+~
 #4853
 cloud giantess~
 a cloud giantess~
@@ -47,10 +66,16 @@ A cloud giantess is standing here, looking like a whole lot of woman.
 ~
 She is built like a cross between a centerfold model and a mountain.
 ~
-196 0 -500 A 0
-15 8 8 180 2d2+9
+196 0 -500 A 1
+15 6 6 15d8+123 2d8+6
 -1 3000 30000 20
-8 8 5 0 4 0
+-1 -1 5 0 4 0
+S
+
+~
+F
+
+~
 #4854
 giant cloud guard~
 the cloud giant guard~
@@ -60,11 +85,17 @@ More muscular than your average giant, this one looks like he could snap
 your spine with one massive hand.
 ~
 39 0 -500 A 1
-18 5 6 260 2d2+11
+18 3 3 18d8+190 2d8+9
 -1 3600 45000 20
-8 8 4 0 4 0
+-1 -1 4 0 4 0
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #4855
 cloud giant guard~
 the cloud giant guard~
@@ -74,11 +105,17 @@ More muscular than your average giant, this one looks like he could snap
 your spine with one massive hand.
 ~
 101 0 -500 A 1
-18 5 6 260 2d2+11
+18 3 3 18d8+190 2d8+9
 -1 3600 45000 20
-8 8 4 0 4 0
+-1 -1 4 0 4 0
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #4856
 cloud giant guard commander~
 the cloud giant guard commander~
@@ -89,11 +126,17 @@ sense of health and fitness seeps through the surface appearance of age
 and wear.
 ~
 39 0 -500 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 -1 4000 55000 20
-8 8 4 0 4 0
+-1 -1 4 0 4 0
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #4857
 elmorn cloud mage~
 Elmorn the cloud mage~
@@ -102,12 +145,18 @@ Elmorn, ancient arch mage of the sky, stands here chanting something.
 He looks older than time itself, and has had countless opportunities to
 strengthen himself magically.
 ~
-39 8 -1000 A 0
-25 0 0 500 3d3+15
+39 8 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
 -1 5000 80000 20
-8 8 4 0 4 0
+-1 -1 4 0 4 0
 P
 generic_mage
+S
+
+~
+F
+
+~
 #4858
 cloud giant shaman~
 the cloud giant shaman~
@@ -116,24 +165,36 @@ The cloud giant shaman stands here, counting today's donations.
 He knows looks more like a con artist than a priest, but the giants seem
 to be buying his act.
 ~
-39 33554432 -750 A 0
-25 0 0 500 3d3+15
+39 33554432 -750 A 2
+25 -4 -4 25d8+396 3d8+12
 -1 5000 80000 20
-8 8 4 0 4 0
+-1 -1 4 0 4 0
 P
 generic_cleric
+S
+
+~
+F
+
+~
 #4859
 butcher cloud giant~
 the cloud giant butcher~
 Your eyes take in the biggest butcher they have ever seen.
 ~
-He is covered with blood and doesn't seem to care if he has to add a little
-of yours right on top.
+He is covered with blood and doesn't seem to care if he has to add a
+little of yours right on top.
 ~
 6 0 -500 A 1
-18 5 6 260 2d2+11
+18 3 3 18d8+190 2d8+9
 -1 3600 45000 20
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #4860
 hurk giant cloud~
 Hurk~
@@ -143,9 +204,15 @@ He is about 19 feet tall, and he is wearing an apron that says "Ask me
 about our stewed elf specialty".
 ~
 6 0 -500 A 1
-18 5 6 260 2d2+11
+18 3 3 18d8+190 2d8+9
 -1 3600 45000 20
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #4861
 warehouse worker cloud giant~
 a cloud giant warehouse worker~
@@ -154,9 +221,15 @@ A cloud giant is here, working hard in the warehouse and earning a living.
 He is well muscled from his physical labors, and sweat covers his brow.
 ~
 6 0 -500 A 1
-18 5 6 260 2d2+11
+18 3 3 18d8+190 2d8+9
 -1 3600 45000 20
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #4862
 iktham cloud giant~
 Iktham~
@@ -166,51 +239,76 @@ He is about 19 feet tall, with a pencil behind one ear.  Tape, paper and
 other packing materials spill out of his pockets.
 ~
 6 0 -500 A 1
-18 5 6 260 2d2+11
+18 3 3 18d8+190 2d8+9
 -1 3600 45000 20
-8 8 4 0 4 0
+-1 -1 4 0 4 0
+S
+
+~
+F
+
+~
 #4863
 smarl cloud giant~
 Smarl~
 Smarl the cloud giant is here, hawking his wares.
 ~
 He is well dressed and well groomed, and you didn't think they even made
-shirts in XXXXXXXXXXXXL sizes!  He is considerably larger than some of the
-other cloud giants, leading you to suspect that he might have just a smidgen
-of royal blood.
+shirts in XXXXXXXXXXXXL sizes!  He is considerably larger than some of
+the other cloud giants, leading you to suspect that he might have just a
+smidgen of royal blood.
 ~
 6 0 -700 A 1
-18 5 6 260 2d2+11
+18 3 3 18d8+190 2d8+9
 -1 3600 45000 20
-8 8 4 0 4 0
+-1 -1 4 0 4 0
+S
+
+~
+F
+
+~
 #4864
 hound giant~
 a giant hound~
 A giant hound roams about, looking for its master.
 ~
 8 feet high at the shoulder, this monstrous beast could probably tear out
-your throat as easily as a fox does a chicken's.  He most likely would make
-a great guard dog.
+your throat as easily as a fox does a chicken's.  He most likely would
+make a great guard dog.
 ~
 224 0 -350 A 0
-10 12 12 80 2d2+6
+10 11 11 10d8+41 1d8+6
 -1 0 5000 13
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #4865
 kronos titan~
 Kronos the titan~
 Kronos the titan is sitting here, thinking how puny cloud giants seem.
 ~
-In all of your life, you never dreamed that a man could be so huge!!  Kronos
-is 30 feet tall if he is an inch, and his physique is the picture of muscular
-perfection.  His eyes are a cold gray, and give you the shivers.
+In all of your life, you never dreamed that a man could be so huge!! 
+Kronos is 30 feet tall if he is an inch, and his physique is the picture
+of muscular perfection.  His eyes are a cold gray, and give you the
+shivers.
 ~
 39 0 -500 A 2
-30 -4 -4 720 4d4+18
+30 -9 -9 30d8+588 3d8+17
 -1 6000 110000 43
 6 6 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #4866
 gorn giant cloud king~
 Gorn the cloud giant King~
@@ -220,43 +318,61 @@ Gorn is larger than many of his subjects.  On his throne as much because
 of his might as because of his heritage, Gorn commands the respect of all
 cloud giants.
 ~
-39 0 -500 A 1
-25 0 0 500 3d3+15
+39 0 -500 A 2
+25 -4 -4 25d8+396 3d8+12
 -1 5000 80000 20
 6 6 4 0 4 0
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #4867
 flash storm giant~
 Flash the storm giant~
 Flash the storm giant stands around here, flexing his muscles. 
 ~
-His skin has a greenish cast, and his eyes are lavender in hue.  Well over
-25 feet tall, Flash stands easily head and shoulders over the biggest of the
-cloud giant populace.
+His skin has a greenish cast, and his eyes are lavender in hue.  Well
+over 25 feet tall, Flash stands easily head and shoulders over the
+biggest of the cloud giant populace.
 ~
 39 0 0 A 2
-30 -4 -4 720 4d4+18
+30 -9 -9 30d8+588 3d8+17
 -1 6000 110000 20
-8 8 4 0 4 0
+-1 -1 4 0 4 0
 P
 generic_warrior
 P
 StormGiant
+S
+
+~
+F
+
+~
 #4868
 wyvern~
 the wyvern~
 A wyvern is here, flapping about.
 ~
-About the size of a small elephant, with black and leathery skin, the wyvern
-as just as deadly as its breathing cousins, the dragons.
+About the size of a small elephant, with black and leathery skin, the
+wyvern as just as deadly as its breathing cousins, the dragons.
 ~
 35 2048 -400 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 -1 0 55000 24
-8 8 1
+-1 -1 1
 P
 snake
+S
+
+~
+F
+
+~
 #4869
 master garuk wyvernmaster cloud giant~
 WyvernMaster Garuk~
@@ -266,12 +382,18 @@ Garuk has many scars from his dealings with the deadly wyverns.  For some
 reason, their deadly poison does not seem to have caught up with him yet.
 Maybe he has some natural immunity.
 ~
-39 0 -500 A 1
-25 0 0 500 3d3+15
+39 0 -500 A 2
+25 -4 -4 25d8+396 3d8+12
 -1 5000 80000 20
 4 4 4 0 260 0
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #4870
 arishh djinn lord~
 Arishh, Lord of the Djinn~
@@ -280,11 +402,17 @@ A strong wind whips about the room.
 He is wind personified.
 ~
 38 264192 -1000 A 2
-30 -4 -4 720 4d4+18
+30 -9 -9 30d8+588 3d8+17
 -1 6000 110000 17
-8 8 4 32 0 0
+-1 -1 4 32 0 0
 P
 air_elemental
+S
+
+~
+F
+
+~
 #4871
 alecto tisiphone megarea furies fury~
 Alecto, Tisiphone, and Megarea~
@@ -292,10 +420,16 @@ Alecto, Tisiphone, and Megarea are here and they are furious!
 ~
 They look like bitches from hell!
 ~
-32806 2176 -1000 A 1
-25 0 0 500 3d3+15
+32806 2176 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
 -1 5000 80000 18
-8 8 2
+-1 -1 2
+S
+
+~
+F
+
+~
 #4872
 fortress guard cloud giant~
 the cloud giant fortress guard~
@@ -305,12 +439,18 @@ He is much bigger and stronger than his cousins, and the look of grim
 determination on his face tells you that there is nothing he would not do
 to defend his king.
 ~
-101 0 -750 A 1
-23 1 2 424 3d3+14
+101 0 -750 A 2
+23 -2 -2 23d8+330 3d8+10
 -1 4600 70000 20
-8 8 4 0 4 0
+-1 -1 4 0 4 0
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #4873
 orc slave~
 an orc slave~
@@ -319,9 +459,15 @@ An orc slave stands here in misery and in chains.
 He looks rather pathetic, and lacks the energy to attack you.
 ~
 2 32768 0 A 0
-10 12 12 80 2d2+6
+10 11 11 10d8+41 1d8+6
 -1 0 5000 22
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #OBJECTS
 #4850
 light black orb~
@@ -344,11 +490,13 @@ You see a blade with demons dancing around it lying in front of you!
 ~
 5 33554466 8193 2684354560
 0 2 9 11
-8 200000 48000
+8 200000 200000
 A
 40 2
 A
 32 5
+L
+76
 #4852
 orb stone ages~
 the Orb of Ages~
@@ -362,6 +510,8 @@ A
 9 10
 A
 4 1
+L
+21
 #4853
 hammer giant~
 a giant hammer~
@@ -382,19 +532,23 @@ A giant letter opener sits here.
 14 2000 1000
 A
 40 1
+L
+10
 #4855
 cleaver giant meat~
 a giant meat cleaver~
 A giant, bloody meat cleaver is stuck in the wall.
 ~
 ~
-5 64 8193 536871019
+5 33554496 8193 536871019
 0 4 7 5
 19 59000 32000
 A
 19 4
 A
 28 512
+L
+73
 #4856
 giant shield~
 a giant shield~
@@ -417,6 +571,8 @@ A
 2 2
 A
 18 2
+L
+38
 #4858
 skyblade sky blade~
 the Skyblade~
@@ -430,6 +586,8 @@ A
 19 3
 A
 13 -25
+L
+56
 #4859
 soul slasher evil blade~
 the Soul-Slasher~
@@ -443,6 +601,8 @@ A
 40 3
 A
 30 25
+L
+56
 #4860
 wyvern hide skirt~
 a skirt of wyvern hide~
@@ -456,6 +616,8 @@ A
 2 1
 A
 9 3
+L
+37
 #4861
 key chaotic~
 a chaotic key~
@@ -480,13 +642,15 @@ the Sword of Confusion~
 A sword lies here confusing you.
 ~
 ~
-5 33554432 8193 3758096384
+5 33554432 8193 3221225472
 0 6 6 3
 20 50000 50000
 A
 40 5
 A
 30 28
+L
+76
 #ROOMS
 #4850
 A Giant Stairway~

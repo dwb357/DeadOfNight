@@ -1,3 +1,328 @@
+#MOBILES
+#5600
+fire giant sentry~
+A large fire giant~
+A large fire giant sentry eyes you suspiciously.
+~
+This creature is as large as a house, and as strong as a dragon.  He
+stands here guarding his post faithfully.
+~
+39 134217728 -500 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 20
+-1 -1 4 0 1 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#5601
+fire giant lieutenant~
+the fire giant lieutenant~
+A large fire giant is standing here
+~
+This is the largest fire giant you have seen yet.  Massive muscles bulge
+from his gargantuan body.  A flaming helm rests atop his monstrous head.
+~
+35 134217728 -1000 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 6000 110000 20
+-1 -1 4 0 1 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#5602
+fire giant general~
+the fire giant general~
+A large fire giant is here, making battle plans.
+~
+This ugly fire giant is the leader of the fire giant army.  His massive
+uniform is adorned with medals and other decorations, in his hands is a
+very powerful looking battle axe.
+~
+35 134217728 -1000 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 7000 160000 20
+6 -1 4 0 1 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#5603
+fire giant king~
+the fire giant King~
+The fire giant King is here resting in a large oak chair
+~
+This is a very large obese creature, lines of many years of frustration
+and pain mark his aged skin. He wears a long cloak that covers most of
+his large frame, but you notice a huge greatsword hanging from a jeweled
+scabbard at his side.
+~
+35 134217728 -1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 8000 220000 20
+5 -1 4 0 1 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#5604
+ancient blue dragon~
+the blue dragon~
+An ancient blue dragon stares at you wisely
+~
+She is the largest dragon you have ever seen, she has no weapons and the
+only armor she possesses are the shiny blue scales that cover her massive
+body.
+~
+4194306 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 50000 500000 24
+-1 -1 2
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#5605
+fire giant high priest~
+the high priest~
+The high priest is standing here
+~
+He is dressed in back robes and wields a very wicked mace he would give
+you a very tough challenge
+~
+35 167772160 -1000 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 6000 110000 20
+-1 -1 4 0 1 0
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#5606
+giant flame salamander~
+a giant flame salamander~
+A giant flame salamander slithers here quietly.
+~
+This is a large snake like creature with flaming small limbs extending
+from its long body, it glares at you hungrily as you approach.
+~
+96 134217728 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 110000 12
+-1 -1 4 0 1 2
+P
+firecaster
+S
+
+~
+F
+
+~
+#5607
+giant skeletal~
+a skeletal giant~
+A massive skeletal giant charges at you mindlessly
+~
+This is the undead remains of a long dead fire giant, its body's flesh
+has decayed many years ago leaving a pile of charred bones and a few
+scraps of clothing.
+~
+34 0 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 25
+-1 -1 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#5600
+treasure~
+a huge treasure~
+your eyes fall upon a large mound of coins
+~
+~
+-1 0 1 0
+30000 0 0 0
+1 30000 0
+#5601
+regal robe~
+a Regal Robe~
+An elegant robe lies ruffled at your feet
+~
+~
+9 65 1025 0
+1 1 0 0
+5 25000 15000
+A
+17 10
+A
+26 2
+L
+43
+#5602
+crimson cloak~
+a Crimson Cloak~
+A Cloak that looks as if it was sewn with blood lies here
+~
+~
+9 66 5 2147483648
+1 1 0 0
+5 30000 24000
+A
+14 25
+A
+12 15
+L
+43
+#5603
+regal crown~
+a Regal Crown~
+A Large jeweled crown rests here
+~
+~
+9 33554434 17 65
+7 7 0 0
+14 25000 32000
+A
+3 2
+A
+4 2
+L
+38
+#5604
+emerald bracelet~
+a Emerald Bracelet~
+A small glinting bracelet lies here in the dirt
+~
+~
+9 65 4097 0
+5 5 0 0
+2 10000 25000
+A
+1 1
+A
+40 1
+L
+23
+#5605
+flaming greatsword~
+a Flaming Greatsword~
+A huge flaming sword lies here burning furiously.
+~
+~
+5 33554435 8193 65
+0 3 5 5
+18 30000 32000
+A
+40 2
+A
+1 -1
+#5606
+flaming two battle axe~
+a flaming two-handed battle axe~
+A huge Battle Axe rests here
+~
+~
+5 33554435 8193 107
+0 13 5 3
+17 30000 45000
+A
+1 2
+A
+18 -3
+#5607
+skull ring~
+a Skull Ring~
+A small wicked looking ring lies here
+~
+~
+9 33554433 16387 0
+1 0 0 0
+3 10000 32000
+A
+40 2
+A
+17 10
+L
+34
+#5608
+unholy mace~
+an Unholy Mace~
+A wicked looking mace lies against the wall
+~
+~
+5 33554499 8193 2684355037
+0 4 4 6
+10 15000 35000
+A
+40 2
+A
+4 -1
+#5609
+scarab death pendant~
+the Scarab of Death~
+A small beetle like pendant lies here
+~
+~
+9 129 5 0
+1 0 0 0
+1 1 10000
+A
+40 -10
+A
+3 -8
+#5610
+great axe~
+a Great Axe~
+A very large axe lies here
+~
+~
+5 0 8193 107
+0 1 12 5
+15 10000 7000
+A
+2 -1
+#5611
+sword flame tongue~
+the Flame Tongue~
+A Flame Tongue lies here.
+~
+~
+5 1 8193 0
+0 2 8 3
+1 1000 15000
+A
+40 1
+A
+3 -1
 #ROOMS
 #5600
 Charred Stairwell~
@@ -822,342 +1147,74 @@ D4
 secret trap~
 1 -1 5649
 S
-#MOBILES
-#5600
-fire giant sentry~
-A large fire giant~
-A large fire giant sentry eyes you suspiciously.
-~
-This creature is as large as a house, and as strong as a dragon.  He stands
-here guarding his post faithfully.
-~
-39 134217728 -500 A 1
-25 0 0 500 3d3+15
--1 5000 80000 20
-8 8 4 0 1 0
-P
-generic_warrior
-#5601
-fire giant lieutenant~
-the fire giant lieutenant~
-A large fire giant is standing here
-~
-This is the largest fire giant you have seen yet.  Massive muscles bulge
-from his gargantuan body.  A flaming helm rests atop his monstrous head.
-~
-35 134217728 -1000 A 2
-30 -4 -4 720 4d4+18
--1 6000 110000 20
-8 8 4 0 1 0
-P
-generic_warrior
-#5602
-fire giant general~
-the fire giant general~
-A large fire giant is here, making battle plans.
-~
-This ugly fire giant is the leader of the fire giant army.  His massive
-uniform is adorned with medals and other decorations, in his hands is a
-very powerful looking battle axe.
-~
-35 134217728 -1000 A 2
-35 -8 -8 980 4d4+21
--1 7000 160000 20
-6 8 4 0 1 0
-P
-generic_warrior
-#5603
-fire giant king~
-the fire giant King~
-The fire giant King is here resting in a large oak chair
-~
-This is a very large obese creature, lines of many years of frustration
-and pain mark his aged skin. He wears a long cloak that covers most of his
-large frame, but you notice a huge greatsword hanging from a jeweled
-scabbard at his side.
-~
-35 134217728 -1000 A 2
-40 -12 -12 1280 5d5+24
--1 8000 220000 20
-5 8 4 0 1 0
-P
-generic_warrior
-#5604
-ancient blue dragon~
-the blue dragon~
-An ancient blue dragon stares at you wisely
-~
-She is the largest dragon you have ever seen, she has no weapons and the
-only armor she possesses are the shiny blue scales that cover her massive
-body.
-~
-4194306 0 0 A 3
-50 -20 -20 2000 6d6+30
--1 50000 500000 24
-8 8 2
-P
-BreathWeapon
-#5605
-fire giant high priest~
-the high priest~
-The high priest is standing here
-~
-He is dressed in back robes and wields a very wicked mace he would give you
-a very tough challenge
-~
-35 167772160 -1000 A 0
-30 -4 -4 720 4d4+18
--1 6000 110000 20
-8 8 4 0 1 0
-P
-generic_cleric
-#5606
-giant flame salamander~
-a giant flame salamander~
-A giant flame salamander slithers here quietly.
-~
-This is a large snake like creature with flaming small limbs extending from
-its long body, it glares at you hungrily as you approach.
-~
-96 134217728 0 A 0
-30 -4 -4 720 4d4+18
--1 0 110000 12
-8 8 4 0 1 2
-P
-firecaster
-#5607
-giant skeletal~
-a skeletal giant~
-A massive skeletal giant charges at you mindlessly
-~
-This is the undead remains of a long dead fire giant, its body's flesh has
-decayed many years ago leaving a pile of charred bones and a few scraps of
-clothing.
-~
-34 0 -1000 A 1
-25 0 0 500 3d3+15
--1 5000 80000 25
-8 8 1
-#OBJECTS
-#5600
-treasure~
-a huge treasure~
-your eyes fall upon a large mound of coins
-~
-~
-20 0 1 0
-30000 0 0 0
-1 30000 0
-#5601
-regal robe~
-a Regal Robe~
-An elegant robe lies ruffled at your feet
-~
-~
-9 65 1025 0
-1 1 0 0
-5 25000 15000
-A
-17 10
-A
-26 2
-#5602
-crimson cloak~
-a Crimson Cloak~
-A Cloak that looks as if it was sewn with blood lies here
-~
-~
-9 66 5 2147483648
-1 1 0 0
-5 30000 24000
-A
-14 25
-A
-12 15
-#5603
-regal crown~
-a Regal Crown~
-A Large jeweled crown rests here
-~
-~
-9 33554434 17 65
-7 7 0 0
-14 25000 32000
-A
-3 2
-A
-4 2
-#5604
-emerald bracelet~
-a Emerald Bracelet~
-A small glinting bracelet lies here in the dirt
-~
-~
-9 65 4097 0
-5 5 0 0
-2 10000 25000
-A
-1 1
-A
-40 1
-#5605
-flaming greatsword~
-a Flaming Greatsword~
-A huge flaming sword lies here burning furiously.
-~
-~
-5 33554435 8193 65
-0 3 5 5
-18 30000 32000
-A
-40 2
-A
-1 -1
-#5606
-flaming two battle axe~
-a flaming two-handed battle axe~
-A huge Battle Axe rests here
-~
-~
-5 33554435 8193 107
-0 13 5 3
-17 30000 45000
-A
-1 2
-A
-18 -3
-#5607
-skull ring~
-a Skull Ring~
-A small wicked looking ring lies here
-~
-~
-9 33554433 16387 0
-1 0 0 0
-3 10000 32000
-A
-40 2
-A
-17 10
-#5608
-unholy mace~
-an Unholy Mace~
-A wicked looking mace lies against the wall
-~
-~
-5 33554499 8193 2684355037
-0 4 4 6
-10 15000 35000
-A
-40 2
-A
-4 -1
-#5609
-scarab death~
-the Scarab of Death~
-A small beetle like pendant lies here
-~
-~
-9 129 5 0
-1 0 0 0
-1 1 10000
-A
-40 -10
-A
-3 -8
-#5610
-great axe~
-a Great Axe~
-A very large axe lies here
-~
-~
-5 0 8193 107
-0 1 12 5
-15 10000 7000
-A
-2 -1
-#5611
-sword flame tongue~
-the Flame Tongue~
-A Flame Tongue lies here.
-~
-~
-5 1 8193 0
-0 2 8 3
-1 1000 15000
-A
-40 1
-A
-3 -1
 #ZONE
 #2750
 Fire Giant Castle~
 5699 30 2
-D 0 5600 4 0                   ; Charred Stairwell
-M 0 5606 15 5606         ; A Giant Salamander
-G 1 5609 0 		; The Scarab of Death
-M 0 5606 15 5606         ; A Giant Salamander
-M 0 5606 15 5606         ; A Giant Salamander
-M 0 5606 15 5606         ; A Giant Salamander
-M 0 5606 15 5606         ; A Giant Salamander
-M 0 5604 1 5618         ; The Blue Dragon
-X 0 5600 5619
-O 0 5600 0 5619		; a huge treasure
-M 0 5600 35 5623      ; A large Fire Giant
-E 1 5610 9 16		; A Great Axe
-M 0 5600 35 5623      ; A large Fire Giant
-M 0 5600 35 5624      ; A large Fire Giant
-E 1 5610 9 16		; A Great Axe
-M 0 5600 35 5624       ; A large Fire Giant
-M 0 5600 35 5627       ; A large Fire Giant
-E 1 5610 9 16		; A Great Axe
-M 0 5600 35 5627       ; A large Fire Giant
-D 0 5627 2 1                 ; Guard Room
-D 0 5628 0 1                 ; Planning Chamber
-M 0 5601 2 5629         ; The Fire Giant lieutenant
-E 1 5611 2 16		; The Flame Tongue
-M 0 5602 1 5630         ; The General
-E 1 5604 15 15		; A Emerald Bracelet
-E 2 5605 0 16		; A Flaming Greatsword
-M 0 5601 2 5632         ; The Fire Giant lieutenant
-E 1 5611 2 16		; The Flame Tongue
-D 0 5637 1 1                 ; Courtyard
-M 0 5600 35 5639       ; A large Fire Giant
-E 1 5610 9 16		; A Great Axe
-D 0 5639 1 1                 ; Top of the Stairwell
-M 0 5605 1 5640         ; The High Priest
-E 1 5602 15 3		; A Crimson Cloak
-E 2 5608 0 16		; Unholy Mace
-E 3 5607 12 17		; A Skull Ring
-D 0 5640 3 1                  ; High Priest's Chambers
-M 0 5600 35 5641        ; A large Fire Giant
-E 1 5610 9 16		; A Great Axe
-D 0 5641 3 1                  ; Guard Post
-M 0 5600 35 5644        ; A large Fire Giant
-E 1 5610 9 16		; A Great Axe
-M 0 5600 35 5644        ; A large Fire Giant
-M 0 5600 35 5644        ; A large Fire Giant
-M 0 5600 35 5644        ; A large Fire Giant
-M 0 5600 35 5646        ; A large Fire Giant
-E 1 5610 9 16		; A Great Axe
-M 0 5600 35 5646        ; A large Fire Giant
-M 0 5600 35 5646        ; A large Fire Giant
-M 0 5600 35 5646        ; A large Fire Giant
-M 0 5600 35 5648        ; A large Fire Giant
-E 1 5610 9 16		; A Great Axe
-M 0 5600 35 5649        ; A large Fire Giant
-E 1 5610 9 16		; A Great Axe
-M 0 5600 35 5649        ; A large Fire Giant
-D 0 5649 5 1                  ; Throne Room
-M 0 5607 25 5650        ; A Skeletal Giant
-M 0 5607 25 5650        ; A Skeletal Giant
-M 0 5607 25 5650        ; A Skeletal Giant
-M 0 5607 25 5650        ; A Skeletal Giant
-M 0 5603 1 5650          ; The Fire Giant King
-E 1 5603 0 6		; A Regal Crown
-E 2 5601 0 12		; A Regal Robe
-E 3 5604 2 15		; A Emerald Bracelet
-E 4 5606 0 16		; A Flaming Two-Handed Battle Axe
-D 0 5650 4 1                  ; King's Bedroom
+D 0     5600     4     0    ; Charred Stairwell
+M 0     5606     15     5606    ; A Giant Salamander
+G 1     5609     0          ; The Scarab of Death
+M 0     5606     15     5606    ; A Giant Salamander
+M 0     5606     15     5606    ; A Giant Salamander
+M 0     5606     15     5606    ; A Giant Salamander
+M 0     5606     15     5606    ; A Giant Salamander
+M 0     5604     1     5618    ; The Blue Dragon
+X 0     5600     5619
+O 0     5600     0     5619    ; a huge treasure
+M 0     5600     35     5623    ; A large Fire Giant
+E 1     5610     9     16    ; A Great Axe
+M 0     5600     35     5623    ; A large Fire Giant
+M 0     5600     35     5624    ; A large Fire Giant
+E 1     5610     9     16    ; A Great Axe
+M 0     5600     35     5624    ; A large Fire Giant
+M 0     5600     35     5627    ; A large Fire Giant
+E 1     5610     9     16    ; A Great Axe
+M 0     5600     35     5627    ; A large Fire Giant
+D 0     5627     2     1    ; Guard Room
+D 0     5628     0     1    ; Planning Chamber
+M 0     5601     2     5629    ; The Fire Giant lieutenant
+E 1     5611     2     16    ; The Flame Tongue
+M 0     5602     1     5630    ; The General
+E 1     5604     15     15    ; A Emerald Bracelet
+E 2     5605     0     16    ; A Flaming Greatsword
+M 0     5601     2     5632    ; The Fire Giant lieutenant
+E 1     5611     2     16    ; The Flame Tongue
+D 0     5637     1     1    ; Courtyard
+M 0     5600     35     5639    ; A large Fire Giant
+E 1     5610     9     16    ; A Great Axe
+D 0     5639     1     1    ; Top of the Stairwell
+M 0     5605     1     5640    ; The High Priest
+E 1     5602     15     3    ; A Crimson Cloak
+E 2     5608     0     16    ; Unholy Mace
+E 3     5607     12     17    ; A Skull Ring
+D 0     5640     3     1    ; High Priest's Chambers
+M 0     5600     35     5641    ; A large Fire Giant
+E 1     5610     9     16    ; A Great Axe
+D 0     5641     3     1    ; Guard Post
+M 0     5600     35     5644    ; A large Fire Giant
+E 1     5610     9     16    ; A Great Axe
+M 0     5600     35     5644    ; A large Fire Giant
+M 0     5600     35     5644    ; A large Fire Giant
+M 0     5600     35     5644    ; A large Fire Giant
+M 0     5600     35     5646    ; A large Fire Giant
+E 1     5610     9     16    ; A Great Axe
+M 0     5600     35     5646    ; A large Fire Giant
+M 0     5600     35     5646    ; A large Fire Giant
+M 0     5600     35     5646    ; A large Fire Giant
+M 0     5600     35     5648    ; A large Fire Giant
+E 1     5610     9     16    ; A Great Axe
+M 0     5600     35     5649    ; A large Fire Giant
+E 1     5610     9     16    ; A Great Axe
+M 0     5600     35     5649    ; A large Fire Giant
+D 0     5649     5     1    ; Throne Room
+M 0     5607     25     5650    ; A Skeletal Giant
+M 0     5607     25     5650    ; A Skeletal Giant
+M 0     5607     25     5650    ; A Skeletal Giant
+M 0     5607     25     5650    ; A Skeletal Giant
+M 0     5603     1     5650    ; The Fire Giant King
+E 1     5603     0     6    ; A Regal Crown
+E 2     5601     0     12    ; A Regal Robe
+E 3     5604     2     15    ; A Emerald Bracelet
+E 4     5606     0     16    ; A Flaming Two-Handed Battle Axe
+D 0     5650     4     1    ; King's Bedroom
 S
-#SHOPS

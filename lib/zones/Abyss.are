@@ -2,58 +2,76 @@
 #5500
 demi lich~
 the demi-lich~
-The demi-lich leaps from his throne as you enter the room, his evil
-eyes fixed dead upon you!
+The demi-lich leaps from his throne as you enter the room, his evil eyes fixed dead upon you!
 ~
 The demi-lich is, perhaps, the single most powerful undead creature known
-to exist.  Greatly resembling a wight or mummy, and being gaunt and skeletal
-in form. It is, nevertheless a being of foreboding might. Its eye sockets
-are black and empty, save for the fierce pinpoints of light which serve as
-eyes. An aura of cold and darkness radiates from it, which makes it an 
-ominous and fearsome sight. Despite the wasted, rotten flesh it is garbed
-in the rich clothes of nobility.
+to exist.  Greatly resembling a wight or mummy, and being gaunt and
+skeletal in form. It is, nevertheless a being of foreboding might. Its
+eye sockets are black and empty, save for the fierce pinpoints of light
+which serve as eyes. An aura of cold and darkness radiates from it, which
+makes it an  ominous and fearsome sight. Despite the wasted, rotten flesh
+it is garbed in the rich clothes of nobility.
 ~
-32803 136 -1000 A 3
-50 -20 -20 2000 6d6+30
+32803 136 -1000 A 4
+50 -20 -20 50d8+1721 5d8+28
 -1 10000 500000 25
 8 8 1
 P
 generic_mage
+S
+
+~
+F
+
+~
 #5501
 keftab~
 Keftab, the ancient one~
 Keftab, the ancient one stands here, calmly searching ceaselessly.
 ~
-A writhing, quivering mass of horrific, unspeakable flesh-like material, this
-ancient one stares coldly about through its many multifaceted eyes. Vicious,
-vile smelling liquid seeps through its flesh in many places, originating from
-the ghastly, crater like pores which pepper his body. Disgustingly, large
-portions of its flesh seem to bubble with an alien life of their own. The
-surface of its body, where not oozing, is covered with mottled, grey, mossy
-protrusions, like some strange malignant blemishes. It emits low, guttural
-mewling from its fanged, quivering orifice.
+A writhing, quivering mass of horrific, unspeakable flesh-like material,
+this ancient one stares coldly about through its many multifaceted eyes.
+Vicious, vile smelling liquid seeps through its flesh in many places,
+originating from the ghastly, crater like pores which pepper his body.
+Disgustingly, large portions of its flesh seem to bubble with an alien
+life of their own. The surface of its body, where not oozing, is covered
+with mottled, grey, mossy protrusions, like some strange malignant
+blemishes. It emits low, guttural mewling from its fanged, quivering
+orifice.
 ~
-65 0 -1000 A 3
-45 -16 -16 1620 5d5+27
+65 0 -1000 A 4
+45 -20 -20 45d8+1383 5d8+23
 -1 9000 330000 28
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #5502
 death crimson~
 a crimson death~
 A crimson death materializes from a dense patch of red mist.
 ~
 Its skeletal form is garbed in a robe of crimson, the blood of its many
-victims stain the robe. Its skeletal figure resembles that of the angel of
-death. Its eyes glow with a furious fire to kill.
+victims stain the robe. Its skeletal figure resembles that of the angel
+of death. Its eyes glow with a furious fire to kill.
 ~
-34 0 -1000 A 0
-40 -12 -12 1280 5d5+24
+34 0 -1000 A 3
+40 -19 -19 40d8+1081 4d8+22
 -1 8000 220000 25
-8 8 4 0 1 0
+-1 -1 4 0 1 0
 P
 firecaster
+S
+
+~
+F
+
+~
 #5503
 mist daemon~
 a mist daemon~
@@ -62,24 +80,36 @@ A mist daemon stands here, in a cloud of grey mist.
 A large demon like creature hovers above you, in a cloud of grey mist.
 Its winged form stares down at you in utter hatred.
 ~
-34 0 -1000 A 2
-40 -12 -12 1280 5d5+24
+34 0 -1000 A 3
+40 -19 -19 40d8+1081 4d8+22
 -1 8000 220000 26
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #5504
 black slayer~
 a black slayer~
 A huge, shadowy figure materializes from the shadows around you.
 ~
-The black slayer is a shadowy figure, about 7 feet in height. Garbed in
-a heavy, black cloak, in his right hand, he wields a wicked dagger.
+The black slayer is a shadowy figure, about 7 feet in height. Garbed in a
+heavy, black cloak, in his right hand, he wields a wicked dagger.
 ~
-39 1048576 -1000 A 1
-30 -4 -4 720 4d4+18
+39 1048576 -1000 A 2
+30 -9 -9 30d8+588 3d8+17
 -1 6000 110000 26
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #5505
 lost soul~
 a lost soul~
@@ -88,38 +118,56 @@ A ghostly apparition floats here, staring at you in utter hatred.
 The lost soul is a ghostly apparition, seeking revenge on the living.
 ~
 34 34818 -1000 A 1
-15 8 8 180 2d2+9
+15 6 6 15d8+123 2d8+6
 -1 3000 30000 28
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #5506
 storm giant~
 a storm giant~
 A storm giant stands here, angered by your presence.
 ~
-This huge creature is approximately 8 feet tall, He grasps a huge bolt
-of lightning it his right hand.... He doesn't look happy to see you.
+This huge creature is approximately 8 feet tall, He grasps a huge bolt of
+lightning it his right hand.... He doesn't look happy to see you.
 ~
-34 0 -1000 A 0
-30 -4 -4 720 4d4+18
+34 0 -1000 A 2
+30 -9 -9 30d8+588 3d8+17
 -1 6000 110000 20
-8 8 4 0 4 0
+-1 -1 4 0 4 0
 P
 generic_warrior
 P
 StormGiant
+S
+
+~
+F
+
+~
 #5507
 white gold manticore~
 a white gold manticore~
 A statuesque manticore stands here, crafted entirely of white gold.
 ~
-The statue is beautifully crafted, the whole statue is formed entirely
-of white gold. Its eyes seem to watch your every move... they almost
-appear is if they were alive.
+The statue is beautifully crafted, the whole statue is formed entirely of
+white gold. Its eyes seem to watch your every move... they almost appear
+is if they were alive.
 ~
 34 0 0 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 -1 4000 55000 30
-8 8 0
+-1 -1 0
+S
+
+~
+F
+
+~
 #5508
 flaming efreet~
 an efreet~
@@ -128,26 +176,38 @@ A huge flaming figure stands here, with a glint of evil in his eyes.
 The creature is formed entirely of flames. The creature gives off an
 intense heat.
 ~
-32806 134217728 -1000 A 0
-25 0 0 500 3d3+15
+32806 134217728 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
 -1 5000 80000 26
-8 8 4 0 1 0
+-1 -1 4 0 1 0
 P
 firecaster
+S
+
+~
+F
+
+~
 #5509
 hydra~
 the hydra~
 A huge eight headed hydra is sleeping here
 ~
-The huge, scaled creature  has eight heads... each capable of breathing
-a dangerous stream of fire.
+The huge, scaled creature  has eight heads... each capable of breathing a
+dangerous stream of fire.
 ~
 4194339 0 -1000 A 2
-30 -4 -4 720 4d4+18
+30 -9 -9 30d8+588 3d8+17
 -1 30000 110000 24
 4 4 2
 P
 BreathWeapon
+S
+
+~
+F
+
+~
 #5510
 kraken~
 the kraken~
@@ -157,10 +217,16 @@ This large creature is a close relative of the squid but a much larger
 size. its huge tentacles grasp something... though you can not make out
 what the object is.
 ~
-34 0 -1000 A 2
-35 -8 -8 980 4d4+21
+34 0 -1000 A 3
+35 -14 -14 35d8+816 4d8+17
 -1 7000 160000 11
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #5511
 treant tree~
 the treant~
@@ -169,41 +235,57 @@ A large tree-like creature reaches out for you with its many limbs.
 It is a rather large creature resembling a tree. At the base of the trunk
 is a large opening that looks very much like a mouth.
 ~
-4194339 33554432 -1000 A 2
-35 -8 -8 980 4d4+21
+4194339 33554432 -1000 A 3
+35 -14 -14 35d8+816 4d8+17
 -1 7000 160000 48
-8 8 1
+-1 -1 1
 P
 generic_druid
+S
+
+~
+F
+
+~
 #5512
 githyanki~
 a githyanki~
-A disgusting creature of ethereal nature stands here, its body completely
-wrapped in bandages.
+A disgusting creature of ethereal nature stands here, its body completely wrapped in bandages.
 ~
 This man sized creature has bandages wrapped all about its body. Its eyes
-glow with a brilliant red fire, in its right hand he grasps a an extremely
-sharp blade of magical nature.
+glow with a brilliant red fire, in its right hand he grasps a an
+extremely sharp blade of magical nature.
 ~
 96 0 -1000 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 -1 4000 55000 47
 8 8 1
+S
+
+~
+F
+
+~
 #5513
 kalas~
 kalas~
-Kalas, the guardian and knight of the castle stands here preparing himself
-for battle.
+Kalas, the guardian and knight of the castle stands here preparing himself for battle.
 ~
-He is a large, muscular man of undead nature. He is clad in rather magical
-looking suit of armor, his sword burning fiercely.
+He is a large, muscular man of undead nature. He is clad in rather
+magical looking suit of armor, his sword burning fiercely.
 ~
-35 33554560 -1000 A 3
-45 -16 -16 1620 5d5+27
+35 33554560 -1000 A 4
+45 -20 -20 45d8+1383 5d8+23
 -1 9000 330000 25
 8 8 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #5514
 death knight~
 the death knight~
@@ -213,12 +295,18 @@ This creature is the result of a powerful mage animating the dead remains
 of a once mighty warrior. Its eyes are fixed coldly upon you, unsheathing
 its sword, he charges for battle.
 ~
-35 0 -1000 A 3
-50 -20 -20 2000 6d6+30
+35 0 -1000 A 4
+50 -20 -20 50d8+1721 5d8+28
 -1 10000 500000 25
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #5515
 shadow daemon~
 a shadow daemon~
@@ -228,29 +316,41 @@ This creature has almost no form, it looks like some sort of shadow with
 wings.
 ~
 96 0 -1000 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 -1 4000 55000 26
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #5516
 gatekeeper gate keeper~
 the gatekeeper~
 A huge warrior stands here guarding the portal beyond.
 ~
-He is a huge man, his strong, muscular body stands about 8 feet tall.
-He guards the portal beyond him angrily.
+He is a huge man, his strong, muscular body stands about 8 feet tall. He
+guards the portal beyond him angrily.
 ~
-35 0 -1000 A 1
-25 0 0 500 3d3+15
+35 0 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
 5000 80000
-8 8 1
+-1 -1 1
 P
 blocker abyss north 5507
 P
 blocker abyss down 5500
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #5517
-Gornn high shifter guildmaster~
+gornn high shifter guildmaster~
 Gornn~
 Gornn, the shifter guildmaster, stands here continually changing form.
 ~
@@ -259,14 +359,20 @@ exterior hides a master of the art of skin change. He is wearing a woven
 tunic made of fine animal hair, and you notice a subtle altering of his
 features as he turns to face you.
 ~
-3 0 1000 A 1
-50 -20 -20 2000 6d6+30
+3 0 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
 -1 10000 500000 5
-8 8 2
+-1 -1 2
 P
 shifter_guildmasters
 P
 death_knell
+S
+
+~
+F
+
+~
 #OBJECTS
 #5500
 bag~
@@ -285,7 +391,7 @@ The Sword of the Ancients rests here
 ~
 5 33554433 8193 536871203
 0 5 5 3
-10 80000 50000
+10 80000 80000
 A
 40 2
 A
@@ -300,7 +406,7 @@ A pile of dark blue silk lies here, rustling slightly.
 ~
 9 1 5 0
 10 10 0 0
-5 35000 20000
+5 35000 35000
 A
 26 4
 L
@@ -313,7 +419,7 @@ A pair of silver sleeves lies at your feet.
 ~
 9 1 257 73
 15 15 0 0
-7 35000 20000
+7 35000 35000
 A
 1 1
 A
@@ -328,7 +434,7 @@ An ornate looking belt lies here.
 ~
 9 33554433 2049 73
 12 12 0 0
-5 120000 50000
+5 120000 120000
 A
 25 -5
 L
@@ -341,7 +447,7 @@ A strange helm lies here.
 ~
 9 33554433 17 73
 15 15 0 0
-7 80000 52000
+7 80000 80000
 A
 40 1
 A
@@ -356,7 +462,7 @@ A rune covered breast plate lies here in the dirt
 ~
 9 33554433 9 73
 20 20 0 0
-13 175000 85000
+13 175000 175000
 A
 26 1
 #5507
@@ -367,9 +473,11 @@ A Sturdy looking shield of silver rests against a nearby wall.
 ~
 9 33554432 513 73
 15 15 0 0
-7 125000 60000
+7 125000 125000
 A
 26 4
+L
+40
 #5508
 black silver cloak~
 a black and silver cloak~
@@ -378,9 +486,11 @@ A Black and silver Cloak lies crumpled in a corner.
 ~
 9 33554560 5 0
 15 15 0 0
-5 154000 52000
+5 154000 154000
 A
 40 -2
+L
+45
 #5509
 metallic leg plates~
 a pair of metallic leg plates~
@@ -389,11 +499,13 @@ A pair of leg plates formed of some metallic substance lie in pile.
 ~
 9 33554432 33 73
 20 20 0 0
-8 48000 28000
+8 48000 48000
 A
 1 1
 A
 14 15
+L
+25
 #5510
 pair jeweled gauntlets~
 a pair of jeweled gauntlets~
@@ -402,11 +514,13 @@ A pair of jewel encrusted gauntlets lie here.
 ~
 9 33554432 129 73
 13 13 0 0
-5 50000 60000
+5 50000 50000
 A
 1 2
 A
 40 1
+L
+30
 #5511
 pitch black cloak~
 a pitch black cloak~
@@ -415,11 +529,13 @@ A dark black cloak lies here in the dirt.
 ~
 9 33554496 1025 0
 15 15 0 0
-6 50000 40000
+6 50000 50000
 A
 2 -2
 A
 5 3
+L
+32
 #5512
 flaming bracelet~
 a flaming bracelet~
@@ -428,11 +544,13 @@ A diamond studded bracelet lies here, burning fiercely.
 ~
 9 33554432 4097 73
 6 6 0 0
-2 205000 80000
+2 205000 205000
 A
 40 2
 A
 25 -3
+L
+56
 #5513
 black onyx ring~
 a black onyx ring~
@@ -441,11 +559,13 @@ A black onyx ring lies here, just barely visible.
 ~
 9 33554432 3 0
 12 12 0 0
-1 150000 80000
+1 150000 150000
 A
 18 3
 A
 19 2
+L
+50
 #5514
 shadowshiv shiv~
 the Shadowshiv~
@@ -454,11 +574,13 @@ A small, wicked looking dagger lies here, its blade as black as night.
 ~
 5 33554432 24577 2147484086
 0 7 7 11
-7 150000 85000
+7 150000 150000
 A
 40 1
 A
 32 5
+L
+54
 #5515
 two handed sword flaming~
 a flaming two handed sword~
@@ -467,11 +589,13 @@ An finely crafted two handed sword lies here engulfed in flamed.
 ~
 5 570425344 8193 0
 0 4 5 3
-20 110000 67000
+20 110000 110000
 A
 40 2
 A
 30 4
+L
+56
 #5516
 silver trident~
 a silver trident~
@@ -480,11 +604,13 @@ A trident crafted from fine silver has been placed here.
 ~
 5 33554464 8193 0
 0 3 6 11
-10 85000 69032
+10 85000 85000
 A
 40 1
 A
 32 3
+L
+41
 #5517
 sword sharpness~
 the sword of sharpness~
@@ -493,9 +619,11 @@ A sword with a razor sharp blade lies here.
 ~
 5 64 8193 0
 0 3 4 3
-7 30000 20000
+7 30000 30000
 A
 40 1
+L
+10
 #5518
 crystal ring~
 a crystal ring~
@@ -504,11 +632,13 @@ A small crystal ring lies here.
 ~
 9 0 16387 0
 5 5 0 0
-1 14000 10000
+1 14000 14000
 A
 3 -1
 A
 40 1
+L
+12
 #5519
 jewelled dagger~
 a jewelled dagger~
@@ -517,9 +647,11 @@ A small dagger, encrusted with jewels lies here.
 ~
 5 33554496 24577 67109012
 0 3 8 11
-5 100000 25000
+5 100000 100000
 A
 40 3
+L
+30
 #5520
 small medallion~
 a small medallion~
@@ -528,11 +660,13 @@ A small medallion lies here among the dirt.
 ~
 9 33554432 5 0
 10 10 0 0
-5 30000 24000
+5 30000 30000
 A
 3 4
 A
 4 -2
+L
+26
 #5521
 ivory bracelet~
 an ivory bracelet~
@@ -554,7 +688,7 @@ A large sword lies here, smoldering in flames.
 ~
 5 128 8193 0
 0 2 10 3
-10 25000 20000
+10 25000 25000
 A
 40 -8
 A

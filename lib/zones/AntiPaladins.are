@@ -1,6 +1,6 @@
 #MOBILES
 #5300
-Anti Antipaladin~
+anti antipaladin~
 the antipaladin~
 A warrior of pure evil is eager to kill you and drink your blood.
 ~
@@ -8,29 +8,41 @@ He is everything your mother warned you about.  He is tall and strong,
 armored in black armor, with a large black sword in his right hand.  His
 forehead is marked with the sign of his guild, a black heart.
 ~
-35 0 -1000 A 2
-35 -8 -8 980 4d4+21
+35 0 -1000 A 3
+35 -14 -14 35d8+816 4d8+17
 7000 160000
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #5301
-Master Anti Antipaladin~
+master anti antipaladin~
 the master of antipaladins~
 The master of antipaladins stands here, ready to slay for the cause.
 ~
 In all ways dark, this man represents all that the knights of the table
-seek to destroy.  He looks as though he could even give the mighty Launcelot
-du Lac a good fight.
+seek to destroy.  He looks as though he could even give the mighty
+Launcelot du Lac a good fight.
 ~
-35 0 -1000 A 3
-45 -16 -16 1620 5d5+27
+35 0 -1000 A 4
+45 -20 -20 45d8+1383 5d8+23
 9000 330000
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #5302
-Dog war~
+dog war~
 a dog of war~
 A dog of war sits here, ready to fight for its master.
 ~
@@ -39,40 +51,57 @@ swallow children whole.  An evil red glow emanates from its eyes, and its
 long, sharp teeth are exposed as it growls evilly.
 ~
 34 0 -1000 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 -1 0 55000 13
 6 6 0
+S
+
+~
+F
+
+~
 #5303
-Statue Patron Tempest~
+statue patron tempest~
 the statue~
-An enormous statue of the patron stands here, and no antipaladin dares
-speak its terrible name.
+An enormous statue of the patron stands here, and no antipaladin dares speak its terrible name.
 ~
 Tempest is portrayed here in all of his terrible majesty.  Dwarfing his 
-giant dogs, the statue scares the life out of all sane people in the room.
-Each of his fists is larger than your head, and he looks like he could
-squeeze coal into diamonds.  An angry fire in his eyes echo's the evil glow
-of the black amulet about his neck.
+giant dogs, the statue scares the life out of all sane people in the
+room. Each of his fists is larger than your head, and he looks like he
+could squeeze coal into diamonds.  An angry fire in his eyes echo's the
+evil glow of the black amulet about his neck.
 ~
-35 8 -1000 A 3
-50 -20 -20 2000 6d6+30
+35 8 -1000 A 4
+50 -20 -20 50d8+1721 5d8+28
 -1 10000 500000 30
 8 8 1
 P
 generic_mage
+S
+
+~
+F
+
+~
 #5304
-Demon~
+demon~
 the demon~
 A nauseous feeling overcomes you as you get a little too close to a demon.
 ~
 It appears to be formed of fire and diamonds, and it loves to kill!
 ~
 34 0 -1000 A 2
-30 -4 -4 720 4d4+18
+30 -9 -9 30d8+588 3d8+17
 -1 6000 110000 26
-8 8 1
+-1 -1 1
 P
 generic_thief
+S
+
+~
+F
+
+~
 #5305
 antipaladin anti patrol~
 the antipaladin patrol~
@@ -80,12 +109,18 @@ The antipaladin patrol is here to kill what it can find.
 ~
 This demonic man reaches for his weapon as he spots you on his beat.
 ~
-97 0 -1000 A 1
-25 0 0 500 3d3+15
+97 0 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
 5000 80000
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #OBJECTS
 #5300
 collar black~
@@ -98,6 +133,8 @@ A well used dog's collar is lying here.
 1 20000 10000
 A
 40 1
+L
+10
 #5301
 shield black~
 the Shield of the Black Heart~
@@ -110,6 +147,8 @@ here.
 5 20000 20000
 A
 40 1
+L
+10
 #5302
 boots black~
 the Black Boots~
@@ -123,6 +162,8 @@ A
 18 -1
 A
 19 3
+L
+20
 #5303
 amulet black medallion~
 the Amulet of the Black Heart~
@@ -136,6 +177,8 @@ A
 40 1
 A
 17 -20
+L
+30
 #5304
 sword longsword antipaladin~
 the Antipaladin Longsword~
@@ -147,6 +190,8 @@ A monstrous blade covered with dried blood is at your feet.
 22 15000 15000
 A
 19 1
+L
+11
 #5305
 black leg plates~
 some black leg plates~
@@ -158,6 +203,8 @@ A pair of black leg plates lies here.
 10 5000 5000
 A
 5 1
+L
+13
 #5306
 black breast plate~
 a black breast plate~
@@ -167,6 +214,8 @@ A black breast plate has been dropped here.
 9 64 9 2684354633
 16 16 0 0
 15 15000 15000
+L
+5
 #5307
 black arm plates~
 a pair of black arm plates~
@@ -178,6 +227,8 @@ A pair of black arm plates lies here.
 10 8000 8000
 A
 1 1
+L
+15
 #5308
 black gauntlets~
 a pair of black gauntlets~
@@ -191,6 +242,8 @@ A
 1 1
 A
 40 1
+L
+19
 #5309
 black helm~
 a black helm~
@@ -204,6 +257,8 @@ A
 1 -3
 A
 3 2
+L
+5
 #5310
 black cloak~
 a large black cloak~
@@ -217,13 +272,15 @@ A
 17 -20
 A
 24 -1
+L
+27
 #5311
 treasure coins~
 a fabulous treasure~
 A fabulous treasure lies on the floor!
 ~
 ~
-20 0 1 0
+-1 0 1 0
 50000 0 0 0
 1 0 0
 #5312
@@ -249,6 +306,8 @@ A
 40 2
 A
 9 -5
+L
+25
 #ROOMS
 #5300
 Entrance to the Guild of Antipaladins~

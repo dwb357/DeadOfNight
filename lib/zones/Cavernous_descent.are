@@ -5,10 +5,11 @@ Grognitz~
 Grognitz, chief of the bugbears, sits here on his throne.
 ~
 Grognitz is the size of a large stone giant, and you wonder if he isn't
-100% bugbear.  He looks down disdainfully at you from atop his huge throne.
+100% bugbear.  He looks down disdainfully at you from atop his huge
+throne.
 ~
-35 0 -600 L 3
-30 -4 -4 720 4d5+18
+35 0 -600 L 2
+30 -9 -9 30d8+588 3d8+17
 -1 6000 110000 45
 6 6 1
 Grognitz sneers at your puny attempts to subdue him!
@@ -29,29 +30,41 @@ the master xorn~
 A huge xorn phases in through the wall and attacks!
 ~
 This creature is from the elemental plane of earth, and is a relative of
-the earth elementals.  It has three arms, and its mouth is set squarely on
-top of its head.  This xorn in particular is of extraordinary size, and it
-dominates the lesser xorn in the area.
+the earth elementals.  It has three arms, and its mouth is set squarely
+on top of its head.  This xorn in particular is of extraordinary size,
+and it dominates the lesser xorn in the area.
 ~
-34 0 -800 A 2
-35 -8 -8 980 4d4+21
+34 0 -800 A 3
+35 -14 -14 35d8+816 4d8+17
 -1 7000 160000 17
-8 8 4 16 0 0
+-1 -1 4 16 0 0
 P
 earth_elemental
+S
+
+~
+F
+
+~
 #5352
 otyugh greater~
 a greater otyugh~
 An extremely large otyugh is here, wallowing in the filth.
 ~
 This creature is a bloated mass of god knows what.  You are thoroughly
-disgusted with its presence, and decide to do away with it.  Unfortunately,
-it has the same ideas about you!
+disgusted with its presence, and decide to do away with it. 
+Unfortunately, it has the same ideas about you!
 ~
 34 0 0 A 1
-18 5 6 260 2d2+11
+18 3 3 18d8+190 2d8+9
 -1 0 45000 13
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #5353
 living mold~
 a living mold~
@@ -61,73 +74,109 @@ This is a large patch of glowing purple mold, somehow imbued with a grim
 semblance of life.  It shambles toward you slowly, but surely.
 ~
 34 0 0 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 -1 0 55000 16
-8 8 0
+-1 -1 0
+S
+
+~
+F
+
+~
 #5354
 mushroom giant~
 a giant mushroom~
 A giant mushroom towers over you.
 ~
-This is A 05 foot tall mushroom.  It looks like it would defend itself
-if provoked.  Better not mess with it.
+This is A 05 foot tall mushroom.  It looks like it would defend itself if
+provoked.  Better not mess with it.
 ~
-2 0 0 A 1
-25 0 0 500 3d3+15
+2 0 0 A 2
+25 -4 -4 25d8+396 3d8+12
 -1 0 80000 16
 6 6 0
+S
+
+~
+F
+
+~
 #5355
 margoyle king~
 the margoyle King~
 The King of all margoyles stands here, eyeing you hungrily.
 ~
-This margoyle is three times the size of his subjects, and you wonder
-how he got this big.  He looks like a formidable opponent.
+This margoyle is three times the size of his subjects, and you wonder how
+he got this big.  He looks like a formidable opponent.
 ~
-35 128 -1000 A 2
-35 -8 -8 980 4d4+21
+35 128 -1000 A 3
+35 -14 -14 35d8+816 4d8+17
 -1 7000 160000 35
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #5356
 bugbear guard large~
 a large bugbear guard~
 A large bugbear guard stands here, alertly at watch for intruders.
 ~
-This bugbear is basically a larger version of the male bugbear.  He carries
-a wickedly sharp stone headed spear.
+This bugbear is basically a larger version of the male bugbear.  He
+carries a wickedly sharp stone headed spear.
 ~
 34 0 -400 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 -1 4000 55000 45
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #5357
 bugbear guard elite~
 an elite bugbear guard~
 A fierce elite bugbear guard stands here, guarding his chief.
 ~
-This guard almost rivals the chief in size.  He carries a sharp stone sword.
-He looks ready to fight.
+This guard almost rivals the chief in size.  He carries a sharp stone
+sword. He looks ready to fight.
 ~
-35 0 -400 A 1
-25 0 0 500 3d3+15
+35 0 -400 A 2
+25 -4 -4 25d8+396 3d8+12
 -1 5000 8000 45
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #5358
 bugbear infant~
 a bugbear infant~
 A bugbear infant is here, looking rather cute.
 ~
-This little fuzz-ball is as cute as can be.  It is curled up into a little
-ball, sleeping.
+This little fuzz-ball is as cute as can be.  It is curled up into a
+little ball, sleeping.
 ~
 2 0 0 A 0
-5 16 16 20 1d1+3
+5 16 16 20 1d8+1
 -1 1000 500 45
 4 4 0
+S
+
+~
+F
+
+~
 #5359
 bugbear child~
 a bugbear child~
@@ -137,9 +186,15 @@ This kid is 5 feet tall, and carries a wicked-looking slingshot.  Better
 not leave yourself vulnerable in his presence.
 ~
 2 0 -375 A 0
-8 13 14 52 1d1+5
+8 13 13 8d8+19 1d8+4
 -1 1600 3000 45
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #5360
 bugbear female~
 a bugbear female~
@@ -147,10 +202,16 @@ A bugbear female is here, looking buff.
 ~
 This is one BIG mama!  She is what the male Bugbears live for!
 ~
-2 0 -200 A 0
-15 8 8 180 2d2+9
+2 0 -200 A 1
+15 6 6 15d8+123 2d8+6
 -1 3000 30000 45
-8 8 2
+-1 -1 2
+S
+
+~
+F
+
+~
 #5361
 bugbear common male~
 a bugbear male~
@@ -160,21 +221,34 @@ This is a normal bugbear male.  He looks at you, and realizes that you
 should not be here!
 ~
 2 0 -300 A 1
-18 5 6 260 2d4+11
+18 3 3 18d8+190 2d8+9
 -1 3600 45000 45
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #5362
 margoyle~
 a margoyle~
 A stone margoyle is here, standing very still.
 ~
 A margoyle is a relative of the gargoyle, but is built more like a dwarf.
-It has wickedly sharp claws, and granite hard skin.  This mother is TOUGH!
+It has wickedly sharp claws, and granite hard skin.  This mother is
+TOUGH!
 ~
-34 0 -750 A 1
-25 0 0 500 3d3+15
+34 0 -750 A 2
+25 -4 -4 25d8+396 3d8+12
 -1 5000 80000 35
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #5363
 xorn lesser~
 a lesser xorn~
@@ -184,36 +258,55 @@ A xorn is a creature from the elemental plane of earth.  It has three
 arms, and a gaping maw in the top of its head.
 ~
 34 0 -500 A 2
-30 -4 -4 720 4d4+18
+30 -9 -9 30d8+588 3d8+17
 -1 6000 110000 17
-8 8 4 16 0 0
+-1 -1 4 16 0 0
 P
 earth_elemental
+S
+
+~
+F
+
+~
 #5364
 slime red~
 a red slime~
 A red colored slime is here, looking wet and sticky.
 ~
-It looks like a puddle of blood on the floor at first, until it moves.  It
-quivers and shakes like a huge jello mold, as it slowly creeps toward you.
+It looks like a puddle of blood on the floor at first, until it moves. 
+It quivers and shakes like a huge jello mold, as it slowly creeps toward
+you.
 ~
-34 0 0 A 0
-12 10 11 116 2d2+8
+34 0 0 A 1
+12 9 9 12d8+70 2d8+3
 -1 0 15000 39
-8 8 0
+-1 -1 0
+S
+
+~
+F
+
+~
 #5365
 cave thing~
 a cave thing~
 A slavering cave thing stands here.
 ~
 This thing looks like a cross between a grue and an alien straight out of
-Alien 3, with the most fearsome aspects of both.  It is a carnivore, living
-off the flesh of stupid adventurers.
+Alien 3, with the most fearsome aspects of both.  It is a carnivore,
+living off the flesh of stupid adventurers.
 ~
-96 0 0 A 2
-40 -12 -12 1280 5d5+24
+96 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
 -1 8000 220000 13
-8 8 0
+-1 -1 0
+S
+
+~
+F
+
+~
 #5366
 rok man~
 a rok man~
@@ -223,69 +316,100 @@ This is a larger version of the earth elemental, with the form of a large
 man or giant.  It has limited intelligence, though.  It looks powerful.
 ~
 64 0 0 A 4
-50 -29 -29 50d8+1721 5d8+28
+50 -20 -20 50d8+1721 5d8+28
 -1 3402 160000 17
-8 8 4 16 0 8192
+-1 -1 4 16 0 8192
 P
 earth_elemental
+S
+
+~
+F
+
+~
 #5367
 hero~
 a great hero~
 A hero of the land stands here, looking brave.
 ~
-He is adorned with many medals of honor and his sword and armor are polished
-to a glossy sheen.  He has the scars of many battles on his powerful body.
+He is adorned with many medals of honor and his sword and armor are
+polished to a glossy sheen.  He has the scars of many battles on his
+powerful body.
 ~
-69 128 800 A 2
-40 -12 -12 1280 5d5+24
+69 128 800 A 3
+40 -19 -19 40d8+1081 4d8+22
 8000 220000
-8 8 1
+-1 -1 1
 P
 generic_paladin
+S
+
+~
+F
+
+~
 #5368
 salamander frost~
 a frost salamander~
 A long white salamander is here, emanating searing cold.
 ~
-A frost salamander looks like a giant lizard with six legs.  It is covered
-with bluish white scales, and is 20 feet long.
+A frost salamander looks like a giant lizard with six legs.  It is
+covered with bluish white scales, and is 20 feet long.
 ~
-96 0 -500 A 0
-30 -4 -4 720 4d4+18
+96 0 -500 A 2
+30 -9 -9 30d8+588 3d8+17
 -1 0 110000 12
-8 8 4 0 2 1
+-1 -1 4 0 2 1
 P
 coldcaster
+S
+
+~
+F
+
+~
 #5369
 flame salamander~
 a flame salamander~
 A flaming salamander looks at you with red eyes.
 ~
-A flame salamander is a form of free-willed fire elemental that looks like
-a giant snake (12' to 16' long) with the head and limbs of a lizard.  It has
-scales of bright orange-yellow and orange-red.
+A flame salamander is a form of free-willed fire elemental that looks
+like a giant snake (12' to 16' long) with the head and limbs of a lizard. 
+It has scales of bright orange-yellow and orange-red.
 ~
-96 134217728 -500 A 0
-30 -4 -4 720 4d4+18
+96 134217728 -500 A 2
+30 -9 -9 30d8+588 3d8+17
 -1 0 110000 12
-8 8 5 0 1 2
+-1 -1 5 0 1 2
 P
 firecaster
+S
+
+~
+F
+
+~
 #5370
 purple worm~
 a purple worm~
 A 100 foot long dark purple worm is here.
 ~
-Purple worms are huge, slime-covered creatures over 100 feet long and 8 to
-10 feet in diameter.  These monsters tunnel through the earth, burrowing
-up from the ground to feed on surface-dwelling creatures.
+Purple worms are huge, slime-covered creatures over 100 feet long and 8
+to 10 feet in diameter.  These monsters tunnel through the earth,
+burrowing up from the ground to feed on surface-dwelling creatures.
 ~
-4194369 0 0 A 0
-50 -20 -20 2000 6d6+30
+4194369 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
 -1 0 500000 8
-8 8 4 16 0 0
+-1 -1 4 16 0 0
 P
 fido
+S
+
+~
+F
+
+~
 #5371
 caecilia~
 a caecilia~
@@ -294,10 +418,16 @@ A cave dwelling caecilia looks at you with pale, unblinking eyes.
 These giant grey wormlike creatures are about 30 feet long.  They attack
 with their cavernous mouths and sharp teeth.  It looks hungry.
 ~
-96 0 -200 A 2
-35 -8 -8 980 4d4+21
+96 0 -200 A 3
+35 -14 -14 35d8+816 4d8+17
 -1 0 160000 8
-8 8 2
+-1 -1 2
+S
+
+~
+F
+
+~
 #5372
 black pudding~
 a black pudding~
@@ -307,9 +437,15 @@ A black pudding is a black amorphous blob 5-30 feet in diameter.  It is
 non-intelligent and constantly hungry.
 ~
 96 0 0 A 2
-30 -4 -4 720 4d4+18
+30 -9 -9 30d8+588 3d8+17
 -1 0 110000 39
-8 8 0
+-1 -1 0
+S
+
+~
+F
+
+~
 #5373
 gelatinous cube~
 a gelatinous cube~
@@ -320,11 +456,17 @@ feeds off the refuse the others leave behind.  You see some coins inside
 its body, obviously indigestible.
 ~
 96 0 0 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 -1 0 55000 39
-8 8 3 0 128 0
+-1 -1 3 0 128 0
 P
 RustMonster
+S
+
+~
+F
+
+~
 #OBJECTS
 #5350
 symbol holy dwarven silver~
@@ -355,6 +497,8 @@ A cloak of distortion shimmers in front of you.
 2 48500 34200
 A
 17 -30
+L
+30
 #5353
 mithril axe~
 a mithril axe~
@@ -366,6 +510,8 @@ A mithril axe lies here.
 12 23000 11500
 A
 40 2
+L
+20
 #5354
 potion healing golden~
 a golden potion~
@@ -489,6 +635,8 @@ A
 19 2
 A
 18 1
+L
+30
 #5367
 stone sword~
 a stone sword~
@@ -497,13 +645,15 @@ A sword crafted of stone lies here.
 ~
 5 0 8193 107
 0 2 8 3
-20 2500 2000
+20 45004 45004
 A
 1 1
 A
 19 2
 A
 18 -3
+L
+34
 #5368
 crystal blade~
 the Crystal Blade~
@@ -512,13 +662,15 @@ A blade made from sharp crystal lies here, unclaimed.
 ~
 5 33554498 8193 2147483755
 0 3 6 3
-24 10000 19000
+24 40000 40000
 A
 40 2
 A
 1 2
 A
 13 15
+L
+55
 #5369
 skull helm~
 the Skull Helm~
@@ -534,6 +686,8 @@ A
 5 2
 A
 3 -4
+L
+32
 #5370
 ring rusty~
 a rusty ring~
@@ -545,6 +699,8 @@ An old rusty ring lies here in the dirt.
 1 10 10000
 A
 26 128
+L
+22
 #5371
 potion red slimy~
 a red slimy potion~
@@ -576,6 +732,8 @@ A
 32 2
 A
 40 1
+L
+30
 #5374
 potion shield stone skin smokey~
 a smokey potion~
@@ -616,6 +774,8 @@ A
 9 10
 A
 40 3
+L
+43
 #5378
 staff gnarled~
 a gnarled staff~
@@ -645,6 +805,8 @@ A sharpened pike made from ice lies here defrosting.
 8 3000 350
 A
 26 1
+L
+32
 #5381
 skull~
 a skull~
@@ -665,6 +827,8 @@ A drow longsword lies here
 5 10000 5000
 A
 40 4
+L
+43
 #5383
 drow chain shirt~
 a drow chain shirt~
@@ -676,6 +840,8 @@ A drow chain shirt lies here
 5 8000 2000
 A
 17 -10
+L
+12
 #5384
 drow gauntlets~
 a pair of drow chain gauntlets~
@@ -736,6 +902,8 @@ A ring with a stone that blends into the dirt has been left here.
 1 30000 25000
 A
 40 2
+L
+21
 #5390
 elf corpse~
 the corpse of an elven adventurer~

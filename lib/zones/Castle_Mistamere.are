@@ -7,9 +7,15 @@ A goblin is here, arguing over a few coins on the floor.
 He looks scrawny, hungry perhaps?
 ~
 38 32768 -500 A 0
-1 19 20 1 1d1+1
+1 20 20 1d4 1d3
 -1 200 100 23
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #3451
 trader man~
 a trader~
@@ -18,9 +24,15 @@ You see a man lying on a bed peacefully.
 Not much to look at really.
 ~
 2 0 -100 A 0
-3 17 18 8 1d1+2
+3 18 18 3d6 1d6
 -1 600 300 1
 4 5 1
+S
+
+~
+F
+
+~
 #3452
 stirge~
 a stirge~
@@ -29,9 +41,15 @@ A stirge flies towards you at great speed and attacks!
 It does NOT look happy about you being here.
 ~
 34 2048 -700 A 0
-3 17 18 8 1d1+2
+3 18 18 3d6 1d6
 -1 0 300 10
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #3453
 kobold~
 a large kobold~
@@ -40,21 +58,33 @@ A large, rust-brown kobold stands here, eyeing you suspiciously.
 He doesn't know whether to trust you or not.
 ~
 34 32768 -200 A 0
-5 16 16 20 1d1+3
+5 16 16 20 1d8+1
 -1 1000 500 45
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #3454
 wolf white~
 a huge white wolf~
 A huge white wolf jumps up and pounces on you!
 ~
-It's drooling at you.. better not let it get what it wants, would ruin your
-whole day.
+It's drooling at you.. better not let it get what it wants, would ruin
+your whole day.
 ~
 96 0 -1000 A 0
-4 16 17 13 1d1+3
+4 17 17 13 1d8+0
 -1 0 400 13
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #3455
 cleric evil priestess~
 the evil priestess~
@@ -64,11 +94,17 @@ She looks at you through blackened eyes.. you can tell she's been through
 a lot in her life.
 ~
 35 0 -1000 A 0
-9 12 13 65 1d1+6
+9 12 12 9d8+29 1d8+5
 1800 4000
 6 6 2
 P
 generic_cleric
+S
+
+~
+F
+
+~
 #3456
 beetle fire~
 the fire beetle~
@@ -77,9 +113,15 @@ A huge beetle sits on a dusty carpet here.
 Funny, he seems to be glowing.
 ~
 34 0 -200 A 0
-1 19 20 1 1d1+1
+1 20 20 1d4 1d3
 -1 0 100 9
-8 8 4 0 1 0
+-1 -1 4 0 1 0
+S
+
+~
+F
+
+~
 #3457
 cobra spitting snake~
 a spitting cobra~
@@ -88,24 +130,37 @@ A spitting cobra slithers out of a sack on the floor and attacks!
 It's one nasty looking snake.
 ~
 34 0 -200 A 0
-3 17 18 8 1d1+2
+3 18 18 3d6 1d6
 -1 0 300 8
-8 8 1
+-1 -1 1
 P
 snake
+S
+
+~
+F
+
+~
 #3458
 bandit man~
 the bandit~
 A bandit is here, eyeing you suspiciously.
 ~
-He has obviously made this room a hideout, and doesn't like you intruding.
+He has obviously made this room a hideout, and doesn't like you
+intruding.
 ~
 39 0 -750 A 0
-5 16 16 20 1d1+3
+5 16 16 20 1d8+1
 1000 500
-8 8 1
+-1 -1 1
 P
 generic_thief
+S
+
+~
+F
+
+~
 #3459
 bandit leader man~
 the bandit leader~
@@ -115,11 +170,17 @@ He has the bandits under his control and will do anything to get you out
 of here.
 ~
 7 0 -750 A 0
-8 13 14 52 1d1+5
+8 13 13 8d8+19 1d8+4
 1600 3000
-8 8 1
+-1 -1 1
 P
 generic_thief
+S
+
+~
+F
+
+~
 #3460
 goblin~
 a wandering goblin~
@@ -128,9 +189,15 @@ A goblin is here, wandering through the hallways.
 Your typical smelly goblin.
 ~
 64 32768 -500 A 0
-3 17 18 8 1d1+2
+3 18 18 3d6 1d6
 -1 600 300 23
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #OBJECTS
 #3450
 sword short~
@@ -143,6 +210,8 @@ A short sword lies here.
 4 2432 1065
 A
 40 1
+L
+10
 #3451
 statue shepherd~
 the statue of a shepherd~
@@ -178,6 +247,8 @@ A
 18 1
 A
 19 1
+L
+18
 #3454
 gem moonstone~
 a small moonstone~
@@ -228,6 +299,8 @@ A
 18 -1
 A
 19 -1
+L
+23
 #3459
 spear long~
 a long spear~

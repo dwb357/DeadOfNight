@@ -1,3 +1,1354 @@
+#MOBILES
+#3250
+nazgul ringwraith~
+a Nazgul~
+A Nazgul, one of the nine ringwraiths, silently hovers here.
+~
+This spectre is a slave of the Nine Rings of Men and is a chief servant
+of Sauron.  His icy glare cuts to your very soul!
+~
+1 557064 -1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 10000 500000 25
+-1 -1 1
+P
+Ringwraith
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#3251
+pig shire~
+a pig~
+A pig is here, happily wallowing in the mud.
+~
+The pig is very happy, here in the mud.
+~
+130 0 0 L 0
+1 20 20 1d4 1d3
+-1 0 100 14
+5 5 1
+A pig rolls over and gives you a contented "oink".
+~
+You hear an "oink" from nearby.
+~
+S
+A pig rolls over and gives you a contented "oink".
+~
+F
+You hear an "oink" from nearby.
+~
+#3252
+pony shire~
+a pony~
+A pony is here, contentedly munching on oats.
+~
+The pony is the perfect size for hobbits. 
+~
+2097282 0 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 14
+-1 -1 1
+S
+
+~
+F
+
+~
+#3253
+cow shire~
+a cow~
+A cow is sleeping here, hoping nobody tips her over.
+~
+Even in her sleep, the cow looks nervous.
+~
+130 0 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 14
+4 4 2
+S
+
+~
+F
+
+~
+#3254
+chicken shire~
+a chicken~
+A chicken is here, looking for seeds on the ground.
+~
+The chicken doesn't like the way you look at her.
+~
+130 0 0 A 0
+1 20 20 1d4 1d3
+-1 0 100 10
+-1 -1 2
+S
+
+~
+F
+
+~
+#3255
+rabbit shire~
+a rabbit~
+A rabbit is here, nibbling on wild grasses and clover.
+~
+The rabbit is cute and furry. You wouldn't hurt it would you?
+~
+130 0 351 A 0
+1 20 20 1d4 1d3
+-1 0 100 46
+6 6 1
+S
+
+~
+F
+
+~
+#3256
+sheep shire~
+a sheep~
+A sheep is here, grazing in the lush pasture.
+~
+The sheep is getting nice and fat on grass.
+~
+130 0 0 L 0
+2 19 19 2d5 1d4
+-1 0 200 14
+-1 -1 1
+A sheep glances at you and lets out a "baa".
+~
+You here the sound of sheep nearby.
+~
+S
+A sheep glances at you and lets out a "baa".
+~
+F
+You here the sound of sheep nearby.
+~
+#3257
+raven shire~
+the raven~
+A large black raven is here glaring at you with very keen eyes.
+~
+The raven is larger than your usual forest variety. He seems to have made
+his home here, and is very protective of it.
+~
+32806 32768 -500 L 0
+5 16 16 20 1d8+1
+-1 0 500 10
+-1 -1 1
+In a flurry of feathers, the Raven attacks...
+~
+You hear loud angry "caws" from nearby.
+~
+S
+In a flurry of feathers, the Raven attacks...
+~
+F
+You hear loud angry "caws" from nearby.
+~
+#3258
+millworker hobbit shire~
+a millworker~
+A millworker is here, busily working away.
+~
+Heavy labor has made this hobbit strong.
+~
+2 0 351 A 0
+5 16 16 20 1d8+1
+-1 1000 500 3
+-1 -1 1
+S
+
+~
+F
+
+~
+#3259
+foreman hobbit shire~
+the foreman~
+The mill foreman is here, pushing paper.
+~
+The foreman is quite large for a hobbit. He gives you a smile as you look
+his way.
+~
+2 0 351 A 0
+7 14 14 7d8+10 1d8+3
+-1 1400 2000 3
+-1 -1 1
+S
+
+~
+F
+
+~
+#3260
+shepherd hobbit shire~
+a shepherd~
+A hobbit shepherd stands here, watching over his flock.
+~
+The shepherd daydreams while he watches his sheep.
+~
+2 0 351 A 0
+5 16 16 20 1d8+1
+-1 1000 500 3
+-1 -1 1
+S
+
+~
+F
+
+~
+#3261
+craftsman hobbit shire~
+a craftsman~
+A hobbit craftsman tries to interest passers by in his wares.
+~
+He has brought many fine items to market.
+~
+2 0 351 L 0
+5 16 16 20 1d8+1
+-1 1000 500 3
+-1 -1 1
+The craftsman calls to a passer by.
+~
+You hear a merchants call from nearby.
+~
+S
+The craftsman calls to a passer by.
+~
+F
+You hear a merchants call from nearby.
+~
+#3262
+artisan hobbit shire~
+an artisan~
+A hobbit artisan tries to interest passers by in his wares.
+~
+He has brought many fine items to market.
+~
+2 0 351 A 0
+5 16 16 20 1d1+3
+-1 1000 500 3
+-1 -1 1
+S
+
+~
+F
+
+~
+#3263
+weaver hobbit shire~
+a weaver~
+A hobbit weaver tries to interest passers by in her wares.
+~
+She has brought many fine items to market.
+~
+2 0 351 A 0
+4 16 17 13 1d1+3
+-1 800 400 3
+-1 -1 2
+S
+
+~
+F
+
+~
+#3264
+tinkerer hobbit shire~
+a tinkerer~
+A hobbit tinkerer tries to interest passers by in his inventions.
+~
+He has brought some interesting inventions to market.
+~
+2 0 351 L 1
+5 16 16 20 1d1+3
+-1 1000 500 3
+-1 -1 1
+The tinkerer calls to a passer by.
+~
+You hear a merchants call from nearby.
+~
+S
+The tinkerer calls to a passer by.
+~
+F
+You hear a merchants call from nearby.
+~
+#3265
+tanner hobbit shire~
+a tanner~
+A hobbit tanner tries to interest passers by in his leather goods.
+~
+He has brought many fine items to market.
+~
+2 0 351 A 0
+5 16 16 20 1d1+3
+-1 1000 500 3
+-1 -1 1
+S
+
+~
+F
+
+~
+#3266
+potter hobbit shire~
+a potter~
+A hobbit potter tries to interest passers by in her ceramic goods.
+~
+She has brought many fine items to market.
+~
+2 0 351 A 0
+4 16 17 13 1d1+3
+-1 800 400 3
+-1 -1 2
+S
+
+~
+F
+
+~
+#3267
+farmer hobbit shire~
+a farmer~
+A hobbit farmer is here, tending to his animals.
+~
+He smiles as he throws down seed for the chickens.
+~
+2 0 351 A 0
+5 16 16 20 1d1+3
+-1 1000 500 3
+-1 -1 1
+S
+
+~
+F
+
+~
+#3268
+fisherman hobbit shire~
+a fisherman~
+A hobbit fisherman is sitting here, fishing for river trout off the bridge.
+~
+The hobbit becomes excited as he feels a tug at his line.
+~
+2 0 351 A 0
+4 16 17 13 1d1+3
+-1 800 400 3
+6 6 1
+S
+
+~
+F
+
+~
+#3269
+youth hobbit shire~
+a hobbit youth~
+A hobbit youth is playing here.
+~
+This young hobbit is enjoying the carefree days of his youth.
+~
+192 0 351 A 0
+2 18 19 4 1d1+2
+-1 400 200 3
+-1 -1 1
+S
+
+~
+F
+
+~
+#3270
+hobbit shire~
+a hobbit~
+A hobbit is here, going about her business.
+~
+She gives you an odd glance as she passes you by.
+~
+192 0 351 A 0
+3 17 18 8 1d1+2
+-1 600 300 3
+-1 -1 2
+S
+
+~
+F
+
+~
+#3271
+hobbit shire~
+a hobbit~
+A hobbit is here, going about his business.
+~
+Like most hobbits, he is small with curly brown hair, and dressed in
+brightly colored clothing.
+~
+64 0 351 A 0
+4 16 17 13 1d1+3
+-1 800 400 3
+-1 -1 1
+S
+
+~
+F
+
+~
+#3272
+bilbo baggins hobbit shire~
+Bilbo Baggins~
+Bilbo Baggins is resting here, quite flustered by all his recent visitors.
+~
+Bilbo looks much the same as every other hobbit, though his streak of
+Took ancestry implies there is more about him then there would seem. 
+~
+2 0 351 L 2
+5 16 16 20 1d1+3
+-1 1000 500 3
+5 5 1
+Bilbo looks at you wearily and says "Dear me, not more unexpected
+company".
+~
+You hear a disgruntled hobbit nearby.
+~
+S
+Bilbo looks at you wearily and says "Dear me, not more unexpected
+company".
+~
+F
+You hear a disgruntled hobbit nearby.
+~
+#3273
+thorin dwarf shire~
+Thorin~
+Thorin the dwarf is here, making final plans for an adventure.
+~
+Thorin Oakenshield, a rather important dwarf, has a serious look about
+him.  He is not a dwarf to be trifled with.
+~
+7 32768 351 A 0
+10 12 12 80 2d2+6
+-1 2000 5000 2
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#3274
+dwarf shire~
+a dwarf~
+A dwarf is here, making preparations for an expedition.
+~
+The dwarf is of larger stature than the hobbits, stout, and bearded.  He
+is busy stocking provisions and making preparations for an expedition.
+~
+68 32768 351 A 0
+8 13 14 52 1d1+5
+-1 1600 3000 2
+-1 -1 1
+S
+
+~
+F
+
+~
+#3275
+innkeeper hobbit shire~
+the innkeeper~
+The innkeeper is here, busily going over the inn's reservations.
+~
+The hobbit proprietor of the Green Dragon Inn is always happy to see
+travelers, and potential guests, passing through the Shire.
+~
+2 0 351 L 1
+5 16 16 20 1d1+3
+-1 1000 500 3
+-1 -1 1
+The innkeeper looks at you apologetically and says "Sorry, no vacancy".
+~
+You hear mumbling nearby.
+~
+S
+The innkeeper looks at you apologetically and says "Sorry, no vacancy".
+~
+F
+You hear mumbling nearby.
+~
+#3276
+barkeep hobbit shire~
+the barkeep~
+The barkeep stands here, ready to serve you.
+~
+With a red tinge to his nose and a cheerful disposition, the barkeep
+hurries about tending to his patrons.
+~
+3 0 350 A 0
+6 15 16 29 1d1+4
+-1 1200 1000 3
+-1 -1 1
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#3277
+patron hobbit shire~
+a patron~
+A patron sits here enjoying a drink with his fellow hobbits.
+~
+The hobbit is enjoying the company of good friends and good drink.
+~
+6 0 350 A 0
+5 16 16 20 1d1+3
+-1 1000 500 3
+-1 -1 1
+S
+
+~
+F
+
+~
+#3278
+bert troll lone~
+Bert the Troll~
+Bert the Troll is looking for something, or somebody, to eat.
+~
+Bert towers over you, his eyes looking you over hungrily.  Like most
+Trolls, he has a heavy face and very thick arms and legs.  Bert is real
+tired of eating mutton and will try just about anything now.
+~
+32869 32768 -999 L 1
+15 8 8 180 2d2+9
+-1 3000 30000 21
+8 8 1
+Bert says "You'd make a nice pie I'd bet, er maybe I'll squash yer into
+jelly".
+~
+You hear large footsteps thumping nearby.
+~
+P
+lone_troll
+S
+Bert says "You'd make a nice pie I'd bet, er maybe I'll squash yer into
+jelly".
+~
+F
+You hear large footsteps thumping nearby.
+~
+#3279
+tom troll lone~
+Tom the Troll~
+Tom the Troll is looking for something, or somebody, to eat.
+~
+Tom towers over you, his eyes looking you over hungrily.  Like most
+Trolls, he has a heavy face and very thick arms and legs.  Tom is hungry
+for a bit of manflesh, but isn't particularly fussy.
+~
+32869 32768 -999 L 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 21
+-1 -1 1
+Tom licks his lips and says "Yer not much above a mouthful, but I'm
+hungry".
+~
+You hear large footsteps thumping nearby.
+~
+P
+lone_troll
+S
+Tom licks his lips and says "Yer not much above a mouthful, but I'm
+hungry".
+~
+F
+You hear large footsteps thumping nearby.
+~
+#3280
+william bill troll lone~
+William the Troll~
+William the Troll is looking for something, or somebody, to eat.
+~
+William towers over you, his eyes looking you over hungrily.  Like most
+Trolls, he has a heavy face and thick arms and legs.  Bill is looking for
+something to eat to take his mind off of Bert and Tom's complaining.
+~
+32869 32768 -999 L 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 21
+-1 -1 1
+Bill drools and says "I wonder if I should roast yer, er mince and boil
+yer".
+~
+You hear large footsteps thumping nearby.
+~
+P
+lone_troll
+S
+Bill drools and says "I wonder if I should roast yer, er mince and boil
+yer".
+~
+F
+You hear large footsteps thumping nearby.
+~
+#3281
+elf elven traveler lone~
+an elven traveler~
+An elven traveler sits here resting.
+~
+This elf is one of Elrond's people from the fair valley of Rivendell far
+to the east.  The elves are wise in the ways of the world and are a great
+people for news.
+~
+2 0 500 L 1
+12 10 11 116 2d2+8
+-1 2400 15000 1
+5 5 1
+An elf warns "Beware the trolls, they have come down from the mountains".
+~
+You hear some quiet voices nearby.
+~
+S
+An elf warns "Beware the trolls, they have come down from the mountains".
+~
+F
+You hear some quiet voices nearby.
+~
+#3282
+elf elven traveler lone~
+an elven traveler~
+An elven traveler sits here resting.
+~
+This elf is one of Elrond's people from the fair valley of Rivendell far
+to the east.  The elves are wise in the ways of the world and are a great
+people for news.
+~
+2 0 500 L 1
+12 10 11 116 2d2+8
+-1 2400 15000 1
+6 6 1
+An elf warns "The Lonelands road is safe for neither man nor beast".
+~
+You hear some quiet voices nearby.
+~
+S
+An elf warns "The Lonelands road is safe for neither man nor beast".
+~
+F
+You hear some quiet voices nearby.
+~
+#3283
+elf rivendell~
+an elf~
+An elf greets you to Rivendell.
+~
+You look upon an elf of Rivendell, tall and fair, merry and friendly, and
+ever kind to weary travelers.
+~
+2 0 500 L 1
+15 8 8 180 2d2+9
+-1 3000 30000 1
+-1 -1 1
+An elf smiles and says "The house of Elrond lies east over the water".
+~
+You here the cheerful voices of elves nearby.
+~
+S
+An elf smiles and says "The house of Elrond lies east over the water".
+~
+F
+You here the cheerful voices of elves nearby.
+~
+#3284
+elf guard rivendell~
+an elven guard~
+A strong looking elf stands on watch here.
+~
+Tall in stature and strong of heart, the elven guards keep a constant
+vigil for those who are dark and evil in nature, and bar their passage
+into the house of Elrond.
+~
+3 0 500 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 1
+-1 -1 1
+P
+rivendell_guard
+S
+
+~
+F
+
+~
+#3285
+elf rivendell~
+an elf~
+An elf smiles at you as you approach.
+~
+You look upon an elf of Rivendell, tall and fair, merry and friendly. The
+elves are a noble and magical people, wise in the ways of the world.
+~
+2 0 500 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 1
+-1 -1 1
+S
+
+~
+F
+
+~
+#3286
+elf rivendell~
+an elf~
+An elf is wandering about here.
+~
+You look upon an elf of Rivendell, tall and fair, merry and friendly. The
+elves are a noble and magical people, wise in the ways of the world.
+~
+64 0 778 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 1
+-1 -1 1
+S
+
+~
+F
+
+~
+#3287
+elf assistant rivendell~
+an elven assistant~
+An assistant is here, busily carrying out his masters orders.
+~
+The youthful assistant darts about the room, skillfully carrying out his
+duties. He passes you a smile as he continues with his work.
+~
+64 0 500 A 0
+10 12 12 80 2d2+6
+-1 2000 5000 1
+-1 -1 1
+S
+
+~
+F
+
+~
+#3288
+elf gardener rivendell~
+the elven gardener~
+The gardener is here, tending to the grounds.
+~
+Taking great satisfaction in his work, the old gardener has created a
+garden sanctuary of immense beauty for the enjoyment of all.
+~
+7 0 500 A 0
+25 0 0 500 3d3+15
+-1 5000 80000 1
+-1 -1 1
+P
+generic_druid
+S
+
+~
+F
+
+~
+#3289
+elf bard rivendell~
+an elven Bard~
+A bard is here, leading the elves in song.
+~
+With a mandolin in hand and a strong sweet voice, the bard sings of great
+heroes, savage beasts, and past glories.
+~
+2 0 500 L 2
+20 4 4 320 3d3+12
+-1 4000 55000 1
+-1 -1 1
+The Bard strikes a chord on his mandolin and starts a song...
+~
+You hear singing nearby.
+~
+S
+The Bard strikes a chord on his mandolin and starts a song...
+~
+F
+You hear singing nearby.
+~
+#3290
+elf cook rivendell~
+an elven cook~
+The cook stands here, preparing the evening feast.
+~
+A bit shorter, and definitely more plump, than the other elves, the cook
+is a culinary master and tempts you with one of his creations.
+~
+2 0 500 L 2
+20 4 4 320 3d3+12
+-1 4000 55000 1
+-1 -1 1
+The elven cook barks out an order to one of his assistants.
+~
+You hear a loud voice nearby.
+~
+S
+The elven cook barks out an order to one of his assistants.
+~
+F
+You hear a loud voice nearby.
+~
+#3291
+elf alchemist rivendell~
+the alchemist~
+The alchemist stands here, conducting strange experiments.
+~
+Dressed in stained and scorched clothing, the alchemist tempts fate with
+yet another potentially explosive mixture of agents.
+~
+2 0 500 L 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 1
+-1 -1 1
+The alchemist mumbles "Soon I'll be able to turn lead into gold".
+~
+You hear some mumbling nearby.
+~
+S
+The alchemist mumbles "Soon I'll be able to turn lead into gold".
+~
+F
+You hear some mumbling nearby.
+~
+#3292
+elf metallurgist rivendell~
+the metallurgist~
+The metallurgist stands here, stoking more fuel into the forge.
+~
+A master in the art of working metals and extracting them from ores, the
+metallurgist seeks to create a perfect alloy for armor and weapons, 
+balanced in strength, weight, and durability.
+~
+2 0 500 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 1
+-1 -1 1
+S
+
+~
+F
+
+~
+#3293
+elf herbalist rivendell~
+the herbalist~
+The herbalist stands here, concocting smelly brews and mixtures.
+~
+Knowledgeable and wise in all the secrets of forest flora, the elven 
+herbalist creates many strange and wonderous medicines from the herbs, 
+leaves, and roots of the forest.
+~
+2 0 500 A 1
+25 0 0 500 3d3+15
+-1 5000 80000 1
+-1 -1 1
+S
+
+~
+F
+
+~
+#3294
+elf loremaster rivendell~
+the loremaster~
+The loremaster is here, studying ancient runed texts.
+~
+An elf of great age and wisdom, the glint in his eyes betray the power of
+his inner strength.  Eldest of the elves of Rivendell, the loremaster is
+the keeper and guardian of elven tradition.
+~
+3 0 500 A 2
+30 -4 -4 720 4d4+18
+-1 6000 110000 1
+-1 -1 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#3295
+elf soothsayer rivendell~
+the soothsayer~
+The soothsayer is here, meditating with nature and contemplating reality.
+~
+An elf of exceptional intelligence and mental prowess, he has devoted 
+his life to developing his mind and abilities, attempting to reach beyond 
+the fabric of time and space.
+~
+3 1073741824 500 A 1
+25 0 0 500 3d3+15
+-1 5000 80000 1
+5 5 1
+P
+generic_psi
+S
+
+~
+F
+
+~
+#3296
+elf wood emissary rivendell~
+the wood-elf emissary~
+An emissary from the wood-elves is here, awaiting counsel with Elrond.
+~
+A representative of the Elvenking, the wood-elves dwell deep in the
+forests of Mirkwood, beyond the mountains and far to the north-east. 
+Wilder than their Rivendell kin, the wood-elves make steadfast allies, 
+but terrible and fearsome foes.
+~
+2 0 400 A 1
+25 0 0 500 3d3+15
+-1 5000 80000 1
+-1 -1 1
+S
+
+~
+F
+
+~
+#3297
+lake emissary rivendell~
+the lake-men emissary~
+An emissary from the lake-men is here, awaiting counsel with Elrond.
+~
+A representative of the master of lake town. The men of Long Lake dwell
+east of Mirkwood in the shadow of the Lonely Mountain, in a town built
+entirely on wooden piles driven into the bottom of the lake.
+~
+2 0 400 A 1
+25 0 0 500 3d3+15
+5000 80000
+-1 -1 1
+S
+
+~
+F
+
+~
+#3298
+elf elrond rivendell~
+Elrond~
+Elrond the half-elf stands here, looking noble and wise.
+~
+You look upon Elrond, master of Rivendell.  As noble and as fair in face
+as an elf-lord, as strong as a warrior, as wise as a wizard, as venerable
+as a king of dwarves, and as kind as summer.  He welcomes you to his
+house, perfect whether you like food, or sleep, or work, or
+story-telling, or singing, or just sitting and thinking best, or a
+pleasant mixture of them all.
+~
+3 128 900 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 6000 110000 1
+-1 -1 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#3299
+gandalf rivendell~
+Gandalf~
+Gandalf the Wizard stands here, blowing smoke rings and looking sorcerous.
+~
+Known to the elves as Mithrandir, Gandalf is one of the Istari, or
+Wizards as men have come to call them. They journey far and wide among
+Elves and Men in human likeness, old but vigorous, slow to age, and
+endowed with great wisdom and many powers of mind and hand, to move all
+living things of good will to valiant deeds.
+~
+7 128 900 A 0
+50 -20 -20 2500 6d6+30
+10000 600000
+-1 -1 1
+P
+rivendell_gandalf
+S
+
+~
+F
+
+~
+#OBJECTS
+#3251
+key runed shire~
+a runed key~
+A runed key of dwarven making lies in the dust here.
+~
+~
+18 65 16385 0
+2 0 0 0
+1 0 -1
+#3252
+eye raven shire~
+a raven's eye~
+The raven eye has been discarded here.
+~
+~
+12 65 16385 0
+0 0 0 0
+2 5000 5000
+A
+29 33554432
+#3253
+belt gold silver shire~
+a gold and silver belt~
+A fine belt has been carelessly left here.
+~
+~
+12 65 2049 1073741972
+0 0 0 0
+6 8000 1500
+A
+5 1
+#3254
+cloak sky blue shire~
+a sky blue cloak~
+A sky blue cloak has been dropped here.
+~
+~
+9 64 1025 0
+5 5 0 0
+5 9000 9000
+A
+17 -10
+A
+25 -2
+L
+31
+#3255
+orb strange shire~
+a strange orb~
+A strange glowing orb lies here.
+~
+~
+1 67 81921 4
+0 0 -1 0
+2 5000 1000
+A
+4 1
+#3256
+staff redwood shire~
+a polished redwood staff~
+A polished redwood staff has been left lying on the ground.
+~
+~
+12 64 16385 1073741824
+0 0 0 0
+4 6000 2500
+A
+14 20
+#3257
+cloak dwarven shire~
+a dwarven cloak~
+A dwarven cloak has been discarded here.
+~
+~
+9 0 1025 1073741824
+5 5 0 0
+5 5000 5000
+A
+17 -10
+#3258
+treasure coins gold shire~
+a small treasure~
+A small treasure
+~
+~
+-1 0 1 0
+40000 0 0 0
+5 0 0
+#3259
+boots leather shire~
+a pair of leather boots~
+A well crafted pair of leather boots are here.
+~
+~
+12 0 65 0
+0 0 0 0
+3 3000 1000
+A
+2 1
+#3260
+pitchfork shire~
+a pitchfork~
+A rusty pitchfork lies on the ground here.
+~
+~
+5 64 8193 115
+0 1 8 11
+5 2000 500
+A
+40 1
+#3261
+short dagger shire~
+a short dagger~
+A short dagger has been left to rust here.
+~
+~
+5 64 24577 0
+0 2 6 1
+3 5000 2000
+A
+40 1
+#3262
+beer keg shire~
+a keg of beer~
+A keg of beer has been left here.
+~
+~
+17 0 1 0
+40 20 1 0
+30 500 50
+#3263
+barrel mead shire~
+a barrel of mead~
+A barrel of mead has been left here.
+~
+~
+17 0 1 0
+35 15 3 0
+25 600 80
+#3264
+wineskin wine skin shire~
+a wineskin~
+A wineskin has been left lying here.
+~
+~
+17 0 1 0
+10 10 2 0
+5 200 25
+#3265
+bread loaf shire~
+a loaf of bread~
+A loaf of bread has been dropped here.
+~
+~
+19 0 1 0
+12 0 0 0
+1 20 5
+#3266
+egg shire~
+an egg~
+An egg has been left here.
+~
+~
+19 0 1 0
+6 0 0 0
+1 20 5
+#3267
+seed cake shire~
+a seed cake~
+A tasty seed cake has been left here.
+~
+~
+19 0 1 0
+12 0 0 0
+2 40 10
+#3268
+horde coins gold lone~
+a horde of gold~
+A horde of gold
+~
+~
+-1 0 1 0
+50000 0 0 0
+10 0 0
+#3269
+orcrist sword lone~
+Orcrist the elven sword~
+A finely crafted sword with a beautiful scabbard has been left here.
+~
+~
+5 65 8193 1090519139
+0 4 6 3
+10 24000 12000
+A
+40 2
+A
+13 10
+L
+23
+#3270
+glamdring sword lone~
+Glamdring the elven sword~
+A finely crafted sword with a jewelled hilt lies on the ground here.
+~
+~
+5 65 8193 1090519196
+0 4 6 3
+10 24000 12000
+A
+40 2
+A
+12 10
+L
+22
+#3271
+large key lone~
+a large key~
+A large key of stone is lying in the dust here.
+~
+~
+18 0 16385 0
+2 0 0 0
+1 0 -1
+#3272
+ale barrel lone~
+a barrel of ale~
+A barrel of ale sits on the floor in the corner.
+~
+~
+17 0 1 0
+40 20 3 0
+30 500 50
+#3273
+bread loaf lone~
+a loaf of bread~
+A loaf of bread has been dropped here.
+~
+~
+19 0 1 0
+12 0 0 0
+1 20 5
+#3274
+cheese lone~
+a round of aged cheese~
+A large round of well aged cheese has been left here.
+~
+~
+19 0 1 0
+12 0 0 0
+1 20 5
+#3275
+gnarled staff rivendell~
+a gnarled staff~
+A staff of gnarled oak lays here.
+~
+~
+5 64 8193 134218238
+0 4 10 4
+20 200000 50000
+A
+40 5
+A
+30 57
+#3276
+silver shirt rivendell~
+a woven shirt of silver~
+A woven shirt of fine silver strands lies on the ground.
+~
+~
+9 65 9 1107296256
+5 5 0 0
+15 30000 20000
+A
+40 1
+A
+17 -10
+#3277
+electrum ring band rivendell~
+a band of electrum~
+A circlet of electrum has been left lying here.
+~
+~
+12 67 3 67108864
+0 0 0 0
+1 20000 20000
+A
+3 2
+A
+4 2
+#3278
+amulet crystal rivendell~
+a crystal amulet~
+An amulet made of a small crystal has been dropped here.
+~
+~
+12 67 5 16777406
+0 0 0 0
+3 20000 15000
+A
+12 25
+A
+40 1
+#3279
+herb healing rivendell~
+a herb of healing~
+A strange looking herb lies on the ground here.
+~
+~
+19 64 1 0
+5 0 0 0
+2 2000 1000
+A
+31 28
+#3280
+shield alloy rivendell~
+a grey alloy shield~
+A shield made of a strange alloy has been left here.
+~
+~
+12 65 513 16777249
+5 5 0 0
+15 20000 10000
+A
+17 -20
+A
+40 2
+#3281
+cloak resistance rivendell~
+a cloak of resistance~
+A stained and scorched cloak has been discarded here.
+~
+~
+12 66 5 33554432
+0 0 0 0
+10 20000 10000
+A
+26 1
+A
+26 2
+A
+26 128
+#3282
+key wood rivendell~
+a key of carved wood~
+An intricately carved key of wood lies in the dust here.
+~
+~
+18 32 16385 0
+2 0 0 0
+1 10 -1
 #ROOMS
 #3250
 A Road~
@@ -3551,1314 +4902,6 @@ A fork in the road is to the south.
 ~
 0 -1 3343
 S
-#MOBILES
-#3250
-nazgul ringwraith~
-a Nazgul~
-A Nazgul, one of the nine ringwraiths, silently hovers here.
-~
-This spectre is a slave of the Nine Rings of Men and is a chief servant
-of Sauron.  His icy glare cuts to your very soul!
-~
-1 557064 -1000 A 3
-50 -20 -20 2000 6d10+30
--1 10000 500000 25
-8 8 1
-P
-Ringwraith
-P
-generic_warrior
-#3251
-pig shire~
-a pig~
-A pig is here, happily wallowing in the mud.
-~
-The pig is very happy, here in the mud.
-~
-130 0 0 L 1
-1 19 20 1 1d1+1
--1 0 100 14
-5 5 1
-A pig rolls over and gives you a contented "oink".
-~
-You hear an "oink" from nearby.
-~
-#3252
-pony shire~
-a pony~
-A pony is here, contentedly munching on oats.
-~
-The pony is the perfect size for hobbits. 
-~
-2097282 0 0 A 0
-2 18 19 4 1d1+2
--1 0 200 14
-8 8 1
-#3253
-cow shire~
-a cow~
-A cow is sleeping here, hoping nobody tips her over.
-~
-Even in her sleep, the cow looks nervous.
-~
-130 0 0 A 0
-2 18 19 4 1d1+2
--1 0 200 14
-4 4 2
-#3254
-chicken shire~
-a chicken~
-A chicken is here, looking for seeds on the ground.
-~
-The chicken doesn't like the way you look at her.
-~
-130 0 0 A 0
-1 19 20 1 1d1+1
--1 0 100 10
-8 8 2
-#3255
-rabbit shire~
-a rabbit~
-A rabbit is here, nibbling on wild grasses and clover.
-~
-The rabbit is cute and furry. You wouldn't hurt it would you?
-~
-130 0 351 A 0
-1 19 20 1 1d1+1
--1 0 100 46
-6 6 1
-#3256
-sheep shire~
-a sheep~
-A sheep is here, grazing in the lush pasture.
-~
-The sheep is getting nice and fat on grass.
-~
-130 0 0 L 1
-2 18 19 4 1d1+2
--1 0 200 14
-8 8 1
-A sheep glances at you and lets out a "baa".
-~
-You here the sound of sheep nearby.
-~
-#3257
-raven shire~
-the raven~
-A large black raven is here glaring at you with very keen eyes.
-~
-The raven is larger than your usual forest variety. He seems to have
-made his home here, and is very protective of it.
-~
-32806 32768 -500 L 4
-5 16 16 20 1d1+3
--1 0 500 10
-8 8 1
-In a flurry of feathers, the Raven attacks...
-~
-You hear loud angry "caws" from nearby.
-~
-#3258
-millworker hobbit shire~
-a millworker~
-A millworker is here, busily working away.
-~
-Heavy labor has made this hobbit strong.
-~
-2 0 351 A 0
-5 16 16 20 1d1+3
--1 1000 500 3
-8 8 1
-#3259
-foreman hobbit shire~
-the foreman~
-The mill foreman is here, pushing paper.
-~
-The foreman is quite large for a hobbit. He gives you a smile as you
-look his way.
-~
-2 0 351 A 0
-7 14 15 40 1d1+5
--1 1400 2000 3
-8 8 1
-#3260
-shepherd hobbit shire~
-a shepherd~
-A hobbit shepherd stands here, watching over his flock.
-~
-The shepherd daydreams while he watches his sheep.
-~
-2 0 351 A 0
-5 16 16 20 1d1+3
--1 1000 500 3
-8 8 1
-#3261
-craftsman hobbit shire~
-a craftsman~
-A hobbit craftsman tries to interest passers by in his wares.
-~
-He has brought many fine items to market.
-~
-2 0 351 L 1
-5 16 16 20 1d1+3
--1 1000 500 3
-8 8 1
-The craftsman calls to a passer by.
-~
-You hear a merchants call from nearby.
-~
-#3262
-artisan hobbit shire~
-an artisan~
-A hobbit artisan tries to interest passers by in his wares.
-~
-He has brought many fine items to market.
-~
-2 0 351 A 0
-5 16 16 20 1d1+3
--1 1000 500 3
-8 8 1
-#3263
-weaver hobbit shire~
-a weaver~
-A hobbit weaver tries to interest passers by in her wares.
-~
-She has brought many fine items to market.
-~
-2 0 351 A 0
-4 16 17 13 1d1+3
--1 800 400 3
-8 8 2
-#3264
-tinkerer hobbit shire~
-a tinkerer~
-A hobbit tinkerer tries to interest passers by in his inventions.
-~
-He has brought some interesting inventions to market.
-~
-2 0 351 L 1
-5 16 16 20 1d1+3
--1 1000 500 3
-8 8 1
-The tinkerer calls to a passer by.
-~
-You hear a merchants call from nearby.
-~
-#3265
-tanner hobbit shire~
-a tanner~
-A hobbit tanner tries to interest passers by in his leather goods.
-~
-He has brought many fine items to market.
-~
-2 0 351 A 0
-5 16 16 20 1d1+3
--1 1000 500 3
-8 8 1
-#3266
-potter hobbit shire~
-a potter~
-A hobbit potter tries to interest passers by in her ceramic goods.
-~
-She has brought many fine items to market.
-~
-2 0 351 A 0
-4 16 17 13 1d1+3
--1 800 400 3
-8 8 2
-#3267
-farmer hobbit shire~
-a farmer~
-A hobbit farmer is here, tending to his animals.
-~
-He smiles as he throws down seed for the chickens.
-~
-2 0 351 A 0
-5 16 16 20 1d1+3
--1 1000 500 3
-8 8 1
-#3268
-fisherman hobbit shire~
-a fisherman~
-A hobbit fisherman is sitting here, fishing for river trout off the bridge.
-~
-The hobbit becomes excited as he feels a tug at his line.
-~
-2 0 351 A 0
-4 16 17 13 1d1+3
--1 800 400 3
-6 6 1
-#3269
-youth hobbit shire~
-a hobbit youth~
-A hobbit youth is playing here.
-~
-This young hobbit is enjoying the carefree days of his youth.
-~
-192 0 351 A 0
-2 18 19 4 1d1+2
--1 400 200 3
-8 8 1
-#3270
-hobbit shire~
-a hobbit~
-A hobbit is here, going about her business.
-~
-She gives you an odd glance as she passes you by.
-~
-192 0 351 A 0
-3 17 18 8 1d1+2
--1 600 300 3
-8 8 2
-#3271
-hobbit shire~
-a hobbit~
-A hobbit is here, going about his business.
-~
-Like most hobbits, he is small with curly brown hair, and dressed in
-brightly colored clothing.
-~
-64 0 351 A 0
-4 16 17 13 1d1+3
--1 800 400 3
-8 8 1
-#3272
-bilbo baggins hobbit shire~
-Bilbo Baggins~
-Bilbo Baggins is resting here, quite flustered by all his recent visitors.
-~
-Bilbo looks much the same as every other hobbit, though his streak of Took
-ancestry implies there is more about him then there would seem. 
-~
-2 0 351 L 2
-5 16 16 20 1d1+3
--1 1000 500 3
-5 5 1
-Bilbo looks at you wearily and says "Dear me, not more unexpected company".
-~
-You hear a disgruntled hobbit nearby.
-~
-#3273
-thorin dwarf shire~
-Thorin~
-Thorin the dwarf is here, making final plans for an adventure.
-~
-Thorin Oakenshield, a rather important dwarf, has a serious look about
-him.  He is not a dwarf to be trifled with.
-~
-7 32768 351 A 0
-10 12 12 80 2d2+6
--1 2000 5000 2
-8 8 1
-P
-generic_warrior
-#3274
-dwarf shire~
-a dwarf~
-A dwarf is here, making preparations for an expedition.
-~
-The dwarf is of larger stature than the hobbits, stout, and bearded.  He
-is busy stocking provisions and making preparations for an expedition.
-~
-68 32768 351 A 0
-8 13 14 52 1d1+5
--1 1600 3000 2
-8 8 1
-#3275
-innkeeper hobbit shire~
-the innkeeper~
-The innkeeper is here, busily going over the inn's reservations.
-~
-The hobbit proprietor of the Green Dragon Inn is always happy to see
-travelers, and potential guests, passing through the Shire.
-~
-2 0 351 L 1
-5 16 16 20 1d1+3
--1 1000 500 3
-8 8 1
-The innkeeper looks at you apologetically and says "Sorry, no vacancy".
-~
-You hear mumbling nearby.
-~
-#3276
-barkeep hobbit shire~
-the barkeep~
-The barkeep stands here, ready to serve you.
-~
-With a red tinge to his nose and a cheerful disposition, the barkeep
-hurries about tending to his patrons.
-~
-3 0 350 A 0
-6 15 16 29 1d1+4
--1 1200 1000 3
-8 8 1
-P
-shop_keeper
-#3277
-patron hobbit shire~
-a patron~
-A patron sits here enjoying a drink with his fellow hobbits.
-~
-The hobbit is enjoying the company of good friends and good drink.
-~
-6 0 350 A 0
-5 16 16 20 1d1+3
--1 1000 500 3
-8 8 1
-#3278
-bert troll lone~
-Bert the Troll~
-Bert the Troll is looking for something, or somebody, to eat.
-~
-Bert towers over you, his eyes looking you over hungrily.  Like most
-Trolls, he has a heavy face and very thick arms and legs.  Bert is real
-tired of eating mutton and will try just about anything now.
-~
-32869 32768 -999 L 1
-15 8 8 180 2d2+9
--1 3000 30000 21
-8 8 1
-Bert says "You'd make a nice pie I'd bet, er maybe I'll squash yer into jelly".
-~
-You hear large footsteps thumping nearby.
-~
-P
-lone_troll
-#3279
-tom troll lone~
-Tom the Troll~
-Tom the Troll is looking for something, or somebody, to eat.
-~
-Tom towers over you, his eyes looking you over hungrily.  Like most
-Trolls, he has a heavy face and very thick arms and legs.  Tom is hungry
-for a bit of manflesh, but isn't particularly fussy.
-~
-32869 32768 -999 L 1
-15 8 8 180 2d2+9
--1 3000 30000 21
-8 8 1
-Tom licks his lips and says "Yer not much above a mouthful, but I'm hungry".
-~
-You hear large footsteps thumping nearby.
-~
-P
-lone_troll
-#3280
-william bill troll lone~
-William the Troll~
-William the Troll is looking for something, or somebody, to eat.
-~
-William towers over you, his eyes looking you over hungrily.  Like most
-Trolls, he has a heavy face and thick arms and legs.  Bill is looking for
-something to eat to take his mind off of Bert and Tom's complaining.
-~
-32869 32768 -999 L 1
-15 8 8 180 2d2+9
--1 3000 30000 21
-8 8 1
-Bill drools and says "I wonder if I should roast yer, er mince and boil yer".
-~
-You hear large footsteps thumping nearby.
-~
-P
-lone_troll
-#3281
-elf elven traveler lone~
-an elven traveler~
-An elven traveler sits here resting.
-~
-This elf is one of Elrond's people from the fair valley of Rivendell far
-to the east.  The elves are wise in the ways of the world and are a great
-people for news.
-~
-2 0 500 L 1
-12 10 11 116 2d2+8
--1 2400 15000 1
-5 5 1
-An elf warns "Beware the trolls, they have come down from the mountains".
-~
-You hear some quiet voices nearby.
-~
-#3282
-elf elven traveler lone~
-an elven traveler~
-An elven traveler sits here resting.
-~
-This elf is one of Elrond's people from the fair valley of Rivendell far
-to the east.  The elves are wise in the ways of the world and are a great
-people for news.
-~
-2 0 500 L 1
-12 10 11 116 2d2+8
--1 2400 15000 1
-6 6 1
-An elf warns "The Lonelands road is safe for neither man nor beast".
-~
-You hear some quiet voices nearby.
-~
-#3283
-elf rivendell~
-an elf~
-An elf greets you to Rivendell.
-~
-You look upon an elf of Rivendell, tall and fair, merry and friendly, and
-ever kind to weary travelers.
-~
-2 0 500 L 1
-15 8 8 180 2d2+9
--1 3000 30000 1
-8 8 1
-An elf smiles and says "The house of Elrond lies east over the water".
-~
-You here the cheerful voices of elves nearby.
-~
-#3284
-elf guard rivendell~
-an elven guard~
-A strong looking elf stands on watch here.
-~
-Tall in stature and strong of heart, the elven guards keep a constant
-vigil for those who are dark and evil in nature, and bar their passage
-into the house of Elrond.
-~
-3 0 500 A 1
-20 4 4 320 3d3+12
--1 4000 55000 1
-8 8 1
-P
-rivendell_guard
-#3285
-elf rivendell~
-an elf~
-An elf smiles at you as you approach.
-~
-You look upon an elf of Rivendell, tall and fair, merry and friendly.
-The elves are a noble and magical people, wise in the ways of the world.
-~
-2 0 500 A 0
-15 8 8 180 2d2+9
--1 3000 30000 1
-8 8 1
-#3286
-elf rivendell~
-an elf~
-An elf is wandering about here.
-~
-You look upon an elf of Rivendell, tall and fair, merry and friendly.
-The elves are a noble and magical people, wise in the ways of the world.
-~
-64 0 778 A 0
-15 8 8 180 2d2+9
--1 3000 30000 1
-8 8 1
-#3287
-elf assistant rivendell~
-an elven assistant~
-An assistant is here, busily carrying out his masters orders.
-~
-The youthful assistant darts about the room, skillfully carrying out his
-duties. He passes you a smile as he continues with his work.
-~
-64 0 500 A 0
-10 12 12 80 2d2+6
--1 2000 5000 1
-8 8 1
-#3288
-elf gardener rivendell~
-the elven gardener~
-The gardener is here, tending to the grounds.
-~
-Taking great satisfaction in his work, the old gardener has created a
-garden sanctuary of immense beauty for the enjoyment of all.
-~
-7 0 500 A 0
-25 0 0 500 3d3+15
--1 5000 80000 1
-8 8 1
-P
-generic_druid
-#3289
-elf bard rivendell~
-an elven Bard~
-A bard is here, leading the elves in song.
-~
-With a mandolin in hand and a strong sweet voice, the bard sings of great
-heroes, savage beasts, and past glories.
-~
-2 0 500 L 2
-20 4 4 320 3d3+12
--1 4000 55000 1
-8 8 1
-The Bard strikes a chord on his mandolin and starts a song...
-~
-You hear singing nearby.
-~
-#3290
-elf cook rivendell~
-an elven cook~
-The cook stands here, preparing the evening feast.
-~
-A bit shorter, and definitely more plump, than the other elves, the cook
-is a culinary master and tempts you with one of his creations.
-~
-2 0 500 L 2
-20 4 4 320 3d3+12
--1 4000 55000 1
-8 8 1
-The elven cook barks out an order to one of his assistants.
-~
-You hear a loud voice nearby.
-~
-#3291
-elf alchemist rivendell~
-the alchemist~
-The alchemist stands here, conducting strange experiments.
-~
-Dressed in stained and scorched clothing, the alchemist tempts fate with
-yet another potentially explosive mixture of agents.
-~
-2 0 500 L 2
-25 0 0 500 3d3+15
--1 5000 80000 1
-8 8 1
-The alchemist mumbles "Soon I'll be able to turn lead into gold".
-~
-You hear some mumbling nearby.
-~
-#3292
-elf metallurgist rivendell~
-the metallurgist~
-The metallurgist stands here, stoking more fuel into the forge.
-~
-A master in the art of working metals and extracting them from ores,
-the metallurgist seeks to create a perfect alloy for armor and weapons, 
-balanced in strength, weight, and durability.
-~
-2 0 500 A 1
-25 0 0 500 3d3+15
--1 5000 80000 1
-8 8 1
-#3293
-elf herbalist rivendell~
-the herbalist~
-The herbalist stands here, concocting smelly brews and mixtures.
-~
-Knowledgeable and wise in all the secrets of forest flora, the elven 
-herbalist creates many strange and wonderous medicines from the herbs, 
-leaves, and roots of the forest.
-~
-2 0 500 A 1
-25 0 0 500 3d3+15
--1 5000 80000 1
-8 8 1
-#3294
-elf loremaster rivendell~
-the loremaster~
-The loremaster is here, studying ancient runed texts.
-~
-An elf of great age and wisdom, the glint in his eyes betray the power
-of his inner strength.  Eldest of the elves of Rivendell, the loremaster
-is the keeper and guardian of elven tradition.
-~
-3 0 500 A 2
-30 -4 -4 720 4d4+18
--1 6000 110000 1
-8 8 1
-P
-generic_cleric
-#3295
-elf soothsayer rivendell~
-the soothsayer~
-The soothsayer is here, meditating with nature and contemplating reality.
-~
-An elf of exceptional intelligence and mental prowess, he has devoted 
-his life to developing his mind and abilities, attempting to reach beyond 
-the fabric of time and space.
-~
-3 1073741824 500 A 1
-25 0 0 500 3d3+15
--1 5000 80000 1
-5 5 1
-P
-generic_psi
-#3296
-elf wood emissary rivendell~
-the wood-elf emissary~
-An emissary from the wood-elves is here, awaiting counsel with Elrond.
-~
-A representative of the Elvenking, the wood-elves dwell deep in the
-forests of Mirkwood, beyond the mountains and far to the north-east. 
-Wilder than their Rivendell kin, the wood-elves make steadfast allies, 
-but terrible and fearsome foes.
-~
-2 0 400 A 1
-25 0 0 500 3d3+15
--1 5000 80000 1
-8 8 1
-#3297
-lake emissary rivendell~
-the lake-men emissary~
-An emissary from the lake-men is here, awaiting counsel with Elrond.
-~
-A representative of the master of lake town. The men of Long Lake dwell
-east of Mirkwood in the shadow of the Lonely Mountain, in a town built
-entirely on wooden piles driven into the bottom of the lake.
-~
-2 0 400 A 1
-25 0 0 500 3d3+15
-5000 80000
-8 8 1
-#3298
-elf elrond rivendell~
-Elrond~
-Elrond the half-elf stands here, looking noble and wise.
-~
-You look upon Elrond, master of Rivendell.  As noble and as fair in face
-as an elf-lord, as strong as a warrior, as wise as a wizard, as venerable
-as a king of dwarves, and as kind as summer.  He welcomes you to his house,
-perfect whether you like food, or sleep, or work, or story-telling, or
-singing, or just sitting and thinking best, or a pleasant mixture of them
-all.
-~
-3 128 900 A 0
-30 -4 -4 720 4d4+18
--1 6000 110000 1
-8 8 1
-P
-generic_cleric
-#3299
-gandalf rivendell~
-Gandalf~
-Gandalf the Wizard stands here, blowing smoke rings and looking sorcerous.
-~
-Known to the elves as Mithrandir, Gandalf is one of the Istari, or Wizards
-as men have come to call them. They journey far and wide among Elves and
-Men in human likeness, old but vigorous, slow to age, and endowed with great
-wisdom and many powers of mind and hand, to move all living things of good
-will to valiant deeds.
-~
-7 128 900 A 0
-50 -20 -20 2500 6d6+30
-10000 600000
-8 8 1
-P
-rivendell_gandalf
-#OBJECTS
-#3250
-sign shire~
-a Sign~
-A large sign attracts your attention.
-~
-~
-12 0 0 0
-0 0 0 0
-1 1 1
-E
-sign~
-                    Welcome to The Dead of Night.
-  The area to the north is a reworking of the old Shire area and is
-intended for newbies from levels 1 to 10.  This area is the first in a
-series of 7 progressively more difficult areas based on the Tolkein
-theme.
-~
-#3251
-key runed shire~
-a runed key~
-A runed key of dwarven making lies in the dust here.
-~
-~
-18 65 16385 0
-2 0 0 0
-1 0 -1
-#3252
-eye raven shire~
-a raven's eye~
-The raven eye has been discarded here.
-~
-~
-12 65 16385 0
-0 0 0 0
-2 5000 2500
-A
-29 33554432
-#3253
-belt gold silver shire~
-a gold and silver belt~
-A fine belt has been carelessly left here.
-~
-~
-12 65 2049 1073741972
-0 0 0 0
-6 8000 1500
-A
-5 1
-#3254
-cloak sky blue shire~
-a sky blue cloak~
-A sky blue cloak has been dropped here.
-~
-~
-9 64 1025 0
-5 5 0 0
-5 9000 3000
-A
-17 -10
-A
-25 -2
-#3255
-orb strange shire~
-a strange orb~
-A strange glowing orb lies here.
-~
-~
-1 67 81921 4
-0 0 -1 0
-2 5000 1000
-A
-4 1
-#3256
-staff redwood shire~
-a polished redwood staff~
-A polished redwood staff has been left lying on the ground.
-~
-~
-12 64 16385 1073741824
-0 0 0 0
-4 6000 2500
-A
-14 20
-#3257
-cloak dwarven shire~
-a dwarven cloak~
-A dwarven cloak has been discarded here.
-~
-~
-9 0 1025 1073741824
-5 5 0 0
-5 5000 1500
-A
-17 -10
-#3258
-treasure coins gold shire~
-a small treasure~
-A small treasure
-~
-~
-20 0 1 0
-40000 0 0 0
-5 0 0
-#3259
-boots leather shire~
-a pair of leather boots~
-A well crafted pair of leather boots are here.
-~
-~
-12 0 65 0
-0 0 0 0
-3 3000 1000
-A
-2 1
-#3260
-pitchfork shire~
-a pitchfork~
-A rusty pitchfork lies on the ground here.
-~
-~
-5 64 8193 115
-0 1 8 11
-5 2000 500
-A
-40 1
-#3261
-short dagger shire~
-a short dagger~
-A short dagger has been left to rust here.
-~
-~
-5 64 24577 0
-0 2 6 1
-3 5000 2000
-A
-40 1
-#3262
-beer keg shire~
-a keg of beer~
-A keg of beer has been left here.
-~
-~
-17 0 1 0
-40 20 1 0
-30 500 50
-#3263
-barrel mead shire~
-a barrel of mead~
-A barrel of mead has been left here.
-~
-~
-17 0 1 0
-35 15 3 0
-25 600 80
-#3264
-wineskin wine skin shire~
-a wineskin~
-A wineskin has been left lying here.
-~
-~
-17 0 1 0
-10 10 2 0
-5 200 25
-#3265
-bread loaf shire~
-a loaf of bread~
-A loaf of bread has been dropped here.
-~
-~
-19 0 1 0
-12 0 0 0
-1 20 5
-#3266
-egg shire~
-an egg~
-An egg has been left here.
-~
-~
-19 0 1 0
-6 0 0 0
-1 20 5
-#3267
-seed cake shire~
-a seed cake~
-A tasty seed cake has been left here.
-~
-~
-19 0 1 0
-12 0 0 0
-2 40 10
-#3268
-horde coins gold lone~
-a horde of gold~
-A horde of gold
-~
-~
-20 0 1 0
-50000 0 0 0
-10 0 0
-#3269
-orcrist sword lone~
-Orcrist the elven sword~
-A finely crafted sword with a beautiful scabbard has been left here.
-~
-~
-5 65 8193 1090519139
-0 4 6 3
-10 24000 12000
-A
-40 3
-A
-13 10
-L
-15
-#3270
-glamdring sword lone~
-Glamdring the elven sword~
-A finely crafted sword with a jewelled hilt lies on the ground here.
-~
-~
-5 65 8193 1090519196
-0 4 6 3
-10 24000 12000
-A
-40 3
-A
-12 10
-L
-15
-#3271
-large key lone~
-a large key~
-A large key of stone is lying in the dust here.
-~
-~
-18 0 16385 0
-2 0 0 0
-1 0 -1
-#3272
-ale barrel lone~
-a barrel of ale~
-A barrel of ale sits on the floor in the corner.
-~
-~
-17 0 1 0
-40 20 3 0
-30 500 50
-#3273
-bread loaf lone~
-a loaf of bread~
-A loaf of bread has been dropped here.
-~
-~
-19 0 1 0
-12 0 0 0
-1 20 5
-#3274
-cheese lone~
-a round of aged cheese~
-A large round of well aged cheese has been left here.
-~
-~
-19 0 1 0
-12 0 0 0
-1 20 5
-#3275
-gnarled staff rivendell~
-a gnarled staff~
-A staff of gnarled oak lays here.
-~
-~
-5 64 8193 134218238
-0 4 10 4
-20 200000 50000
-A
-40 5
-A
-30 57
-#3276
-silver shirt rivendell~
-a woven shirt of silver~
-A woven shirt of fine silver strands lies on the ground.
-~
-~
-9 65 9 1107296256
-5 5 0 0
-15 30000 20000
-A
-40 1
-A
-17 -10
-#3277
-electrum ring band rivendell~
-a band of electrum~
-A circlet of electrum has been left lying here.
-~
-~
-12 67 3 67108864
-0 0 0 0
-1 20000 20000
-A
-3 2
-A
-4 2
-#3278
-amulet crystal rivendell~
-a crystal amulet~
-An amulet made of a small crystal has been dropped here.
-~
-~
-12 67 5 16777406
-0 0 0 0
-3 20000 15000
-A
-12 25
-A
-40 1
-#3279
-herb healing rivendell~
-a herb of healing~
-A strange looking herb lies on the ground here.
-~
-~
-19 64 1 0
-5 0 0 0
-2 2000 1000
-A
-31 28
-#3280
-shield alloy rivendell~
-a grey alloy shield~
-A shield made of a strange alloy has been left here.
-~
-~
-12 65 513 16777249
-5 5 0 0
-15 20000 10000
-A
-17 -20
-A
-40 2
-#3281
-cloak resistance rivendell~
-a cloak of resistance~
-A stained and scorched cloak has been discarded here.
-~
-~
-12 66 5 33554432
-0 0 0 0
-10 20000 10000
-A
-26 1
-A
-26 2
-A
-26 128
-#3282
-key wood rivendell~
-a key of carved wood~
-An intricately carved key of wood lies in the dust here.
-~
-~
-18 32 16385 0
-2 0 0 0
-1 10 -1
-#ZONE
-#34
-New Shire~
-3449 30 2
-X 0 3250 3253
-O 0 3250 99 3253	;welcome sign at area entrance
-D 0 3294 2 1     ;close foyer door
-D 0 3264 0 1             ;close from other side
-D 0 3298 1 0     ;open bedroom door
-D 0 3299 3 0             ;open from other side
-D 0 3301 3 1     ;close cellar door
-D 0 3300 1 1             ;close from other side
-D 0 3279 3 1     ;close foreman's office door
-D 0 3278 1 1             ;close from other side
-M 0 3250 1 3252     ; Nazgul
-M 0 3251 3 3275   ;pigs
-M 0 3251 3 3275
-M 0 3251 3 3275
-M 0 3252 3 3276   ;ponies
-M 0 3252 3 3274
-M 0 3252 3 3274
-M 0 3253 1 3276   ;cow
-M 0 3254 3 3261   ;chickens
-M 0 3254 3 3261
-M 0 3254 3 3261
-M 0 3255 3 3268   ;rabbits
-M 0 3255 3 3268
-M 0 3255 3 3265
-M 0 3256 4 3266   ;sheep
-M 0 3256 4 3266
-M 0 3256 4 3268
-M 0 3256 4 3265
-M 0 3257 1 3292   ;raven
-G 1 3252 0 		;give raven eye
-G 2 3258 0 		;give small treasure
-M 0 3258 4 3277   ;millworkers
-M 0 3258 4 3277
-M 0 3258 4 3278
-M 0 3258 4 3278
-M 0 3259 1 3279   ;foreman
-M 0 3260 1 3266   ;sheperd
-E 1 3256 0 17		;equip walking staff
-M 0 3261 2 3280   ;craftsman
-M 0 3261 2 3282
-M 0 3262 1 3263   ;artisan
-M 0 3263 2 3263   ;weaver
-M 0 3263 2 3281
-M 0 3264 2 3280   ;tinkerer
-G 1 3255 0 		;give strange orb
-M 0 3264 2 3282
-M 0 3265 2 3283   ;tanner
-M 0 3265 2 3281
-G 1 3259 0 		;give leather boots
-M 0 3266 1 3284   ;potter
-M 0 3267 1 3261   ;farmer
-E 1 3260 0 16		;equip pitchfork
-M 0 3268 2 3271   ;fishermen
-M 0 3268 2 3271
-M 0 3269 5 3258   ;hobbit youth
-M 0 3269 5 3284
-M 0 3269 5 3280
-M 0 3269 5 3262
-M 0 3269 5 3272
-M 0 3270 5 3260   ;hobbit woman
-M 0 3270 5 3263
-M 0 3270 5 3283
-M 0 3270 5 3264
-M 0 3270 5 3270
-M 0 3271 5 3282   ;hobbit man
-M 0 3271 5 3262
-M 0 3271 5 3269
-M 0 3271 5 3273
-M 0 3271 5 3265
-M 0 3272 1 3300   ;bilbo baggins
-X 0 3266 3298
-O 0 3266 0 3298		;egg
-X 0 3267 3302
-O 0 3267 0 3302		;seed cake
-X 0 3265 3302
-O 0 3265 0 3302		;bread
-M 0 3273 1 3296   ;thorin
-E 1 3253 0 13		;equip gold and silver belt
-E 2 3254 0 12		;equip sky blue cloak
-E 3 3261 0 16		;equip short dagger
-G 4 3251 1 		;give runed key (too be used in later area)
-M 0 3274 12 3296  ;dwarf
-M 0 3274 12 3296
-M 0 3274 12 3302
-E 1 3257 0 12		;equip dwarven cloak
-M 0 3274 12 3300
-M 0 3274 12 3264
-M 0 3274 12 3280
-M 0 3274 12 3281
-M 0 3274 12 3260
-M 0 3274 12 3274
-M 0 3274 12 3285
-M 0 3274 12 3269
-M 0 3274 12 3270
-M 0 3275 1 3285   ;innkeeper
-M 0 3276 1 3286   ;bartender
-G 1 3262 0 		;give beer keg
-G 2 3263 0 		;give mead barrel
-G 3 3264 0 		;give wineskin
-G 4 3265 0 		;give bread
-M 0 3277 3 3286   ;bar patron
-M 0 3277 3 3286
-M 0 3277 3 3286
-D 0 3317 2 2     ;close and lock stone door
-D 0 3318 0 2             ;close and lock from other side
-M 0 3278 1 3308   ;bert
-M 0 3279 1 3309   ;tom
-M 0 3280 1 3313   ;william
-G 1 3271 1 		;give key to cave
-X 0 3268 3318
-O 0 3268 99 3318	;treasure
-R 0 100 10
-X 1 3269 3318
-O 2 3269 20 3318	;orcrist sword
-R 0 100 10
-X 1 3270 3318
-O 2 3270 20 3318	;glamdring sword
-X 0 3272 3318
-O 0 3272 0 3318		;ale barrel
-X 0 3273 3318
-O 0 3273 0 3318		;bread
-X 0 3274 3318
-O 0 3274 0 3318		;cheese
-M 0 3281 1 3304   ;elven traveler one
-M 0 3282 1 3304   ;elven traveler two
-D 0 3345 1 1     ;outer gate closed
-D 0 3346 3 1             ;close from other side
-D 0 3346 1 1     ;great door closed
-D 0 3349 3 1             ;closed from other side
-D 0 3376 2 1     ;lab door closed
-D 0 3375 0 1             ;closed from other side
-D 0 3382 1 1     ;meeting hall door closed
-D 0 3374 3 1             ;closed from other side
-D 0 3380 3 0     ;great room door open
-D 0 3374 1 0             ;open from other side
-D 0 3386 0 1     ;kitchen door closed
-D 0 3385 2 1             ;closed from other side
-D 0 3388 0 1     ;cool room door closed
-D 0 3386 2 1             ;closed from other side
-D 0 3392 1 0     ;parlour door open
-D 0 3384 3 0             ;open from other side
-D 0 3390 3 0     ;dining hall door open
-D 0 3384 1 0             ;open from other side
-D 0 3354 3 1     ;secret door closed
-D 0 3418 1 1             ;closed from other side
-D 0 3360 3 1     ;hall of trees door closed
-D 0 3354 1 1             ;closed from other side
-D 0 3363 3 1     ;anteroom door closed
-D 0 3362 1 1             ;closed from other side
-D 0 3396 1 1     ;guest room door closed
-D 0 3397 3 1             ;closed from other side
-D 0 3404 0 1     ;guest room door closed
-D 0 3405 2 1             ;closed from other side
-D 0 3412 2 1     ;guest room door closed
-D 0 3413 0 1             ;closed from other side
-D 0 3396 0 1     ;private quarters door closed
-D 0 3398 2 1             ;closed from other side
-D 0 3396 2 1     ;private quarters door closed
-D 0 3400 0 1             ;closed from other side
-D 0 3395 0 0     ;guard quarters door open
-D 0 3399 2 0             ;open from other side
-D 0 3395 2 0     ;guard quarters door closed
-D 0 3401 0 0             ;closed from other side
-D 0 3404 1 0     ;private quarters door open
-D 0 3406 3 0             ;open from other side
-D 0 3404 3 1     ;private quarters door closed
-D 0 3408 1 1             ;closed from other side
-D 0 3412 1 0     ;private quarters door open
-D 0 3415 3 0             ;open from other side
-D 0 3412 3 1     ;private quarters door closed
-D 0 3417 1 1             ;closed from other side
-D 0 3403 1 1     ;private quarters door closed
-D 0 3407 3 1             ;closed from other side
-D 0 3403 3 0     ;private quarters door open
-D 0 3409 1 0             ;open from other side
-D 0 3411 1 1     ;private quarters door closed
-D 0 3414 3 1             ;closed from other side
-D 0 3411 3 0     ;private quarters door closed
-D 0 3416 1 0             ;closed from other side
-D 0 3420 1 1     ;loremaster chamber door closed
-D 0 3419 3 1             ;closed from other side
-M 0 3283 1 3341   ;talking elf in non-private sector near bridge (1)
-M 0 3285 15 3341  ;here are the sentinel elves (15)
-M 0 3285 15 3381
-M 0 3285 15 3381
-M 0 3285 15 3382
-M 0 3285 15 3382
-M 0 3285 15 3392
-M 0 3285 15 3390
-M 0 3285 15 3391
-M 0 3285 15 3365
-M 0 3285 15 3369
-M 0 3285 15 3398
-M 0 3285 15 3407
-M 0 3285 15 3416
-M 0 3285 15 3364
-M 0 3285 15 3364
-M 0 3284 12 3346  ;now the elf guards (12)
-M 0 3284 12 3346
-M 0 3284 12 3347
-M 0 3284 12 3348
-M 0 3284 12 3375
-M 0 3284 12 3385
-M 0 3284 12 3362
-M 0 3284 12 3362
-M 0 3284 12 3399
-M 0 3284 12 3401
-M 0 3284 12 3363
-M 0 3284 12 3363
-M 0 3286 10 3367  ;now the wandering elves (10)
-M 0 3286 10 3371
-M 0 3286 10 3380
-M 0 3286 10 3390
-M 0 3286 10 3352
-M 0 3286 10 3356
-M 0 3286 10 3408
-M 0 3286 10 3416
-M 0 3286 10 3396
-M 0 3286 10 3350
-M 0 3287 5 3376   ;now a few elf assistants (5)
-M 0 3287 5 3376
-M 0 3287 5 3386
-M 0 3287 5 3386
-M 0 3287 5 3387
-M 0 3288 1 3371   ;gardener
-M 0 3289 1 3381   ;bard
-M 0 3290 1 3386   ;cook
-M 0 3291 1 3378   ;alchemist
-E 1 3281 30 12		;equip resistance cloak on alchemist (about)
-M 0 3292 1 3377   ;metallurgist
-E 1 3280 50 11		;equip alloy shield on metallurgist (shield)
-M 0 3293 1 3379   ;herbalist
-G 1 3279 0 		;give herb of healing to herbalist (inventory)
-M 0 3294 1 3420   ;loremaster
-E 1 3277 30 2		;equip electrum ring on loremaster (r_finger)
-M 0 3295 1 3367   ;soothsayer
-E 1 3278 30 3		;equip crystal amulet on soothsayer (1_neck)
-M 0 3296 1 3405   ;wood-elf emmisary
-G 1 3282 1 		;give wooden key to wood-elf (inventory)
-M 0 3297 1 3413   ;lake-men emmisary
-M 0 3298 1 3364   ;master elrond
-E 1 3276 30 5		;equip silver shirt on elrond (body)
-M 0 3299 1 3397   ;gandalf the wizard
-E 1 3275 10 16		;equip wicked mage staff on gandalf (wield)
-L 0 3275 10     LIMIT ON STAFF BEST
-S
 #SHOPS
 #3276
 712
@@ -4866,8 +4909,8 @@ S
 714
 715
 0
-1.50
-0.50
+1.5
+0.5
 0
 0
 0
@@ -4889,3 +4932,251 @@ S
 24
 0
 2
+#ZONE
+#34
+New Shire~
+3449 30 2
+D 0     3294     2     1    ;close foyer door
+D 0     3264     0     1    ;close from other side
+D 0     3298     1     0    ;open bedroom door
+D 0     3299     3     0    ;open from other side
+D 0     3301     3     1    ;close cellar door
+D 0     3300     1     1    ;close from other side
+D 0     3279     3     1    ;close foreman's office door
+D 0     3278     1     1    ;close from other side
+M 0     3250     1     3252    ; Nazgul
+M 0     3251     3     3275    ;pigs
+M 0     3251     3     3275
+M 0     3251     3     3275
+M 0     3252     3     3276    ;ponies
+M 0     3252     3     3274
+M 0     3252     3     3274
+M 0     3253     1     3276    ;cow
+M 0     3254     3     3261    ;chickens
+M 0     3254     3     3261
+M 0     3254     3     3261
+M 0     3255     3     3268    ;rabbits
+M 0     3255     3     3268
+M 0     3255     3     3265
+M 0     3256     4     3266    ;sheep
+M 0     3256     4     3266
+M 0     3256     4     3268
+M 0     3256     4     3265
+M 0     3257     1     3292    ;raven
+G 1     3252     0          ;give raven eye
+G 2     3258     0          ;give small treasure
+M 0     3258     4     3277    ;millworkers
+M 0     3258     4     3277
+M 0     3258     4     3278
+M 0     3258     4     3278
+M 0     3259     1     3279    ;foreman
+M 0     3260     1     3266    ;sheperd
+E 1     3256     0     17    ;equip walking staff
+M 0     3261     2     3280    ;craftsman
+M 0     3261     2     3282
+M 0     3262     1     3263    ;artisan
+M 0     3263     2     3263    ;weaver
+M 0     3263     2     3281
+M 0     3264     2     3280    ;tinkerer
+G 1     3255     0          ;give strange orb
+M 0     3264     2     3282
+M 0     3265     2     3283    ;tanner
+M 0     3265     2     3281
+G 1     3259     0          ;give leather boots
+M 0     3266     1     3284    ;potter
+M 0     3267     1     3261    ;farmer
+E 1     3260     0     16    ;equip pitchfork
+M 0     3268     2     3271    ;fishermen
+M 0     3268     2     3271
+M 0     3269     5     3258    ;hobbit youth
+M 0     3269     5     3284
+M 0     3269     5     3280
+M 0     3269     5     3262
+M 0     3269     5     3272
+M 0     3270     5     3260    ;hobbit woman
+M 0     3270     5     3263
+M 0     3270     5     3283
+M 0     3270     5     3264
+M 0     3270     5     3270
+M 0     3271     5     3282    ;hobbit man
+M 0     3271     5     3262
+M 0     3271     5     3269
+M 0     3271     5     3273
+M 0     3271     5     3265
+M 0     3272     1     3300    ;bilbo baggins
+X 0     3266     3298
+O 0     3266     0     3298    ;egg
+X 0     3267     3302
+O 0     3267     0     3302    ;seed cake
+X 0     3265     3302
+O 0     3265     0     3302    ;bread
+M 0     3273     1     3296    ;thorin
+E 1     3253     0     13    ;equip gold and silver belt
+E 2     3254     0     12    ;equip sky blue cloak
+E 3     3261     0     16    ;equip short dagger
+G 4     3251     1          ;give runed key (too be used in later area)
+M 0     3274     12     3296    ;dwarf
+M 0     3274     12     3296
+M 0     3274     12     3302
+E 1     3257     0     12    ;equip dwarven cloak
+M 0     3274     12     3300
+M 0     3274     12     3264
+M 0     3274     12     3280
+M 0     3274     12     3281
+M 0     3274     12     3260
+M 0     3274     12     3274
+M 0     3274     12     3285
+M 0     3274     12     3269
+M 0     3274     12     3270
+M 0     3275     1     3285    ;innkeeper
+M 0     3276     1     3286    ;bartender
+G 1     3262     0          ;give beer keg
+G 2     3263     0          ;give mead barrel
+G 3     3264     0          ;give wineskin
+G 4     3265     0          ;give bread
+M 0     3277     3     3286    ;bar patron
+M 0     3277     3     3286
+M 0     3277     3     3286
+D 0     3317     2     2    ;close and lock stone door
+D 0     3318     0     2    ;close and lock from other side
+M 0     3278     1     3308    ;bert
+M 0     3279     1     3309    ;tom
+M 0     3280     1     3313    ;william
+G 1     3271     1          ;give key to cave
+X 0     3268     3318
+O 0     3268     99     3318    ;treasure
+R 0     100     10
+X 1     3269     3318
+O 2     3269     20     3318    ;orcrist sword
+R 0     100     10
+X 1     3270     3318
+O 2     3270     20     3318    ;glamdring sword
+X 0     3272     3318
+O 0     3272     0     3318    ;ale barrel
+X 0     3273     3318
+O 0     3273     0     3318    ;bread
+X 0     3274     3318
+O 0     3274     0     3318    ;cheese
+M 0     3281     1     3304    ;elven traveler one
+M 0     3282     1     3304    ;elven traveler two
+D 0     3345     1     1    ;outer gate closed
+D 0     3346     3     1    ;close from other side
+D 0     3346     1     1    ;great door closed
+D 0     3349     3     1    ;closed from other side
+D 0     3376     2     1    ;lab door closed
+D 0     3375     0     1    ;closed from other side
+D 0     3382     1     1    ;meeting hall door closed
+D 0     3374     3     1    ;closed from other side
+D 0     3380     3     0    ;great room door open
+D 0     3374     1     0    ;open from other side
+D 0     3386     0     1    ;kitchen door closed
+D 0     3385     2     1    ;closed from other side
+D 0     3388     0     1    ;cool room door closed
+D 0     3386     2     1    ;closed from other side
+D 0     3392     1     0    ;parlour door open
+D 0     3384     3     0    ;open from other side
+D 0     3390     3     0    ;dining hall door open
+D 0     3384     1     0    ;open from other side
+D 0     3354     3     1    ;secret door closed
+D 0     3418     1     1    ;closed from other side
+D 0     3360     3     1    ;hall of trees door closed
+D 0     3354     1     1    ;closed from other side
+D 0     3363     3     1    ;anteroom door closed
+D 0     3362     1     1    ;closed from other side
+D 0     3396     1     1    ;guest room door closed
+D 0     3397     3     1    ;closed from other side
+D 0     3404     0     1    ;guest room door closed
+D 0     3405     2     1    ;closed from other side
+D 0     3412     2     1    ;guest room door closed
+D 0     3413     0     1    ;closed from other side
+D 0     3396     0     1    ;private quarters door closed
+D 0     3398     2     1    ;closed from other side
+D 0     3396     2     1    ;private quarters door closed
+D 0     3400     0     1    ;closed from other side
+D 0     3395     0     0    ;guard quarters door open
+D 0     3399     2     0    ;open from other side
+D 0     3395     2     0    ;guard quarters door closed
+D 0     3401     0     0    ;closed from other side
+D 0     3404     1     0    ;private quarters door open
+D 0     3406     3     0    ;open from other side
+D 0     3404     3     1    ;private quarters door closed
+D 0     3408     1     1    ;closed from other side
+D 0     3412     1     0    ;private quarters door open
+D 0     3415     3     0    ;open from other side
+D 0     3412     3     1    ;private quarters door closed
+D 0     3417     1     1    ;closed from other side
+D 0     3403     1     1    ;private quarters door closed
+D 0     3407     3     1    ;closed from other side
+D 0     3403     3     0    ;private quarters door open
+D 0     3409     1     0    ;open from other side
+D 0     3411     1     1    ;private quarters door closed
+D 0     3414     3     1    ;closed from other side
+D 0     3411     3     0    ;private quarters door closed
+D 0     3416     1     0    ;closed from other side
+D 0     3420     1     1    ;loremaster chamber door closed
+D 0     3419     3     1    ;closed from other side
+M 0     3283     1     3341    ;talking elf in non-private sector near bridge (1)
+M 0     3285     15     3341    ;here are the sentinel elves (15)
+M 0     3285     15     3381
+M 0     3285     15     3381
+M 0     3285     15     3382
+M 0     3285     15     3382
+M 0     3285     15     3392
+M 0     3285     15     3390
+M 0     3285     15     3391
+M 0     3285     15     3365
+M 0     3285     15     3369
+M 0     3285     15     3398
+M 0     3285     15     3407
+M 0     3285     15     3416
+M 0     3285     15     3364
+M 0     3285     15     3364
+M 0     3284     12     3346    ;now the elf guards (12)
+M 0     3284     12     3346
+M 0     3284     12     3347
+M 0     3284     12     3348
+M 0     3284     12     3375
+M 0     3284     12     3385
+M 0     3284     12     3362
+M 0     3284     12     3362
+M 0     3284     12     3399
+M 0     3284     12     3401
+M 0     3284     12     3363
+M 0     3284     12     3363
+M 0     3286     10     3367    ;now the wandering elves (10)
+M 0     3286     10     3371
+M 0     3286     10     3380
+M 0     3286     10     3390
+M 0     3286     10     3352
+M 0     3286     10     3356
+M 0     3286     10     3408
+M 0     3286     10     3416
+M 0     3286     10     3396
+M 0     3286     10     3350
+M 0     3287     5     3376    ;now a few elf assistants (5)
+M 0     3287     5     3376
+M 0     3287     5     3386
+M 0     3287     5     3386
+M 0     3287     5     3387
+M 0     3288     1     3371    ;gardener
+M 0     3289     1     3381    ;bard
+M 0     3290     1     3386    ;cook
+M 0     3291     1     3378    ;alchemist
+E 1     3281     30     12    ;equip resistance cloak on alchemist (about)
+M 0     3292     1     3377    ;metallurgist
+E 1     3280     50     11    ;equip alloy shield on metallurgist (shield)
+M 0     3293     1     3379    ;herbalist
+G 1     3279     0          ;give herb of healing to herbalist (inventory)
+M 0     3294     1     3420    ;loremaster
+E 1     3277     30     2    ;equip electrum ring on loremaster (r_finger)
+M 0     3295     1     3367    ;soothsayer
+E 1     3278     30     3    ;equip crystal amulet on soothsayer (1_neck)
+M 0     3296     1     3405    ;wood-elf emmisary
+G 1     3282     1          ;give wooden key to wood-elf (inventory)
+M 0     3297     1     3413    ;lake-men emmisary
+M 0     3298     1     3364    ;master elrond
+E 1     3276     30     5    ;equip silver shirt on elrond (body)
+M 0     3299     1     3397    ;gandalf the wizard
+E 1     3275     10     16    ;equip wicked mage staff on gandalf (wield)
+L 0     3275     10          LIMIT ON STAFF BEST
+S

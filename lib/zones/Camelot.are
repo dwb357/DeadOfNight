@@ -1,6 +1,6 @@
 #MOBILES
 #6650
-Launcelot~
+launcelot~
 Sir Launcelot du Lac~
 Standing here is Launcelot du Lac, the greatest among mortal men.
 ~
@@ -10,55 +10,79 @@ bulge on his arms, and his chest appears slightly larger than the last
 wine barrel you saw.  Having this man for an enemy is about the worst 
 mistake one might make.
 ~
-3 0 750 A 5
-65 -44 -44 65d8+2954 7d8+34
+3 0 750 A 6
+65 -20 -20 65d8+2954 7d8+34
 10000 750000
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #6651
-Arthur king~
+arthur king~
 King Arthur~
 Arthur, king of the land, sits comfortably on his throne.
 ~
-Arthur rules justly over all of Prydain, but you get the feeling that 
-he has a better grasp of matters of state than he does on the ways
-of his friends and family.
+Arthur rules justly over all of Prydain, but you get the feeling that  he
+has a better grasp of matters of state than he does on the ways of his
+friends and family.
 ~
 3 0 1000 A 5
-55 -34 -34 55d8+2095 6d8+28
+55 -20 -20 55d8+2095 6d8+28
 9000 330000
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #6652
-Guinevere~
+guinevere~
 Guinevere~
 The beautiful and graceful queen, Guinevere, shines with tempting beauty.
 ~
 She winks suggestively at you, and you hope Arthur doesn't notice!
 ~
 2 0 1000 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 4000 55000
 6 6 2
+S
+
+~
+F
+
+~
 #6653
-Mordred~
+mordred~
 Mordred~
 The fallen knight, Mordred, stands here.
 ~
-Clad in gleaming armor of solid gold, Mordred is an excellent specimen
-of manhood.  A sharp spear in his right hand seems not to have been
+Clad in gleaming armor of solid gold, Mordred is an excellent specimen of
+manhood.  A sharp spear in his right hand seems not to have been
 completely cleaned of blood since his last battle.
 ~
 3 0 -400 A 2
-30 -4 -4 720 4d4+18
+30 -9 -9 30d8+588 3d8+17
 6000 110000
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #6654
-Galahad~
+galahad~
 Sir Galahad~
 The cleanest, most noble man you have ever seen stands here on guard.
 ~
@@ -67,75 +91,111 @@ internal holiness.  Unlike most holy men, however, he carries a rather
 large sword that appears to have seen some use.
 ~
 3 0 1000 A 4
-45 -24 -24 45d8+1383 5d8+23
+45 -20 -20 45d8+1383 5d8+23
 7000 160000
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #6655
-Knight Table~
+knight table~
 a knight~
 A knight of the famous round table stands here chivalrously.
 ~
 As he notices your attention, he strikes a rather photogenic pose.
 ~
-65 0 850 A 1
-25 0 0 500 3d3+15
+65 0 850 A 2
+25 -4 -4 25d8+396 3d8+12
 5000 80000
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #6656
-Servant cook knave~
+servant cook knave~
 a servant~
 A serving knave from the king's kitchen stands here planning a meal.
 ~
 You see nothing special.
 ~
 64 0 100 A 0
-10 12 12 80 2d2+6
+10 11 11 10d8+41 1d8+6
 2000 5000
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #6657
-Squire~
+squire~
 a squire~
 A young squire stands here, practicing to become a full fledged knight.
 ~
 He has sweat on his brow and a wooden sword in his hand.
 ~
-68 0 500 A 0
-15 8 8 180 2d2+9
+68 0 500 A 1
+15 6 6 15d8+123 2d8+6
 3000 30000
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #6658
-Watchman Watch Castle Royal~
+watchman watch castle royal~
 a castle watchman~
 The room is guarded by a the royal castle watch.
 ~
-He is liveried in Arthur's colors, and carries himself as though his posture
-were in the job description.  He winks at you and says, "You are safe here
-with me".
+He is liveried in Arthur's colors, and carries himself as though his
+posture were in the job description.  He winks at you and says, "You are
+safe here with me".
 ~
 64 0 1000 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 4000 55000
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #6659
-Gawain~
+gawain~
 Sir Gawain~
 Sir Gawain lives here in the lap of luxury.
 ~
-He is well dressed, well groomed, and well trained in fighting.  If he can
-fight half as well as he can curry favor in court, he is darn tough.
+He is well dressed, well groomed, and well trained in fighting.  If he
+can fight half as well as he can curry favor in court, he is darn tough.
 ~
-3 0 600 A 2
-35 -8 -8 980 4d4+21
+3 0 600 A 3
+35 -14 -14 35d8+816 4d8+17
 7000 160000
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #6660
-Trainer Master~
+trainer master~
 the master of arms~
 The master of arms is here, wondering why he has to train nincompoops.
 ~
@@ -144,23 +204,35 @@ torso, and tatoos pretty much get the rest.  He is equally comfortable
 with virtually any weapon, but he prefers to pummel people with his iron
 like fists.
 ~
-3 0 600 A 2
-35 -8 -8 980 4d4+21
+3 0 600 A 3
+35 -14 -14 35d8+816 4d8+17
 7000 160000
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #6661
-Grail~
+grail~
 the holy grail~
 The holy grail is sitting in the corner of this room.
 ~
 It is a beautiful chalice like none you have found before.
 ~
 2050 0 1000 A 0
-10 12 12 80 2d2+6
+10 11 11 10d8+41 1d8+6
 -1 0 5000 27
 6 6 3 0 2048 0
+S
+
+~
+F
+
+~
 #6662
 herald~
 the herald of Prydain~
@@ -169,9 +241,9 @@ The herald of Prydain is here, spreading the news.
 He is dressed in Arthur's colors.
 ~
 64 0 100 L 1
-15 8 8 180 2d2+9
+15 6 6 15d8+123 2d8+6
 3000 30000
-8 8 1
+-1 -1 1
 The herald announces some important news.
 ~
 You hear excited jabbering.
@@ -183,18 +255,24 @@ F
 You hear excited jabbering.
 ~
 #6663
-Black knight~
+black knight~
 the black Knight~
 A mighty warrior clad entirely in black blocks your path.
 ~
 He appears to have all four limbs still attached.
 ~
-39 0 -500 A 2
-35 -8 -8 980 4d4+21
+39 0 -500 A 3
+35 -14 -14 35d8+816 4d8+17
 7000 160000
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #OBJECTS
 #6650
 excaliber sword~
@@ -207,6 +285,8 @@ A gleaming sword, unblemished by the passage of time lies here.
 22 50000 50000
 A
 40 3
+L
+34
 #6651
 golden armor~
 a suit of golden armor~
@@ -218,6 +298,8 @@ A suit of armor made all of gold lies unclaimed on the floor.
 8 20000 7000
 A
 17 -20
+L
+22
 #6652
 shield pendragon~
 the Shield of the Pendragon~
@@ -231,6 +313,8 @@ A
 13 10
 A
 25 -1
+L
+34
 #6653
 mithril battle girth~
 a Mithril Battle Girth~
@@ -244,6 +328,8 @@ A
 40 2
 A
 1 2
+L
+45
 #6654
 mithril war helm~
 a Mithril War Helm~
@@ -257,6 +343,8 @@ A
 40 2
 A
 5 2
+L
+45
 #6655
 hole portable~
 a Portable Hole~
@@ -283,11 +371,13 @@ A sword of incredible quality lies here.
 ~
 5 33554496 8193 1744830959
 0 4 10 3
-20 200000 70000
+20 200000 200000
 A
 40 5
 A
 30 59
+L
+74
 #ROOMS
 #6650
 Outside Camelot~

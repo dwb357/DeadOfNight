@@ -4,87 +4,118 @@ evil one xanth~
 the Evil One~
 You sense the presence of evil overpowering you.
 ~
-You can barely raise your eyes towards this dark-hearted creature.  It has
-taken away the land of Xanth from its rightful owner, and caused much pain
-for millions of people all over this land.
+You can barely raise your eyes towards this dark-hearted creature.  It
+has taken away the land of Xanth from its rightful owner, and caused much
+pain for millions of people all over this land.
 ~
-32803 10 -1000 A 3
-50 -20 -20 2000 6d6+30
+32803 10 -1000 A 4
+50 -20 -20 50d8+1721 5d8+28
 -1 10000 500000 25
-8 8 1
+-1 -1 1
 P
 generic_mage
+S
+
+~
+F
+
+~
 #6430
 revenant xanth~
 a revenant~
 A revenant of an undead Xanth soldier is here to avenge his death.
 ~
-The revenant has little flesh left on his body.  His eye sockets lie empty and
-maggots crawl beneath his skin, feasting on what little is left.
+The revenant has little flesh left on his body.  His eye sockets lie
+empty and maggots crawl beneath his skin, feasting on what little is
+left.
 ~
-97 0 -1000 A 1
-25 0 0 500 3d3+15
+97 0 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
 -1 5000 80000 25
-8 8 1
+-1 -1 1
 P
 replicant
+S
+
+~
+F
+
+~
 #6431
 phoenix xanth~
 the Phoenix~
 A Phoenix is here flaming brightly and gives off an intense heat.
 ~
 You can barely come within 20 feet of this creature, its wings look like
-huge bonfires. It has been summoned from the ethereal plane for evil deeds in
-hopes of gaining its freedom. His evil master keeps him under lock and key 
-with only broken promises.
+huge bonfires. It has been summoned from the ethereal plane for evil
+deeds in hopes of gaining its freedom. His evil master keeps him under
+lock and key  with only broken promises.
 ~
-34 0 500 A 0
-40 -12 -12 1280 5d5+24
+34 0 500 A 3
+40 -19 -19 40d8+1081 4d8+22
 -1 8000 220000 10
-8 8 1
+-1 -1 1
 P
 firecaster
+S
+
+~
+F
+
+~
 #6432
 servant evil xanth~
 an evil servant~
 A black hooded servant stands here oblivious to your presence.
 ~
-You cannot see the face of this foul beast, a faint glow pinpoint where two
-eyes should be. You sense no will of its own and its presence makes you feel
-cold inside.
+You cannot see the face of this foul beast, a faint glow pinpoint where
+two eyes should be. You sense no will of its own and its presence makes
+you feel cold inside.
 ~
 96 0 -900 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 -1 4000 55000 25
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #6433
 king gerrod xanth~
 King Gerrod~
 A man with a regal aura stands here staring at the ground.
 ~
-This is King Gerrod, known for his kind and noble rule, he looks very weary
-and exhausted from many ages in this tower. You can feel the pain he has 
-endured by the look in his eyes.
+This is King Gerrod, known for his kind and noble rule, he looks very
+weary and exhausted from many ages in this tower. You can feel the pain
+he has  endured by the look in his eyes.
 ~
-3 0 1000 A 3
-45 -16 -16 1620 5d5+32
+3 0 1000 A 4
+45 -20 -20 45d8+1383 5d8+23
 9000 330000
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #6434
 servant militia assistant xanth~
 the executioner's servant~
 A member of the executioner's militia is here tending to the corpses.
 ~
-This person was once an adventurer such as yourself, yet their weak will was
-over come by the power of evil. They now serve the forces of evil relentlessly
-and never halt from their duties.
+This person was once an adventurer such as yourself, yet their weak will
+was over come by the power of evil. They now serve the forces of evil
+relentlessly and never halt from their duties.
 ~
-34 0 -900 L 2
-20 4 4 320 3d3+12
+34 0 -900 L 1
+20 1 1 20d8+241 2d8+11
 4000 55000
-8 8 1
+-1 -1 1
 The executioner's servant throws another corpse in the furnace.
 ~
 You hear and feel fire blazing intensely.
@@ -101,13 +132,13 @@ the captive~
 A captive lies here beaten and tortured near unconsciousness.
 ~
 This once noble citizen of Xanth has been beaten and tortured mercilessly
-for the enjoyment of the Evil One. Their clothes are now just tattered rags
-and they are covered with blood and waste.
+for the enjoyment of the Evil One. Their clothes are now just tattered
+rags and they are covered with blood and waste.
 ~
 2 0 900 L 1
-15 8 8 180 2d2+9
+15 6 6 15d8+123 2d8+6
 3000 30000
-8 8 1
+-1 -1 1
 The prisoner begs for you to help them.
 ~
 You hear moaning and wailing coming from nearby voices.
@@ -123,14 +154,14 @@ executioner torturer xanth~
 the Executioner~
 The Executioner is here torturing captives with evil enjoyment.
 ~
-This guy looks like he takes his job very seriously, and enjoys every minute
-of it. He is hairless and very muscular, his eyes are black and no white can
-be seen at all.
+This guy looks like he takes his job very seriously, and enjoys every
+minute of it. He is hairless and very muscular, his eyes are black and no
+white can be seen at all.
 ~
 34 0 -1000 L 4
-45 -16 -16 1620 5d5+27
+45 -20 -20 45d8+1383 5d8+23
 -1 9000 330000 25
-8 8 1
+-1 -1 1
 The Executioner whips the captive mercilessly.
 ~
 You hear screams for help!
@@ -146,16 +177,22 @@ geroth guard royal xanth~
 Geroth~
 A guard royale is resting here, before continuing to Midgaard.
 ~
-This man looks very kind, his sole purpose in life is to protect the innocent
-people of Midgaard from evil.  You feel as if you have met him before but
-cannot place his face.
+This man looks very kind, his sole purpose in life is to protect the
+innocent people of Midgaard from evil.  You feel as if you have met him
+before but cannot place his face.
 ~
-3 128 1000 A 2
-40 -12 -12 1280 5d5+24
+3 128 1000 A 3
+40 -19 -19 40d8+1081 4d8+22
 8000 220000
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #OBJECTS
 #6416
 treasure~
@@ -228,13 +265,15 @@ A shield as dark as midnight blends with the shadows.
 ~
 9 33554496 513 2684354560
 18 18 0 0
-8 80000 42000
+8 80000 80000
 A
 17 -35
 A
 1 1
 A
 5 2
+L
+65
 #6435
 ring chaos~
 a ringlet scorched with the symbol of Chaos~
@@ -243,13 +282,15 @@ A vibrating ring lies at your feet.
 ~
 9 33554499 3 2684354716
 15 15 0 0
-1 40000 32000
+1 80000 80000
 A
 17 -30
 A
 9 25
 A
 26 3
+L
+76
 #6436
 memory~
 a memory of days past~
@@ -258,7 +299,7 @@ You see a forgotten thought discarded on the ground.
 ~
 11 33554530 16385 33554432
 5 0 0 0
-1 100000 45000
+1 100000 100000
 A
 3 2
 A
@@ -268,7 +309,7 @@ A
 A
 25 -1
 L
-40
+76
 #6437
 regal robe king~
 a Regal Robe~
@@ -292,7 +333,7 @@ A disc-shaped shield lies face down at your feet.
 ~
 9 33554531 513 1073741826
 20 20 0 0
-10 80000 95000
+10 130000 130000
 A
 36 15
 A
@@ -304,7 +345,7 @@ A
 A
 33 15
 L
-50
+78
 #6439
 torch~
 a torch~
@@ -322,7 +363,7 @@ You catch a glimpse of a sword lying in the dirt.
 ~
 5 33554498 8193 2684354611
 0 9 4 3
-16 140000 120000
+16 140000 140000
 A
 29 512
 A

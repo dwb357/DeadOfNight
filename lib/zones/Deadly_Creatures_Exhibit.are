@@ -1,3 +1,161 @@
+#MOBILES
+#1327
+hell hound~
+the hell hound~
+A vicious hell hound is here, prowling for prey.
+~
+His eyes are sulfurous glowing red!
+~
+96 0 0 A 0
+5 16 16 20 1d8+1
+-1 0 500 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#1328
+slasher monkey~
+the slasher monkey~
+A gruesome slasher monkey is here, waving its sharp claws menacingly.
+~
+His fangs and claws are razor sharp!
+~
+96 0 0 A 0
+8 13 13 8d8+19 1d8+4
+-1 0 3000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#1329
+cocorada bug~
+the cocorada~
+A disgustingly large cocorada bug is here.
+~
+She looks like a giant praying mantis.
+~
+96 0 0 A 0
+4 17 17 13 1d8+0
+-1 0 400 9
+-1 -1 2
+S
+
+~
+F
+
+~
+#1330
+huge alligator~
+the alligator~
+A huge hungry alligator is here.
+~
+Mean, green and lean.  'Nuff said.
+~
+96 0 0 A 0
+7 14 14 7d8+10 1d8+3
+-1 0 2000 8
+-1 -1 1
+S
+
+~
+F
+
+~
+#1331
+saber tiger~
+the saber tooth Tiger~
+A huge saber tooth tiger is here, growling angrily.
+~
+His fangs are enormous and he is nearly 6' at the shoulder!
+~
+96 0 0 A 0
+10 11 11 10d8+41 1d8+6
+-1 0 5000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#1332
+bear polar~
+a polar bear~
+A giant white polar bear is here.
+~
+He looks VERY mean.
+~
+96 0 0 A 0
+10 11 11 10d8+41 1d8+6
+-1 0 5000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#1327
+scroll recall~
+a scroll of recall~
+A scroll has carelessly been left here.
+~
+~
+2 64 16385 0
+12 42 -1 -1
+4 3200 1600
+#1328
+potion healing silver~
+a silver potion~
+A small silver vial rests here.
+~
+~
+10 64 16385 0
+12 83 -1 -1
+1 3300 500
+#1329
+potion sanc purple~
+a purple potion~
+A purple potion is here.
+~
+~
+10 0 16385 0
+17 36 0 0
+1 500 200
+#1330
+water barrel~
+the barrel~
+A water barrel has been left here.
+~
+~
+17 0 1 0
+50 50 0 0
+65 60 20
+#1331
+body half eaten half-eaten~
+a half-eaten body~
+A half-eaten body is here, looking very messy.
+~
+~
+15 0 1 0
+100 0 -1 0
+50 0 100
+#1332
+dart fuzzy small sleep~
+a small dart~
+A small fuzzy dart is lying here, with a glint of green at the tip.
+~
+~
+3 0 16385 0
+6 1 1 38
+1 500 350
 #ROOMS
 #1327
 Deadly Creatures Exhibit~
@@ -411,174 +569,51 @@ You can see the Plains exhibit
 ~
 0 -1 1344
 S
-#MOBILES
-#1327
-hell hound~
-the hell hound~
-A vicious hell hound is here, prowling for prey.
-~
-His eyes are sulfurous glowing red!
-~
-96 0 0 A 0
-5 16 16 20 1d1+3
--1 0 500 13
-8 8 1
-#1328
-slasher monkey~
-the slasher monkey~
-A gruesome slasher monkey is here, waving its sharp claws menacingly.
-~
-His fangs and claws are razor sharp!
-~
-96 0 0 A 0
-8 13 14 52 1d1+5
--1 0 3000 13
-8 8 1
-#1329
-cocorada bug~
-the cocorada~
-A disgustingly large cocorada bug is here.
-~
-She looks like a giant praying mantis.
-~
-96 0 0 A 0
-4 16 17 13 1d1+3
--1 0 400 9
-8 8 2
-#1330
-huge alligator~
-the alligator~
-A huge hungry alligator is here.
-~
-Mean, green and lean.  'Nuff said.
-~
-96 0 0 A 0
-7 14 15 40 1d1+5
--1 0 2000 8
-8 8 1
-#1331
-saber tiger~
-the saber tooth Tiger~
-A huge saber tooth tiger is here, growling angrily.
-~
-His fangs are enormous and he is nearly 6' at the shoulder!
-~
-96 0 0 A 0
-10 12 12 80 2d2+6
--1 0 5000 13
-8 8 1
-#1332
-bear polar~
-a polar bear~
-A giant white polar bear is here.
-~
-He looks VERY mean.
-~
-96 0 0 A 0
-10 12 12 80 2d2+6
--1 0 5000 13
-8 8 1
-#OBJECTS
-#1327
-scroll recall~
-a scroll of recall~
-A scroll has carelessly been left here.
-~
-~
-2 64 16385 0
-12 42 -1 -1
-4 3200 1600
-#1328
-potion healing silver~
-a silver potion~
-A small silver vial rests here.
-~
-~
-10 64 16385 0
-12 83 -1 -1
-1 3300 500
-#1329
-potion sanc purple~
-a purple potion~
-A purple potion is here.
-~
-~
-10 0 16385 0
-17 36 0 0
-1 500 200
-#1330
-water barrel~
-the barrel~
-A water barrel has been left here.
-~
-~
-17 0 1 0
-50 50 0 0
-65 60 20
-#1331
-body half eaten half-eaten~
-a half-eaten body~
-A half-eaten body is here, looking very messy.
-~
-~
-15 0 1 0
-100 0 -1 0
-50 0 100
-#1332
-dart fuzzy small sleep~
-a small dart~
-A small fuzzy dart is lying here, with a glint of green at the tip.
-~
-~
-3 0 16385 0
-6 1 1 38
-1 500 350
 #ZONE
 #1550
 Deadly Creatures Exhibit~
 1347 10 2
-M 0 1327 6 1327  Hell Hound
-M 0 1328 6 1328  Slasher monkey
-M 0 1327 2 1329  Hell Hound
-M 0 1327 2 1330  Hell Hound
-M 0 1327 2 1331  Hell Hound
-G 1 1328 100 		Healing potion Carried
-M 0 1328 2 1329
-M 0 1328 2 1330
-M 0 1328 2 1331
-M 0 1329 6 1332  Cocorada
-X 0 1327 1332
-O 0 1327 0 1332		scroll recall lying in room
-M 0 1329 4 1333
-M 0 1329 4 1334
-G 1 1332 0 		dart
-M 0 1329 4 1336
-M 0 1332 6 1336 Polar bear
-G 1 1328 100 		Healing potion Carried
-M 0 1332 4 1337
-M 0 1332 4 1338
-M 0 1332 4 1339
-G 1 1332 0 		dart
-M 0 1330 6 1340  Alligator
-G 1 1332 0 		dart
-M 0 1330 4 1341
-O 0 1330 0 1341		barrel of water.
-M 0 1330 4 1342
-G 1 1328 100 		Healing potion Carried
-M 0 1330 4 1343
-M 0 1331 6 1344 saber tooth tiger
-O 0 1329 6 1344		purple potion
-O 0 1329 6 1344		purple potion
-O 0 1329 6 1344		purple potion
-O 0 1329 6 1344		purple potion
-M 0 1331 4 1345
-M 0 1331 4 1346
-G 1 1328 100 		Healing potion Carried
-M 0 1331 4 1347
-X 0 1331 1347
-O 1 1331 0 1347		half eaten corpse
-P 1 1332 0 1331		dart in corpse
-P 2 1332 0 1331		dart in corpse
-P 3 1332 0 1331		dart in corpse
+M 0     1327     6     1327    Hell Hound
+M 0     1328     6     1328    Slasher monkey
+M 0     1327     2     1329    Hell Hound
+M 0     1327     2     1330    Hell Hound
+M 0     1327     2     1331    Hell Hound
+G 1     1328     100          Healing potion Carried
+M 0     1328     2     1329
+M 0     1328     2     1330
+M 0     1328     2     1331
+M 0     1329     6     1332    Cocorada
+X 0     1327     1332
+O 0     1327     0     1332    scroll recall lying in room
+M 0     1329     4     1333
+M 0     1329     4     1334
+G 1     1332     0          dart
+M 0     1329     4     1336
+M 0     1332     6     1336    Polar bear
+G 1     1328     100          Healing potion Carried
+M 0     1332     4     1337
+M 0     1332     4     1338
+M 0     1332     4     1339
+G 1     1332     0          dart
+M 0     1330     6     1340    Alligator
+G 1     1332     0          dart
+M 0     1330     4     1341
+O 0     1330     0     1341    barrel of water.
+M 0     1330     4     1342
+G 1     1328     100          Healing potion Carried
+M 0     1330     4     1343
+M 0     1331     6     1344    saber tooth tiger
+O 0     1329     6     1344    purple potion
+O 0     1329     6     1344    purple potion
+O 0     1329     6     1344    purple potion
+O 0     1329     6     1344    purple potion
+M 0     1331     4     1345
+M 0     1331     4     1346
+G 1     1328     100          Healing potion Carried
+M 0     1331     4     1347
+X 0     1331     1347
+O 1     1331     0     1347    half eaten corpse
+P 1     1332     0     1331    dart in corpse
+P 2     1332     0     1331    dart in corpse
+P 3     1332     0     1331    dart in corpse
 S
-#SHOPS

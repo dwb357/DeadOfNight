@@ -4,18 +4,24 @@ tzanis high thief guildmaster~
 Tzanis the thief~
 Tzanis, the thief guildmaster, was just here a second ago?!?
 ~
-You realize that whenever Tzanis moves, you fail to notice it until
-it's already happened... the way of the true thief.  She is dressed
-in poor clothing, giving the appearance of a dirty beggar.
+You realize that whenever Tzanis moves, you fail to notice it until it's
+already happened... the way of the true thief.  She is dressed in poor
+clothing, giving the appearance of a dirty beggar.
 ~
-3 0 0 A 1
-50 -20 -20 2000 6d6+30
+3 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
 10000 500000
-8 8 2
+-1 -1 2
 P
 thief_guildmasters
 P
 death_knell
+S
+
+~
+F
+
+~
 #2172
 dragon brass~
 the brass dragon~
@@ -24,42 +30,60 @@ A very large brass dragon steps out of the darkness and says "Hello".
 This is a very large lizard like creature.  Its burnished brass scales
 gleam in the light from your torch.
 ~
-4194306 32768 450 A 1
-25 0 0 500 3d3+15
+4194306 32768 450 A 2
+25 -4 -4 25d8+396 3d8+12
 -1 25000 80000 24
-8 8 2
+-1 -1 2
 P
 BreathWeapon
+S
+
+~
+F
+
+~
 #2173
-thief guardian Slippe~
+thief guardian slippe~
 Slippe the thief guardian~
 A powerful looking figure is standing guard.
 ~
 He looks quite adept.
 ~
 3 0 500 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 4000 55000
-8 8 1
+-1 -1 1
 P
 generic_thief
+S
+
+~
+F
+
+~
 #2174
-guildguard high level thief Kwicke~
+guildguard high level thief kwicke~
 Kwicke~
 Kwicke, the thief guildguard, practices his disguises at a mirrored desk.
 ~
-He is a tall man, his features hidden beneath the fabric of his hooded cloak.
-Though you see no weapon in sight, he is likely concealing one beneath his
-clothing.
+He is a tall man, his features hidden beneath the fabric of his hooded
+cloak. Though you see no weapon in sight, he is likely concealing one
+beneath his clothing.
 ~
-3 0 1000 A 1
-50 -20 -20 2000 6d6+30
+3 0 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
 10000 500000
-8 8 1
+-1 -1 1
 P
 blocker guild down thief
 P
 generic_thief
+S
+
+~
+F
+
+~
 #OBJECTS
 #2171
 potion healing golden~
@@ -76,7 +100,7 @@ a great pile of treasure~
 A great, gleaming pile of treasure lies at your feet.
 ~
 ~
-20 0 1 0
+-1 0 1 0
 6270 0 0 0
 0 0 0
 #2173
