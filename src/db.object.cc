@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/07/09 22:48:43 $
-*  $Revision: 1.30 $
+*  $Date: 1996/11/30 06:02:05 $
+*  $Revision: 1.31 $
 */
 
 #include "config.h"
@@ -801,15 +801,23 @@ int obj_data::SetField(const string& iField, CTaggedFile* iFile)
     else if(iField == "affect")
     {
 	int	i;
+	dword location = iFile->ReadNumber();
+	dword modifier = iFile->ReadNumber();
+
 	for(i = 0 ; i < MAX_OBJ_AFFECT ; ++i)
+	{
 	    if(affected[i].location == APPLY_NONE)
 		break;
+	    if(affected[i].location == location)
+		break;
+	}
+	
 	if(i >= MAX_OBJ_AFFECT)
 	    print_log("saved object has too many affects");
 	else
 	{
-	    affected[i].location = iFile->ReadNumber();
-	    affected[i].modifier = iFile->ReadNumber();
+	    affected[i].location = location;
+	    affected[i].modifier = modifier;
 	}
     }
     else if(iField == "special")
