@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/15 06:49:44 $
-*  $Revision: 1.18 $
+*  $Date: 1998/10/16 00:35:40 $
+*  $Revision: 1.19 $
 */
 #include "config.h"
 
@@ -205,7 +205,7 @@ public:
 	    }
 	    else
 	    {
-		ch->alignment = min(-1000, ch->alignment + 50);
+		ch->alignment = min(1000, ch->alignment + 50);
 		SET_BIT(rp->room_flags, SACRED);
 	    }
 	    equip_align_update(ch);
