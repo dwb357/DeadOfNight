@@ -4,8 +4,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:16 $
-*  $Revision: 1.25 $
+*  $Date: 2000/04/08 02:51:47 $
+*  $Revision: 1.26 $
 */
 
 #include "config.h"
@@ -89,21 +89,26 @@ void SwitchStuff( char_data *giver, char_data *taker)
     if (IS_NPC(taker)) 
 #endif
     {
+	// copy over class and levels
 	taker->clss = giver->clss;
+	for (j = 0;j<=MAX_LEVEL_IND;j++) {
+	    taker->level[j] = giver->level[j];
+	    taker->high_level[j] = giver->high_level[j];
+	}
+	SET_MAX_LEVEL(taker);
+
+	// reset racial abilities, some may be level-specific
+	SetRacialAttribs(taker);
+
+	// copy skills
 	if (!taker->skills)
 	    SpaceForSkills(taker);
 	for (j = 0; j< MAX_SKILLS; j++) {
 	    taker->skills[j].learned = giver->skills[j].learned;
 	    taker->skills[j].recognize = giver->skills[j].recognize;
 	}
-	for (j = 0;j<=MAX_LEVEL_IND;j++) {
-	    taker->level[j] = giver->level[j];
-	    taker->high_level[j] = giver->high_level[j];
-	}
     }
 
-    SET_MAX_LEVEL(taker);
-    
     /*
      *  aliases
      */
