@@ -1133,10 +1133,11 @@ void do_palm(struct char_data* ch, char* arg, int cmd)
 
 void do_place(struct char_data* ch, char* arg, int cmd)
 {
-#if 0
     char	arg1[MAX_INPUT_LENGTH];
     char	arg2[MAX_INPUT_LENGTH];
+    obj_data*	targ = NULL;
     obj_data*	cont = NULL;
+    char_data*	vict = NULL;
     bool	succ;
 
     if(!can_do(ch, SKILL_SLEIGHT, false))
@@ -1152,7 +1153,7 @@ void do_place(struct char_data* ch, char* arg, int cmd)
 
     if(!(targ = get_obj_vis_accessible(ch, arg1)))
     {
-	send_char("You can't seem to find it.\n\r", ch);
+	send_to_char("You can't seem to find it.\n\r", ch);
 	return;
     }
 
@@ -1162,32 +1163,40 @@ void do_place(struct char_data* ch, char* arg, int cmd)
     {
 	int bits = (FIND_CHAR_ROOM | FIND_OBJ_INV | 
 		    FIND_OBJ_ROOM | FIND_OBJ_EQUIP);
-	obj_data*	targ = NULL;
-	char_data*	tar_ch = NULL;
 
-	if(!(bits = generic_find(arg2, bits, ch, &tar_ch, &cont)))
+	if(!(bits = generic_find(arg2, bits, ch, &vict, &cont)))
 	{
-	    send_char("You can't seem to find it.\n\r", ch);
+	    send_to_char("You can't seem to find it.\n\r", ch);
 	    return;
 	}
 
-	if(tar_ch)		// place <object> <person>
+	if(vict == ch)
 	{
+	    send_to_char("You barely notice you giving it to yourself.\n\r", 
+			 ch);
+	    return;
+	}
+	else if(vict)		// place <object> <person>
+	{
+	    give_object(ch, targ, vict, succ);
 	}
 	else if(cont == targ)
 	{
-	    send_char("You can't seem to fold it in on itself.\n\r", ch);
+	    send_to_char("You can't seem to fold it in on itself.\n\r", ch);
 	    return;
 	}
 	else			// place <object> <container>
 	{
+	    put_object(ch, targ, cont, succ);
 	}
     }
     else			// place <object>
     {
-	
+	drop_object(ch, targ, succ);
     }
-#endif
+
+    if(!succ)
+	LearnFromMistake(ch, SKILL_SLEIGHT, true);
 }
 
 void do_spy(struct char_data* ch, char* arg, int cmd)
