@@ -1,5 +1,6 @@
 #include <fstream>
 #include <iostream>
+#include <vector>
 
 #include <xercesc/util/PlatformUtils.hpp>
 #include <xercesc/dom/DOM.hpp>
@@ -8,13 +9,14 @@
 #include "XMLTranscode.h"
 #include "XMLDump.h"
 
-
+#define SLIST_FILE      "slist"
 #define OLD_HELP_FILE	"help_table"
 #define NEW_HELP_FILE	"help_table.xml"
 #define HELP_QUALNAME	"helptable"
 #define HELP_PUBID	"-//dead.greenwing.com//Help Table 1.0//EN"
 #define HELP_SYSID	"help.dtd"
 
+XMLTranscode    gLevelElement("level");
 XMLTranscode    gClssElement("clss");
 XMLTranscode    gLvlElement("lvl");
 XMLTranscode    gDamageElement("damage");
@@ -33,6 +35,65 @@ XMLTranscode	gSeeAlsoElement("seealso");
 XMLTranscode	gLF("\n");
 XMLTranscode	gHelpMasterAttr("helpmaster");
 XMLTranscode	gHelpMaster("sadis@dead.greenwing.com");
+
+char* classes[] = { "mage","cleric","warrior","thief","paladin","druid","psionist","ranger","shifter","bard",0 };
+
+class sListItem {
+public:
+  std::string type;
+  int sId;
+  std::string name;
+  int classlvl[10];
+  sListItem() {
+    type[0]=name[0]=0;
+    sId=0;
+    for(int i=0;i<10;i++)
+      classlvl[i]=0;
+  }
+};
+
+std::vector<sListItem*> readSList(FILE* fp) {
+  int notdone=1;
+  int i=0;
+  sListItem* line;
+  std::vector<sListItem*> sLI;
+  sLI.clear();
+  char tbuf[512];
+  int a,b,c,d,e,f,g,h,x,y,z;
+  char *buf1;
+  char *buf2;
+  buf1=(char*)malloc(3*sizeof(char*));
+  buf2=(char*)malloc(30*sizeof(char*));
+
+  while(notdone) {
+    //    line=new sListItem();
+    line=new sListItem();
+    if(feof(fp))
+      break;
+  if(fgets(tbuf,sizeof(tbuf),fp)) {
+      sscanf(tbuf,"%s%d%s%d%d%d%d%d%d%d%d%d%d",buf1,&a,buf2,&b,&c,&d,&e,&f,&g,&h,&x,&y,&z);
+      line->type.assign(buf1);
+      line->name.assign(buf2);
+      line->sId=a;
+      line->classlvl[0]=b;
+      line->classlvl[1]=c;
+      line->classlvl[2]=d;
+      line->classlvl[3]=e;
+      line->classlvl[4]=f;
+      line->classlvl[5]=g;
+      line->classlvl[6]=h;
+      line->classlvl[7]=x;
+      line->classlvl[8]=y;
+      line->classlvl[9]=z;
+      sLI.push_back(line);
+      i++;
+      continue;
+    }
+    notdone=0;
+  }
+  return sLI;
+}
+
 
 void eatSpace( const char* src, char* dest ) {
   unsigned int i = 0;
@@ -99,9 +160,11 @@ void SplitKeyWords(DOMElement* entry,
 	    if(*buffer)
 		*buffer++ = 0;
 	}
-
-	if(*key)
+	// add keyword entry, also check if entry exists in slist
+	// if it does, extract class/level/type
+	if(*key) {
 	    AddTextElement(document, entry, gKeywordElement, key);
+	}
     }
 }
 
@@ -244,6 +307,7 @@ int main(int argc, char* argv[])
     XMLPlatformUtils::Initialize();
 
     {
+        std::vector<sListItem*> sList;
 	XMLFile		writer;
 	DOMDocument*	document = writer.createDocument(HELP_QUALNAME,
 							 HELP_PUBID,
@@ -265,10 +329,51 @@ int main(int argc, char* argv[])
 	    return 1;
 	}
 
+
+	FILE*           sp = fopen(SLIST_FILE,"r");
+	if(NULL == sp) {
+	  perror(SLIST_FILE);
+	  return 1;
+	}
+
+	sList=readSList(sp);
+
 	DOMElement*	entry;
 	while(NULL != (entry = BuildDOMEntry(fp, document)))
-	{
+	  {
+	    std::string kbuf;
+	    sListItem sLI;
+	    int clvl;
+	    char valStr[3];
 	    root->appendChild(document->createTextNode(gLF));
+
+	    // check if keyword is in slist
+	    //  if in slist, construct 1..n level tags
+	    //               check type tag, correct mismatch
+	    XMLTranscode	tag("keyword");
+	    DOMNodeList*	keys = entry->getElementsByTagName(tag.xml_str());
+
+	    for(unsigned int i = 1 ; i < keys->getLength() ; ++i  )
+	      {
+		DOMNode*	element = keys->item(i);
+		fprintf(stderr,"keys:%d\ti:%d",keys->getLength(),i);
+
+		XMLTranscode foo(element->getNodeValue());
+
+		for(unsigned int j=0;j<sList.size();j++) {
+		  sListItem *sLItem=sList[j];
+		  if( !strcasecmp(foo.c_str(),sLItem->name.c_str() ) ) {
+		    //keyword match
+		    for( unsigned int k=0;k<10;k++)
+		      if((clvl=sLItem->classlvl[k])!=0){
+			snprintf(valStr, sizeof(valStr), "%d", clvl);
+			AddTextElement(document, root, gLevelElement, valStr);
+			;
+		    //create a level/class pair
+		      }
+		  }
+		}
+	      }
 	    root->appendChild(entry);
 	}
 
