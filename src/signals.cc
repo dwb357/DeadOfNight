@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:20 $
-*  $Revision: 1.15.2.2 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:13 $
+*  $Revision: 1.16 $
 ************************************************************************* */
 
 #include "system.h"
@@ -96,7 +96,9 @@ void signal_setup(void) {
     signal_intr(SIGSYS,   panic_save);
 #endif
 
+#ifdef SIGIOT
     signal_intr(SIGIOT,   panic_save);
+#endif
 
     /* set up the deadlock-protection */
 #if defined(ITIMER_VIRTUAL) && !defined(HPUX)
