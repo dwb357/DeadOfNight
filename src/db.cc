@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/21 22:19:39 $
-*  $Revision: 1.20 $
+*  $Date: 1998/02/24 00:08:50 $
+*  $Revision: 1.21 $
 ***************************************************************************/
 
 #include "config.h"
@@ -53,14 +53,16 @@
 
 struct message_list fight_messages[MAX_MESSAGES]; /* fighting messages   */
 
-char policy[MAX_STRING_LENGTH];		/* the policy			*/
-char credits[MAX_STRING_LENGTH];      /* the Credits List                */
-char news[MAX_STRING_LENGTH*4];	      /* the news                        */
-char motd[MAX_STRING_LENGTH];         /* the messages of today           */
-char help[MAX_STRING_LENGTH];         /* the main help page              */
-char info[MAX_STRING_LENGTH];         /* the info text                   */
-char greeting[MAX_STRING_LENGTH];
+string_block policy;
+string_block credits;
+string_block news;
+string_block help;
+string_block info;
+string_block greeting;
+
+string_block motd;
 time_t motd_time;
+
 FILE     *help_fl;                   /* file for help texts (HELP <kwd>)*/
 
 struct help_index_element *help_index = 0;
@@ -87,14 +89,14 @@ void boot_db(void)
     reset_time();
 
     log("Reading news, credits, help, info, policy and motd.");
-    file_to_string(NEWS_FILE, news, sizeof(news));
-    file_to_string(POLICY_FILE, policy, sizeof(policy));
-    file_to_string(CREDITS_FILE, credits, sizeof(credits));
-    file_to_string(MOTD_FILE, motd, sizeof(motd));
+    news.load(NEWS_FILE);
+    policy.load(POLICY_FILE);
+    credits.load(CREDITS_FILE);
+    motd.load(MOTD_FILE);
     motd_time = file_mtime(MOTD_FILE);
-    file_to_string(HELP_PAGE_FILE, help, sizeof(help));
-    file_to_string(INFO_FILE, info, sizeof(info));
-    file_to_string(GREETING, greeting, sizeof(greeting));
+    help.load(HELP_PAGE_FILE);
+    info.load(INFO_FILE);
+    greeting.load(GREETING);
 
     log("Booting Mobiles.");
     boot_mobiles(MOB_FILE);

@@ -6,13 +6,14 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/10 06:33:48 $
-*  $Revision: 1.33 $
+*  $Date: 1998/01/22 03:31:08 $
+*  $Revision: 1.34 $
 ************************************************************************* */
 
 #include "structs.h"
 #include "array.h"
 #include "utils.h"
+#include "sblock.h"
 
 /* data files used by the game system */
 
@@ -253,15 +254,20 @@ bool IsRacialWeapon(struct char_data *ch, struct obj_data *weapon);
 int RacialAttackType ( struct char_data *ch);
 
 /* global variables */
-extern char policy[MAX_STRING_LENGTH];
-extern char credits[MAX_STRING_LENGTH];
-extern char news[MAX_STRING_LENGTH*4];
-extern char motd[MAX_STRING_LENGTH];
-extern char help[MAX_STRING_LENGTH];
-extern char info[MAX_STRING_LENGTH];
-extern char wizlist[MAX_STRING_LENGTH * 2];
-extern char greeting[MAX_STRING_LENGTH];
+extern string_block policy;
+extern string_block credits;
+extern string_block news;
+
 extern time_t motd_time;
+extern string_block motd;
+extern time_t imotd_time;
+extern string_block imotd;
+
+extern string_block help;
+extern string_block info;
+extern string_block wizlist;
+extern string_block greeting;
+
 extern struct time_info_data time_info;
 extern struct weather_data weather_info;
 

@@ -7,8 +7,8 @@
 *  violating our copyright.                                               *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/27 07:13:02 $
-*  $Revision: 1.32 $
+*  $Date: 1998/02/24 00:08:49 $
+*  $Revision: 1.33 $
 ************************************************************************* */
 
 #include "config.h"
@@ -433,7 +433,7 @@ int new_descriptor(int s)
     /* prepend to list */
     list_push(&descriptor_list, &newd->link);
 
-    SEND_TO_Q(greeting, newd);
+    greeting.send(newd);
 
     SEND_TO_Q("By what name do you wish to be known? ", newd);
     newd->input_fun = NULL;

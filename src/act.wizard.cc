@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/27 07:12:58 $
-*  $Revision: 1.115 $
+*  $Date: 1998/02/16 00:05:35 $
+*  $Revision: 1.116 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1702,14 +1702,9 @@ void do_viewfile(struct char_data *ch, char *argument, int cmd)
       file_to_string(IDEA_FILE,bigbuf, sizeof(bigbuf));
     else if(!strcmp(namefile,"typo"))
       file_to_string(TYPO_FILE,bigbuf, sizeof(bigbuf));
-    else if(!strcmp(namefile,"motd")) 
-    {
-      page_string(ch->desc,motd,0);
-      return;
-    }
     else 
     {
-      send_to_char("Usage:  viewfile [bug | typo | idea | motd].\n\r", ch);
+      send_to_char("Usage:  viewfile [bug | typo | idea].\n\r", ch);
       return;
     }
 
@@ -2705,36 +2700,36 @@ void do_make(struct char_data *ch, char *argument, int cmd)
 	    boot_social_messages();
 	    send_to_char("Actions/Socials re-loaded.\n\r", ch);
 	} else if(is_abbrev(num, "motd")) {
-	    file_to_string(MOTD_FILE, motd, sizeof(motd));
+	    motd.load(MOTD_FILE);
 	    motd_time = file_mtime(MOTD_FILE);
 	    send_to_char("MOTD re-loaded.\n\r", ch);
 	} else if(is_abbrev(num, "help")) {
-	    file_to_string(HELP_PAGE_FILE, help, sizeof(help));
+	    help.load(HELP_PAGE_FILE);
 	    send_to_char("Help re-loaded.\n\r", ch);
 	} else if(is_abbrev(num, "helptable")) {
 	    delete_help_index();
 	    build_help_index();
 	    send_to_char("Help Table Reloaded\n\r", ch);
 	} else if(is_abbrev(num, "credits")) {
-	    file_to_string(CREDITS_FILE, credits, sizeof(credits));
+	    credits.load(CREDITS_FILE);
 	    send_to_char("Credits re-loaded.\n\r", ch);
 	} else if(is_abbrev(num, "info")) {
-	    file_to_string(INFO_FILE, info, sizeof(info));
+	    info.load(INFO_FILE);
 	    send_to_char("Info re-loaded.\n\r", ch);
 	} else if(is_abbrev(num, "message")) {
 	    load_messages();
 	    send_to_char("Messages re-loaded.\n\r", ch);
 	} else if(is_abbrev(num, "news")) {
-	    file_to_string(NEWS_FILE, news, sizeof(news));
+	    news.load(NEWS_FILE);
 	    send_to_char("News re-loaded.\n\r", ch);
 	} else if(is_abbrev(num, "policy")) {
-	    file_to_string(POLICY_FILE, policy, sizeof(policy));
+	    policy.load(POLICY_FILE);
 	    send_to_char("Policy re-loaded.\n\r", ch);
 	} else if(is_abbrev(num, "poses")) {
 	    boot_pose_messages();
 	    send_to_char("Poses re-loaded.\n\r", ch);
 	} else if(is_abbrev(num, "greeting")) {
-	    file_to_string(GREETING, greeting, sizeof(greeting));
+	    greeting.load(GREETING);
             send_to_char("Greeting re-loaded.\n\r", ch);
 	} else
 	    send_to_char("I don't recognize that name.\n\r", ch);

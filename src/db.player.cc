@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/02/16 00:05:39 $
-*  $Revision: 1.75 $
+*  $Date: 1998/02/23 23:04:55 $
+*  $Revision: 1.76 $
  */
 
 
@@ -46,7 +46,7 @@
 static long file_version;
 int player_count = 0;
 
-char wizlist[MAX_STRING_LENGTH*2];    /* the wizlist */
+string_block wizlist;
 
 /* forward declarations */
 DIR* open_sub_dir(char* path, char sub);
@@ -1214,41 +1214,32 @@ void boot_players(const char* dir)
 		      i, count_by_version[i]);
 	}
     
-    for(p = wizlist, ptr = &wizards[MAX_TRUST] ;
-	ptr >= wizards ; ptr--)
+    for(ptr = &wizards[MAX_TRUST] ; ptr >= wizards ; ptr--)
     {
 	if(ptr->number > 0)
 	{
-	    sprintf(p, "\n\r");
-	    p += 2;
+	    wizlist.append("\n\r");
 
 	    sprintf(buf, "%s%s (%d) [%d]\n\r",
 		    ptr->title, (ptr->number > 1) ? "s" : "",
 		    (ptr - wizards), ptr->number);
-	    center(p, buf, 78);
-	    p += strlen(p);
+	    wizlist.center(buf, 78);
 
 	    for(i = 0 ; i < ptr->number ; ++i)
-	    {
-		center(p, ptr->members[i], 78);
-		p += strlen(p);
-	    }
+		wizlist.center(ptr->members[i], 78);
 	}
     }
 
-    strcpy(p, "\n\r");
-    p += 2;
+    wizlist.append("\n\r");
     
     max = 0;
     for(i = 0; i <= 9; i++)
 	max += wizards[i].number;
 
     sprintf(buf, "Total Immortals: %d\n\r", max);
-    center(p, buf, 78);
-    p += strlen(p);
+    wizlist.center(buf, 78);
 
-    strcpy(p, "\n\r");
-    p += 2;
+    wizlist.append("\n\r");
 }
 
 PlayerDir* OpenPlayers(const char* dirName)

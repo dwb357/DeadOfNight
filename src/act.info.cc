@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/27 07:12:54 $
-*  $Revision: 1.102 $
+*  $Date: 1998/02/02 08:36:25 $
+*  $Revision: 1.103 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2200,30 +2200,30 @@ void do_equipment(struct char_data *ch, char *argument, int cmd)
 
 void do_policy(struct char_data *ch, char *argument, int cmd)
 {
-    page_string(ch->desc, policy, 0);
+    policy.page_string(ch);
 }
 
 void do_credits(struct char_data *ch, char *argument, int cmd)
 {
-    page_string(ch->desc, credits, 0);
+    credits.page_string(ch);
 }
 
 
 void do_news(struct char_data *ch, char *argument, int cmd)
 {
-    page_string(ch->desc, news, 0);
+    news.page_string(ch);
 }
 
 
 void do_info(struct char_data *ch, char *argument, int cmd)
 {
-    page_string(ch->desc, info, 0);
+    info.page_string(ch);
 }
 
 
 void do_wizlist(struct char_data *ch, char *argument, int cmd)
 {
-    page_string(ch->desc, wizlist, 0);
+    wizlist.page_string(ch);
 }
 
 
@@ -2906,9 +2906,10 @@ void do_last(struct char_data *ch, char *argument, int cmd)
 	    delete target;
     }
 }
+
 void do_read_motd(struct char_data* ch, char* argument, int cmd)
 {
-    page_string(ch->desc, motd, 0);
+    motd.page_string(ch);
     ch->motd = motd_time;
 }
 
