@@ -276,7 +276,6 @@ DOMElement*	BuildDOMEntry(FILE* fp, DOMDocument* document)
 		text += buffer;
 	}
 
-	if(text.size())
 	{
 	    DOMElement*	desc = document->createElement(gDescElement);
 	    desc->appendChild(document->createTextNode(XMLTranscode(text)));
