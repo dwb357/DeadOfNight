@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/27 21:17:28 $
-*  $Revision: 1.148 $
+*  $Date: 1998/12/31 05:09:49 $
+*  $Revision: 1.149 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1178,6 +1178,8 @@ void do_stat(char_data *ch, char *argument, int cmd)
 	
 	sb.append("\n\r");
 
+	sb.printf("Unique ID: #c%ld\n\r", k->Ident());
+
 	if (!IS_MOB(k))
 	    sb.printf("File version: %d", k->file_version);
 	
@@ -1482,6 +1484,9 @@ void do_stat(char_data *ch, char *argument, int cmd)
 	sprinttype(GET_ITEM_TYPE(j),item_types,buf2);
 	sb.append(buf2);
 	sb.append("\n\r");
+
+	sb.printf("Unique ID: #o%ld\n\r", j->Ident());
+
 	sb.printf("Short description: %s\n\rLong description:\n\r%s\n\r",
 		  (OBJ_SHORT(j) ? OBJ_SHORT(j) : "None"),
 		  (OBJ_DESC(j) ? OBJ_DESC(j) : "None") );
