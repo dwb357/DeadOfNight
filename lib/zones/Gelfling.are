@@ -64,7 +64,7 @@ F
 You hear something walking nearby.
 ~
 #2739
-bechemel polkadotted~
+bechemel polka dotted~
 the polka-dotted bechemel~
 A polka-dotted bechemel smiles cutely at you.
 ~
@@ -75,12 +75,12 @@ happens to be polka-dotted.
 3 18 18 3d6 1d6
 -1 0 300 14
 -1 -1 1
-A polkadotted bechemel offers you a tulip.
+A polka dotted bechemel offers you a tulip.
 ~
 You hear something walking nearby.
 ~
 S
-A polkadotted bechemel offers you a tulip.
+A polka dotted bechemel offers you a tulip.
 ~
 F
 You hear something walking nearby.
@@ -194,9 +194,9 @@ F
 You hear the sounds of someone sharpening knives.
 ~
 #2745
-weaponsmaster gelfling~
-the gelfling weaponsmaster~
-The gelfling weaponsmaster is here pounding away at some metal.
+weapons master gelfling~
+the gelfling weapons master~
+The gelfling weapons master is here pounding away at some metal.
 ~
 He is a very strong gelfling.  His muscles ripple, and he sweats even in
 this cold environment.
@@ -205,14 +205,14 @@ this cold environment.
 15 6 6 15d8+123 2d8+6
 -1 3000 30000 4
 -1 -1 1
-The gelfling weaponsmaster slams a hammer upon the anvil. Sparks fly.
+The gelfling weapons master slams a hammer upon the anvil. Sparks fly.
 ~
 You hear clanking and hammering from somewhere nearby.
 ~
 P
 generic_warrior
 S
-The gelfling weaponsmaster slams a hammer upon the anvil. Sparks fly.
+The gelfling weapons master slams a hammer upon the anvil. Sparks fly.
 ~
 F
 You hear clanking and hammering from somewhere nearby.
@@ -491,7 +491,7 @@ A
 #2743
 bechemel hide~
 a bechemel hide~
-A tough hide with with midnight striping lies in a pile on the floor.
+A tough hide with midnight striping lies in a pile on the floor.
 ~
 ~
 9 0 1025 0
@@ -562,8 +562,8 @@ cavern.  You shiver with cold, as the temperature has easily dropped 50
 degrees.  There is the sound of socializing and talking to the west.
 There are also three signs on the wall.  The first is labeled "Notes",
 the second is labeled "Traps", and the last is labeled "Kills".  The
-slide you traveled down has springs which caused it to recede back up
-into the ceiling.  Too bad... you're stuck. 
+slide you traveled down has springs that caused it to recede back up into
+the ceiling.  Too bad... you're stuck. 
 ~
 65 0 0
 D3
@@ -609,7 +609,7 @@ notes~
   
                              N O T E S
   
-  Dasillea should know that I wont be coming home for dinner.
+  Dasillea should know that I won't be coming home for dinner.
   ***Thrack***
 
   I learned to carve ice spikes today!
@@ -730,7 +730,7 @@ S
 The Gelfling Weapons Factory~
   This is where all the gelflings' weapons and traps are made.  Various
 projects in various stages of completion are being worked on.  Several
-look quite dangerous (spikes and wires etc.).  There are metal working
+look quite dangerous (spikes and wires etc.).  There are metalworking
 instruments about, and a large forge with attached bellows for crafting
 weapons.  The heat makes for a comfortable environment. 
 ~
@@ -770,7 +770,8 @@ The Gelfling Playroom~
   Toys of fake weapons are scattered about the room.  There are ugly
 skexie dolls, and beautiful gelfling warrior dolls.  There is an old tree
 stump in the room, where young gelflings often stand and practice their
-balancing.  The cave walls are sanded.  Straw mats cover the rooms floor. 
+balancing.  The cave walls are sanded.  Straw mats cover the room's
+floor. 
 ~
 65 0 0
 D3
@@ -987,9 +988,9 @@ M 0     2754     1     2743    ; Haag the Gelfling
 E 1     2744     0     17    ; Haag's Pied Piper flute
 M 0     2736     5     2744    ; the Gelfling Child
 M 0     2737     3     2744    ; the Blink Dog
-M 0     2739     1     2744    ; the Polkadotted Bechemel
+M 0     2739     1     2744    ; the Polka dotted Bechemel
 E 1     2739     0     17    ; a red tulip
-M 0     2745     3     2744    ; the Gelfling Weaponsmaster
+M 0     2745     3     2744    ; the Gelfling Weapons master
 E 1     2746     0     15    ; a feathery trinket
 M 0     2748     3     2745    ; the Beautiful Gelfling
 M 0     2742     6     2745    ; the Gelfling Guardsman
@@ -997,8 +998,8 @@ M 0     2741     1     2746    ; the Midnight Bechemel
 E 1     2743     0     12    ; a bechemel hide
 E 2     2741     0     17    ; a black tulip
 M 0     2737     3     2746    ; the Blink Dog
-M 0     2745     3     2747    ; the Gelfling Weaponsmaster
-M 0     2745     3     2748    ; the Gelfling Weaponsmaster
+M 0     2745     3     2747    ; the Gelfling Weapons master
+M 0     2745     3     2748    ; the Gelfling Weapons master
 M 0     2736     5     2749    ; the Gelfling Child
 M 0     2751     1     2749    ; Dasillea the Gelfling
 M 0     2747     4     2750    ; the Warrior Gelfling

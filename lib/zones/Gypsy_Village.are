@@ -228,7 +228,7 @@ F
 
 ~
 #3212
-mage caravanmaster~
+mage caravan master~
 the mage caravan master~
 The mage caravan master stands here, ready to train.
 ~
@@ -247,7 +247,7 @@ F
 
 ~
 #3213
-thief caravanmaster~
+thief caravan master~
 the thief caravan master~
 The thief caravan master stands here, ready to train.
 ~
@@ -267,7 +267,7 @@ F
 
 ~
 #3214
-priest caravanmaster~
+priest caravan master~
 the priest caravan master~
 The priest caravan master stands here, ready to train.
 ~
@@ -308,9 +308,9 @@ F
 
 ~
 #3216
-gypsy weaponsmith~
-the gypsy weaponsmith~
-The gypsy weaponsmith is here behind a counter, selling his weapons.
+gypsy weapon smith~
+the gypsy weapon smith~
+The gypsy weapon smith is here behind a counter, selling his weapons.
 ~
 You see a massive gypsy warrior.  He seems to have little need for his
 weapons with muscles like that.
@@ -394,9 +394,9 @@ F
 
 ~
 #3220
-gypsy marketmaster~
-the gypsy marketmaster~
-The marketmaster of the gypsy black market looks down at you evilly.
+gypsy market master~
+the gypsy market master~
+The market master of the gypsy black market looks down at you evilly.
 ~
 You see a dark, foreboding, gypsy lord who would kill you as soon as deal
 with you.  If you trade here, you are truly desperate.
@@ -960,9 +960,9 @@ S
 #3207
 Gypsy Trail~
   You are standing at the northern end of the gypsy trail.  To the north,
-you see the makeshift gates which mark the boundary of this small
-village.  The trail stretches to the south, and to the west you see a
-small temple.  To the east you notice a caravan. 
+you see the makeshift gates that mark the boundary of this small village. 
+The trail stretches to the south, and to the west you see a small temple. 
+To the east you notice a caravan. 
 ~
 67 0 1
 D0

@@ -110,11 +110,11 @@ F
 
 ~
 #2190
-drow weaponsmaster~
-the drow weaponsmaster~
-The drow weaponsmaster is here, shadow boxing.
+drow weapons master~
+the drow weapons master~
+The drow weapons master is here, shadow boxing.
 ~
-He definitely know his way around in combat.
+He definitely knows his way around in combat.
 ~
 39 32776 -1000 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -249,7 +249,7 @@ A small silver vial rests here.
 #2190
 longsword commoner~
 a commoner's longsword~
-A commoner's longsword made of adamantite has been left here.
+A commoner's longsword made of adamantine has been left here.
 ~
 slash~
 5 0 8193 65
@@ -262,7 +262,7 @@ A
 #2191
 longsword noble~
 a noble's longsword~
-A drow noble's longsword made of adamantite lies here
+A drow noble's longsword made of adamantine lies here
 ~
 slash~
 5 0 8193 65
@@ -271,7 +271,7 @@ slash~
 A
 40 2
 #2192
-whip snake twoheaded~
+whip snake two-headed~
 a snake headed whip~
 A whip with two snakes heads lies here.
 ~
@@ -284,7 +284,7 @@ A
 A
 19 1
 #2193
-whip snake threeheaded~
+whip snake three-headed~
 a snake headed whip~
 A whip with three snake heads has been left here.
 ~
@@ -295,7 +295,7 @@ slash~
 A
 40 2
 #2194
-whip snake fourheaded~
+whip snake four-headed~
 a snake headed whip~
 A whip with four snake heads has been left here.
 ~
@@ -317,7 +317,7 @@ slash~
 A
 40 3
 #2196
-whip snake fiveheaded~
+whip snake five-headed~
 a snake headed whip~
 A whip with 5 snake heads is lying here.
 ~
@@ -330,7 +330,7 @@ A
 A
 3 -1
 #2197
-whip snake sixheaded~
+whip snake six-headed~
 a snake headed whip~
 A whip with six snake heads has been dropped here.
 ~
@@ -643,7 +643,7 @@ S
 #2197
 Main Chamber~
   This is the council chamber for the Matron Mother herself.  A huge
-table, and chairs surrounding it, sit in the center of the room. 
+table, with chairs surrounding it, sits in the center of the room. 
 ~
 34 9 0
 D2
@@ -838,9 +838,9 @@ D3
 S
 #2210
 Entry Way~
-  You stand in the entrance way to the temple which opens up to the north
+  You stand in the entranceway to the temple that opens up to the north
 into a large hallway going east and west.  Small statues of spiders line
-the entrance way's walls. 
+the entranceway's walls. 
 ~
 34 9 0
 D0
@@ -865,6 +865,7 @@ D0
 ~
 0 0 2219
 D1
+
 ~
 ~
 0 0 2212
@@ -873,6 +874,7 @@ D2
 ~
 0 0 2210
 D3
+
 ~
 ~
 0 0 2215
@@ -886,10 +888,12 @@ figures moving away from you.
 ~
 34 9 0
 D1
+
 ~
 ~
 0 0 2213
 D3
+
 ~
 ~
 0 0 2211
@@ -978,6 +982,7 @@ were known for neatness.
 ~
 34 9 0
 D0
+
 ~
 ~
 1 -1 2215
@@ -1067,9 +1072,9 @@ D5
 S
 #2223
 Clerics' Barracks~
-  The bed chamber is brightly decorated with spider shaped statues,
-murals and the like.  Large beds line the floor making this a comfortable
-room to live in. 
+  The bedchamber is brightly decorated with spider shaped statues, murals
+and the like.  Large beds line the floor making this a comfortable room
+to live in. 
 ~
 34 9 0
 D1
@@ -1080,7 +1085,7 @@ S
 #2224
 Grand Stairway~
   You are climbing a set of obsidian stairs surrounded by adamantine
-walls.  To the north are a set of large golden doors. 
+walls.  To the north is a set of large golden doors. 
 ~
 34 9 0
 D0
@@ -1233,8 +1238,8 @@ D1
 1 -1 2232
 S
 #2234
-Weaponsmaster's Chamber~
-  This one person bedchamber is very elegant.  The owner must be held in
+Weapons Master's Chamber~
+  This one-person bedchamber is very elegant.  The owner must be held in
 high esteem to get this kind of treatment. 
 ~
 34 73 0
@@ -1270,12 +1275,12 @@ door west~
 S
 #2236
 Wuuty's Room~
-  This is the room of Wuuty, the dark dwarf high priest of Lolth.  This
+  This is the room of Wuuty, the dark dwarf high priest of Lloth.  This
 room is dominated by a large altar, bearing the likeness of the Spider
 Queen herself on the sacrificial table, her legs curling up to surround
 whoever is unfortunate enough to be placed there.  The table is stained
 the dark color of the blood of her sacrifices.  In the corner, you see a
-small bed chamber, where the high priest sleeps.  The only exit is to the
+small bedchamber, where the high priest sleeps.  The only exit is to the
 west. 
 ~
 35 12 0
@@ -1340,12 +1345,12 @@ S
 2223 1 600 1000 650 1050
 2224 0 700 1100 750 1150
 2225 0 500 1100 550 1150
-2226 0 500 1300 550 1350
+2226 0 410 1180 460 1230
 2227 -1 400 800 450 850
-2228 0 500 900 550 950
-2229 0 300 900 350 950
-2230 0 500 1500 550 1550
-2231 0 300 1500 350 1550
+2228 0 410 1010 460 1060
+2229 0 310 1091 360 1141
+2230 0 410 1270 460 1320
+2231 0 300 1270 350 1320
 2232 0 100 900 150 950
 2233 0 100 700 150 750
 2234 0 900 100 950 150
