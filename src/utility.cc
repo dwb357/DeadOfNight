@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2002/05/15 23:25:39 $						  *
-*  $Revision: 1.169 $							  *
+*  $Date: 2002/05/15 23:27:29 $						  *
+*  $Revision: 1.170 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2983,7 +2983,7 @@ void	CreateUndead(int room, int vnum) {
         zombie->max_hit = 1;
     zombie->hit = GET_MAX_HIT(mob);
 
-    zombie->exp = mob->exp * UNDEAD_SCALE;
+    ComputeExp(zombie);
     zombie->gold = 0;
 
     zombie->alignment = min(mob->alignment, MAX_EVIL + 1);
