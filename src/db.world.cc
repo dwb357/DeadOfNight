@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/04 21:58:56 $
-*  $Revision: 1.51 $
+*  $Date: 1999/03/05 06:56:06 $
+*  $Revision: 1.52 $
  */
 
 #include "config.h"
@@ -1039,6 +1039,17 @@ void purge_rooms(void)
 	    while(!rp->people.empty())
 	    {
 		char_data*	ch = rp->people.back();
+
+		BEGIN_ACTOR(ch)
+		{
+		    extract_char(ch);
+		}
+		END_ACTOR;
+	    }
+	    
+	    while(!rp->lurkers.empty())
+	    {
+		char_data*	ch = rp->lurkers.back();
 
 		BEGIN_ACTOR(ch)
 		{
