@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/05/26 03:01:30 $
-*  $Revision: 1.233 $
+*  $Author: smith $
+*  $Date: 2001/06/20 02:14:37 $
+*  $Revision: 1.234 $
 */
 
 #include "config.h"
@@ -3220,6 +3220,9 @@ void DamageAllStuff(char_data *ch, int dam_type)
 	    if(DamageOneItem(ch, dam_type, obj)) { /* TRUE == destroyed */
 		if((obj = unequip_char(ch,j))!=NULL) {
 		    MakeScrap(ch, obj, dam_type);
+		    if (j==WEAR_ONHAND &&  ch->equipment[LOADED] &&
+			0 != (obj = unequip_char(ch,LOADED)))
+		        MakeScrap(ch, obj, BLOW_DAMAGE);
 		} else {
 		    log("hmm, really wierd!");
 		}
@@ -3462,8 +3465,13 @@ void DamageStuff(char_data *v, int type, int dam)
     obj_data* obj = v->equipment[num];
     if(0 != obj &&
        DamageOneItem(v, BLOW_DAMAGE, obj) &&
-       0 != (obj = unequip_char(v,num)))
+       0 != (obj = unequip_char(v,num))) 
+    {
 	MakeScrap(v, obj, BLOW_DAMAGE);
+	if (num==WEAR_ONHAND && v->equipment[LOADED] && 
+	  0 != (obj = unequip_char(v,LOADED)))
+	    MakeScrap(v, obj, BLOW_DAMAGE);
+    } 
 }
 
 
