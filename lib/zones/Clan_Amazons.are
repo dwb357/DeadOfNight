@@ -77,10 +77,12 @@ intent should she be needed for any kind of assistance.  Smiling and
 good-natured, her soft, round figure suggests perhaps she's tasted too
 many of Boudicca's pies.
 ~
-0 33554432 450 A 2
+66 33554432 450 A 2
 30 -9 -9 30d8+588 3d8+17
 -1 2000 0 6
 7 7 5 0 1055744 0
+P
+shop_keeper
 S
 
 ~
@@ -97,10 +99,12 @@ woman.  She carries herself regally, her pride undiminished in spite of
 the sprinkling of flour on her nose.  She takes everything very
 seriously, including her baking.
 ~
-0 33554432 -450 A 2
+66 33554432 -450 A 2
 30 -9 -9 30d8+588 3d8+17
 -1 2000 0 3
 7 7 5 0 1055744 0
+P
+shop_keeper
 S
 
 ~
@@ -936,6 +940,10 @@ D3
 ~
 ~
 0 0 30429
+D1
+~
+~
+0 0 30466
 S
 #30432
 Western Training Area~
@@ -1625,6 +1633,10 @@ of baking pies, breads, and cookies is strong here.  Before the oven
 runs a long table, laden with cooling goodies ready to be eaten.  
 ~
 0 520 0
+D3
+~
+~
+0 0 30431
 S
 #LAYOUT
 30400 1 1941 1100 1991 1150
@@ -1693,7 +1705,7 @@ S
 30463 1 100 300 150 350
 30464 1 190 211 240 261
 30465 1 703 700 753 750
-30466 0 0 0 0 0
+30466 1 1391 1163 1441 1213
 ~
 #SHOPS
 #30401
