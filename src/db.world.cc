@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/10 02:03:45 $
-*  $Revision: 1.82 $
+*  $Date: 2002/11/10 09:59:29 $
+*  $Revision: 1.83 $
  */
 
 #include "system.h"
@@ -719,24 +719,50 @@ void reset_zone(int zone) {
                 print_log("Setting non existent door in room: %d,%d",
                           (*cmd).arg1, (*cmd).arg2);
             } else {
+		room_data *rpt;
+		room_direction_data *back=NULL;
+		bool b=false;
+/* make sure that return exit exists, and it exists to here, and its a door */
+		if( (rpt=real_roomp(rp->dir_option[(*cmd).arg2]->to_room))
+			 != NULL ) {
+		  if( (back = rpt->dir_option[rev_dir[(*cmd).arg2]]) != NULL ) {
+			if( IS_SET(back->exit_info, EX_ISDOOR) ) {
+			  if( back->to_room == (*cmd).arg1 ) {
+ 			    b = true;
+			  }
+			}
+		  }
+		}
                 switch ((*cmd).arg3) {
                 case 0:
                     REMOVE_BIT(rp->dir_option[(*cmd).arg2]->exit_info,
                                EX_LOCKED);
                     REMOVE_BIT(rp->dir_option[(*cmd).arg2]->exit_info,
                                EX_CLOSED);
+		    if(b) {
+			REMOVE_BIT(back->exit_info, EX_LOCKED);
+			REMOVE_BIT(back->exit_info, EX_CLOSED);
+		    }
                     break;
                 case 1:
                     SET_BIT(rp->dir_option[(*cmd).arg2]->exit_info,
                             EX_CLOSED);
                     REMOVE_BIT(rp->dir_option[(*cmd).arg2]->exit_info,
                                EX_LOCKED);
+		    if(b) {
+			REMOVE_BIT(back->exit_info, EX_LOCKED);
+			SET_BIT(back->exit_info, EX_CLOSED);
+		    }
                     break;
                 case 2:
                     SET_BIT(rp->dir_option[(*cmd).arg2]->exit_info,
                             EX_LOCKED);
                     SET_BIT(rp->dir_option[(*cmd).arg2]->exit_info,
                             EX_CLOSED);
+		    if(b) {
+			SET_BIT(back->exit_info, EX_LOCKED);
+			SET_BIT(back->exit_info, EX_CLOSED);
+		    }
                     break;
                 }
                 (*cmd).succ = 1;
