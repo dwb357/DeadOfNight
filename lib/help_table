@@ -3285,7 +3285,49 @@ channels, more may be coming later:
    isay      If you want to send a message specifically in character
              to everyone in the room.
 
-See Also: DEAFEN
+See Also: DEAFEN EMOTE
+#
+"EMOTE"
+Syntax: emote <message containg optional ~ @ & ^ * ` targeters>
+        : <message like above>
+        channel : <message like above>
+
+  The first 2 syntax variations are for emotes to a room, the last 
+syntax is for emotes to a channel.  An emote is your name followed by a 
+message.  If the message contains 'targeters' they and the following 
+word are replaced according to a set of rules which vary depending on 
+who is seeing the emote.
+
+Targeter       Seen by character targeted     Seen by everyone else
+~ (tilde)      you                            <characters full name>
+@              your                           <characters full name>'s
+^ (carat)      your                           his/her/its
+&              you                            he/she/it
+*              you                            him/her/it
+
+Targeter       Seen by everyone else
+' (back tick)  <full object short description>
+
+  Valid targets for the targeters depend on the channel or if it is the 
+emote command.  Currently object target choice is the same for all, 
+anything in your inventory/equipment or in the room around you.  Mobile 
+target choice is limited to players on global player channels, and to 
+mobs or players in the same room on emote or local channels.  Immortal 
+global channels have access to all mobs/players.
+  If you wish to have one of the targeters in the emote message 
+explicitly, you can escape it using \.  To show the \ symbol 
+itselef write \\ in the message.
+
+Example:     emote glances at ~koya, silently going through ^koya
+             pockets while &koya isn't looking.
+Koya sees:   Scratch glances at you, silently going through your pockets
+             while you isn't looking.
+Stormy sees: Scratch glances at Playful Koya, silently going through his 
+             pockets while he isn't looking.
+
+  Note that the system wont automatically determine that some words in 
+your message should change - eg isn't to aren't.  So if you want it to 
+look flawless you will have to use some skill.
 #
 "CLAN REQUIREMENTS"
   Each clan must go through a process after a sponsor is found who
