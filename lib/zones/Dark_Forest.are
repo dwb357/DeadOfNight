@@ -673,7 +673,7 @@ You look at a huge black bear.  He looks very mad and is weaving his head
 back and forth as he growls.
 ~
 72 0 -1000 A 4
-40 -19 -19 40d8+1081 4d8+22
+32 -19 -19 40d8+1081 4d8+22
 -1 2341 324212 13
 7 7 0
 #1004
@@ -743,7 +743,7 @@ You look at a huge eagle.  His beak and claws look as though they could
 rip you in two.
 ~
 10 0 -1000 A 5
-50 -29 -29 50d8+1721 5d8+28
+40 -29 -29 50d8+1721 5d8+28
 -1 342 450909 10
 7 7 0
 #1010
@@ -767,7 +767,7 @@ You barely make out the face of a fox behind all of those gleaming teeth.
 Boy does she look pissed.
 ~
 34 0 -1000 A 5
-50 -29 -29 50d8+1721 5d8+28
+40 -29 -29 50d8+1721 5d8+28
 -1 6983 0 13
 6 6 2
 #OBJECTS
@@ -776,20 +776,20 @@ Boy does she look pissed.
 The Dark Forest~
 1030 10 2
 M 0 1009 1 1019
-M 0 1000 5 1020
-M 0 1002 5 1002
-M 0 1001 5 1003
-M 0 1003 5 1004
-M 0 1005 5 1011
-M 0 1004 5 1013
-M 0 1006 5 1014
-M 0 1007 5 1026
-M 0 1008 5 1007
-M 0 1010 5 1008
+M 0 1000 3 1020
+M 0 1002 3 1002
+M 0 1001 3 1003
+M 0 1003 3 1004
+M 0 1005 3 1011
+M 0 1004 3 1013
+M 0 1006 3 1014
+M 0 1007 3 1026
+M 0 1008 3 1007
+M 0 1010 3 1008
 M 0 1011 1 1024
-M 0 1002 5 1020
-M 0 1004 5 1022
-M 0 1006 5 1023
-M 0 1007 5 1029
+M 0 1002 3 1020
+M 0 1004 3 1022
+M 0 1006 3 1023
+M 0 1007 3 1029
 S
 #SHOPS

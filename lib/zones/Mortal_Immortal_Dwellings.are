@@ -18,10 +18,55 @@ scurrying hither and tither.  They are busy building new areas for the
 world.  Off to one corner you see piles and piles of blueprints and maps.
 ~
 0 2812 0
+D0
+~
+~
+0 0 359
+D2
+~
+~
+0 0 360
 D5
 ~
 ~
 0 0 3703
+S
+#359
+The Company Library~
+You enter a quaint little room that is absolutely silent.  This looks
+like a good place to sit and think about your area.
+~
+0 528124 0
+D2
+~
+~
+0 0 358
+S
+#360
+The Board Room~
+You've entered a room with a large bulletin board on the wall.  There are
+messages posted about building new areas on the board.
+~
+0 20220 0
+D0
+~
+~
+0 0 358
+S
+#361
+Mbuna's Office~
+You walk into a small but elegantly decorated office.  It is dominated by
+a large oak desk that must have come from trees in the old forest north
+of Pangaea.  Behind the desk is a large leather chair that looks plush
+and soft.  On the wall behind the desk is a large portrait of Lord
+Malice.  His evil stare appears to be keeping an eye on the builders of
+the world.
+~
+0 8796 0
+D5
+~
+~
+0 0 1208
 S
 #MOBILES
 #358
@@ -39,6 +84,17 @@ of silver.
 P
 receptionist
 #OBJECTS
+#360
+Builders board~
+a board~
+A board labelled "Builders Issues" is on the wall.
+~
+~
+24 0 1 0
+0 0 0 0
+1000 0 0
+P
+board
 #ZONE
 #200
 Mortal/Immortal Dwellings~
@@ -48,6 +104,8 @@ L 0 401 20		; quest board
 L 0 402 20		; wiz board
 L 0 403 20		; pc-imm board
 L 0 404 20		; fledit board
+O 0 360 1 360		; builders board
+L 0 360 20 		; builders board
 M 0 358 1 358		; builders receptionist
 S
 #SHOPS
