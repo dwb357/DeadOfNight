@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:18 $
-*  $Revision: 1.37 $
+*  $Date: 1999/06/11 22:28:06 $
+*  $Revision: 1.38 $
 */
 
 void slog(const char* str);
@@ -177,11 +177,11 @@ inline bool IsThirsty(char_data* ch) {
 
 inline bool IsStarved(char_data* ch) {
     // vampires don't get hungry, just thirsty
-    return IsVampire(ch) ? false : ch->conditions[FULL] == 0;
+    return (IS_NPC(ch) || IsVampire(ch)) ? false : ch->conditions[FULL] == 0;
 }
 
 inline bool IsParched(char_data* ch) {
-    return ch->conditions[THIRST] == 0;
+    return IS_NPC(ch) ? false : ch->conditions[THIRST] == 0;
 }
 
 #endif
