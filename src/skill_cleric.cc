@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/02/07 06:25:16 $
-*  $Revision: 1.7 $
+*  $Date: 1996/04/07 01:55:51 $
+*  $Revision: 1.8 $
 */
 #include "config.h"
 
@@ -237,7 +237,7 @@ void do_desecrate(char_data* ch, char* args, int cmd)
 static craft_stage last_rite_stages[] =
 {
     {
-	PULSE_VIOLENCE,		SKILL_LAST_RITE,	10,
+	PULSE_VIOLENCE,		SKILL_LAST_RITE,	5,
 
 	"You begin to dig a shallow grave.\n\r",
 	"$n begins to dig a hole in the ground.",
