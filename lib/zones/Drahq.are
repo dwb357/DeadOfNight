@@ -88,7 +88,7 @@ a druidic aura of endurance~
 A strange, glowing green cloud of pure energy hovers here.
 ~
 use~
-11 167772195 1049601 67109855
+11 167772195 1049601 69206048
 0 0 0 0
 1 0 100000
 A
@@ -106,13 +106,11 @@ a druidic aura of focus~
 A strange, glowing blue cloud of pure energy hovers here.
 ~
 use~
-11 167772195 1049601 67109855
+11 167772195 1049601 69206048
 0 0 0 0
 0 0 100000
 A
 41 2
-A
-25 3
 E
 druid druidic aura focus blue cloud~
   This strange cloud of energy sizzles and crackles with power.  It seems
@@ -126,15 +124,15 @@ ring of druidic spell focus~
 A strange, glowing green band of pure energy hovers here.
 ~
 use~
-11 436207651 3 67109855
+11 167772195 3 67109855
 0 0 0 0
 0 0 100000
 A
-45 8454149
+45 8454147
 A
-45 8323077
+45 8323075
 A
-45 10027013
+45 10027011
 E
 band energy spell focus~
   This strange little band of pure energy is just the right size for your
@@ -152,7 +150,7 @@ use~
 0 0 0 0
 0 0 100000
 A
-45 10027023
+45 10027018
 E
 band energy spell focus~
   This strange little band of pure energy is just the right size for your
