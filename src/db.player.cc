@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/04/28 12:12:45 $
-*  $Revision: 1.169 $
+*  $Date: 2003/04/30 10:19:11 $
+*  $Revision: 1.170 $
  */
 
 
@@ -1562,7 +1562,7 @@ bool AutoSave(char_data* ch,
 
     OfferChar(ch, room, NULL, cost);
     
-    if(!SaveChar(ch, room, false))
+    if(!SaveChar(ch, room, force))
     {
 	if(!silent && CAN_SEE(ch, targ))
 	    print_ch(ch, "Save Failed: %s\n\r", GET_NAME(targ).c_str());
