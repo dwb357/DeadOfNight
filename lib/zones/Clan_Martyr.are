@@ -2,17 +2,17 @@
 #30300
 martyrs wickersham ~
 Wickersham~
-A strong, noble-looking elf is standing guard for his clan.
+A strong noble looking elf is standing guard for his clan.
 ~
-An elf stands as tall as a normal human.  He stands perfectly still,
-almost making him seem like an inanimate object.  Nothing but death
+An elf stands as tall as a normal human.  He stands perfectly still
+almost makes him seem like an inanimate object.  Nothing but death
 surrounds him to prove that he is a victorious warrior.  May the gods
 have mercy on those poor souls who go against him.
 ~
-65538 34341380 550 A 4
+65538 34341380 550 A 6
 75 -20 -20 75d8+3960 8d8+39
 -1 9 0 1
-7 7 1
+7 7 4 0 1048576 0
 P
 blocker clan down 8
 S
@@ -26,7 +26,7 @@ martyrs alazharad ~
 Alazharad~
 A very short man barely looks over the counter.
 ~
-He stands wide-eyed, waiting for you to ask for something.  It would
+He stands wide eyed, waiting for you to ask for something.  It would
 truly make his day if you buy something expensive.
 ~
 66 524288 0 A 1
@@ -46,7 +46,7 @@ martyrs misgallia ~
 Misgallia~
 A tall woman shrouded in clothes around her whole body.
 ~
-A woman bends over a couldron, making a magical enchantment.  Her eyes
+A woman bends over a couldren, making a magical enchantment.  Her eyes
 are the only things you can see and they glow red.  A true master of the
 arcane as the supreme power of the unknown flows through her.
 ~
@@ -85,48 +85,44 @@ F
 #OBJECTS
 #30300
 martyrs charter~
-Martyrs' Charter~
-The Martyrs' Charter lies here.
+the Martyrs Charter~
+A finely bound tome bearing the insignia of the Martyrs
 ~
 use~
-2 0 0 0
+12 0 1 0
 0 0 0 0
 1 0 0
-L
-1
+P
+book
 #30301
-martyrs potion fish scales~
+martyrs potion waterbreath~
 a potion of fish scales~
-A bottle shimmers with the looks of a rainbow.
+A bottle that shimmers with the looks of a rainbow.
 ~
 use~
-10 33619986 16385 0
+10 65554 16385 0
 35 68 0 0
-1 14000 6000
+1 2500 1
 L
 35
 #30302
 martyrs cookie~
 a martyrs cookie~
-A white sugar cookie lies here
+a white sugar cookie lies here
 ~
 use~
 19 256 16385 1073741824
-0 0 0 0
+3 0 0 0
 1 10 100
-A
-54 3
-L
-1
 #30303
-martyrs potion justice~
+martyrs potion heal~
 Martyrs' Potion of Justice~
-A pure white potion glows with the light of justice.
+a pure white potion glows with the light of justice.
 ~
 use~
-10 33619986 16385 0
-35 15 0 0
-1 5000 1000
+10 65554 16385 0
+35 28 0 0
+1 5000 1
 L
 35
 #30304
@@ -143,7 +139,7 @@ board -guild=8 -remove=1 -read=1 -write=1
 #30305
 martyrs inner circle board~
 the board of the Inner-Circle~
-A massive stone slab with etchings on it.
+A massive stone slob with etchings on it.
 ~
 use~
 24 512 0 0
@@ -163,32 +159,32 @@ use~
 P
 Fountain
 #30307
-atm~
+martyrs atm~
 an atm~
 A cash machine is here at your service.
 ~
 use~
-13 512 0 0
+12 512 0 0
 0 0 0 0
 9999 0 0
 P
-atm machine
+atm_machine
 #ROOMS
 #30300
 The Wall Breaks Through~
-The wall crumbles to the ground, showing a new passage that was hidden
-here before.  The only light comes through the hole in the wall.  As you
-peer into the passageway you can see nothing but utter darkness.
+The wall crumbles to the ground, showing a new passage was hidden here
+before.  The only light comes through the hole in the wall.  As you peer
+into the passageway you can see nothing but utter darkness.
 ~
 0 17096 0
+D0
+~
+~
+9 0 10579
 D1
 ~
 ~
 0 0 30301
-D0
-~
-~
-0 0 10597
 S
 #30301
 Nothing but Darkness~
@@ -212,7 +208,8 @@ After an eternity of not seeing anything, a glow begins to fill the
 tunnel.  Shadows flicker in and out of existance, look like they are
 dancing.  Then suddenly the sweet sound of metal clanging against metal
 echos everywhere.  Thoughts of a battle fill your mind when a cry of
-death fills your eyes.  Silence immediately follows.
+death fills your eyes, causing all thoughts to cease.  Silence
+immediately follows.
 ~
 0 19176 0
 D0
@@ -229,11 +226,11 @@ Wickersham's Hall~
 This is a hall dedicated to the great strength and power of the master
 warrior Wickersham.  Artwork from ancient civilizations decorate this
 hall with statues, murals, and banners.  The statues here are so finely
-detailed that it seems they could actually be alive.  As you take greater
-notice to your surroundings, corpses appear to be everywhere.  Bodies
-both old and new fill this hall to make it look like a battlefield from a
-massive war.  A new body with blood still spilling out of him lies at the
-feet of Wickersham himself.
+detailed the thought of it actually being alive crosses your mind more
+then once.  As you take greater notice to your surroundings, corpses
+appear to be everywhere.  Bodies both old and new fill this hall to make
+it look like a battlefield from a massive war.  A new body with blood
+still spilling out of him lies at the feet of Wickersham himself.
 ~
 0 1067720 0
 D2
@@ -243,20 +240,21 @@ D2
 D5
 ~
 ~
-11 0 30304
+9 0 30304
 S
 #30304
 Tunnel of Darkness~
 As soon as you make it past Wickersham you enter into another tunnel of
-complete darkness.  You are virtually engulfed by the darkness, eaten
-alive by it.  Stumbling around and running into everything that is in the
-tunnel, you hope your body can make the trek through it all.
+complete darkness.  You are virtually engulfed by the darkness, giving
+you the feeling you are being eaten alive by it.  Stumbling around and
+running into everything that is in the tunnel you hope your body can make
+the trek through it all.
 ~
 0 19177 0
 D4
 ~
 ~
-11 0 30303
+9 0 30303
 D5
 ~
 ~
@@ -264,9 +262,9 @@ D5
 S
 #30305
 A Massive Cavern~
-A gigantic cavern is here at the bottom of the tunnel.  Torches are lined
-up covering the whole cavern, producing a vast change of background
-light.  All in all it is a pleasant change.
+A gigantic cavern is here at the bottom of the tunnel.  To your surprise
+torches are lined up covering the whole cavern producing a vast change of
+background light.  All in all you are pleased to have the change.
 ~
 0 82664 0
 D0
@@ -280,17 +278,18 @@ D4
 S
 #30306
 The Gates of Maraud~
-At the end of the cavern are two gates, going completely to the top of
-the cavern and nearly a hundred feet tall.  At the center of these two
-gates is a head of a minotaur carved out of stone.  Giant sapphires make
-the eyes as diamonds enboss its mane.  Elven runes line the outside of
-the gates, offering safety to those willing souls who enter these gates.
+At the end of the cavern are two gates, going completely to  the top of
+the cavern and are nearly a hundred feet tall.  At the center of these
+two gates is a head of minotaur carved out of stone.  Giant sapphires
+make the eyes as diamonds enbross its mane.  Elven runes line the outside
+of the gates, offering safety to those willing souls who enter these
+gates.
 ~
 0 19048 0
 D0
 ~
 ~
-3 0 30307
+1 0 30307
 D2
 ~
 ~
@@ -318,7 +317,7 @@ D1
 D2
 ~
 ~
-2 0 30306
+1 0 30306
 D3
 ~
 ~
@@ -382,7 +381,7 @@ A Side Street~
 A guard stands here to direct traffic but there seems to be a lack of
 people here.  As you step closer to the building to the north you can
 feel the ultimate power of arcane flowing from within.  Perhaps this
-could be the local mage shop.  A faint greenish glow with a thin fog-like
+could be the local mage shop.  A faint greenish glow with a thin fog like
 substance mixed within pours out from the open door to the shop.
 ~
 0 19048 1
@@ -418,9 +417,9 @@ S
 Wizards of Power Guild~
 A single black candle stands in the center of this room.  Arcane runes
 are embedded into the foundation, making sure that they can not be
-removed or destroyed in any way.  The candle burns a black flame that
+removed or destroyed in anyway.  The candle burns a black flame that
 produces the green aura around the room.  A woman clothed in black robes
-bends over the cauldron, uttering spells.  Fog flowing from the cauldron
+bends over the cauldron, uttering spells.  Fog flows from the cauldron
 covers the ground and creeps out the door. 
 ~
 0 16984 1
@@ -431,7 +430,7 @@ D2
 S
 #30313
 The Street Corner~
-Off to the east is a thin hidden path heading off behind a grand-sized
+Off to the east is a thin hidden path heading off behind a grand sized
 rock that seems to have been left behind after construction.  A scent of
 hay is flowing in from the north, giving all a good idea that some
 stables are in that direction.
@@ -444,7 +443,7 @@ D0
 D1
 ~
 ~
-3 0 30323
+1 0 30323
 D3
 ~
 ~
@@ -498,7 +497,7 @@ Cathedral Gates~
 Cathedral bells echo throughout the air every now and then.  The
 cathedral is contructed in Gothic style. Gargoyles perch here, protecting
 this holy place from all that is evil.  The stone itself seems to be some
-kind of black mineral and to the right a light glows with a glossy shine. 
+kind of black mineral and to the right light glows with a glossy shine. 
 A metal fence lines the whole cathedral, separating it from everything
 else.
 ~
@@ -518,11 +517,11 @@ D3
 S
 #30317
 The Cathedral of Light~
-A priest stands before the alter wearing shrouds of blue and white.  He
-has long white hair with small wired-rimmed glasses, giving him an aged
-look.  Past every other pillar supporting this temple is a stained glass
+A priest stands have before the alter wearing shrouds of blue and white. 
+He has long white hair with small wired-rimmed glasses giving him an aged
+look.  Past ever other pillar supporting this temple is a stained glass
 window showing a scene of good slaying evil in its many forms.  A group
-of monks stand together chanting, filling the cathedral with their moans
+of monks stand together chanting filling the cathedral with their moans
 of praise.  Nothing can go wrong while in this safe haven of light.
 ~
 0 33372 1
@@ -577,12 +576,12 @@ S
 #30320
 Room Behind the Tavern~
 Within the hidden room is nothing but a plain desk, a chair with a log
-book and a pen resting beside it.  The desk is made from a kind of
-reddish pine and it looks like it is bolted to the ground.  On the cover
-of the book is a golden white minotaur head showing that it belongs to
-the Martyr clan.  The log book stays in this room to record events that
-happen within the clan.  If anyone has a problem or wishes to propose an
-idea, this is the place to do it. 
+book and a pen rests beside it.  The desk is made from a kind of redish
+pine and it looks like it is bolted to the ground.  On the cover of the
+book is a golden white minotaur head showing its belonging to the Martyr
+clan.  The log book stays in this room to record events that happen with
+the clan.  If anyone has a problem or wish to propose an idea this is the
+place to do it. 
 ~
 0 18140 1
 D1
@@ -611,9 +610,9 @@ Mysterious Underground Forest~
 The impossible seems to be flourishing here  A forest grows without
 sunlight.  It has been rumored that in ancient times when the kingdom was
 first formed from a rock, a mage used his arcane skills to create this
-forest. Therefore it only needs darkness instead of light to survive. 
-All that is known about this forest is that the trees and plants will not
-change nor grow for hundreds of years.  
+forest. Therefor it only needs darkness instead of light to survive.  All
+that is known about this forest is that the trees and plants will not
+change or grow for hundreds of years.  
 ~
 0 84000 3
 D1
@@ -634,7 +633,7 @@ heard from again, at least from mortal eyes.
 D3
 ~
 ~
-3 0 30313
+1 0 30313
 S
 #30324
 Stables~
@@ -647,7 +646,7 @@ stalls on either side of you.
 D0
 ~
 ~
-3 0 30325
+1 0 30325
 D1
 ~
 ~
@@ -672,7 +671,7 @@ the stall.
 D2
 ~
 ~
-3 0 30324
+1 0 30324
 S
 #30326
 Stable Stall~
@@ -685,7 +684,7 @@ the stall.
 D3
 ~
 ~
-3 0 30324
+1 0 30324
 S
 #30327
 Stable Stall~
@@ -698,12 +697,12 @@ the stall.
 D0
 ~
 ~
-3 0 30324
+1 0 30324
 S
 #30328
 The Castle Gates~
 Standing before the castle you see the glorious skill and craftsmanship
-of the dwarven work in its prime. No flaw can be found anywhere in the
+of the dwarven work in its prime.  No flaw can be found anywhere in the
 construction of this castle, giving it a certain superiority to all other
 castles.  It spans across the entire width of the whole city and reachs
 the ceiling of the cavern.  The castle appears to have been molded
@@ -770,10 +769,10 @@ Hall of the Martyrs~
 A pure white room with nothing more then a fireplace, an enormous table
 in the center, and a few tapestries.  The fireplace is carved into the
 image of a minotuar's head which holds the warmth as fire is burning at
-its mouth.  The table is a huge oak piece. It is so large that a small
-army could sit around it with space to spare.  This is where the Martyrs
-gather and discuss clan events or problems.  In here all voices are meant
-to be heard and all things to be taken into consideration.
+its mouth.  The table is a huge oak piece. It is so large enough that a
+small army can sit around it with space to spare.  This is where the
+Martyrs gather and discuss clan events or problems.  In here all voices
+are meant to be heard and  all things to be taken into consideration.
 ~
 0 82524 0
 D0
@@ -787,7 +786,7 @@ D2
 D5
 ~
 ~
-11 0 30355
+9 0 30355
 S
 #30332
 Past the Entrance~
@@ -799,7 +798,7 @@ window on it.
 D0
 ~
 ~
-0 0 30335
+1 0 30335
 D1
 ~
 ~
@@ -824,14 +823,14 @@ S
 #30334
 End of the Hall~
 After your vast journey, you come to the end of the hall.  From the looks
-of it, the door in front of you might be the door to an office. To the
+of it, the door in front of you might be the door to an office.To the
 west is another hallway filled with offices.
 ~
 0 19052 0
 D0
 ~
 ~
-3 0 30339
+1 0 30339
 D2
 ~
 ~
@@ -852,7 +851,7 @@ offices.
 D0
 ~
 ~
-3 0 30338
+1 0 30338
 D1
 ~
 ~
@@ -860,18 +859,18 @@ D1
 D2
 ~
 ~
-2 0 30332
+1 0 30332
 S
 #30336
 Hall of Offices~
 Yet again you stand before some more offices.  If there is someone you
-are looking for specifically, good luck finding them in all of this.
+are looking for specifically good luck finding them in all of this.
 ~
 0 19052 0
 D0
 ~
 ~
-3 0 30337
+1 0 30337
 D1
 ~
 ~
@@ -885,8 +884,8 @@ S
 Talon's Office~
 A shrine in honor of Greece's greatest hero is here.  One thing stands
 out as you step into the room.  The room you have just stepped into has
-wall to wall paintings of Hercules.  It certainly appears that whomever
-built and designed this place idolized the son of Zeus.  Along the
+wall to wall paintings of hercules.  It certainly appears that whoever
+built and designed this place idolized the sun of Zeus.  Along the
 western wall, there is even a detailed account of the twelve labours of
 Hercules.  Your senses alert you to the fact that you may not be alone in
 here.  You sense no danger however, as if the person watching over you is
@@ -896,7 +895,7 @@ simply making sure that you respect this place in the manner it deserves.
 D2
 ~
 ~
-3 0 30336
+1 0 30336
 S
 #30338
 An Ordinary Office~
@@ -911,7 +910,7 @@ is a full suit of armor holding a Martyr shield and sword.
 D2
 ~
 ~
-3 0 30335
+1 0 30335
 S
 #30339
 An Ordinary Office~
@@ -926,14 +925,14 @@ is a full suit of armor holding a Martyr shield and sword.
 D2
 ~
 ~
-3 0 30334
+1 0 30334
 S
 #30340
 The Study~
 A rather glorified library with rows of shelves is filled with books of
 all sorts.  A hush seems to have been enforced in this library as not a
-sound can enter or leave.  Oak desks painted black along with black oak
-chairs with green cushions line the wall of the room.
+sound of can enter or leave.  Oak desks painted black along with black
+oak chairs with green cushions line the wall of the room.
 ~
 0 18140 0
 D2
@@ -944,11 +943,11 @@ S
 #30341
 Top of the Stairs~
 Upon entering the next level of the castle you notice swarms of Martyr
-guards standing here. At the end of the room is a bright golden throne. 
-It has been whispered that during the construction of the castle the
-dwarves built hidden passages throughout the throne room and hall.  A red
-carpet with golden edges starts here, flowing to the end of the hall and
-stopping at the foot of the throne.
+guards stand here. At the end of the room is a bright golden throne.  It
+has been whispered that during the construction of the castle the dwarves
+built hidden passages throughout the throne room and hall.  A red carpet
+with golden edges starts here, flowing to the end of the hall and stops
+at the foot of the throne.
 ~
 0 19048 0
 D0
@@ -958,7 +957,7 @@ D0
 D1
 ~
 ~
-11 0 30353
+9 0 30353
 D5
 ~
 ~
@@ -966,10 +965,10 @@ D5
 S
 #30342
 Throne Room~
-The red gold-trimmed carpet continues to flow northward, leading you to
+The red gold trimmed carpet continues to flow northward, leading you to
 the throne.  To the east you see an archway at the base of some stairs. 
-You notice that the closer to the throne room one goes, the brighter the
-light becomes.
+You notice that the closer to the throne room the brighter the light
+becomes.
 ~
 0 19052 0
 D0
@@ -988,8 +987,8 @@ S
 #30343
 Base of the Stairs~
 At the base of the stairs a chill overcomes your body.  A cold draft
-seems to be flowing in from above, attacking your skin and turning it
-into a light shade of blue.  The slabs of stone that make up the floor
+seems to be flowing in from above, attacking your skin and turns it into
+a light shade of blue.  The slabs of stone that make up the floor
 gradually change from a white blue tint to a black charcoal color.  The
 stairs seem to go virtually straight up and quickly vanish behind the
 first turn leading up.
@@ -1006,7 +1005,7 @@ D4
 S
 #30344
 Midway through the Stairs~
-Halfway up you see frost form as you breathe, which makes you feel even
+Halfway up you see frost forms as you breathe which makes you feel even
 colder.  Ice appears to be layered on the steps of the stairs and on the
 walls, making them very dangerous to walk on.  Looking up you can see the
 top of the stairs as they abruptly come to a stop.  There is nothing here
@@ -1016,7 +1015,7 @@ but a stone ceiling.
 D4
 ~
 ~
-11 0 30345
+9 0 30345
 D5
 ~
 ~
@@ -1035,7 +1034,7 @@ on the collar says "Ozzy", it looks like a vicious little bugger.
 D5
 ~
 ~
-11 0 30344
+9 0 30344
 S
 #30346
 Throne Room~
@@ -1060,7 +1059,7 @@ D2
 D3
 ~
 ~
-3 0 30347
+1 0 30347
 S
 #30347
 Inner-Circle Hideaway~
@@ -1074,28 +1073,28 @@ trophies that mark Martyrs' victories in the past are hidden away.
 D1
 ~
 ~
-3 0 30346
+1 0 30346
 S
 #30348
 Inner-Circle Message Room~
 This room is dedicated to the things that only the Inner-Circle are meant
 to see.  Do be sure you are supposed to be here before you are caught
 snooping.  There is nothing in this room besides a massive writing board
-that covers the whole wall.  Stone tablets lie about which record
-stories, poems, and prophecies.
+that covers the whole wall.  Stone tablets lie about record stories,
+poems, and prophecies.
 ~
 0 18140 0
 D3
 ~
 ~
-3 0 30346
+1 0 30346
 S
 #30349
 Throne Room~
-Almost there, you see the complete form of the throne and the two guards
-that are standing on either side of it.  It is so bright here that you
-are almost forced to squint.  It seems as though the guards and other
-visitors to the castle have become comfortable with the light.
+Almost there, the complete form of the throne and two guards are standing
+on either side of it.  It is so bright here now you are almost forced to
+squint.  It seems as though the guards and other visitors to the castle
+have become comfortable with the light.
 ~
 0 19052 0
 D0
@@ -1110,11 +1109,11 @@ S
 #30350
 The Throne~
 A great golden throne rests here.  The arms of the throne are carved into
-minotaurs with their mouths wide open.  The velvet material that covers
+minotaurs with their mouths wide open.  The velvet material that covesr
 the throne's cushions are of a deep forest green color that mixes with
 the golden color of the throne very well.  Two massive guards stand next
 to this throne.  They are both dressed in pure white armor with a blood
-red minotaur head on the chest plate, and each carries an axe.
+red minotaur head on the chest plate, and each carry an axe.
 ~
 0 604 0
 D2
@@ -1124,7 +1123,7 @@ D2
 D3
 ~
 ~
-11 0 30351
+9 0 30351
 S
 #30351
 Monger's Safe Haven~
@@ -1142,25 +1141,25 @@ all the time.
 D0
 ~
 ~
-3 0 30352
+1 0 30352
 D1
 ~
 ~
-11 0 30350
+9 0 30350
 S
 #30352
 Pet Pin~
 A square room of stone shows no exits nor entrances here.  It gives off
 the look of a dungeon as a few sets of chains and shackles are bolted
 onto the walls for the few beasties that are not willing to stay.  A
-trough with murky green water sits at the corner as hay is piled up at
+troff with murky green water sits at the corner as hay is piled up at
 another corner, producing a rather sorry bed.
 ~
 0 1116712 0
 D2
 ~
 ~
-11 0 30351
+9 0 30351
 S
 #30353
 Banzai's Office~
@@ -1179,92 +1178,211 @@ barely boiling, it is dead-quiet.
 D3
 ~
 ~
-11 0 30341
+9 0 30341
 E
 book~
 There are many books here.  Try looking at book1, book2, etc.~
 E
 book1~
-MANY are now of the opinion, my dear Lorenzo, that no two things are
-more discordant and incongruous than a civil and military life.  Hence
-we daily see that when a man goes into the army, he immediately
-changes not only his dress, but his behavior, his company, his air,
-his manner of speaking, and that he affects to throw off all
-appearances of anything that may look like ordinary life and
-conversation.  For a man wanting to be ready-equipped for any sort of
-violence despises the formal dress of a civilian and thinks no dress
-fit for his purpose but a suit of armor.  And as to civility and
-politeness, how can we expect to find them in one who imagines that
-such things would make him look effeminate and that they would be a
-hindrance to his work, especially when he thinks it his duty, instead
-of talking and looking like other men, to frighten everyone he meets
-with a volley of oaths and a terrible pair of whiskers?  This indeed
-gives some countenance to such an opinion and makes people look upon a
-soldier as a creature different from all other men.
-~
+MANY are now of the opinion, my dear Lorenzo, that no two things are more discordant and incongruous than a civil and military life.  Hence we daily see that when a man goes into the army, he immediately changes not only his dress, but his behavior, his c
+
+
+
+
+
+
+
+
+
+
+ompany, his air, his manner of speaking, and that he affects to throw off all appearances of anything that may look like ordinary life and conversation.  For a man wanting to be ready-equipped for any sort of violence despises the formal dress of a civili
+
+
+
+
+
+
+
+
+
+
+an and thinks no dress fit for his purpose but a suit of armor.  And as to civility and politeness, how can we expect to find them in one who imagines that such things would make him look effeminate and that they would be a hindrance to his work, especial
+
+
+
+
+
+
+
+
+
+
+ly when he thinks it his duty, instead of talking and looking like other men, to frighten everyone he meets with a volley of oaths and a terrible pair of whiskers?  This indeed gives some countenance to such an opinion and makes people look upon a soldier
+
+
+
+
+
+
+
+
+
+
+ as a creature different from all other men.~
 E
 book2~
-FABRIZIO.  Now that we are provided with men, it is time to arm them,
-I think.  Let us therefore see what arms were chiefly used by the
-ancients; then we shall choose the best.  The Romans divided their
-infantry into heavy- and light-armed companies.  The light-armed were
-called velites.  Under this name were included all those using slings,
-bows, and darts; for their defense, the greater part of them wore
-helmets on their heads, and a sort of buckler on their left arm.  They
-fought outside of the ranks and at a distance from the heavy-armed
-infantry, who had helmets extending down to their shoulders,
-cuirasses, and brigandines covering their bodies and thighs, greaves
-and gauntlets upon their legs and arms, a shield about four feet long
-and two wide, plated with an iron rim at the top to defend it against
-the edge of sharp weapons and another at the bottom to keep it from
-being damaged by frequent rubbing against the ground.  Their offensive
-weapons consisted of a sword, about a yard long, on their left side, a
-dagger on the right, and a dart in their hand, called a pilum, which
-they threw at the enemy at the first charge.  Such were the arms with
-which the Romans conquered the world.
-~
+FABRIZIO.  Now that we are provided with men, it is time to arm them, I think.  Let us therefore see what arms were chiefly used by the ancients;  then we shall choose the best.  The Romans divided their infantry into heavy- and light-armed companies.  Th
+
+
+
+
+
+
+
+
+
+
+e light-armed were called velites.  Under this name were included all those using slings, bows, and darts;  for their defense, the greater part of them wore helmets on their heads, and a sort of buckler on their left arm.  They fought outside of the ranks
+
+
+
+
+
+
+
+
+
+
+ and at a distance from the heavy-armed infantry, who had helmets extending down to their shoulders, cuirasses, and brigandines covering their bodies and thighs, greaves and gauntlets upon their legs and arms, a shield about four feet long and two wide, p
+
+
+
+
+
+
+
+
+
+
+lated with an iron rim at the top to defend it against the edge of sharp weapons and another at the bottom to keep it from being damaged by frequent rubbing against the ground.  Their offensive weapons consisted of a sword, about a yard long, on their lef
+
+
+
+
+
+
+
+
+
+
+t side, a dagger on the right, and a dart in their hand, called a pilum, which they threw at the enemy at the first charge.  Such were the arms with which the Romans conquered the world.~
 E
 book3~
-THE greatest error, then, that a general can be guilty of, in drawing
-up an army for battle is giving it only one front, thereby binding it
-to one conflict and one fortuna.  This is the effect of having lost
-the method observed by the ancients of receiving one line into
-another; for those in the front can neither be supported nor relieved
-in time of action except by this method so admirably observed by the
-Romans.  Now to point out the method by which these things were
-effected, I must tell you that the Romans divided each legion into
-hastati, principes, and triarii; the first were placed in the front or
-first line of the army in thick and close array; the principes were
-placed in the second line but in looser order; and the triarii in the
-third, with still larger intervals between the men in their ranks,
-into which they could admit both the principes and hastati when the
-occasion arose.  Besides these, they had their slingers, bowmen, and
-other light-armed soldiers who were not incorporated into these ranks
-but posted in the front to the right and left between the cavalry and
-infantry.  These light-armed forces used to begin the engagement, and
-if they overcame the enemy, which seldom happened, they pursued their
-advantage; but if they were driven back, they retreated either along
-the flanks of the army, or through certain intervals in it left open
-for that purpose- to cover the sutlers and servants and other unarmed
-people that followed the camp.  After this, the hastati advanced
-against the enemy; if they were repulsed, they retreated leisurely
-into the spaces left for them among the principes and again advanced
-with them to renew the battle; but if this line too were overpowered,
-it fell back into the triarii, and all three, thus joined together,
-attacked with greater vigor and strength than ever; if that
-miscarried, the day was lost, because they had no other resource or
-means of relief left.  The cavalry was stationed on each side of the
-infrantry in the form of two wings.  As occasion required, they
-sometimes engaged the enemy's cavalry and sometimes supported their
-own infantry.  This method of renewing the attack thrice can hardly be
-withstood, for then fortuna must abandon you thrice and the enemy must
-have enough virtu to defeat you thrice.
-~
+THE greatest error, then, that a general can be guilty of, in drawing up an army for battle is giving it only one front, thereby binding it to one conflict and one fortuna.  This is the effect of having lost the method observed by the ancients of receivin
+
+
+
+
+
+
+
+
+
+
+g one line into another;  for those in the front can neither be supported nor relieved in time of action except by this method so admirably observed by the Romans.  Now to point out the method by which these things were effected, I must tell you that the 
+
+
+
+
+
+
+
+
+
+
+Romans divided each legion into hastati, principes, and triarii;  the first were placed in the front or first line of the army in thick and close array;  the principes were placed in the second line but in looser order;  and the triarii in the third, with
+
+
+
+
+
+
+
+
+
+
+ still larger intervals between the men in their ranks, into which they could admit both the principes and hastati when the occasion arose.  Besides these, they had their slingers, bowmen, and other light-armed soldiers who were not incorporated into thes
+
+
+
+
+
+
+
+
+
+
+e ranks but posted in the front to the right and left between the cavalry and infantry.  These light-armed forces used to begin the engagement, and if they overcame the enemy, which seldom happened, they pursued their advantage;  but if they were driven b
+
+
+
+
+
+
+
+
+
+
+ack, they retreated either along the flanks of the army, or through certain intervals in it left open for that purpose- to cover the sutlers and servants and other unarmed people that followed the camp.  After this, the hastati advanced against the enemy;
+
+
+
+
+
+
+
+
+
+
+  if they were repulsed, they retreated leisurely into the spaces left for them among the principes and again advanced with them to renew the battle;  but if this line too were overpowered, it fell back into the triarii, and all three, thus joined togethe
+
+
+
+
+
+
+
+
+
+
+r, attacked with greater vigor and strength than ever;  if that miscarried, the day was lost, because they had no other resource or means of relief left.  The cavalry was stationed on each side of the infrantry in the form of two wings.  As occasion requi
+
+
+
+
+
+
+
+
+
+
+red, they sometimes engaged the enemy's cavalry and sometimes supported their own infantry.  This method of renewing the attack thrice can hardly be withstood, for then fortuna must abandon you thrice and the enemy must have enough virtu to defeat you thr
+
+
+
+
+
+
+
+
+
+
+ice.~
 S
 #30354
 Graveyard~
 Death must be a honorable and important thing to these people by the look
-of their graveyard.  It is seriously taken care of, as there is no trash
+of their graveyard.  It is seriously taken care of as there is no trash
 nor untrimmed plants.The gravestones that are laid in the remembrance of
 the dead are elaborated pieces of art. Memories of these fine warriors
 fill your mind as you stand here. 
@@ -1288,7 +1406,7 @@ to take anything they wish as long as they truly need it.
 D4
 ~
 ~
-11 0 30331
+9 0 30331
 P
 room_saver
 S
@@ -1357,11 +1475,11 @@ S
 30303
 0
 0
-1.5
-0.4
+0.9
+1.1
+10
 10
 19
-10
 0
 0
 %s Nice try, how about you give me the item next time?~
@@ -1369,8 +1487,8 @@ S
 %s Do I look like I want such things?~
 %s I just don't have the fund for such  things.~
 %s Get the hell out of my store until you have some cash!~
+%s Here's %d gold, and thats all you're getting.~
 %s You owe me %d gold.~
-%s Here's %d gold, and that's all you're getting.~
 1
 0
 30301
@@ -1383,39 +1501,26 @@ S
 #ZONE
 #30300
 martyrs hall~
-30399 30 2
+30355 30 2
+* AUTHOR: Monger
 *                      ************************load mobiles*********************************
-*                      ATTN:  Imp
-*                      Please confirm the load limit on mobiles.
-*
-M 0     30300     1     30303    load mobile 1000  wickersham-martyrs
-*
-*                      ATTN:  Imp     wickersham is a Blocker
-*                      he must block passage to the down
-*                      please add the appropriate code for blocking to the down
-*
-M 0     30301     1     30311    load mobile 1001  alazharad-martyrs
+M 0     30300     1     30303    load mobile 30300  wickersham-martyrs
+M 0     30301     1     30311    load mobile 30301  alazharad-martyrs
 G 1     30301     9999
 G 2     30302     9999
 G 3     30303     9999
-M 0     30302     1     30312    load mobile 1002  misgallia-martyrs
-M 0     30303     1     30319    load mobile 1003  asgoth-martyrs
+M 0     30302     1     30312    load mobile 30302  misgallia-martyrs
+M 0     30303     1     30319    load mobile 30303  asgoth-martyrs
 *
 *                      ************************load objects*********************************
-*                      ATTN:  Imp
-*                      Please confirm the load limit on objects.
-*
-O 0     30306     1     30308    load object 1006 martyrs fountain
-O 0     30304     99     30320    load object 1004 martyrs board
+O 0     30306     1     30308    load object 30306 martyrs fountain
 X 0     30304     30320          remove board
-O 0     30305     99     30348    load object 1005 martyrs inner circle board
+O 0     30304     99     30320    load object 30304 martyrs board
 X 0     30305     30348          remove board
-O 0     30307     1     30329    atm
-*                      ************************set door states******************************
-*                      ATTN:   Imp
-*                      These doors are intended to be Closed.
-*                      Please confirm that Door State <1> is Door State <Closed>
+O 0     30305     99     30348    load object 30305 martyrs inner circle board
+O 0     30307     1     30329    load object 30307 martyrs-atm
 *
+*                      ************************set door states******************************
 D 0     30303     5     1
 D 0     30304     4     1
 D 0     30306     0     1
