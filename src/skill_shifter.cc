@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/30 06:40:38 $
-*  $Revision: 1.41 $
+*  $Date: 1998/11/05 01:33:40 $
+*  $Revision: 1.42 $
 */
 #include "config.h"
 
@@ -431,7 +431,8 @@ char_data* shift_mob(char_data* ch, char_data* target)
 	}
     }
 
-    if((GET_MAX_LEVEL(target) > GET_LEVEL(ch, SHIFTER_LEVEL_IND)) ||
+    if(IS_SET(real_roomp(target->in_room)->room_flags, NO_DEATH) ||
+       (GET_MAX_LEVEL(target) > GET_LEVEL(ch, SHIFTER_LEVEL_IND)) ||
        NewSkillSave(ch, target, SKILL_SHIFT, 0, IMM_SHIFT))
     {
 	act("You attempt to assume $N's form and fail.",
