@@ -262,31 +262,29 @@ void do_help(COMMAND_ARGS) {
     helpm = trusted[0];
     help = helpm->getHelpData();
     string_block sb = help->display_help(ch);
-    unsigned int prepad = (37 - strlen(argument)) / 2;
-    for( unsigned int i = 0 ; i < prepad ; i++ ) {
-      sprintf(buf,"%s ", buf );
-    }
-    sprintf(buf,"%sThere %s %d other help files matching '%s'.\n\r%10s",
-                buf,(trusted.size() == 2)?"is":"are",
-                trusted.size()-1,argument,"" );
-    sb.append(buf);
-    unsigned int tsize = trusted.size();
-    for( unsigned int i = 1 ; i < tsize ; i++ ) {
-      helpMatch* helm = trusted[i];
-      char tbuf[MAX_STRING_LENGTH];
-      tbuf[0]='\0';
-      sstring_t keyw = helm->getKeyword();
-      if( tsize == (i + 1) && ((tsize%2)==0) )
-        sprintf(tbuf,"%25s","");
-      sprintf(tbuf,"%s%4s%-26s","",tbuf,keyw.c_str());
-      sb.append(tbuf);
-      if( !(i%2) ) {
-        char tbuf2[MAX_STRING_LENGTH];
-        sprintf(tbuf2,"\n\r%10s","");
-        sb.append(tbuf2);
-      }
-    }
+
     sb.append("\n\r");
+
+    if(trusted.size() > 1)
+    {
+	char buf[80];
+	snprintf(buf, sizeof(buf),
+		 "There %s %lu other help files matching '%s'.",
+		 (trusted.size() == 2)?"is":"are",
+		 trusted.size()-1,argument);
+	sb.center(buf, 70);
+	sb.append("\n\r          ");
+
+	unsigned int tsize = trusted.size();
+	for( unsigned int i = 1 ; i < tsize ; i++ ) {
+	    helpMatch* helm = trusted[i];
+	    sstring_t keyw = helm->getKeyword();
+	    sb.printf("%-25s", keyw.c_str());
+	    if(!(i % 2))
+		sb.append("\n\r          ");
+	}
+	sb.append("\n\r");
+    }
     sb.page_string(ch);
   }
 }
@@ -328,16 +326,12 @@ string_block help_data::display_help( char_data *ch ) {
       if( synt == 0 ) {
         sb.append("Syntax:     ");
       } else {
-        char tbuf[MAX_STRING_LENGTH];
-        sprintf(tbuf,"%12s","");
-        sb.append(tbuf);
+        sb.printf("%12s","");
       }
       synt++;
       if( trust) {
         unsigned int trust = si.getMinTrust();
-        char tbuf[8];
-        sprintf(tbuf,"[%d] ",trust);
-        sb.append(tbuf);
+        sb.printf("[%d] ",trust);
       }
       sb.append(si.getSyntax().c_str());
       sb.append("\n\r");
@@ -349,18 +343,14 @@ string_block help_data::display_help( char_data *ch ) {
  */
   synt = 0;
   for( counter = 0 ; counter < NCLASS ; counter++ ) {
-    char buf[MAX_STRING_LENGTH];
-    buf[0]='\0';
     if( minLevel[counter] != 0 ) {
       if( synt == 0 ) {
-        sb.append("Level:      ");
-        synt++;
+	  sb.append("Level:      ");
+	  synt++;
       } else {
-        sprintf(buf,"%12s","");
+	  sb.append("            ");
       }
-      sprintf(buf,"%s(%d)%s",buf,minLevel[counter],pc_class_types[counter]);
-      sb.append(buf);
-      sb.append("\n\r");
+      sb.printf("(%d)%s\n\r",minLevel[counter],pc_class_types[counter]);
     }
   }
 /*
@@ -412,40 +402,29 @@ string_block help_data::display_help( char_data *ch ) {
   for( counter = 0 ; counter < descCount() ; counter ++ ) {
     trustDesc td = getTrustDesc(counter);
     unsigned int trust = td.getMinTrust();
-    char tbuf[MAX_STRING_LENGTH];
-    sprintf(tbuf,"*** Segment limited to trust %d ***",trust);
     if( trust <= chtrust ) {
       if( trust >= 1 )
-        sb.append(tbuf);
+	  sb.printf("*** Segment limited to trust %d ***",trust);
       sb.append( td.getDescription() );
       sb.append("\n\r");
       if( trust >= 1 )
-        sb.append("*** End limited trust segment ***\n\r");
+	  sb.append("*** End limited trust segment ***\n\r");
     }
   }
 
 /*
  * See Also
  */
-  if( seeAlsoCount() > 0 ) {
-    char tbuf[MAX_STRING_LENGTH];
-    sprintf(tbuf,"%16s<-------------  See Also ------------->\n\r%10s",
-            "","");
-    sb.append(tbuf);
-  }
+  if( seeAlsoCount() > 0 )
+  {
+      sb.center("<-------------  See Also ------------->", 70);
+      sb.append("\n\r          ");
 
-  for( int i = 0 ; i < seeAlsoCount() ; i++ ) {
-    char tbuf[MAX_STRING_LENGTH];
-    tbuf[0]='\0';
-    if( seeAlsoCount() == (i + 1) && ((seeAlsoCount()%2)==1) )
-      sprintf(tbuf,"%25s","");
-    sprintf(tbuf,"%s%4s%-26s","",tbuf,getSeealso(i).c_str());
-    sb.append(tbuf);
-    if( (i%2) ) {
-      char tbuf2[MAX_STRING_LENGTH];
-      sprintf(tbuf2,"\n\r%10s","");
-      sb.append(tbuf2);
-    }
+      for( int i = 0 ; i < seeAlsoCount() ; i++ ) {
+	  sb.printf("%-25s", getSeealso(i).c_str());
+	  if( (i%2) )
+	      sb.append("\n\r          ");
+      }
   }
   sb.append("\n\r");
 
