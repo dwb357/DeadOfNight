@@ -1,13 +1,16 @@
 /* ************************************************************************
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/10/18 23:16:53 $
-*  $Revision: 1.46 $
+*  $Author: smith $
+*  $Date: 2001/09/07 11:51:57 $
+*  $Revision: 1.47 $
 ************************************************************************* */
 
 #ifndef __VALUES_H
 #define __VALUES_H
+
+// max level (this really should be set to 127)
+#define MAX_LEVEL	127
 
 /*
  **  Newbie authorization stuff
