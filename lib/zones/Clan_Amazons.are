@@ -1419,6 +1419,7 @@ Amazon Clan~
 30499 15 2
 * AUTHOR: Clan Administrator
 *                      objects
+L 0 30400 999
 X 0     30403     30436          remove atm
 O 0     30403     99     30436    load atm
 X 0     30401     30429          remove basin
