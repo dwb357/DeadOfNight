@@ -4,8 +4,8 @@
 *  Usage: utility used by the MUD to resolve host names and user names    *
 *                                                                         *
 *  $Author: dwb $
-*  $Date: 1997/12/10 00:45:32 $
-*  $Revision: 1.4 $
+*  $Date: 2001/04/19 03:19:22 $
+*  $Revision: 1.5 $
 ************************************************************************ */
 
 #include <netdb.h>
@@ -26,6 +26,8 @@
 
 #define CONN_TIMEOUT	15
 #define READ_TIMEOUT	10
+#define GETH_TIMEOUT	5
+#define MULTI		60000
 
 void getremoteuser(
     long s_host, int s_port,
@@ -50,10 +52,12 @@ int main(int argc, char* argv[])
     d_host = inet_addr(argv[3]);
     d_port = atoi(argv[4]);
     
+    alarm(GETH_TIMEOUT*MULTI);
     if(0 != (hp = gethostbyaddr((char*) &d_host, sizeof(d_host), AF_INET)))
 	strcpy(hostname, hp->h_name);
     else
 	strcpy(hostname, argv[3]);
+    alarm(0);
 
     getremoteuser(
 	s_host, s_port,
@@ -117,13 +121,16 @@ void getremoteuser(
     sa.sin_family = AF_INET;
     sa.sin_port = sp->s_port;
     sa.sin_addr.s_addr = d_host;
+    alarm(CONN_TIMEOUT*MULTI);
     if(connect(sock, (struct sockaddr*) &sa, sizeof(sa)) != 0)
     {
+	alarm(0);
 	if (errno != ECONNREFUSED)
 	    fprintf(stderr, "ident: %s connect: %s\n", host, strerror(errno));
 
 	goto done;
     }
+    alarm(0);
   
 
     // format and send the appropriate request
@@ -137,11 +144,14 @@ void getremoteuser(
 
     
     // read the response
+    alarm(READ_TIMEOUT*MULTI);
     if((len = read(sock, buf, sizeof(buf))) < 0)
     {
+	alarm(0);
 	fprintf(stderr, "ident: %s read: %s\n", host, strerror(errno));
 	goto done;
     }
+    alarm(0);
     buf[len] = 0;
     
 
