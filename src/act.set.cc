@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:00:38 $
+*  $Revision: 1.55 $
 */
 
 #include "system.h"
@@ -576,9 +576,6 @@ void do_mortal_set(COMMAND_ARGS) {
 static int var_name(char_data* ch,
                     char_data* vict,
                     Variable* var, const char* arg) {
-    char*	repl;
-    char	buf[256];
-    int		named = 0;
 
     if(IS_NPC(vict) && (GET_TRUST(ch) == 0)) {
         send_to_char("Nah, mobs like they're OWN names\n\r", ch);
@@ -590,43 +587,34 @@ static int var_name(char_data* ch,
         return 1;
     }
 
-    for(repl = buf ; *arg ; ) {
-        if(arg[0] == '~' && (arg[1] == 'N' || arg[1] == 'n')) {
-            named = 1;
+    sstring_t			name(arg);
+    std::string::size_type	index = name.find("~n");
 
-            if((GET_TRUST(ch) < TRUST_GOD) &&
-                    (repl != buf) && (repl[-1] != ' '))
-                *repl++ = ' ';
+    if(std::string::npos == index)
+	index = name.find("~N");
 
-            strncpy(repl, GET_REAL_NAME(ch),sizeof(buf)-(repl-buf));
-            while(*repl)
-                repl++;
+    if(std::string::npos != index)
+    {
+	sstring_t		repl(real_character(ch)->name.capitalize());
 
-            if((GET_TRUST(ch) < TRUST_GOD) && arg[2] && (arg[2] != ' '))
-                *repl++ = ' ';
+	if(GET_TRUST(ch) < TRUST_GOD)
+	{
+	    if(index > 0 && name[index - 1] != ' ')
+		repl.replace(0, 0, " ");
 
-            arg += 2;
-        } else
-            *repl++ = *arg++;
+	    if(index < (name.size() - 3) && name[index + 2] != ' ')
+		repl += ' ';
+	}
+
+	name.replace(index, 2, repl);
+    }
+    else if(GET_TRUST(ch) < TRUST_LORD)
+    {
+	name += ' ';
+	name += real_character(ch)->name.capitalize();
     }
 
-    *repl = 0;
-
-    if(GET_TRUST(ch) < TRUST_LORD) {
-        if(!named) {
-            if(GET_TRUST(ch) < TRUST_GOD)
-                *repl++ = ' ';
-            strncpy(repl, GET_REAL_NAME(ch),sizeof(buf)-(repl-buf));
-        }
-
-        if(strlen(buf) > MAX_NAME_LEN) {
-            print_ch(ch, "name must be less than %d characters\n\r",
-                     MAX_NAME_LEN);
-            return 1;
-        }
-    }
-
-    vict->short_descr = buf;
+    vict->short_descr = name;
 
     return 1;
 }
