@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/16 21:19:25 $
-*  $Revision: 1.20 $
+*  $Date: 1998/06/16 22:06:01 $
+*  $Revision: 1.21 $
 ************************************************************************* */
 
 #include "config.h"
@@ -864,6 +864,8 @@ void do_give(struct char_data *ch, char *argument, int cmd)
     }
     else
     {
+	bool found = false;
+
 	argument=one_argument(argument, vict_name);
     
 	if (!*obj_name || !*vict_name)	{
@@ -890,24 +892,26 @@ void do_give(struct char_data *ch, char *argument, int cmd)
 	    return;
 	}
 
-	if (vict == ch) {
+	if (vict == ch) 
+	{
 	    send_to_char("Ok.\n\r", ch);
 	    return;
 	}
 
-	while (num != 0) {
-	    if (!(obj = get_obj_in_list_vis(ch, obj_name, ch->carrying)))	{
-		if (num >= -1)
-		    send_to_char("You do not seem to have anything like that.\n\r",
-				 ch);
-		return;
-	    }
-	    if(give_object(ch, obj, vict, false))
-		return;
+	while (num != 0) 
+	{
+	    if (!(obj = get_obj_in_list_vis(ch, obj_name, ch->carrying))
+		|| !give_object(ch, obj, vict, false))
+		break;
 
-           if (num > 0) num--;
-      
+	    if (num > 0) num--;
+
+	    found++;
 	}
+
+	if(!found)
+	    send_to_char("You do not seem to have that.\n\r", ch);
+
 	if(NODUPLICATES)
 	{
 	    do_save(ch, "", 0);
