@@ -392,7 +392,7 @@ Tired and dirty the apple picker seems to hate his job.
 ~
 The apple picker spends most of his time daydreaming.
 ~
-64 0 0 S
+64 0 100 S
 3 1 0 2d12+1 1d1+1
 15 806
 7 7 1
@@ -426,7 +426,7 @@ A large black beetle slowly walks across the path.
 If you bother it, the beetle warns you away with a hissss.
 ~
 64 0 0 S
-3 1 0 2d6+1  1d1+1
+3 1 0 2d6+1 1d1+1
 15 378
 7 7 0
 #7455
