@@ -1,3 +1,195 @@
+#ROOMS
+#30800
+Entrance Hall~
+Welcome to the last stronghold of good in the world.  If the Solis fall,
+so too, does the world fall into darkness.  Be strong SOLARIANS, let not
+the evil defeat you!
+~
+0 520 0
+D1
+~
+~
+0 0 30801
+D3
+~
+~
+11 0 30805
+S
+#30801
+The corridor branches~
+The main hall branches off into three corridors here.  A sign on the wall
+attracts your attention.
+~
+0 520 0
+D3
+~
+~
+0 0 30800
+D0
+~
+~
+0 0 30802
+D2
+~
+~
+0 0 30803
+D1
+~
+~
+0 0 30804
+E
+sign~
+To the north are the bunks, to the east are the mercenary casters and shops,
+and to the south is the Hospital.~
+S
+#30802
+Bunk Room~
+This is where members of the Solis can relax and sleep away their ills.
+~
+0 520 0
+D2
+~
+~
+0 0 30801
+S
+#30803
+Hospital~
+"Welcome  to the Hospital," says a jovial man dressed in white.  "Feel
+free to rest here until you are feeling better.
+~
+0 33288 0
+D0
+~
+~
+0 0 30801
+S
+#30804
+Shop Hall~
+A long hall has many shops set up in it.  To the north you see a stand
+selling potions.
+~
+0 520 0
+D3
+~
+~
+0 0 30801
+D1
+~
+~
+0 0 30808
+D0
+~
+~
+0 0 30807
+S
+#30805
+Dark River~
+You travel down a slow wide river.  Overhead you can barely see the sky
+for the canopy of the trees.  The shoreline is a tightly tangled thicket
+of bushes.
+~
+0 513 7 1 2
+D2
+~
+~
+0 0 31074
+D1
+~
+~
+11 0 30800
+S
+#30806
+A grove right out of a forest~
+A brief tingle as you step through the door lets you know something
+magical just happened.  The scent of pine trees and the sound of cicadas
+chirping sets a scene straigt out of a real forest.  Whomever crafted
+this illusion did an excellent job.
+~
+0 66048 3
+D2
+~
+~
+3 0 30808
+S
+#30807
+Rockwell's Potion Stand~
+A small man stands behind a rickety wooden counter.  Potions of various
+sorts fill boxes behind his counter.  "What can I help you with my
+friend?" he asks politely.
+~
+0 66064 0
+D2
+~
+~
+0 0 30804
+S
+#30808
+Long hall~
+The hall continues to the east.  To the north is a wooden door with the
+word 'Forest' stencilled on it in flowing script.
+~
+0 512 0
+D3
+~
+~
+0 0 30804
+D0
+~
+~
+3 0 30806
+D1
+~
+~
+0 0 30809
+S
+#30809
+Long hall~
+The hall takes a turn to the south here.  A large door is to the south.
+~
+0 1049088 0
+D3
+~
+~
+0 0 30808
+D2
+~
+~
+0 0 30810
+S
+#30810
+End of the hall~
+The hall ends here in a large iron bound wooden door.  A small bronze
+sign hangs from a nail on the door.
+~
+0 512 0
+D0
+~
+~
+0 0 30809
+D3
+~
+~
+1 0 30811
+E
+sign bronze~
+Only one item of each type will be stored here.  This room is a place for the members to
+leave equipment for others, and to find pieces they need.
+
+~
+S
+#30811
+Donation Room~
+This room is a room for members to donate the equipment they no longer
+need to the rest of the clan.  Please take only what you need, and leave
+the rest for those who need it.  None of this equipment is to be used
+outside of the clan.
+~
+0 592 0
+D1
+~
+~
+1 0 30810
+S
 #MOBILES
 #30800
 sylvia receptionist solarian~
@@ -46,8 +238,8 @@ A small man waits patiently behind his counter.
 ~
 Very picturesque.
 ~
-66 33554432 1000 A 0
-50 20 20 1d4 1d3
+66 33554432 1000 A 4
+50 -29 -29 50d8+1721 5d8+28
 100000 0
 7 7 4 0 1051648 0
 P
@@ -160,212 +352,40 @@ use~
 1 100 0
 L
 1
-#ROOMS
+#ZONE
 #30800
-Entrance Hall~
-Welcome to the last stronghold of good in the world.  If the Solis fall,
-so too, does the world fall into darkness.  Be strong SOLARIANS, let not
-the evil defeat you!
-~
-0 520 0
-D1
-~
-~
-0 0 30801
-D3
-~
-~
-11 0 30805
+Solarian Hall~
+30899 30 2
+* AUTHOR: ...add +/- age earrings --- rose and sun  work on glasses, finish guard
+*
+M 0     30800     1     30802    load receptionist;COST 10 Mil + 40 Mil (20% lowered) = 50 mil
+O 0     30801     1     30803    load atm; COST 500K
+X 0     30802     30802
+O 0     30802     99     30802    load board; COST 4Mil
+O 0     30803     1     30803    load fountain;COST 500K
+D 0     30800     3     1    close and do that stuff to the door west
+D 0     30805     1     1    close and do that stuff to the door east; Hidden; Cost 25 mil
+M 0     30801     1     30800    load the Pal guard:Buncha million
+*                      Total Cost: 80million coins
+M 0     30802     1     30807    load shopkeeper
+D 0     30808     0     1    set door north closed
+D 0     30806     2     1    set door south closed
+D 0     30810     3     1    close door west
+D 0     30811     1     1    close door east
+*
+*                      SET LIMITS FOR ME
+L 0     30802     1          limit solarian atm
+L 0     30801     99          limit solarian board
+L 0     30803     1          limit solarian fountain
+L 0     30804     99          limit solarian crit potion silver
+L 0     30805     99          limit solarian fly blue
+L 0     30806     99          limit solarian potion green refresh
+L 0     30807     99          limit solarian recall scroll
+L 0     30808     99          limit solarian scroll blank
+X 0     30800     30800          solarian charter
+O 0     30800     99     30800    solarian charter load
+L 0     30800     99
 S
-#30801
-The corridor branches~
-The main hall branches off into three corridors here.  A sign on the wall
-attracts your attention.
-~
-0 520 0
-D3
-~
-~
-0 0 30800
-D0
-~
-~
-0 0 30802
-D2
-~
-~
-0 0 30803
-D1
-~
-~
-0 0 30804
-E
-sign~
-To the north are the bunks, to the east are the mercenary casters and shops,
-and to the south is the Hospital.~
-S
-#30802
-Bunk Room~
-This is where members of the Solis can relax and sleep away their ills.
-~
-0 520 0
-D2
-~
-~
-0 0 30801
-S
-#30803
-Hospital~
-"Welcome  to the Hospital," says a jovial man dressed in white.  "Feel
-free to rest here until you are feeling better.
-~
-0 33288 0
-D0
-~
-~
-0 0 30801
-S
-#30804
-Shop Hall~
-A long hall has many shops set up in it.  To the north you see a stand
-selling potions.
-~
-0 520 0
-D3
-~
-~
-0 0 30801
-D1
-~
-~
-0 0 30808
-D0
-~
-~
-0 0 30807
-S
-#30805
-Dark River~
-You travel down a slow wide river.  Overhead you can barely see the sky
-for the canopy of the trees.  The shoreline is a tightly tangled thicket
-of bushes.
-~
-0 513 7 1 2
-D2
-~
-~
-0 0 31074
-D1
-~
-~
-11 0 30800
-S
-#30806
-A grove right out of a forest~
-A brief tingle as you step through the door lets you know something
-magical just happened.  The scent of pine trees and the sound of cicadas
-chirping sets a scene straight out of a real forest.  Whomever crafted
-this illusion did an excellent job.
-~
-0 66048 3
-D2
-~
-~
-3 0 30808
-S
-#30807
-Rockwell's Potion Stand~
-A small man stands behind a rickety wooden counter.  Potions of various
-sorts fill boxes behind his counter.  "What can I help you with my
-friend?" he asks politely.
-~
-0 66064 0
-D2
-~
-~
-0 0 30804
-S
-#30808
-Long hall~
-The hall continues to the east.  To the north is a wooden door with the
-word 'Forest' stencilled on it in flowing script.
-~
-0 512 0
-D3
-~
-~
-0 0 30804
-D0
-~
-~
-3 0 30806
-D1
-~
-~
-0 0 30809
-S
-#30809
-Long hall~
-The hall takes a turn to the south here.  A large door is to the south.
-~
-0 1049088 0
-D3
-~
-~
-0 0 30808
-D2
-~
-~
-0 0 30810
-S
-#30810
-End of the hall~
-The hall ends here in a large iron bound wooden door.  A small bronze
-sign hangs from a nail on the door.
-~
-0 512 0
-D0
-~
-~
-0 0 30809
-D3
-~
-~
-1 0 30811
-E
-sign bronze~
-Only one item of each type will be stored here.  This room is a place for the members to
-leave equipment for others, and to find pieces they need.
-
-~
-S
-#30811
-Donation Room~
-This room is a room for members to donate the equipment they no longer
-need to the rest of the clan.  Please take only what you need, and leave
-the rest for those who need it.  None of this equipment is to be used
-outside of the clan.
-~
-0 592 0
-D1
-~
-~
-1 0 30810
-S
-#LAYOUT
-30800 1 300 300 350 350
-30801 1 300 500 350 550
-30802 1 100 500 150 550
-30803 1 500 500 550 550
-30804 1 300 700 350 750
-30805 1 300 100 350 150
-30806 1 103 889 153 939
-30807 1 101 697 151 747
-30808 1 306 889 356 939
-30809 1 306 997 356 1047
-30810 1 387 996 437 1046
-30811 1 386 909 436 959
-~
 #SHOPS
 #30802
 30804
@@ -385,53 +405,28 @@ S
 %s Look damnit, I'm trying to be helpfull and you crap on me!~
 %s Sorry, but I just can't afford it right now.~
 %s You have no money.  Goodbye.~
-%s Here's %d gold, always a pleasure doing business with you.~
-%s It's been a pleasure dealing with you.~
+%s Here's %d gold for your trouble.~
+%s That'll be %d gold.~
 0
 0
 30802
 0
 30807
+8
+20
 0
-24
 0
-0
-#ZONE
-#30800
-Solarian Hall~
-30811 30 2
-* AUTHOR: ...add +/- age earrings --- rose and sun  work on glasses, finish guard
-*
-M 0     30800     1     30802    load receptionist;COST 10 Mil + 40 Mil (20% lowered) = 50 mil
-O 0     30801     1     30803    load atm; COST 500K
-X 0     30802     30802
-O 0     30802     1     30802    load board; COST 4Mil
-O 0     30803     1     30803    load fountain;COST 500K
-D 0     30800     3     1    close and do that stuff to the door west
-D 0     30805     1     1    close and do that stuff to the door east; Hidden; Cost 25 mil
-M 0     30801     1     30800    load the Pal guard:Buncha million
-*                      Total Cost: 80million coins
-M 0     30802     1     30807    load shopkeeper
-G 1     30804     99          load solis potion
-G 2     30805     99          load solis item
-G 3     30806     99
-G 4     30807     99
-G 5     30808     99
-D 0     30808     0     1    set door north closed
-D 0     30806     2     1    set door south closed
-D 0     30810     3     1    close door west
-D 0     30811     1     1    close door east
-*
-*                      SET LIMITS FOR ME
-L 0     30801     1          limit solarian atm
-L 0     30802     99          limit solarian board
-L 0     30803     1          limit solarian fountain
-L 0     30804     99          limit solarian crit potion silver
-L 0     30805     99          limit solarian fly blue
-L 0     30806     99          limit solarian potion green refresh
-L 0     30807     99          limit solarian recall scroll
-L 0     30808     99          limit solarian scroll blank
-X 0     30800     30800          solarian charter
-O 0     99     30800     30800    solarian charter load
-L 0     30800     99
-S
+#LAYOUT
+30800 1 300 300 350 350
+30801 1 300 500 350 550
+30802 1 100 500 150 550
+30803 1 500 500 550 550
+30804 1 300 700 350 750
+30805 1 300 100 350 150
+30806 1 103 889 153 939
+30807 1 101 697 151 747
+30808 1 306 889 356 939
+30809 1 306 997 356 1047
+30810 1 387 996 437 1046
+30811 1 386 909 436 959
+~
