@@ -7,8 +7,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:13 $
-*  $Revision: 1.8 $
+*  $Date: 1999/12/13 20:15:53 $
+*  $Revision: 1.9 $
 ************************************************************************* */
 
 void send_to_all(const char *messg);
@@ -53,14 +53,14 @@ void sub_write(char *arg, char_data *ch, byte find_invis, byte targets);
 #define TO_WORLD_NOTVICT	(ACT_TO_WORLD|ACT_TO_ZONE)
 #define TO_SLEEP		ACT_TO_SLEEP
 
-#define ACT_NORMAL		"%C0"
-#define ACT_RED			"%C1"
-#define ACT_GREEN		"%C2"
-#define ACT_ORANGE		"%C3"
-#define ACT_BLUE		"%C4"
-#define ACT_VIOLET		"%C5"
-#define ACT_CYAN		"%C6"
-#define ACT_WHITE		"%C7"
+#define ACT_NORMAL		"$C0"
+#define ACT_RED			"$C1"
+#define ACT_GREEN		"$C2"
+#define ACT_ORANGE		"$C3"
+#define ACT_BLUE		"$C4"
+#define ACT_VIOLET		"$C5"
+#define ACT_CYAN		"$C6"
+#define ACT_WHITE		"$C7"
 
 int write_to_descriptor(int desc, const char *txt);
 void write_to_q(const char *txt, struct txt_q *queue);

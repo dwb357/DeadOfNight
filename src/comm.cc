@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:29 $
-*  $Revision: 1.46.2.1 $
+*  $Date: 1999/12/08 08:57:13 $
+*  $Revision: 1.47 $
 ************************************************************************* */
 
 #include "config.h"
@@ -834,7 +834,9 @@ void expand_act(char_data* to, const char* str, char* buf,
     const char* i;
     char_data* vict = (char_data*) vict_obj;
     obj_data* obj2 = (obj_data*) vict_obj;
-    
+    int index;
+    char color_buf[8];
+
     for (strp = str, point = buf ; *strp ; strp++)
     {
 	if (*strp == '$')
@@ -891,6 +893,18 @@ void expand_act(char_data* to, const char* str, char* buf,
 		break;
 	    case '$':
 		i = "$"; 
+		break;
+	    case 'C':
+		index = *++strp - '0';
+		if(!IS_SET(to->flags, PLR_COLOR))
+		    i = "";
+		else if(index)
+		{
+		    snprintf(color_buf, sizeof(color_buf), "\033[3%dm", index);
+		    i = color_buf;
+		}
+		else
+		    i = ANSI_NORMAL;
 		break;
 	    default:
 		{
@@ -981,35 +995,6 @@ void act(const char *str, int hide_invisible, char_data *ch,
 	{
 	    char_data*	to;
 	    
-#if 0
-    {
-	room_data*	_rp = real_roomp(ch->in_room);
-	zone_data*	_zp = &zone_table[_rp->zone];
-	int			_room;
-	
-	for(_room = _zp[-1].top + 1 ; _room < _zp[0].top ; _room++)
-	{
-	    char_data*	_nch;
-	    
-	    if((_rp = real_roomp(_room)) != NULL)
-	    {
-		_nch = _rp->people;
-		while(_nch)
-		{
-		    to = _nch;
-		    _nch = _nch->next_in_room;
-		    
-		    if(to->in_room != ch->in_room &&
-		       to != ch &&
-		       to != (char_data*) vict_obj)
-			act_to_char(to, str, hide_invisible, 
-				    ch, obj, vict_obj);
-		}
-	    }
-	}
-    }
-
-#else
 	    CHAR_IN_ZONE(ch->in_room, to)
 	    {
 		if(to->in_room != ch->in_room &&
@@ -1018,8 +1003,6 @@ void act(const char *str, int hide_invisible, char_data *ch,
 		    act_to_char(to, str, hide_invisible, ch, obj, vict_obj);
 	    }
 	    END_CIZ;
-#endif
-
 	}
 	else
 	{
