@@ -1,8 +1,178 @@
+#MOBILES
+#100
+10 retarded bard~
+retarded bard 10~
+a level 10 retarded bard is here.
+~
+description
+~
+0 0 0 A 0
+10 11 11 10d8+41 1d8+6
+0 0
+7 7 0
+P
+retarded_bard
+S
+
+~
+F
+
+~
+#101
+20 retarded bard~
+retarded bard 20~
+a level 20 retarded bard is here.
+~
+description
+~
+0 0 0 A 1
+20 1 1 20d8+241 2d8+11
+0 0
+7 7 0
+P
+retarded_bard
+S
+
+~
+F
+
+~
+#102
+30 retarded bard~
+retarded bard 30~
+a level 30 retarded bard is here.
+~
+description
+~
+0 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+0 0
+7 7 0
+P
+retarded_bard
+S
+
+~
+F
+
+~
+#103
+40 retarded bard~
+retarded bard 40~
+a level 40 retarded bard is here.
+~
+description
+~
+0 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+0 0
+7 7 0
+P
+retarded_bard
+S
+
+~
+F
+
+~
+#104
+50 retarded bard~
+retarded bard 50~
+a level 50 retarded bard is here.
+~
+description
+~
+0 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+0 0
+7 7 0
+P
+retarded_bard
+S
+
+~
+F
+
+~
+#105
+60 retarded bard~
+retarded bard 60~
+a level 60 retarded bard is here.
+~
+description
+~
+0 0 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+0 0
+7 7 0
+P
+retarded_bard
+S
+
+~
+F
+
+~
+#106
+70 retarded bard~
+retarded bard 70~
+a level 70 retarded bard is here.
+~
+description
+~
+0 0 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+0 0
+7 7 0
+P
+retarded_bard
+S
+
+~
+F
+
+~
+#107
+80 retarded bard~
+retarded bard 80~
+a level 80 retarded bard is here.
+~
+description
+~
+0 0 0 A 6
+80 -20 -20 80d8+4518 8d8+44
+0 0
+7 7 0
+P
+retarded_bard
+S
+
+~
+F
+
+~
 #OBJECTS
 #100
 board bulletin wiz~
 a bulletin board~
 A large Wizard board is mounted on a wall here.
+~
+~
+24 512 0 0
+0 0 0 0
+0 0 0
+E
+board~
+Use "Look AT board" to see a listing of the messages. Use "Read
+<message number>" or "Remove <message number>" to read or remove
+a message, respectively.
+~
+P
+board -read=1 -write=1
+#101
+board bulletin code~
+a bulletin board~
+A clutter of kludges and hacks is here.
 ~
 ~
 24 512 0 0
@@ -38,6 +208,10 @@ D2
 ~
 ~
 0 0 107
+D3
+~
+~
+0 0 108
 S
 #101
 Valhalla~
@@ -46,7 +220,7 @@ cavernous building stretches infinitely in all directions except up,
 which returns you to Asgard, and down, which takes you to the Market
 Square. 
 ~
-8 584 0
+8 4680 0
 D0
 ~
 ~
@@ -107,7 +281,7 @@ TO AWARD!!!
 specific rank.  Executing these well, and displaying maturity and
 trustworthiness are the best ways to get promoted on this mud.
 ~
-8 578 0
+8 4674 0
 D4
 ~
 ~
@@ -179,8 +353,18 @@ This is just a nice little place for the clan sponsors to sit and shoot
 the bull about their guilds.  Sitting in the corner is a bulletin board,
 for leaving message.
 ~
-0 17096 0
+0 21192 0
 D0
+~
+~
+0 0 100
+S
+#108
+Design Space~
+There should be a board here for code discussions and announcements.
+~
+0 528968 0
+D1
 ~
 ~
 0 0 100
@@ -203,4 +387,6 @@ X 0     100     100
 O 0     100     99     100    Immortal Board
 X 0     403     107          remove sponsor board
 O 0     403     999     107    sponsor board
+X 0	101	108		remove code board
+O 0	101	99	108	code board
 S
