@@ -2,8 +2,8 @@
 **  magicutils -- stuff that makes the magic files easier to read.
 *
 *  $Author: dwb $
-*  $Date: 1996/11/16 07:15:32 $
-*  $Revision: 1.10 $
+*  $Date: 1997/04/27 20:47:53 $
+*  $Revision: 1.11 $
 */
 
 #include "config.h"
@@ -15,7 +15,6 @@
 #include "comm.h"
 #include "spells.h"
 #include "handler.h"
-#include "limits.h"
 #include "multiclass.h"
 #include "utility.h"
 #include "fight.h"

@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/06/28 06:24:59 $
-*  $Revision: 1.6.2.1 $
+*  $Date: 1997/09/30 01:34:00 $
+*  $Revision: 1.8 $
  ************************************************************************* */
 
 #include "config.h"
@@ -17,7 +17,6 @@
 #endif
     
 #include "structs.h"
-#include "limits.h"
 #include "spells.h"
 #include "comm.h"
 #include "race.h"

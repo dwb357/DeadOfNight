@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/08/24 04:04:48 $
-*  $Revision: 1.27.2.1 $
+*  $Date: 1997/09/30 01:33:44 $
+*  $Revision: 1.30 $
 ************************************************************************* */
 
 #include "config.h"
@@ -26,7 +26,6 @@
 #include "act.h"
 #include "utility.h"
 #include "constants.h"
-#include "limits.h"
 #include "multiclass.h"
 #include "spelltab.h"
 #include "find.h"

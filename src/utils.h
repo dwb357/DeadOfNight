@@ -3,8 +3,8 @@
 *  Usage: Utility macros                                                  *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:34:18 $
-*  $Revision: 1.21 $
+*  $Date: 1997/10/03 01:31:04 $
+*  $Revision: 1.22 $
 ************************************************************************* */
 
 int CAN_SEE(struct char_data *s, struct char_data *o);
@@ -246,5 +246,5 @@ extern int EXP_TO_LEVEL(struct char_data* ch, int level);
 #define IS_UID_ROOM(str)	((str)[0] == '#' && (str)[1] == 'r')
 #define IS_UID_OBJ(str)		((str)[0] == '#' && (str)[1] == 'o')
 
-#include "limits.h"
+#include "regen.h"
     

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:44 $
-*  $Revision: 1.44 $
+*  $Date: 1997/10/03 01:31:40 $
+*  $Revision: 1.45 $
 ************************************************************************* */
 
 #include "config.h"
@@ -22,7 +22,6 @@
 #include "handler.h"
 #include "db.h"
 #include "spells.h"
-#include "limits.h"
 #include "act.h"
 #include "utility.h"
 #include "recept.h"

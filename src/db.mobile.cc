@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:51 $
-*  $Revision: 1.50 $
+*  $Date: 1997/09/30 05:28:54 $
+*  $Revision: 1.51 $
  */
 
 #include "config.h"
@@ -20,7 +20,6 @@
 #include "db.h"
 #include "comm.h"
 #include "handler.h"
-#include "limits.h"
 #include "race.h"
 #include "opinion.h"
 #include "hash.h"

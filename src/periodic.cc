@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/10/02 16:00:05 $
-*  $Revision: 1.47 $
+*  $Date: 1997/10/02 22:47:36 $
+*  $Revision: 1.48 $
 */
 
 #include "config.h"
@@ -18,7 +18,6 @@
 #include "util_num.h"
 #include "utility.h"
 #include "fight.h"
-#include "limits.h"
 #include "comm.h"
 #include "spell_util.h"
 #include "periodic.h"

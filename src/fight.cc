@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:56 $
-*  $Revision: 1.110 $
+*  $Date: 1997/10/02 04:07:07 $
+*  $Revision: 1.111 $
 */
 
 #include "config.h"
@@ -26,7 +26,6 @@
 #include "magicutils.h"
 #include "opinion.h"
 #include "multiclass.h"
-#include "limits.h"
 #include "act.h"
 #include "spec.h"
 #include "spell_util.h"

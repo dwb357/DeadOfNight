@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:46 $
-*  $Revision: 1.107 $
+*  $Date: 1997/10/02 21:49:46 $
+*  $Revision: 1.108 $
 ************************************************************************* */
 
 #include "config.h"
@@ -27,18 +27,15 @@
 #include "handler.h"
 #include "db.h"
 #include "spells.h"
-#include "limits.h"
 #include "heap.h"
 #include "hash.h"
 #include "race.h"
 #include "multiclass.h"
 #include "constants.h"
-#include "limits.h"
 #include "utility.h"
 #include "act.h"
 #include "modify.h"
 #include "fight.h"
-#include "limits.h"
 #include "spelltab.h"
 #include "board.h"
 #include "magicutils.h"

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/09/24 04:49:01 $
-*  $Revision: 1.14 $
+*  $Date: 1996/11/30 06:02:08 $
+*  $Revision: 1.15 $
 */
 
 #include "config.h"
@@ -10,6 +10,7 @@
 #if USE_stdlib
 #include <stdlib.h>
 #endif
+#include <limits.h>
 
 #include "structs.h"
 #include "fight.h"
@@ -20,7 +21,6 @@
 #include "util_num.h"
 #include "skills.h"
 #include "utils.h"
-#include <limits.h>
 
 /*------------------------- SUPPORT ROUTINES  ------------------------*/
  
@@ -171,12 +171,10 @@ void ability_cost (struct char_data *ch, struct spell_info *ability, int pass)
 /*** returns the lowest level value of the spell across all classes ***/ 
 int bestlevel (int spellno)
 {
-   int x, lvl;
+   int x, lvl = INT_MAX;
    struct spell_info *ability;
 
    ability=spell_by_number(spellno);
-
-   lvl = INT_MAX;
 
    for (x = 0 ; x <= MAX_LEVEL_IND ; x++)
        if(ability->min_level[x] && ability->min_level[x] < lvl)

@@ -4,14 +4,13 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 03:56:39 $
-*  $Revision: 1.49 $
+*  $Date: 1997/10/01 01:32:15 $
+*  $Revision: 1.50 $
 ************************************************************************* */
 
 #include "config.h"
 
 #include "structs.h"
-#include "limits.h"
 #include "trap.h"
 #include "constants.h"
 #include "values.h"

@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1997/08/24 04:04:46 $
-#  $Revision: 1.45.2.2 $
+#  $Date: 1997/09/30 01:33:40 $
+#  $Revision: 1.48 $
 #
 
 C = cc
@@ -192,7 +192,7 @@ HDRS =	\
 	heap.h \
 	hero.h \
 	interp.h \
-	limits.h \
+	regen.h \
 	list.h \
 	magicutils.h \
 	mobact.h \

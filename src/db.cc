@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
 *  $Author: dwb $
-*  $Date: 1997/08/24 04:04:50 $
-*  $Revision: 1.16.2.1 $
+*  $Date: 1997/09/30 01:33:50 $
+*  $Revision: 1.18 $
 ***************************************************************************/
 
 #include "config.h"
@@ -21,7 +21,6 @@
 #include "db.h"
 #include "comm.h"
 #include "handler.h"
-#include "limits.h"
 #include "race.h"
 #include "opinion.h"
 #include "hash.h"

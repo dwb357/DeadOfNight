@@ -2,8 +2,8 @@
 **  Levels:  int levels[8]
 *
 *  $Author: dwb $
-*  $Date: 1996/05/22 22:05:05 $
-*  $Revision: 1.8 $
+*  $Date: 1996/11/30 06:02:13 $
+*  $Revision: 1.9 $
 */
 
 /*
@@ -26,7 +26,6 @@
 #include "structs.h"
 #include "comm.h"
 #include "handler.h"
-#include "limits.h"
 #include "opinion.h"
 #include "race.h"
 #include "multiclass.h"

@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/02 03:43:19 $
-*  $Revision: 1.74 $
+*  $Date: 1997/10/03 01:31:41 $
+*  $Revision: 1.75 $
 ************************************************************************* */
 
 #include "config.h"
@@ -19,7 +19,6 @@
 #include "comm.h"
 #include "spells.h"
 #include "handler.h"
-#include "limits.h"
 #include "db.h"
 #include "utility.h"
 #include "fight.h"

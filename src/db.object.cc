@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/28 06:24:58 $
-*  $Revision: 1.38.2.1 $
+*  $Date: 1997/09/30 01:33:52 $
+*  $Revision: 1.40 $
 */
 
 #include "config.h"
@@ -16,7 +16,6 @@
 #include "db.h"
 #include "comm.h"
 #include "handler.h"
-#include "limits.h"
 #include "race.h"
 #include "opinion.h"
 #include "hash.h"
