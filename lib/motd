@@ -1,19 +1,16 @@
-DEAD OF NIGHT NEWS                              Updated:  17 November 1998
+DEAD OF NIGHT NEWS                              Updated:  29 November 1998
 
 			    ** Changes **
++  We're experiencing some occasional stability problems right now.
+   We strongly suggest you save early and save often.
 +  Remember, balance changes are constant.  Be careful out there.
 +  New spell: create darkness
 +  You can now wear things on eyes and ears.
 +  Melt fixed to not lose gold.
-+  A crash when cancel or answering pages has been fixed.
 +  Two new areas added: Baskerville, Farmers Market.
-+  A bug that added restrictions to some objects in guild halls was
-   fixed.
 +  Holy veil goes away if you attack undead.
 +  New command: keywords -- lists keywords of all objects and mobiles
    in the room with you.
-+  Despite complaints, multi's have been significantly reworked.  Try
-    help multiclass for more details.
 
 "Nothing's ever new in muds."
         -- Min (4 Mar 95)
