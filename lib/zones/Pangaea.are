@@ -1211,7 +1211,7 @@ pike~
 a pike~
 An 18' pike is leaning against the wall.
 ~
-use~
+~
 5 536870916 8193 107
 0 3 8 11
 20 2000 0
@@ -1294,21 +1294,10 @@ pangaean key~
 a silver key~
 A silver key worn with age lies on the ground.
 ~
-use~
+~
 18 4 16385 0
 0 0 0 0
 1 0 0
-#3731
-quest scroll blank~
-a blank scroll~
-a bound scroll is here, unfurled on the ground.
-~
-~
-16 65552 0 0
-0 0 0 0
-1 100 0
-L
-1
 #ROOMS
 #3700
 The Main Pangaea Gate~

@@ -1977,8 +1977,9 @@ A not so subtle clue is here on the ground.
 L
 1
 #ZONE
+#400
 system objects~
-299 20 2
+999 20 2
 L 0	508	9999          limit quest clue scrolls
 L 0	504	9999	      limit quest baggies
 L 0     495     9999          limit quest tokens (1)

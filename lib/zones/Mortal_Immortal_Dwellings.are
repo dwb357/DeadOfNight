@@ -489,7 +489,7 @@ S
 #ZONE
 #200
 Mortal/Immortal Dwellings~
-999 120 2
+399 120 2
 L 0     400     20          ; pc board
 L 0     401     20          ; quest board
 L 0     402     20          ; wiz board

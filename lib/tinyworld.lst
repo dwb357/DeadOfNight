@@ -3,7 +3,8 @@
 # include the extension.
 System_Rooms                        0-99  
 Immortal_Asgard                   100-299 
-Mortal_Immortal_Dwellings         300-999 
+Mortal_Immortal_Dwellings         300-399
+system				  400-999
 Dark_Forest			 1000-1030
 Temple_Annex                     1031-1105
 Chessboard                       1106-1173
@@ -141,5 +142,4 @@ Lunarians                       30950-30974
 Black_Hand                      30975-30999
 Northern_Roads                  31000-31099
 Southern_Roads                  31100-33159
-system
 #END OF ZONES
