@@ -119,8 +119,6 @@ and has chosen to protect these halls.
 P
 blocker guild south bard
 P
-death_knell
-P
 generic_bard
 S
 
@@ -508,7 +506,7 @@ to learn about to song of your own soul, yes?  Then sit and we shall
 begin.'  With that, he picks up his harp and gestures for you to follow
 his song.
 ~
-0 524888 0
+0 524872 0
 D0
 ~
 ~
