@@ -40,3 +40,9 @@ create CGuild
 	master		"Zifnab"
 	entry		15
 end
+create CGuild
+	number		8
+	name		"BlOoDMaGeS"
+	master		"Venek"
+	entry		15
+end
