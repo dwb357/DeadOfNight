@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/02/16 05:16:31 $
-*  $Revision: 1.186 $
+*  $Date: 1999/03/05 06:56:07 $
+*  $Revision: 1.187 $
 */
 
 #include "config.h"
@@ -651,10 +651,20 @@ void set_fighting(char_data *ch, char_data *vict)
 	abort_craft(ch);
     }
 
-    if(IS_AFFECTED(ch, AFF_HOLY_VEIL) && IsUndead(vict))
+    // we and all our masters lose holy veil, presumably the ordered
+    // to this unfriendly act
+    if(IsUndead(vict))
     {
-	bit_affect_from_char(ch, AFF_HOLY_VEIL);
-	send_to_char("You abandon your holy protection.\n\r", ch);
+	for(char_data* m = ch ; m ; )
+	{
+	    if(IS_AFFECTED(m, AFF_HOLY_VEIL))
+	    {
+		bit_affect_from_char(m, AFF_HOLY_VEIL);
+		send_to_char("You abandon your holy protection.\n\r", m);
+	    }
+
+	    m = IS_AFFECTED(m, AFF_CHARM) ? m->master : 0;
+	}
     }
 
     if(ch->fighting) {
