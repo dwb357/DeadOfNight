@@ -130,7 +130,7 @@ F
 #7606
 stag~
 a stag~
-A tall inteligent Stag examines his surrounds.
+A tall intelligent Stag examines his surrounds.
 ~
 This tall stag's eyes glow with deep, powerful intelligence.  In these
 troubled times, the King and Queen often consult with the stags for
@@ -571,14 +571,14 @@ D2
 0 0 7600
 S
 #7607
-Atop a small tree~
+Atop a Small Tree~
   The view from here is not all that good; taller trees surround this one
 in all directions, blocking views of the distance.  What can be seen,
 though, is nature at its finest; creeping vines twisting up into the
 treetops where a myriad of birds play, chattering amongst each other as
 if in an eternal spring of enjoyment.
 ~
-0 0 -1 40 7608 3 40 3
+0 0 -1 100 7608 3 100 3
 D5
 ~
 ~
@@ -589,7 +589,7 @@ You Notice a Small Vine~
   As you glance upon a small vine, an odd feeling begins to pervade
 everything.  The world begins to distort and twist in a bizarre fashion.
 ~
-0 0 -1 30 7605 3 30 3
+0 0 -1 70 7605 3 70 3
 S
 #7609
 The West Path~
@@ -797,7 +797,7 @@ D1
 0 0 7621
 S
 #7621
-The Fox Cubs' play area~
+The Fox Cubs' Play Area~
   A small circle of young trees grow in the center of the paths, perfect
 for fox cubs to dart in and out of during play times.  The danger that
 faces this forest seems far distant given the perfection of the flowering
@@ -833,7 +833,7 @@ D3
 0 0 7621
 S
 #7623
-A Twist in The Path~
+A Twist in the Path~
   The path turns here, and the trees growing to either side mark out a
 graceful curve.  The path is well worn with a line of delicate yellow
 flowers interspaced between the trees.  Flowering bushes line behind the
