@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:00:28 $
-*  $Revision: 1.71 $
+*  $Date: 2002/10/22 01:17:19 $
+*  $Revision: 1.72 $
 ************************************************************************* */
 
 #include "system.h"
@@ -477,7 +477,7 @@ void do_taste(COMMAND_ARGS) {
 
     if(temp->value[3]&&!IS_AFFECTED(ch,AFF_POISON)) /* The shit was poisoned ! */
     {
-        act("Ooups, it did not taste good at all!",FALSE,ch,0,0,TO_CHAR);
+        act("Oops, that did not taste good at all!",FALSE,ch,0,0,TO_CHAR);
 
         MakeAffect(NULL, ch, SPELL_TYPE_POTION,
                    SPELL_POISON, 2, 0,

@@ -4,10 +4,10 @@ horse black stallion~
 a black stallion~
 A large hunting horse stamps nervously at you.
 ~
-This massive stallion is the Count's personal steed, kept for the rare
-times he needs to leave the castle.  It is pitch black, and very big, its
-shoulder reaching upwards of six feet.  It bares its teeth and rolls its
-eyes.
+  This massive stallion is the Count's personal steed, kept for the
+rare times he needs to leave the castle.  It is pitch black, and very
+big, its shoulder reaching upwards of six feet.  It bares its teeth
+and rolls its eyes.
 ~
 2097154 0 0 A 1
 15 6 6 15d8+123 2d8+6
@@ -24,7 +24,7 @@ guard vampire~
 a vampire~
 A streak of black grabs for your neck!
 ~
-This... thing... looks a lot like the guards you saw before, but there
+  This... thing... looks a lot like the guards you saw before, but there
 are substantial differences.  For one, he stands much taller.  He is also
 pure white, with part of his face starting to rot off.  From the way he
 casually tosses aside a table to reach you, he's immensely strong.
@@ -46,9 +46,9 @@ polishing dracula guard~
 a guard~
 An off duty guard looks up from polishing his blade and stares at you.
 ~
-He's half asleep already, but quickly wakes up and eyes you with
-contempt.  He is thin and rather scrawny, and it looks like if you leave
-him alone, he will do the same.
+  He's half asleep already, but quickly wakes up and eyes you with
+contempt.  He is thin and rather scrawny, and it looks like if you
+leave him alone, he will do the same.
 ~
 2 32768 -1000 A 1
 20 1 1 20d8+241 2d8+11
@@ -65,9 +65,9 @@ gate guard dracula~
 a gateguard~
 A frightened man urges you to leave, and bars you entry.
 ~
-The gateguard is a a lot more impressively equipped than others you have
-seen around.  He is among the elite, but still shares the fear of the
-Count Dracula.  Maybe you should listen and leave.
+  The gateguard is a a lot more impressively equipped than others you
+have seen around.  He is among the elite, but still shares the fear of
+the Count Dracula.  Maybe you should listen and leave.
 ~
 65538 32768 100 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -84,10 +84,10 @@ dracula guard wanderer~
 a guard~
 This guard has been ordered to attack on sight...
 ~
-She is one of the Chosen, the ones picked by the Count at birth to be
-raised as his personal guards.  They are left human so they can guard in
-the day and night.  Still not entirely human, she is quicker and stronger
-than a normal person.
+  She is one of the Chosen, the ones picked by the Count at birth to
+be raised as his personal guards.  They are left human so they can
+guard in the day and night.  Still not entirely human, she is quicker
+and stronger than a normal person.
 ~
 64 32768 -1000 A 3
 35 -14 -14 35d8+816 4d8+17
@@ -104,8 +104,8 @@ dracula maid~
 a maid~
 A maid throws a shoe at you and screams to get out!
 ~
-A very pretty, young girl, she has been sent here by her family to make a
-living.
+  A very pretty, young girl, she has been sent here by her family to
+make a living.
 ~
 2 0 0 A 1
 15 6 6 15d8+123 2d8+6
@@ -122,10 +122,10 @@ new vampire~
 a weak vampire~
 A newly made vampire stumbles toward you for its first meal.
 ~
-Just minutes ago this thing was a living, breathing human, but no more.
-There is a ragged hole in its neck that is already healing, and at a
-gesture from the Moon Mage it comes toward you, eager to test its new
-powers.
+  Just minutes ago this thing was a living, breathing human, but no
+more.  There is a ragged hole in its neck that is already healing, and
+at a gesture from the Moon Mage it comes toward you, eager to test its
+new powers.
 ~
 34 33554436 -1000 A 1
 18 3 3 18d8+190 2d8+9
@@ -144,12 +144,12 @@ lunar moon mage~
 a lunar mage~
 A dark being, illuminated by the light of the moon, calls you to its cause.
 ~
-Apparently, the Moon Mage council thought that a good place to start its
-expansion would be Transylvania.  The representative they sent did not
-count on the the powers of Dracula... and it is now a vampire, albeit a
-very strong one.  It is in charge of pulling new victims into the ranks,
-but still retains its loyalty to the moon and its power.  You can hear
-its voice in your head, calling for you to join it.
+  Apparently, the Moon Mage council thought that a good place to start
+its expansion would be Transylvania.  The representative they sent did
+not count on the the powers of Dracula... and it is now a vampire,
+albeit a very strong one.  It is in charge of pulling new victims into
+the ranks, but still retains its loyalty to the moon and its power.
+You can hear its voice in your head, calling for you to join it.
 ~
 32802 33554436 -1000 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -172,10 +172,10 @@ gargoyle guard dracula~
 a guard~
 This huge gargoyle has been trained to kill on sight.
 ~
-The only existance this being has known has been on this castle.  It was
-hatched in a rookery nearby and immediately brought to the castle.  A
-mightily trained and equipped thing, it prepares to follow out its one,
-ingrained rule.  Kill all intruders.
+  The only existance this being has known has been on this castle.  It
+was hatched in a rookery nearby and immediately brought to the castle.
+A mightily trained and equipped thing, it prepares to follow out its
+one, ingrained rule.  Kill all intruders.
 ~
 32770 33554944 -1000 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -194,10 +194,10 @@ jounhol~
 the jounhol~
 A furry red man-thing swings a clawed hand at you.
 ~
-The jounhol is a thing of ancient times, used as tanks by the mages of
-old who eventually brought about the Breaking.  It is shaped much like a
-man, but is stockier with red curly hair all over its body.  Its hands
-also wield fierce claws.
+  The jounhol is a thing of ancient times, used as tanks by the mages
+of old who eventually brought about the Breaking.  It is shaped much
+like a man, but is stockier with red curly hair all over its body.
+Its hands also wield fierce claws.
 ~
 34 32768 -1000 A 2
 28 -7 -7 28d8+507 3d8+15
@@ -214,11 +214,11 @@ count dracula~
 Count Dracula~
 The ruler of the undead stands ready to welcome you to his ranks.
 ~
-He's about 6'5", and rather thin.  He shows enormous power, however, by
-embedding a steel knife several inches into the stone where your head was
-moments ago.  He is the ruler of the castle, and these realms, and
-together with the Moon Mage intends to turn the surrounding lands into
-his personal empire.
+  He's about 6'5", and rather thin.  He shows enormous power, however,
+by embedding a steel knife several inches into the stone where your
+head was moments ago.  He is the ruler of the castle, and these
+realms, and together with the Moon Mage intends to turn the
+surrounding lands into his personal empire.
 ~
 32770 33554564 -1000 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -239,10 +239,10 @@ ancient guard~
 the ancient guard~
 A castle guard is here, manning the watch.
 ~
-This guard is as old as Dracula himself, and is said to have been made a
-vampire the same night as the Count himself.  He is forever loyal, and is
-more than strong enough to rip your head off of your shoulders with one
-swoop, if you aren't careful.
+  This guard is as old as Dracula himself, and is said to have been
+made a vampire the same night as the Count himself.  He is forever
+loyal, and is more than strong enough to rip your head off of your
+shoulders with one swoop, if you aren't careful.
 ~
 32770 33554436 -1000 A 4
 45 -20 -20 45d8+1383 5d8+23
@@ -261,8 +261,8 @@ crucified prisoner~
 a prisoner~
 A prisoner is waiting here, on a crucifix, to become a vampire's meal.
 ~
-With all four limbs nailed to the wood, and its eyes gouged out, this
-poor soul can only pray for death.
+  With all four limbs nailed to the wood, and its eyes gouged out,
+this poor soul can only pray for death.
 ~
 2 1 0 A 1
 15 6 6 15d8+123 2d8+6
@@ -279,10 +279,10 @@ howrang~
 Howrang~
 An old friend, his body racked with evil, puts out a hand toward you.
 ~
-Although he has old wounds in his neck, and his clothes are by now
-ragged, there is no doubt that this is Howrang.  You feel a tear at your
-eye as you think of the times you had together.  You swear to yourself
-that Dracula will die for this.
+  Although he has old wounds in his neck, and his clothes are by now
+ragged, there is no doubt that this is Howrang.  You feel a tear at
+your eye as you think of the times you had together.  You swear to
+yourself that Dracula will die for this.
 ~
 34 33554436 -1000 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -301,9 +301,9 @@ dracula torturer~
 a muscular torturer~
 A half-orc smiles at you, and gets you ready for the rack.
 ~
-A typical half-orc, big, slow, and stupid.  The big part you are going to
-have to worry about, though, because if you get caught by this guy your
-life will hit an abrupt stop.
+  A typical half-orc, big, slow, and stupid.  The big part you are
+going to have to worry about, though, because if you get caught by
+this guy your life will hit an abrupt stop.
 ~
 34 0 -1000 A 3
 34 -13 -13 34d8+768 4d8+16
@@ -324,8 +324,8 @@ dracula bartender~
 a bartender~
 A skinny bartender tells you to leave.
 ~
-This man is clearly scared out of his wits about something.  Listen to
-him, and go.
+ This man is clearly scared out of his wits about something.  Listen
+to him, and go.
 ~
 2 0 250 A 1
 19 2 2 19d8+215 2d8+10
@@ -342,7 +342,7 @@ vampire captain~
 a vampire~
 A vampire, higher in rank then the others, orders your death.
 ~
-He was about to go get lunch, but with you here, it must be delivery.
+  He was about to go get lunch, but with you here, it must be delivery.
 ~
 34 33554436 -1000 A 4
 42 -20 -20 42d8+1197 5d8+20
@@ -361,9 +361,9 @@ timber wolf~
 a wolf~
 A fearfully unafraid wolf circles you, ready to strike.
 ~
-When you look in this wolf's eyes, you are startled to see intelligence.
-A lot bigger than most others, it and its packmates circle you for the
-kill.
+  When you look in this wolf's eyes, you are startled to see
+intelligence. A lot bigger than most others, it and its packmates
+circle you for the kill.
 ~
 38 0 0 A 1
 20 1 1 20d8+241 2d8+11
@@ -553,7 +553,7 @@ L
 #11693
 Approaching Castle Dracula's Gates~
   You are the end of the Main Street and upon the gates of the castle. 
-The building is truely enormous, reaching such a height that you can't
+The building is truly enormous, reaching such a height that you can't
 see the top of it.  The cold black stone is chilling, and sends shivers
 up your spine, but the wind is growing worse and you have heard rumors of
 people freezing to death in this country at night.  The guards, who are
@@ -610,7 +610,7 @@ Hallway~
 person, he doesn't bother you.  The hallway ceiling lays many feet above
 your head, and the carpet under your feet is three inches thick.  The
 incredible splendor here is accented by the many beautiful paintings,
-each worth millions of gold coins each.  As big as it is, the hallway is
+each worth millions of gold coins.  As big as it is, the hallway is
 pretty straightforward.
 ~
 0 1 0
@@ -852,7 +852,7 @@ one wall which has a window, showing the gardens below.  A large picture,
 which presumably is of the Count, is over the fireplace... he has the
 face of one who could be anywhere from age twenty to sixty.  Although the
 room has no lights, it is illuminated enough to see.  Taking a moment to
-look out the window at the estates's large gardens, you catcha fleeting
+look out the window at the estate's large gardens, you catch a fleeting
 movement of gray cross the edge of the Green.  Was that a wolf?
 ~
 0 0 0
@@ -982,7 +982,7 @@ D3
 S
 #11716
 The Green~
-  This smallish part of the garden is boarded on one side by the
+  This smallish part of the garden is bordered on one side by the
 Transylvania forest and on the others by the food fields.  It has been
 left entirely for grass to grow, and you guess it is used as an
 occasional pasture for the horses.  
@@ -1120,7 +1120,7 @@ S
 #11724
 Feeding Room~
   Attached to the walls are about two dozen crucifixes, each with a
-person nailed to it.  Several have their throats torn open. and you know
+person nailed to it.  Several have their throats torn open and you know
 that for each of those one vampire has eaten its fill tonight.  The only
 explanation you can think of is that at this point of his plan Dracula
 doesn't want vampires roaming the town any further, spreading more rumors
@@ -1148,9 +1148,9 @@ D3
 0 0 11722
 S
 #11726
-Black Corrider~
+Black Corridor~
   The decorations end here.  An incredible evil fills every inch of the
-air you breathe and some strange force seems to be trying to keep you
+air you breath and some strange force seems to be trying to keep you
 from moving forward, but you manage to push through it.  It's difficult
 to see even two feet in front of you.  A maniacal laugh as you reach the
 entryway into the next room is almost enough to make a seasoned

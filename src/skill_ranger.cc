@@ -1,7 +1,7 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
+*  $Author: dwb $
 */
 #include "system.h"
 
@@ -126,8 +126,7 @@ void do_ration(COMMAND_ARGS) {
         food->action_description = food->short_description;
 
 	food->description = food->short_description.capitalize();
-	food->description += "is lying on the ground.\n\r";
-        food->description = arg2;
+	food->description += " is lying on the ground.\n\r";
 
         corpse->weight = corpse->weight-50;
         i=number(1,12);

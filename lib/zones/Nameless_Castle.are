@@ -4,10 +4,10 @@ roxanne roc~
 Roxanne Roc~
 A very large bird sits here, perched upon a large glowing egg.
 ~
-This bird's feathers are beautiful.  Her wings are perfect.  Everything
-about her is sheer beauty, except her beak and claws which look deadly! 
-She is the third most important person in Xanth, being the guardian of
-the Simurgh's egg.           
+  This bird's feathers are beautiful.  Her wings are perfect.
+Everything about her is sheer beauty, except her beak and claws which
+look deadly!  She is the third most important person in Xanth, being
+the guardian of the Simurgh's egg.
 ~
 65538 1074006020 1000 A 5
 60 -20 -20 60d8+2507 6d8+33
@@ -24,9 +24,9 @@ simurghs servant~
 a servant~
 A servant of the Simurgh is here
 ~
-This half-man, half-bird creature lives to serve the Simurgh, and has
-been deployed here to help in the protection of the Simurgh's Egg.  It
-sees you and after a small tingling sensation it decides you are an
+  This half-man, half-bird creature lives to serve the Simurgh, and
+has been deployed here to help in the protection of the Simurgh's Egg.
+It sees you and after a small tingling sensation it decides you are an
 enemy.
 ~
 96 526336 900 A 3
@@ -44,9 +44,10 @@ aerial phantom~
 an aerial phantom~
 You see the vague outline of a true horror!
 ~
-A near-transparent spectre hovers here menacingly.  It appears to want to
-get at the egg inside the castle, but is walled out by some anti-demon
-spell.  It eyes you with a cold glare, and decides to attack.
+  A near-transparent spectre hovers here menacingly.  It appears to
+want to get at the egg inside the castle, but is walled out by some
+anti-demon spell.  It eyes you with a cold glare, and decides to
+attack.
 ~
 96 2 -900 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -87,7 +88,7 @@ L
 60
 #ROOMS
 #11427
-Flying above the Tree~
+Flying Above the Tree~
   Below you is the top of the tree.  The nest is a brown blur in the
 distance as you rise.  North and up you see a cloud that is, strangely
 enough, shaped like a castle.  You rise 'til you're level with it and see
