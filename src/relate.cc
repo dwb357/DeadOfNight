@@ -1,9 +1,9 @@
 /*
  * Copr. 1996-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:12 $
+*  $Revision: 1.60 $
  */
 
 #include "system.h"
@@ -528,7 +528,7 @@ clear_river:
 
             }
 
-            snprintf(buf, sizeof(buf),  "You drift %s\n\r", (const char*) dirs[rd]);
+            snprintf(buf, sizeof(buf),  "You drift %s\n\r", dirs[rd]);
 
             CHAR_IN_GDLIST(ch, rp->people) {
                 if(MOUNTED(ch) ||	/* wait for mount */
@@ -859,7 +859,7 @@ void affected_type::show_expire(void)
        (m_type > 0) &&
        (m_type <= MAX_SKILLS) &&
        (*spell_wear_off_msg[m_type]))
-        print_ch(h, "%s\n\r", (const char*) spell_wear_off_msg[m_type]);
+        print_ch(h, "%s\n\r", spell_wear_off_msg[m_type]);
 
     switch(m_type)
     {
@@ -879,8 +879,7 @@ void affected_type::requeue(void) {
 /* some ultra nifty stuff here */
 
 char_data* choosePayer(game_data* in) {
-    if (in && typeid(*in)==typeid(char_data))
-        return (char_data*) in;
+    return dynamic_cast<char_data*>(in);
 
 // some code which might be useful for subclasses of affect, but not
 // needd here.
@@ -907,8 +906,6 @@ char_data* choosePayer(game_data* in) {
         return charin;
     }
 #endif
-
-    return NULL;
 }
 
 bool same_zone_game(game_data* g, char_data* c) {

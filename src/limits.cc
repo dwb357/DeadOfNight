@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/10 09:59:30 $
-*  $Revision: 1.26 $
+*  $Date: 2002/12/12 13:30:44 $
+*  $Revision: 1.27 $
  ************************************************************************* */
 
 #include "system.h"
@@ -45,13 +45,13 @@ int graf(int age, int p0, int p1, int p2, int p3, int p4, int p5, int p6) {
     if (age < 15)
         return p0;					/* < 15   */
     else if (age <= 29)
-        return (int) (p1+(((age-15)*(p2-p1))/15));	/* 15..29 */
+        return (p1+(((age-15)*(p2-p1))/15));	/* 15..29 */
     else if (age <= 44)
-        return (int) (p2+(((age-30)*(p3-p2))/15));	/* 30..44 */
+        return (p2+(((age-30)*(p3-p2))/15));	/* 30..44 */
     else if (age <= 59)
-        return (int) (p3+(((age-45)*(p4-p3))/15));	/* 45..59 */
+        return (p3+(((age-45)*(p4-p3))/15));	/* 45..59 */
     else if (age <= 79)
-        return (int) (p4+(((age-60)*(p5-p4))/20));	/* 60..79 */
+        return (p4+(((age-60)*(p5-p4))/20));	/* 60..79 */
     else
         return p6;					/* >= 80 */
 }
@@ -137,18 +137,26 @@ bool IsRideable(const char_data *ch) {
 
 void use_mana(char_data* ch, word mana)
 {
-    ch->mana = bound((word) 0, (word) (ch->mana - mana), GET_MAX_MANA(ch));
+    ch->mana = bound(static_cast<word>(0),
+		     static_cast<word>(ch->mana - mana),
+		     GET_MAX_MANA(ch));
 
-    OccurToMob(ch, NULL, occurDamage, (CmdType) updateMana, (const char*) (int) mana);
+    OccurToMob(ch, NULL, occurDamage,
+	       static_cast<CmdType>(updateMana),
+	       reinterpret_cast<const char*>(mana));
 
     update_regens(ch, updateMana);
 }
 
 void use_move(char_data* ch, word move)
 {
-    ch->move = bound((word) 0, (word) (ch->move - move), GET_MAX_MOVE(ch));
+    ch->move = bound(static_cast<word>(0),
+		     static_cast<word>(ch->move - move),
+		     GET_MAX_MOVE(ch));
 
-    OccurToMob(ch, NULL, occurDamage, (CmdType) updateMove, (const char*) (int) move);
+    OccurToMob(ch, NULL, occurDamage,
+	       static_cast<CmdType>(updateMove),
+	       reinterpret_cast<const char*>(move));
 
     update_regens(ch, updateMove);
 }
@@ -156,9 +164,13 @@ void use_move(char_data* ch, word move)
 
 void use_hp(char_data* ch, word hit)
 {
-    ch->hit = bound((word) -10, (word) (ch->hit - hit), GET_MAX_HIT(ch));
+    ch->hit = bound(static_cast<word>(-10),
+		    static_cast<word>(ch->hit - hit),
+		    GET_MAX_HIT(ch));
 
-    OccurToMob(ch, NULL, occurDamage, (CmdType) updateHP, (const char*) (int) hit);
+    OccurToMob(ch, NULL, occurDamage,
+	       static_cast<CmdType>(updateHP),
+	       reinterpret_cast<const char*>(hit));
 
     update_regens(ch, updateHP);
 }

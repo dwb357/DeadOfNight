@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:58:21 $
-*  $Revision: 1.65 $
+*  $Author: smith $
+*  $Date: 2002/12/12 13:30:46 $
+*  $Revision: 1.66 $
 */
 #include "system.h"
 
@@ -370,12 +370,12 @@ void do_invisibility (COMMAND_ARGS) {
 
 void do_canibalize (COMMAND_ARGS) {
     int hit_points,mana_points;
-    const char* next = argument;
+    char* next;
 
     if (!can_do(ch, SKILL_CANIBALIZE, false))
         return;
 
-    if((hit_points = strtol(argument, (char**) &next, 10)) <= 0) {
+    if((hit_points = strtol(argument, &next, 10)) <= 0) {
         if(next == argument)
             send_to_char("How many hitpoints do you want to take?\n\r", ch);
         else
@@ -650,8 +650,8 @@ void do_gateway(COMMAND_ARGS) {
 
     charge_mana(ch, skill, true);
 
-    ProcInList(gate1->specials, (void*) gate_proc)->extra = skill;
-    ProcInList(gate2->specials, (void*) gate_proc)->extra = skill;
+    ProcInList(gate1->specials, gate_proc)->extra = skill;
+    ProcInList(gate2->specials, gate_proc)->extra = skill;
 
     gate1->other_gate = gate2->Ident();
     gate2->other_gate = gate1->Ident();

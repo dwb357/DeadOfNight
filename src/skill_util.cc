@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:59 $
-*  $Revision: 1.17 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:59:13 $
+*  $Revision: 1.18 $
 */
 #include "system.h"
 
@@ -122,9 +122,9 @@ char_data *set_target(char_data *ch, const char *arg, int skill) {
     ability=spell_by_number(skill);
     if (!spell_target(ch, ability->targets, name, &target))
         return NULL;
-    victim=NULL;
-    if (target && typeid(*target)==typeid(char_data))
-        victim=(char_data*) target;
+    
+    victim = dynamic_cast<char_data*>(target);
+
     if (!victim || victim->in_room != ch->in_room) {
         send_to_char("Your victim is no longer here.\n\r", ch);
         return NULL;

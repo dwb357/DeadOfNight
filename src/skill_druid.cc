@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: sedmonds $
-*  $Date: 2003/03/03 22:58:31 $
-*  $Revision: 1.32 $
+*  $Date: 2003/03/03 23:36:04 $
+*  $Revision: 1.33 $
 */
 #include "system.h"
 
@@ -50,7 +50,7 @@ void do_brew(COMMAND_ARGS) {
             { "blind",    OBJ_POTION_CB,   OBJ_REAGENT_CB,   4,  "cure blindness" },
             { "strength", OBJ_POTION_STR,  OBJ_REAGENT_STR,  18, "strength" },
             { "refresh",  OBJ_POTION_REFR, OBJ_REAGENT_REFR, 19, "refresh" },
-            { (const char*) 0,	    0,	0,	0,      (const char*) 0 }
+            { 0 }
         };
 
     int compnum;
@@ -67,7 +67,8 @@ void do_brew(COMMAND_ARGS) {
         send_to_char("The following brews are available at listed levels:\n\r",
                      ch);
         for(ptr = brews ; ptr->name ; ptr++)
-            print_ch(ch, "%2d %8s  %s\n\r", ptr->level, (const char*) ptr->name, (const char*) ptr->desc);
+            print_ch(ch, "%2d %8s  %s\n\r", ptr->level, 
+		     ptr->name, ptr->desc);
         return;
     }
 
@@ -158,7 +159,7 @@ void do_tan(COMMAND_ARGS) {
 	    { "backpack",	OBJ_TANNED_BACKPACK },
 	    { "bracer",		OBJ_TANNED_BRACER },
 	    { "gorget",		OBJ_TANNED_GORGET },
-	    { (const char*) NULL }
+	    { NULL }
 	};
 
     const tan_type_t* type;
@@ -179,7 +180,7 @@ void do_tan(COMMAND_ARGS) {
     if(!type->name) {
         send_to_char("The following are your choices:\n\r", ch);
         for(type = tan_types ; type->name ; ++type)
-            print_ch(ch, "\t%s\n\r", (const char*) type->name);
+            print_ch(ch, "\t%s\n\r", type->name);
         return;
     }
 
@@ -210,7 +211,7 @@ void do_tan(COMMAND_ARGS) {
         switch(type->vnum) {
         case OBJ_TANNED_WHIP:
             obj->value[1]=3;
-            obj->value[2]=min(((int) (level/2) - 2), 4);
+            obj->value[2]=min((level / 2) - 2, 4);
             break;
 
         case OBJ_TANNED_BACKPACK:

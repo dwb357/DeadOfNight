@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/02/25 06:34:12 $
-*  $Revision: 1.125 $
+*  $Author: smith $
+*  $Date: 2003/03/02 20:46:30 $
+*  $Revision: 1.126 $
 */
 
 #include "system.h"
@@ -83,7 +83,9 @@ extern "C" {
 #ifndef HAVE_TIME_H
    long time(long*);
 #endif
+#ifndef HAVE_UNISTD_H
     char* crypt(const char*, const char*);
+#endif
 #ifdef __cplusplus
 };
 #endif
@@ -307,7 +309,7 @@ void command_interpreter(char_data *ch, const char *argument, int expand) {
     }
     ch = FindChar(saved_id);
     if (ch == NULL)
-        ring_log(0, died);
+        ring_log(0, "%s", died);
 }
 
 void argument_interpreter(const char *argument,char *first_arg,char *second_arg ) {
@@ -388,16 +390,16 @@ public:
 }
 con_states[] =
     {
-        { 1, (const char*) 0},					// CON_PLAYING
-        { 1, "Name: "},				// CON_NAME
+        { 1, 0 },					// CON_PLAYING
+        { 1, "Name: "},					// CON_NAME
         { 0, "Password: "},				// CON_PASSWORD
         { 0, "New Character, Verify Password: "},	// CON_CONFIRM
-        { 1, AUTH_MESSAGE },			// CON_AUTH
+        { 1, AUTH_MESSAGE },				// CON_AUTH
         { 1, "Type Enter to Continue:"},		// CON_MOTD
         { 1, "Type Enter to Continue:"},		// CON_IMOTD
         { 1, "Site Authorization, please wait:" },	// CON_IDENTD
-        { 1, (const char*) 0 },				// CON_RECONNECT
-        { 1, (const char*) 0 }					// CON_GREETING
+        { 1, 0 },				      // CON_RECONNECT
+        { 1, 0 }				       // CON_GREETING
     };
 
 void set_connected(descriptor_data* d, int state) {

@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/12/12 13:30:46 $
-*  $Revision: 1.52 $
+*  $Date: 2002/12/13 03:16:56 $
+*  $Revision: 1.53 $
 ************************************************************************* */
 
 #include "system.h"
@@ -236,7 +236,8 @@ void shopping_buy( const char *arg, char_data *ch,
         num = 1;
 
     if(!(temp1 = get_obj_in_list_vis(ch,argm,keeper->carrying))) {
-        snprintf(buf, sizeof(buf),  shop->no_such_item1, GET_REAL_NAME(ch).c_str());
+        snprintf(buf, sizeof(buf),
+		 shop->no_such_item1, GET_REAL_NAME(ch).c_str());
         do_tell(keeper,buf, cmdTell);
         return;
     }
@@ -273,7 +274,7 @@ void shopping_buy( const char *arg, char_data *ch,
             last = it;
 
         if(GET_GOLD(ch) <
-                (total + (int) (it->cost * shop->profit_buy))
+                (total + static_cast<int>(it->cost * shop->profit_buy))
                 && GET_TRUST(ch) < TRUST_DEMIGOD) {
             snprintf(buf, sizeof(buf),
                      shop->missing_cash2,
@@ -307,19 +308,45 @@ void shopping_buy( const char *arg, char_data *ch,
 
         bought++;
         cnt++;
-        total += (int) ((double) it->cost * shop->profit_buy);
+        total += static_cast<int>(static_cast<double>(it->cost) * shop->profit_buy);
     }
 
     if(last)
         show_bought(ch, last, "buy", bought);
 
     if(total) {
-        snprintf(buf, sizeof(buf),  shop->message_buy, GET_REAL_NAME(ch).c_str(), total);
+        snprintf(buf, sizeof(buf),
+		 shop->message_buy, GET_REAL_NAME(ch).c_str(), total);
         do_tell(keeper,buf, cmdTell);
     }
 
     GET_GOLD(keeper) += total;
     GET_GOLD(ch) -= total;
+}
+
+int item_value(const obj_data* obj, shop_data* shop)
+{
+    double cost = static_cast<double>(obj->cost);
+
+
+    if ((ITEM_TYPE(obj) == ITEM_WAND) ||
+            (ITEM_TYPE(obj) == ITEM_STAFF)) {
+        if (obj->value[1]) {
+            cost *= (static_cast<double>(obj->value[2]) /
+		     static_cast<double>(obj->value[1]));
+        } else {
+            cost = 0.;
+        }
+    } else if (ITEM_TYPE(obj) == ITEM_ARMOR) {
+        if (obj->value[1]) {
+            cost *= (static_cast<double>(obj->value[0]) /
+		     static_cast<double>(obj->value[1]));
+        } else {
+            cost = 0.;
+        }
+    }
+
+    return static_cast<int>(cost * shop->profit_sell);
 }
 
 void shopping_sell( const char *arg, char_data *ch,
@@ -341,7 +368,8 @@ void shopping_sell( const char *arg, char_data *ch,
     }
 
     if (!( temp1 = get_obj_in_list_vis(ch,argm,ch->carrying))) {
-        snprintf(buf, sizeof(buf),  shop->no_such_item2,GET_REAL_NAME(ch).c_str());
+        snprintf(buf, sizeof(buf),
+		 shop->no_such_item2,GET_REAL_NAME(ch).c_str());
         do_tell(keeper,buf, cmdTell);
         return;
     }
@@ -359,34 +387,15 @@ void shopping_sell( const char *arg, char_data *ch,
         return;
     }
 
-    if (GET_GOLD(keeper)<(int) (temp1->cost*
-                                shop->profit_sell)) {
-        snprintf(buf, sizeof(buf), shop->missing_cash1
-                 ,GET_REAL_NAME(ch).c_str());
+    if (GET_GOLD(keeper)< (temp1->cost * shop->profit_sell))
+    {
+        snprintf(buf, sizeof(buf), shop->missing_cash1,
+                 GET_REAL_NAME(ch).c_str());
         do_tell(keeper,buf, cmdTell);
         return;
     }
 
-    cost = temp1->cost;
-
-    if ((ITEM_TYPE(temp1) == ITEM_WAND) ||
-            (ITEM_TYPE(temp1) == ITEM_STAFF)) {
-        if (temp1->value[1]) {
-            cost = (int)(cost * ((double) temp1->value[2] /
-                                 (double) temp1->value[1]));
-        } else {
-            cost = 0;
-        }
-    } else if (ITEM_TYPE(temp1) == ITEM_ARMOR) {
-        if (temp1->value[1]) {
-            cost = (int)(cost * ((double)temp1->value[0] /
-                                 (double)temp1->value[1]));
-        } else {
-            cost = 0;
-        }
-    }
-
-    cost = (int) ((double) cost * shop->profit_sell);
+    cost = item_value(temp1, shop);
 
     if(!can_carry_gold(ch, NULL, cost, true)) {
         send_to_char(
@@ -403,10 +412,10 @@ void shopping_sell( const char *arg, char_data *ch,
 
     print_ch(ch,"The shopkeeper now has %s.\n\r", OBJ_SHORT(temp1).c_str());
 
-    if (GET_GOLD(keeper)<(int) (temp1->cost*
-                                shop->profit_sell)) {
-        snprintf(buf, sizeof(buf), shop->missing_cash1
-                 ,GET_REAL_NAME(ch).c_str());
+    if (GET_GOLD(keeper) < cost)
+    {
+        snprintf(buf, sizeof(buf), shop->missing_cash1,
+                 GET_REAL_NAME(ch).c_str());
         do_tell(keeper,buf, cmdTell);
         return;
     }
@@ -458,7 +467,9 @@ void shopping_value( const char *arg, char_data *ch,
     }
 
     snprintf(buf, sizeof(buf), "%s I'll give you %d gold coins for that!",
-             GET_REAL_NAME(ch).c_str(),(int) (temp1->cost * shop->profit_sell));
+             GET_REAL_NAME(ch).c_str(),
+	     item_value(temp1, shop));
+
     do_tell(keeper,buf, cmdTell);
 }
 
@@ -540,7 +551,7 @@ bool shop_keeper(SPEC_MOB_ARGS) {
                     do_say(targ, "I'm too busy for that right now", cmd_fake);
                     return true;
                 }
-                shopping_buy((const char *) arg,ch,targ,shop);
+                shopping_buy(reinterpret_cast<const char*>(arg),ch,targ,shop);
                 return true;
 
             case cmdSell:		// sell
@@ -548,7 +559,7 @@ bool shop_keeper(SPEC_MOB_ARGS) {
                     do_say(targ, "I'm too busy for that right now", cmd_fake);
                     return true;
                 }
-                shopping_sell((const char *) arg,ch,targ,shop);
+                shopping_sell(reinterpret_cast<const char*>(arg),ch,targ,shop);
                 return true;
 
             case cmdValue:		// value
@@ -556,7 +567,7 @@ bool shop_keeper(SPEC_MOB_ARGS) {
                     do_say(targ, "I'm too busy for that right now", cmd_fake);
                     return true;
                 }
-                shopping_value((const char *) arg,ch,targ,shop);
+                shopping_value(reinterpret_cast<const char*>(arg),ch,targ,shop);
                 return true;
 
             case cmdList:		// list
@@ -564,15 +575,15 @@ bool shop_keeper(SPEC_MOB_ARGS) {
                     do_say(targ, "I'm too busy for that right now", cmd_fake);
                     return true;
                 }
-                shopping_list((const char *) arg,ch,targ,shop);
+                shopping_list(reinterpret_cast<const char*>(arg),ch,targ,shop);
                 return true;
 
             case cmdKill:		// kill
             case cmdHit:		// hit
-                only_argument((const char *) arg, argm);
+                only_argument(reinterpret_cast<const char*>(arg), argm);
 
                 if (targ == get_char_room(argm, ch->in_room)) {
-                    shopping_kill((const char *) arg, ch, targ, shop);
+		    shopping_kill(reinterpret_cast<const char*>(arg),ch,targ,shop);
                     return true;
                 }
                 break;
@@ -622,7 +633,7 @@ void boot_the_shops(void) {
             fscanf(shop_f,"%lf \n", &shop.profit_sell);
             for(count=0;count<MAX_TRADE;count++) {
                 fscanf(shop_f,"%d \n", &temp);
-                shop.type[count] = (byte) temp;
+                shop.type[count] = temp;
             }
             shop.no_such_item1.fread(shop_f);
             shop.no_such_item2.fread(shop_f);
@@ -691,11 +702,10 @@ shop_data* shop_find(int nr) {
 
 void check_shops(char_data* ch) {
     char_data*	mob;
-    MobOccurHandler	proc = MobProcByName("shop_keeper");
     string_block	sb;
 
     EACH_CHARACTER(mob) {
-        if(MobHasProc(mob, proc)) {
+        if(MobHasProc(mob, shop_keeper)) {
             shop_data*	shop = shop_find(mob->nr);
 
             if(0 == shop)

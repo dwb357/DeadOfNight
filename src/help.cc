@@ -188,7 +188,7 @@ void do_helptopics(COMMAND_ARGS) {
     help_data* helpentry = hm->getHelpData();
     if (helpentry->minTrust() > GET_TRUST(ch))
       continue;
-    if( (helpentry->getGcmd() != (uqword)0) &&
+    if( (helpentry->getGcmd() != 0ll) &&
         !IS_SET(ch->god_cmds, helpentry->getGcmd() ) )
       continue;
     trusted.push_back(hm);
@@ -243,7 +243,7 @@ void do_help(COMMAND_ARGS) {
     help_data* helpentry = hm->getHelpData();
     if (helpentry->minTrust() > GET_TRUST(ch))
       continue;
-    if( (helpentry->getGcmd() != (uqword)0) &&
+    if( (helpentry->getGcmd() != 0ll) &&
         !IS_SET(ch->god_cmds, helpentry->getGcmd() ) )
       continue;
     bool trustedmatch = false;
@@ -277,7 +277,7 @@ void do_help(COMMAND_ARGS) {
 	snprintf(buf, sizeof(buf),
 		 "There %s %d other help files matching '%s'.",
 		 (trusted.size() == 2)?"is":"are",
-		 (int) trusted.size()-1,argument);
+		 static_cast<int>(trusted.size()-1),argument);
 	sb.center(buf, 70);
 	sb.append("\n\r");
 
@@ -528,6 +528,8 @@ void help_data::InitHelp(void)
 
 void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entry ) {
   sstring_t tmp_sstring_t = "";
+  DOMElement* element = dynamic_cast<DOMElement*>(helpEntryNode);
+
 /*
  * We get a 'help_entry' node here.  we want to go through each child, figure out
  * what it is, and add it to help_entry
@@ -535,16 +537,16 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
  */
   uqword gcmd_1val, gcmd_2val;
   uqword gcmdval;
-  if(!(setFromAttribute(gcmd_1val,(DOMElement*)helpEntryNode,"gcmd_1")))
-    gcmd_1val = (uqword)0;
-  if(!(setFromAttribute(gcmd_2val,(DOMElement*)helpEntryNode,"gcmd_2")))
-    gcmd_2val = (uqword)0;
+  if(!(setFromAttribute(gcmd_1val,element,"gcmd_1")))
+    gcmd_1val = 0ll;
+  if(!(setFromAttribute(gcmd_2val,element,"gcmd_2")))
+    gcmd_2val = 0ll;
   gcmd_2val = gcmd_2val<<31;
   gcmdval = gcmd_1val | gcmd_2val;
   help_entry->setGcmd(gcmdval);
 
   int mtrust = 0;
-  if( !(setFromAttribute(mtrust, (DOMElement*) helpEntryNode, "mintrust") ) )
+  if( !(setFromAttribute(mtrust, element, "mintrust") ) )
     mtrust = 0;
   help_entry->setMinTrust( mtrust );
 
@@ -573,7 +575,7 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
       {
         sstring_t keyword = "";
         if(node->getNodeType() == DOMNode::TEXT_NODE) {
-          DOMText*    text = (DOMText*) node;
+          DOMText*    text = dynamic_cast<DOMText*>(node);
           keyword += XMLTranscode(text->getNodeValue());
           help_entry->addKeyword(keyword);
         }
@@ -583,10 +585,10 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
       {
         int t=0;
         sstring_t syntax = "";
-        if (!setFromAttribute(t, (DOMElement *)entryChild, "mintrust"))
+        if (!setFromAttribute(t, dynamic_cast<DOMElement *>(entryChild), "mintrust"))
          t = 0;
         if(node->getNodeType() == DOMNode::TEXT_NODE) {
-          DOMText*    text = (DOMText*) node;
+          DOMText*    text = dynamic_cast<DOMText*>(node);
           syntax += XMLTranscode(text->getNodeValue());
           for (unsigned int index = 0;
              string::npos != (index = syntax.find('\n', index));
@@ -601,9 +603,9 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
         sstring_t clss = "";
         sstring_t levs = "";
         int lev = 0;
-        if (!setFromAttribute(clss, (DOMElement *) entryChild, "class"))
+        if (!setFromAttribute(clss, dynamic_cast<DOMElement *>(entryChild), "class"))
           clss += "ANY";
-        if (!setFromAttribute(lev, (DOMElement*) entryChild, "lev"))
+        if (!setFromAttribute(lev, dynamic_cast<DOMElement*>(entryChild), "lev"))
           lev = -1;
         help_entry->addLevel(lev,clss);
         break;
@@ -612,7 +614,7 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
       {
         sstring_t mana = "";
         if(node->getNodeType() == DOMNode::TEXT_NODE) {
-          DOMText *text = (DOMText *) node;
+          DOMText *text = dynamic_cast<DOMText *>(node);
           mana += XMLTranscode(text->getNodeValue());
           for( unsigned int index=0;
                string::npos != (index = mana.find('\n',index));
@@ -626,7 +628,7 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
       {
         sstring_t move = "";
         if(node->getNodeType() == DOMNode::TEXT_NODE) {
-          DOMText *text = (DOMText *) node;
+          DOMText *text = dynamic_cast<DOMText *>(node);
           move += XMLTranscode(text->getNodeValue());
           for( unsigned int index=0;
              string::npos != (index = move.find('\n',index));
@@ -640,7 +642,7 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
       {
         sstring_t race = "";
         if(node->getNodeType() == DOMNode::TEXT_NODE) {
-          DOMText*    text = (DOMText*) node;
+          DOMText*    text = dynamic_cast<DOMText*>(node);
           race += XMLTranscode(text->getNodeValue());
           for ( unsigned int index = 0;
                 string::npos != (index = race.find('\n', index));
@@ -654,7 +656,7 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
       {
         sstring_t typ = "";
         if(node->getNodeType() == DOMNode::TEXT_NODE) {
-          DOMText *text = (DOMText *) node;
+          DOMText *text = dynamic_cast<DOMText *>(node);
           typ += XMLTranscode(text->getNodeValue());
           for( unsigned int index=0;
              string::npos != (index = typ.find('\n',index));
@@ -668,7 +670,7 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
       {
         sstring_t duration = "";
         if(node->getNodeType() == DOMNode::TEXT_NODE) {
-          DOMText *text = (DOMText *) node;
+          DOMText *text = dynamic_cast<DOMText *>(node);
           duration += XMLTranscode(text->getNodeValue());
           for( unsigned int index=0;
                string::npos != (index = duration.find('\n',index));
@@ -681,7 +683,7 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
       {
         sstring_t damage = "";
         if(node->getNodeType() == DOMNode::TEXT_NODE) {
-          DOMText *text = (DOMText *) node;
+          DOMText *text = dynamic_cast<DOMText *>(node);
           damage += XMLTranscode(text->getNodeValue());
           for( unsigned int index=0;
                string::npos != (index = damage.find('\n',index));
@@ -695,7 +697,7 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
       {
         sstring_t inst = "";
         if(node->getNodeType() == DOMNode::TEXT_NODE) {
-          DOMText *text = (DOMText *) node;
+          DOMText *text = dynamic_cast<DOMText *>(node);
           inst += XMLTranscode(text->getNodeValue());
           for( unsigned int index = 0;
                string::npos != (index = inst.find('\n',index));
@@ -708,11 +710,11 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
       case ELEMENT_HELPDESC:
       {
         int t = 0;
-        if( !(setFromAttribute(t, (DOMElement *) entryChild, "mintrust") ) )
+        if( !(setFromAttribute(t, dynamic_cast<DOMElement *>(entryChild), "mintrust") ) )
           t = 0;
         sstring_t desc = "";
         if(node->getNodeType() == DOMNode::TEXT_NODE) {
-          DOMText *text = (DOMText *) node;
+          DOMText *text = dynamic_cast<DOMText *>(node);
           desc += XMLTranscode(text->getNodeValue());
           for (unsigned int index = 0;
                string::npos != (index = desc.find('\n', index));
@@ -726,7 +728,7 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
       {
         sstring_t salso = "";
         if(node->getNodeType() == DOMNode::TEXT_NODE) {
-          DOMText *text = (DOMText *) node;
+          DOMText *text = dynamic_cast<DOMText *>(node);
           salso += XMLTranscode(text->getNodeValue());
           for ( unsigned int index = 0;
                string::npos != (index = salso.find('\n', index));

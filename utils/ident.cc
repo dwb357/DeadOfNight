@@ -4,8 +4,8 @@
 *  Usage: utility used by the MUD to resolve host names and user names    *
 *                                                                         *
 *  $Author: dwb $
-*  $Date: 2002/05/21 21:52:29 $
-*  $Revision: 1.7 $
+*  $Date: 2002/05/21 22:18:25 $
+*  $Revision: 1.8 $
 ************************************************************************ */
 
 #include "system.h"
@@ -52,7 +52,7 @@ int main(int argc, char* argv[])
     d_host = inet_addr(argv[3]);
     d_port = atoi(argv[4]);
     
-    if(0 != (hp = gethostbyaddr((char*) &d_host, sizeof(d_host), AF_INET)))
+    if(0 != (hp = gethostbyaddr(reinterpret_cast<char*>(&d_host), sizeof(d_host), AF_INET)))
 	strcpy(hostname, hp->h_name);
     else
 	strcpy(hostname, argv[3]);
@@ -100,7 +100,7 @@ void getremoteuser(
     sa.sin_family = AF_INET;
     sa.sin_port = 0;
     sa.sin_addr.s_addr = s_host;
-    if(bind(sock, (struct sockaddr*) &sa, sizeof(sa)) != 0)
+    if(bind(sock, reinterpret_cast<struct sockaddr*>(&sa), sizeof(sa)) != 0)
     {
 	perror("ident: bind");
 	return;
@@ -123,7 +123,7 @@ void getremoteuser(
     sa.sin_family = AF_INET;
     sa.sin_port = sp->s_port;
     sa.sin_addr.s_addr = d_host;
-    if((retn=connect(sock, (struct sockaddr*) &sa, sizeof(sa))) != 0)
+    if((retn=connect(sock, reinterpret_cast<struct sockaddr*>(&sa), sizeof(sa))) != 0)
     {
 	if (errno != EINPROGRESS) {
 	    if (errno != ECONNREFUSED)

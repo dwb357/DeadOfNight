@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1998 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2002/11/09 07:00:18 $						  *
-*  $Revision: 1.50 $							  *
+*  $Author: smith $							  *
+*  $Date: 2002/11/09 16:38:43 $						  *
+*  $Revision: 1.51 $							  *
 */
 
 #include "system.h"
@@ -33,9 +33,9 @@ char *__strdup(const char* source, const char* file, int line) {
         return NULL;
 
 #ifdef USE_GC
-    ptr = (char*) GC_debug_malloc_atomic(strlen(source) + 1, file, line);
+    ptr = reinterpret_cast<char*>(GC_debug_malloc_atomic(strlen(source) + 1, file, line));
 #else
-    ptr = (char*) __debug_calloc(strlen(source) + 1, 1, file, line);
+    ptr = reinterpret_cast<char*>(__debug_calloc(strlen(source) + 1, 1, file, line));
 #endif
 
     if(ptr)
@@ -132,7 +132,7 @@ char *str_str(char *cs, char *ct) {
 }
 
 
-void snprintbit(unsigned long vektor, const char* names[], char *result, int bufsize)
+void snprintbit(FLAGS vektor, const char* names[], char *result, int bufsize)
 {
     long nr;
 
@@ -180,7 +180,7 @@ FLAGS getbit(const char* string, const char* names[])
 
 	// word not in list
 	if(*names[i] == '\n')
-	    return (FLAGS) -1;
+	    return static_cast<FLAGS>(-1);
     }
    
     return bits;
@@ -262,11 +262,10 @@ void centern(char* buf, char* str, int width, int bufsize) {
 }
 
 const char* space(int len) {
-    int i;
     static char buf[80];
-   
+    size_t i;
 
-    for(i = 0 ; i < len && i < (int) sizeof(buf); ++i)
+    for(i = 0 ; i < static_cast<size_t>(len) && i < sizeof(buf); ++i)
         buf[i] = ' ';
     buf[i] = 0;
 
@@ -659,8 +658,8 @@ void strip_pad(char* buf) {
         *ptr = 0;
 }
 
-int matchlen(const char* a, const char* b) {
-    int	len = 0;
+size_t matchlen(const char* a, const char* b) {
+    size_t	len = 0;
 
     while(*a && *a++ == *b++)
         len++;

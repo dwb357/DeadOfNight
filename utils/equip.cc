@@ -21,7 +21,7 @@
 
 void EquipAllPlayers(void);
 void EquipPlayer(char* name);
-void Usage(const char* name);
+void Usage(const char* name) __attribute((noreturn));
 void equip(char_data* ch);
 void show_equip(char_data* ch, const GDLIST& obj, int indent);
 void show_equip(char_data* ch, const obj_data* obj, int indent);

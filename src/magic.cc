@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:12 $
+*  $Revision: 1.178 $
 ************************************************************************* */
 
 #include "system.h"
@@ -317,12 +317,13 @@ void area_affect(int level, int dam, char_data *ch,
 /*********************/
 
 void spell_light (SPELL_ARGS) {
-    obj_data *tmp_obj;
+    obj_data* obj;
+    room_data* rp;
 
     assert(ch);
 
-    if(target && typeid(*target) == typeid(obj_data)) {
-        obj_data* obj = (obj_data*) target;
+    if(NULL != (obj = dynamic_cast<obj_data*>(target)))
+    {
         if(IS_SET(obj->extra_flags, ITEM_GLOW) ||
                 IS_SET(obj->extra_flags, ITEM_MAGIC)) {
             act("$n waves their hands over $p.",
@@ -337,37 +338,41 @@ void spell_light (SPELL_ARGS) {
             act("You wave your hands and $p begins to glow.",
                 false,ch,obj,0,TO_CHAR);
         }
-    } else if (target && typeid(*target)==typeid(room_data)){
-        room_data* rp = (room_data*) target;
+    }
+    else if(NULL != (rp = dynamic_cast<room_data*>(target)))
+    {
         if (affected_by_spell(target, SPELL_LIGHT)) {
             send_to_char("This room is already brightened.",ch);
             return;
         }
-        MakeAffect(ch, rp, SPELL_TYPE_SPELL, SPELL_LIGHT, 0, 5, APPLY_LIGHT, 100, 0, APPLY_LAST);
+        MakeAffect(ch, rp, SPELL_TYPE_SPELL, SPELL_LIGHT, 0, 5,
+		   APPLY_LIGHT, 100, 0, APPLY_LAST);
     } else {
-        if (!(tmp_obj = make_object(BALL_OF_LIGHT, VIRTUAL))) {
+	if(NULL != (obj = make_object(BALL_OF_LIGHT, VIRTUAL)))
+	{
             log ("screwup in create light spell.");
             send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
             return;
         }
 
-        tmp_obj->value[2] = -1;  /* eternal light */
-        obj_to_char(tmp_obj,ch);
+        obj->value[2] = -1;  /* eternal light */
+        obj_to_char(obj,ch);
 
         act("$n waves $s hands and $p suddenly appears.",
-            true,ch,tmp_obj,0,TO_ROOM);
+            true,ch,obj,0,TO_ROOM);
         act("You wave your hands and $p suddenly appears.",
-            false,ch,tmp_obj,0,TO_CHAR);
+            false,ch,obj,0,TO_CHAR);
     }
 }
 
 void spell_darkness (SPELL_ARGS) {
-    obj_data *tmp_obj;
+    obj_data* obj;
+    room_data* rp;
 
     assert(ch);
 
-    if(target && typeid(*target)==typeid(obj_data)) {
-        obj_data* obj = (obj_data*) target;
+    if(NULL != (obj = dynamic_cast<obj_data*>(target)))
+    {
         if(!IS_SET(obj->extra_flags, ITEM_GLOW) ||
                 IS_SET(obj->extra_flags, ITEM_MAGIC)) {
             act("$n waves their hands over $p.",
@@ -382,27 +387,31 @@ void spell_darkness (SPELL_ARGS) {
             act("You wave your hands and $p stops glowing.",
                 false,ch,obj,0,TO_CHAR);
         }
-    } else if (target && typeid(*target)==typeid(room_data)){
-        room_data* rp = (room_data*) target;
+    }
+    else if(NULL != (rp = dynamic_cast<room_data*>(target)))
+    {
         if (affected_by_spell(target, SPELL_DARKNESS)) {
             send_to_char("This room is already darkened.",ch);
             return;
         }
-        MakeAffect(ch, rp, SPELL_TYPE_SPELL, SPELL_DARKNESS, 0, 5, APPLY_LIGHT, -100, 0, APPLY_LAST);
+        MakeAffect(ch, rp, SPELL_TYPE_SPELL, SPELL_DARKNESS, 0, 5,
+		   APPLY_LIGHT, -100, 0,
+		   APPLY_LAST);
     } else {
-        if (!(tmp_obj = make_object(BALL_OF_DARK, VIRTUAL))) {
+        if (NULL != (obj = make_object(BALL_OF_DARK, VIRTUAL)))
+	{
             log ("screwup in create light spell.");
             send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
             return;
         }
 
-        tmp_obj->value[2] = -1;  /* eternal light */
-        obj_to_char(tmp_obj,ch);
+        obj->value[2] = -1;  /* eternal light */
+        obj_to_char(obj,ch);
 
         act("$n waves $s hands and $p suddenly appears.",
-            true,ch,tmp_obj,0,TO_ROOM);
+            true,ch,obj,0,TO_ROOM);
         act("You wave your hands and $p suddenly appears.",
-            false,ch,tmp_obj,0,TO_CHAR);
+            false,ch,obj,0,TO_CHAR);
     }
 }
 
@@ -471,7 +480,7 @@ void spell_goodberry(SPELL_ARGS) {
         return;
     }
 
-    tmp_obj->value[0]=max((byte) 5, level); /* 5 to 50 hours */
+    tmp_obj->value[0]=max(static_cast<byte>(5), level); /* 5 to 50 hours */
     tmp_obj->value[3]=0; /* not poisoned */
     obj_to_char(tmp_obj,ch);
 
@@ -480,50 +489,48 @@ void spell_goodberry(SPELL_ARGS) {
 }
 
 void spell_create_water(SPELL_ARGS) {
-    obj_data *tmp_obj = 0;
     int		room;
+    obj_data* obj;
 
     assert(ch);
     assert(level >= 0);
 
-    if(target && typeid(*target)==typeid(obj_data)) {
-        obj_data* obj = (obj_data*) target;
+    if(NULL != (obj = dynamic_cast<obj_data*>(target)))
+    {
         if(obj->type_flag != ITEM_DRINKCON) {
             send_to_char("You can't put water in that.\n\r", ch);
             return;
         }
 
-        tmp_obj = obj;
-
         act("$n waves $s hands over $p.",
-            true,ch,tmp_obj,0,TO_ROOM);
+            true,ch,obj,0,TO_ROOM);
         act("You wave your hands over $p.",
-            false,ch,tmp_obj,0,TO_CHAR);
+            false,ch,obj,0,TO_CHAR);
 
-        if(tmp_obj->value[2] != LIQ_WATER)
-            tmp_obj->value[2] = LIQ_SLIME;
-    } else if(!(tmp_obj=make_object(WATER_BARREL, VIRTUAL))) {
+        if(obj->value[2] != LIQ_WATER)
+            obj->value[2] = LIQ_SLIME;
+    } else if(!(obj=make_object(WATER_BARREL, VIRTUAL))) {
         log ("screwup in create water.");
         send_to_char("This spell is experiencing technical difficulty.\n\r",
                      ch);
         return;
     } else {
         act("$n waves $s hands and $p suddenly appears.",
-            true,ch,tmp_obj,0,TO_ROOM);
+            true,ch,obj,0,TO_ROOM);
         act("You wave your hands and $p suddenly appears.",
-            false,ch,tmp_obj,0,TO_CHAR);
+            false,ch,obj,0,TO_CHAR);
 
-        tmp_obj->value[2] =  LIQ_WATER;
+        obj->value[2] =  LIQ_WATER;
 
-        obj_to_char(tmp_obj,ch);
+        obj_to_char(obj,ch);
     }
 
-    room = tmp_obj->value[0] - tmp_obj->value[1];
+    room = obj->value[0] - obj->value[1];
     if(level > room)
         level = room;
-    if (tmp_obj->value[1]==0)
-        name_to_drinkcon(tmp_obj);
-    tmp_obj->value[1] += level;
+    if (obj->value[1]==0)
+        name_to_drinkcon(obj);
+    obj->value[1] += level;
 }
 
 void spell_succor(SPELL_ARGS) {
@@ -563,14 +570,15 @@ void spell_knowledge(SPELL_ARGS) {
 void spell_clone(SPELL_ARGS) {
     static FILE* clone_log = 0;
     int success, limit, count;
+    obj_data* obj;
+    char_data* vict;
 
     assert(ch && target);
     assert(level >= 0);
 
-    if (typeid(*target)==typeid(obj_data)) {
-
+    if(NULL != (obj = dynamic_cast<obj_data*>(target)))
+    {
         obj_data* clone;
-        obj_data* obj=(obj_data*)target;
 
         if(IS_SET(ch->mob_act, ACT_POLYSELF)) {
             send_to_char("This spell can't be cast while polied.\n\r", ch);
@@ -635,11 +643,11 @@ void spell_clone(SPELL_ARGS) {
             obj_to_world(clone);
             obj_to_char(clone, ch);
         }
-
-    } else if (typeid(*target)==typeid(char_data)) {
-        char_data* vict = (char_data*) target;
-
-        print_log("%s tried to clone %s", GET_NAME(ch).c_str(), GET_NAME(vict).c_str());
+    }
+    else if(NULL != (vict = dynamic_cast<char_data*>(target)))
+    {
+        print_log("%s tried to clone %s",
+		  GET_NAME(ch).c_str(), GET_NAME(vict).c_str());
         send_to_char("Sorry, can't clone people yet.\n\r", ch);
     }
 }
@@ -671,28 +679,32 @@ void spell_infravision(SPELL_ARGS) {
 }
 
 void spell_invisibility(SPELL_ARGS) {
-
     assert(ch && target);
     assert(level >= 0);
 
-    if (typeid(*target)==typeid(obj_data)) {
-        obj_data* obj = (obj_data*) target;
-        if ( !IS_SET(obj->extra_flags, ITEM_INVISIBLE) ) {
+    obj_data* obj;
+    char_data* victim;
+
+    if(NULL != (obj = dynamic_cast<obj_data*>(target)))
+    {
+        if(!IS_SET(obj->extra_flags, ITEM_INVISIBLE))
+	{
             act("$p turns invisible.",false,ch,obj,0,TO_CHAR);
             act("$p turns invisible.",true,ch,obj,0,TO_ROOM);
             SET_BIT(obj->extra_flags, ITEM_INVISIBLE);
         }
-        return;
     }
-    assert(typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
-    if (IS_AFFECTED(victim, AFF_INVISIBLE)) {
-        send_to_char("Nothing seems to happen.\n\r", ch);
-        return;
-    }
+    else if(NULL != (victim = dynamic_cast<char_data*>(target)))
+    {
+	if(IS_AFFECTED(victim, AFF_INVISIBLE))
+	{
+	    send_to_char("Nothing seems to happen.\n\r", ch);
+	    return;
+	}
 
-    act("$n slowly fades out of existence.", true, victim,0,0,TO_ROOM);
-    send_to_char("You vanish.\n\r", victim);
+	act("$n slowly fades out of existence.", true, victim,0,0,TO_ROOM);
+	send_to_char("You vanish.\n\r", victim);
+    }
 
     MakeAffect(ch, victim, type, SPELL_INVISIBLE, level * 2, 1,
                APPLY_NONE, 0, AFF_INVISIBLE, APPLY_LAST);
@@ -788,9 +800,11 @@ void spell_sense_aura(SPELL_ARGS) {
 
 void spell_detect_poison(SPELL_ARGS) {
     assert(ch && target);
+    char_data* victim;
+    obj_data* obj;
 
-    if (typeid(*target)==typeid(char_data)) {
-        char_data* victim=(char_data*) target;
+    if(NULL != (victim = dynamic_cast<char_data*>(target)))
+    {
         if (victim == ch)
             if (IS_AFFECTED(victim, AFF_POISON))
                 send_to_char("You can sense poison in your blood!\n\r", ch);
@@ -802,18 +816,16 @@ void spell_detect_poison(SPELL_ARGS) {
             } else {
                 act("You sense that $N is not poisoned.",false,ch,0,victim,TO_CHAR);
             }
-        return;
     }
-    assert(typeid(*target)==typeid(obj_data));
-    obj_data* obj = (obj_data*) target;
-   
-
-    if ((obj->type_flag == ITEM_DRINKCON) ||
+    else if(NULL != (obj = dynamic_cast<obj_data*>(target)))
+    {
+	if ((obj->type_flag == ITEM_DRINKCON) ||
             (obj->type_flag == ITEM_FOOD)) {
-        if (obj->value[3])
-            send_to_char("Poisonous properties are revealed!",ch);
-        else
-            send_to_char("You sense nothing harmful.\n\r", ch);
+	    if (obj->value[3])
+		send_to_char("Poisonous properties are revealed!",ch);
+	    else
+		send_to_char("You sense nothing harmful.\n\r", ch);
+	}
     }
 }
 
@@ -1086,7 +1098,8 @@ void spell_strength(SPELL_ARGS) {
     else
         mod = max(level/11,1);
 
-    MakeAffect(ch, victim, type, SPELL_STRENGTH, max(level, (byte) 10), 1,
+    MakeAffect(ch, victim, type, SPELL_STRENGTH,
+	       max<byte>(level, 10), 1,
                APPLY_STR, mod, 0, APPLY_LAST);
 
     act("You feel stronger.", false, victim,0,0,TO_CHAR);
@@ -1109,21 +1122,24 @@ void spell_cure_blind(SPELL_ARGS) {
 
 void spell_remove_curse(SPELL_ARGS) {
     assert(ch && target);
+    obj_data* obj;
+    char_data* victim;
 
-    if(typeid(*target)==typeid(obj_data)) {
-        obj_data* obj=(obj_data*) target;
-        if(IS_SET(obj->extra_flags, ITEM_NODROP)) {
+    if(NULL != (obj = dynamic_cast<obj_data*>(target)))
+    {
+        if(IS_SET(obj->extra_flags, ITEM_NODROP)) 
+	{
             REMOVE_BIT(obj->extra_flags, ITEM_NODROP);
             act("$p briefly glows blue for a moment.",
                 false, ch, obj, 0, TO_CHAR);
             act("$p briefly glows blue for a moment.",
                 false, ch, obj, 0, TO_ROOM);
-        } else
+        }
+	else
             act("$p is not cursed!", false, ch, obj, 0, TO_CHAR);
-        return;
-    } else {
-	char_data* victim = dynamic_cast<char_data*>(target);
-   
+    } 
+    else if(NULL != (victim = dynamic_cast<char_data*>(target)))
+    {
         int cursed = 0;
         obj_data* eq;
 
@@ -1171,32 +1187,36 @@ void spell_remove_curse(SPELL_ARGS) {
     }
 }
 
-void spell_remove_poison(SPELL_ARGS) {
+void spell_remove_poison(SPELL_ARGS) 
+{
     assert(ch && target);
+    obj_data* obj;
+    char_data* victim;
 
-    if (typeid(*target)==typeid(obj_data)) {
-        obj_data* obj = (obj_data*) target;
+    if(NULL != (obj = dynamic_cast<obj_data*>(target)))
+    {
         if ((obj->type_flag == ITEM_DRINKCON) ||
-                (obj->type_flag == ITEM_FOOD)) {
+	    (obj->type_flag == ITEM_FOOD)) {
             obj->value[3] = 0;
             act("$p steams briefly.",false,ch,obj,0,TO_CHAR);
             act("$p steams briefly.",false,ch,obj,0,TO_ROOM);
         }
-        return;
     }
-    char_data* victim = dynamic_cast<char_data*>(target);
+    else if(NULL != (victim = dynamic_cast<char_data*>(target)))
+    {
+	if(IS_AFFECTED(victim,AFF_POISON)) {
+	    affect_from_char(victim,SPELL_POISON);
 
-    if(IS_AFFECTED(victim,AFF_POISON)) {
-        affect_from_char(victim,SPELL_POISON);
+	    send_to_char("A pleasant feeling runs through your body.\n\r",
+			 victim);
+	    act("$n looks much healthier.",true, victim, 0, 0, TO_ROOM);
+	}
 
-        send_to_char("A pleasant feeling runs through your body.\n\r",victim);
-        act("$n looks much healthier.",true, victim, 0, 0, TO_ROOM);
-    }
-
-    if(IsDrunk(victim)) {
-        victim->conditions[DRUNK] = 0;
-        send_to_char("You are no longer drunk.\n\r", victim);
-        act("$n stops stumbling around.", true, victim, 0, 0, TO_ROOM);
+	if(IsDrunk(victim)) {
+	    victim->conditions[DRUNK] = 0;
+	    send_to_char("You are no longer drunk.\n\r", victim);
+	    act("$n stops stumbling around.", true, victim, 0, 0, TO_ROOM);
+	}
     }
 }
 
@@ -1342,7 +1362,7 @@ void spell_resurrection(SPELL_ARGS) {
             }
 
             tmp_ch->exp = tmp_ch->res_info.exp;
-            SET_LEVEL(tmp_ch, (int) tmp_ch->res_info.clss,
+            SET_LEVEL(tmp_ch, tmp_ch->res_info.clss,
 		      tmp_ch->res_info.level);
             tmp_ch->res_info.valid = 0;
 
@@ -1770,28 +1790,30 @@ void spell_paralyze(SPELL_ARGS) {
 void spell_curse(SPELL_ARGS) {
     assert(ch && target);
     assert(level >= 0);
+    obj_data* obj;
+    char_data* victim;
 
-    if (typeid(*target)==typeid(obj_data)) {
-        obj_data* obj = (obj_data*) target;
+    if(NULL != (obj = dynamic_cast<obj_data*>(target)))
+    {
         SET_BIT(obj->extra_flags, ITEM_NODROP);
         act("$p briefly glows with a red aura.", false, ch, obj, 0, TO_CHAR);
         act("$p briefly glows with a red aura.", true, ch, obj, 0, TO_ROOM);
         return;
     }
-    assert(typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    else if(NULL != (victim = dynamic_cast<char_data*>(target)))
+    {
+	if (affected_by_spell(victim, SPELL_CURSE))
+	    return;
 
-    if (affected_by_spell(victim, SPELL_CURSE))
-        return;
+	if (saves_spell(victim, SAVING_SPELL, 0))
+	    return;
 
-    if (saves_spell(victim, SAVING_SPELL, 0))
-        return;
+	MakeAffect(ch, victim, type, SPELL_CURSE, 10, 1,
+		   APPLY_SAVING_SPELL, max(level/10, 1), 0, APPLY_LAST);
 
-    MakeAffect(ch, victim, type, SPELL_CURSE, 10, 1,
-               APPLY_SAVING_SPELL, max(level/10, 1), 0, APPLY_LAST);
-
-    send_to_char("You feel very uncomfortable!\n\r", victim);
-    act("$n is cursed!", true, victim, 0, 0, TO_ROOM);
+	send_to_char("You feel very uncomfortable!\n\r", victim);
+	act("$n is cursed!", true, victim, 0, 0, TO_ROOM);
+    }
 }
 
 void spell_faerie_fire (SPELL_ARGS) {
@@ -2419,7 +2441,7 @@ void spell_animate_dead(SPELL_ARGS) {
     SetRacialAttribs(mob);
 
     mob->max_hit = dice((level+1),8);
-    mob->hit = (int)(mob->max_hit/2);
+    mob->hit = (mob->max_hit/2);
     mob->exp = 0;
 
     GET_RACE(mob) = RACE_UNDEAD;
@@ -3013,9 +3035,11 @@ void spell_vampyric_touch(SPELL_ARGS) {
 void spell_poison(SPELL_ARGS) {
     assert(target);
     assert(level >= 0);
+    obj_data* obj;
+    char_data* victim;
 
-    if (typeid(*target)==typeid(obj_data)) { /* object */
-        obj_data* obj=(obj_data*) target;
+    if(NULL != (obj = dynamic_cast<obj_data*>(target)))
+    {
         if ((obj->type_flag == ITEM_DRINKCON) ||
                 (obj->type_flag == ITEM_FOOD)) {
             send_to_char("You poison it!\n\r",ch);
@@ -3023,11 +3047,9 @@ void spell_poison(SPELL_ARGS) {
         } else {
             send_to_char("You cannot poison that.\n\r",ch);
         }
-        return;
     }
-    assert(typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
-    poison_effect (level, ch, victim);
+    else if(NULL != (victim = dynamic_cast<char_data*>(target)))
+	poison_effect (level, ch, victim);
 }
 
 /*** new spell ***/
@@ -3110,8 +3132,7 @@ void spell_earthquake(SPELL_ARGS) {
 
 void spell_call_lightning(SPELL_ARGS) {
     int dam;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(victim && ch);
     assert(level >= 0);
@@ -3185,7 +3206,7 @@ void spell_creep(SPELL_ARGS) {
         return;
     }
 
-    dam=max((word) 100, GET_HIT(ch));
+    dam=max(100, GET_HIT(ch));
     if(!OUTSIDE(ch))
         dam /= 2;
 

@@ -30,7 +30,7 @@ void WhereDirectory(void);
 void search_object(char_data* ch, const GDLIST& obj);
 void search_object(char_data* ch, const obj_data* obj);
 void search_player(char_data* ch);
-void Usage(const char* name);
+void Usage(const char* name) __attribute__((noreturn));
 
 int main(int argc, char** argv)
 {

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:43 $
-*  $Revision: 1.28 $
+*  $Date: 2002/12/12 13:30:49 $
+*  $Revision: 1.29 $
 */
 #include "system.h"
 
@@ -56,13 +56,17 @@ void npc_steal(char_data *ch,char_data *victim) {
     if(!IS_IMMORTAL(victim))
         return;
 
-    if (AWAKE(victim) && (number(0,GET_MAX_LEVEL(ch)) == 0)) {
+    if (AWAKE(victim) && (number(0,GET_MAX_LEVEL(ch)) == 0))
+    {
         act("You discover that $n has $s hands in your wallet.",false,ch,0,victim,TO_VICT);
         act("$n tries to steal gold from $N.",true, ch, 0, victim, TO_NOTVICT);
-    } else {
+    }
+    else
+    {
         /* Steal some gold coins */
-        gold = (int) ((GET_GOLD(victim)*number(1,10))/100);
-        if (gold > 0) {
+        gold = GET_GOLD(victim) * number(1,10) /100;
+        if (gold > 0)
+	{
             GET_GOLD(ch) += gold;
             GET_GOLD(victim) -= gold;
         }

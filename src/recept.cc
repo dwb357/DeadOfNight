@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2003/02/25 06:34:12 $
-*  $Revision: 1.88 $
+*  $Author: smith $
+*  $Date: 2003/03/02 20:46:30 $
+*  $Revision: 1.89 $
 */
 
 #include "system.h"
@@ -305,7 +305,8 @@ base_special_procedure::option_list	player_house::mOptions[] =
 };
 
 bool House(SPEC_ROOM_ARGS) {
-    return special_glue(targ, ch, type, cmd, arg, sp, (player_house*) 0);
+    return special_glue(targ, ch, type, cmd, arg, 
+			sp, reinterpret_cast<player_house*>(0));
 }
 
 /*
@@ -610,10 +611,10 @@ receptionist_object::receptionist_object(char_data* rp, const char*& options)
     }
 
     if(mGuildName) {
-        CGuild* guild = CGuild::FindGuild((const char*) mGuildName);
+        CGuild* guild = CGuild::FindGuild(mGuildName.c_str());
 
         if(!guild)
-            print_log("receptionist: unknown guild: %s", (const char*) mGuildName);
+            print_log("receptionist: unknown guild: %s", mGuildName.c_str());
         else
             mGuild = guild->Number();
     } else
@@ -622,7 +623,7 @@ receptionist_object::receptionist_object(char_data* rp, const char*& options)
 
 bool receptionist(SPEC_MOB_ARGS) {
     return special_glue(targ, ch, type, cmd, arg, sp,
-                        (receptionist_object*) 0);
+                        reinterpret_cast<receptionist_object*>(0));
 }
 
 void drop_unrented(char_data* ch) {
@@ -662,11 +663,12 @@ bool ChargeRent(char_data* ch) {
     char	buf[256];
     int		gold;
     long	time_off = time(0) - ch->logon;
-    double	hours_off = ((double) time_off) / (60. * 60.);
+    double	hours_off = static_cast<double>(time_off) / (60. * 60.);
     double	days_off = hours_off / 24.;
-    char*	type = "";
+    const char*	type = "";
 
-    total_rent = (long) ((double) ch->rent_cost * days_off);
+    total_rent = static_cast<long>(static_cast<double>(ch->rent_cost) * 
+				   days_off);
 
     if(IS_SET(ch->delete_flag, HOUSED))
 	type = " (Check-In)";

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/19 20:09:49 $
-*  $Revision: 1.25 $
+*  $Author: smith $
+*  $Date: 2002/12/12 13:30:48 $
+*  $Revision: 1.26 $
  */
 
 // FIXME:  Unused File.
@@ -152,7 +152,7 @@ static int dm_mult[DM_MAX_TYPE][MAX_LEVEL_IND + 1] = {
         };
 
 static void dm_do_change(char_data* ch, dm_info* info, int rnum);
-static int dm_do_idle(char_data* dm, SpecialProc *sp);
+static int dm_do_idle(char_data* dm, SpecialProc<char_data>* sp);
 static int dm_do_give(char_data* dm,
                       char_data* ch,
                       obj_data* obj,
@@ -168,7 +168,7 @@ static int dm_pick_item(dm_info* info);
 static dm_info* find_dm(char_data* ch);
 
 int dungeon_master(char_data* targ, char_data *ch,
-                   OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+                   OccurType type, int cmd, const void *arg, SpecialProc<char_data> *sp) {
     if(FIGHTING(targ) || GET_POS(targ) < POSITION_RESTING)
         return false;
 
@@ -208,7 +208,7 @@ static dm_info* find_dm(char_data* ch) {
 }
 
 static int dm_do_list(char_data* dm, char_data* ch,
-                      SpecialProc *sp) {
+                      SpecialProc<char_data>* sp) {
     dm_info*		info;
     char		buf2[256];
     int			i;
@@ -245,7 +245,7 @@ static int dm_do_list(char_data* dm, char_data* ch,
 static int dm_do_give(char_data* dm,
                       char_data* ch,
                       obj_data* obj,
-                      SpecialProc *sp) {
+                      SpecialProc<char_data>* sp) {
     dm_info*		info;
 
     if(!(info = find_dm(dm))) {
@@ -303,7 +303,7 @@ toss:
     return true;
 }
 
-static int dm_do_idle(char_data* dm, SpecialProc *sp) {
+static int dm_do_idle(char_data* dm, SpecialProc<char_data>* sp) {
     dm_info*	info;
 
     if(!(info = find_dm(dm)))

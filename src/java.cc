@@ -3,9 +3,9 @@
 *  Usage : java special proc interface
 *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/20 22:20:25 $
-*  $Revision: 1.7 $
+*  $Author: smith $
+*  $Date: 2002/12/12 13:30:44 $
+*  $Revision: 1.8 $
 ************************************************************************* */
 
 #include "system.h"
@@ -234,7 +234,7 @@ jobject JavaInteger(int value) {
 
 int java(game_data* targ, char_data *ch,
          OccurType type, CmdType cmd, const void *arg,
-         SpecialProc *sp) {
+         SpecialProc<game_data> *sp) {
     // extract the actual java object
     jmethodID	method;
     jclass	clazz;

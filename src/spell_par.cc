@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:13 $
+*  $Revision: 1.79 $
  ************************************************************************* */
 
 #include "system.h"
@@ -16,6 +16,7 @@
 #ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
+#include <typeinfo>
 
 #include "structs.h"
 #include "config.h"
@@ -548,7 +549,7 @@ void do_myspells(COMMAND_ARGS) {
                 (GET_SKILL(ch, spell->skill) > 0) &&
                 spell->type() == SPELL_TYPE_SPELL)
             sb.printf("%-20s  Mana: %3d, %s\n\r",
-                      (const char*) spell->name, USE_MANA(ch, spell),
+                      spell->name, USE_MANA(ch, spell),
                       how_good(GET_SKILL(ch, spell->skill)));
     }
 
@@ -673,9 +674,8 @@ void do_cast(COMMAND_ARGS) {
 
         if (!IS_IMMORTAL(ch))
             WAIT_STATE(ch, spell->beats);
-        tar_char=NULL;
-        if(target&& typeid(*target)==typeid(char_data))
-            tar_char=(char_data*) target;
+
+	tar_char = dynamic_cast<char_data*>(target);
 
         if(IS_SET(spell->targets, TAR_VIOLENT) && tar_char && tar_char != ch) {
             if(!ch->fighting)
@@ -728,7 +728,8 @@ bool spell_target(char_data* ch,
             *target = ch;
         } else if(IS_SET(targets, TAR_CHAR_ROOM) &&
                   (*target = get_char_room_vis(ch, name))) {
-            char_data* tar_ch = (char_data*) *target; // safe since get_char_room called.
+	    // safe since get_char_room called.
+            char_data* tar_ch = dynamic_cast<char_data*>(*target);
             if((tar_ch != ch) &&		// not me
                     ((tar_ch)->attackers > 6 &&
                      ch->fighting != (tar_ch)->Ident())) {
@@ -769,7 +770,7 @@ bool spell_target(char_data* ch,
         				   make sure it's ok to cast magic
         				   at them. */
     {
-        char_data* tar_char = (char_data*) *target;
+        char_data* tar_char = reinterpret_cast<char_data*>(*target);
         if((tar_char != ch) &&
                 !CanHurt(ch, tar_char) &&
                 IS_SET(targets, TAR_VIOLENT)) {
@@ -844,16 +845,16 @@ void do_dispel(COMMAND_ARGS) {
 
     snum = -1;
     if(*targ) {
-        tar = (game_data*) get_char_room_vis(ch, targ, has_an_affect_of_chars);
+        tar = get_char_room_vis(ch, targ, has_an_affect_of_chars);
         if(!tar) {
             count = 0;
-            tar = (game_data*) get_char_vis_world(ch, targ, &count, has_an_affect_of_chars);
+            tar = get_char_vis_world(ch, targ, &count, has_an_affect_of_chars);
             if(!tar) {
                 count = 0;
-                tar = (game_data*) get_obj_vis_world(ch, targ, &count, has_an_affect_of_chars);
+                tar = get_obj_vis_world(ch, targ, &count, has_an_affect_of_chars);
                 if(!tar) {
                     count = 0;
-                    tar = (game_data*) get_room_vis_world(ch, targ, &count, has_an_affect_of_chars);
+                    tar = get_room_vis_world(ch, targ, &count, has_an_affect_of_chars);
                     if (!tar) {
                         send_to_char("You know nothing appropriate.\n\r", ch);
                         return;

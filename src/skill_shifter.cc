@@ -2,8 +2,8 @@
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:40 $
-*  $Revision: 1.78 $
+*  $Date: 2002/12/12 13:30:46 $
+*  $Revision: 1.79 $
 */
 #include "system.h"
 
@@ -52,7 +52,7 @@ void do_form(COMMAND_ARGS) {
             { "claws",   TYPE_CLAW },
             { "axes",    TYPE_CLEAVE },
             { "whips",   TYPE_WHIP },
-            { (const char*) 0,         0 }
+            { 0 }
         };
 
     int i;
@@ -75,7 +75,7 @@ void do_form(COMMAND_ARGS) {
     if(is_abbrev(name, "help")) {
         send_to_char("The following forms are possible:\n\r",ch);
         for(ptr = forms ; ptr->name ; ptr++) {
-            print_ch(ch, "%s\n\r", (const char*) ptr->name);
+            print_ch(ch, "%s\n\r", ptr->name);
         }
         return;
     }
@@ -130,7 +130,7 @@ void do_form(COMMAND_ARGS) {
                APPLY_ATTACK_TYPE, ptr->att_type, 0,
                APPLY_LAST);
 
-    print_ch(ch, "Your arms and hands melt and shift, reforming as deadly %s!\n\r", (const char*) ptr->name);
+    print_ch(ch, "Your arms and hands melt and shift, reforming as deadly %s!\n\r", ptr->name);
     act("$n's arms and hands melt and shift, reforming as deadly $T!",
         true,ch,0,ptr->name,TO_ROOM);
 

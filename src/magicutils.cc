@@ -3,9 +3,9 @@
 *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:57:37 $
-*  $Revision: 1.45 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:39 $
+*  $Revision: 1.46 $
 */
 
 #include "system.h"
@@ -118,9 +118,9 @@ void SwitchStuff( char_data *giver, char_data *taker) {
     /*
      *  transfer hunger/thirst conditions
      */
-    taker->conditions[FULL] = max(giver->conditions[FULL], (byte) 1);
-    taker->conditions[THIRST] = max(giver->conditions[THIRST], (byte) 1);
-    taker->conditions[DRUNK] = max(giver->conditions[DRUNK], (byte) 0);
+    taker->conditions[FULL] = max(giver->conditions[FULL], 1);
+    taker->conditions[THIRST] = max(giver->conditions[THIRST], 1);
+    taker->conditions[DRUNK] = max(giver->conditions[DRUNK], 0);
 
     /*
      *  set the timer to 0 to avoid any autorent timer conflictions...
@@ -255,7 +255,7 @@ void identify(char_data* ch, obj_data* obj) {
 
     case ITEM_WEAPON:
         print_ch(ch, "Damage: %s for %ldd%ld\n\r",
-                 (const char*) attack_hit_text[obj->value[3]].plural,
+                 attack_hit_text[obj->value[3]].plural,
                  obj->value[1], obj->value[2]);
         break;
 

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author$							  *
-*  $Date$						  *
-*  $Revision$							  *
+*  $Author: dwb $							  *
+*  $Date: 2003/02/25 06:34:13 $						  *
+*  $Revision: 1.205 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -717,10 +717,10 @@ void slog(const char *str) {
 
 /* Calculate the REAL time passed over the last t2-t1 centuries (secs) */
 time_info_data real_time_passed(time_t t2, time_t t1) {
-    long secs;
+    time_t secs;
     time_info_data now;
 
-    secs = (long) (t2 - t1);
+    secs = t2 - t1;
 
     now.hours = (secs/SECS_PER_REAL_HOUR) % 24;	/* 0..23 hours */
     secs -= SECS_PER_REAL_HOUR*now.hours;
@@ -736,10 +736,10 @@ time_info_data real_time_passed(time_t t2, time_t t1) {
 
 /* Calculate the MUD time passed over the last t2-t1 centuries (secs) */
 time_info_data mud_time_passed(time_t t2, time_t t1) {
-    long secs;
+    time_t secs;
     time_info_data now;
 
-    secs = (long) (t2 - t1);
+    secs = t2 - t1;
 
     now.hours = (secs/SECS_PER_MUD_HOUR) % 24; /* 0..23 hours */
     secs -= SECS_PER_MUD_HOUR*now.hours;
@@ -885,7 +885,7 @@ void RoomSave(char_data *ch, int start, int end, const char *fname) {
         }
 
         if (rp->room_flags & TUNNEL) {
-            fprintf(fp, " %d ", (int)rp->moblim);
+            fprintf(fp, " %d ", rp->moblim);
         }
 
         fprintf(fp,"\n");
@@ -955,7 +955,8 @@ void RoomLoad(char_data *ch, int start, int end, const char *fname) {
     bool found = false;
     int x;
     long vnum;
-    char buf[256], *ptr;
+    char buf[256];
+    const char *ptr;
     room_data *rp, *dummy;
 
     snprintf(buf, sizeof(buf),  "world/%s", fname ? fname : GET_IDENT(ch).c_str());
@@ -974,7 +975,7 @@ void RoomLoad(char_data *ch, int start, int end, const char *fname) {
 
         if(*ptr == '#') {
             ptr++;
-            if(!parse_number(buf, "vnum", vnum, (const char**) &ptr, &vnum)) {
+            if(!parse_number(buf, "vnum", vnum, &ptr, &vnum)) {
                 log("while looking for next room");
                 continue;
             }
@@ -1012,7 +1013,7 @@ void RoomLoad(char_data *ch, int start, int end, const char *fname) {
             break;
         else {
             if((ptr = strchr(buf, '\n')) != 0)
-                *ptr = 0;
+                *const_cast<char*>(ptr) = 0;
             print_ch(ch, "after #%ld, skipping: \"%s\"\n\r", vnum, buf);
         }
     }
@@ -1469,8 +1470,7 @@ void DevelopHatred(char_data *ch, char_data *v) {
     diff /= 20;
 
     if (GET_MAX_HIT(ch)) {
-        patience = (int) (100 * ((double) GET_HIT(ch) /
-                                 (double) GET_MAX_HIT(ch)));
+        patience = 100 * GET_HIT(ch) / GET_MAX_HIT(ch);
     } else {
         patience = 10;
     }
@@ -2311,7 +2311,7 @@ void boot_players(const char* dir) {
 		     wizard_titles[i],
 		     (lev.size() > 1) ? "s" : "",
 		     i,
-		     (int) lev.size());
+		     static_cast<int>(lev.size()));
             wizlist.center(buf, 78);
 	    wizlist.append("\n\r");
 
@@ -2347,8 +2347,7 @@ int GetDamage(obj_data *w, char_data *ch) {
     switch(w->type_flag) {
     case ITEM_WEAPON:
     case ITEM_MISSILE:
-        ave = (int) (((double) w->value[2]/2.0 + 0.5) *
-                     (double) w->value[1]);
+	ave = (w->value[1] * (w->value[2] + 1)) / 2;
         break;
 
     case ITEM_FIREWEAPON:
@@ -2397,7 +2396,7 @@ int GetHandDamage(char_data *ch) {
     num  = ch->damnodice;
     size = ch->damsizedice;
 
-    ave = (int) (((double) size/2.0 + 0.5) * (double) num);
+    ave = (num * (size + 1)) / 2;
 
     /*
        check for immunity:
@@ -2618,7 +2617,7 @@ void blacklist_t::Save(const char* file) {
     }
 
     for(iterator it = begin() ; it != end() ; ++it)
-        stream << (const char*) (*it).first << "\t" << (*it).second << endl;
+        stream << (*it).first << "\t" << (*it).second << endl;
 }
 
 void blacklist_t::Add(const char* name, long deadline) {
@@ -2655,9 +2654,9 @@ void do_blacklist(COMMAND_ARGS) {
 
                 sb.printf("%2d/%02d/%2d %-15.15s ",
                           tm->tm_mon + 1, tm->tm_mday, tm->tm_year % 100,
-                          (const char*) (*it).first);
+                          (*it).first.c_str());
             } else
-                sb.printf(" Forever %-15.15s ", (const char*)(*it).first);
+                sb.printf(" Forever %-15.15s ", (*it).first.c_str());
 
             if(++col == 3) {
                 sb.printf("\n\r");
@@ -2939,7 +2938,7 @@ void	RaiseUndead(void) {
 
     vector<dword>::iterator rn;
 
-    print_log("Creating undead in %d rooms", (int) death_rooms.size());
+    print_log("Creating undead in %d rooms", static_cast<int>(death_rooms.size()));
 
     for(rn = death_rooms.begin() ; rn != death_rooms.end() ; rn++) {
         room_data*	rp = real_roomp(*rn);

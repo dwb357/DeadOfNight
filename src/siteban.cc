@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:12 $
+*  $Revision: 1.43 $
 ************************************************************************* */
 
 #include "system.h"
@@ -177,7 +177,7 @@ bool SiteBan::allow(CheckBans check,
         for(it = gAllows.begin() ; it != gAllows.end() ; ++it)
             if(wild_cmp((**it).mSite, site)) {
                 print_log("connection(%s) allowed by %s",
-                          site, (const char*) (**it).mSite);
+                          site, (**it).mSite.c_str());
                 return true;
             }
 
@@ -186,7 +186,7 @@ bool SiteBan::allow(CheckBans check,
                     !(**it).mName &&
                     (**it).mTrust == -1) {
                 print_log("connection(%s) denied by %s",
-                          site, (const char*) (**it).mSite);
+                          site, (**it).mSite.c_str());
                 return false;
             }
         }
@@ -205,7 +205,7 @@ bool SiteBan::allow(CheckBans check,
         if((**it).applies(site, name, trust)) {
             print_log("%s(%s) allowed by %s",
                       check == checkCreate ? "create" : "login",
-                      site, (const char*) (**it).mSite);
+                      site, (**it).mSite.c_str());
             return true;
         }
 
@@ -214,7 +214,7 @@ bool SiteBan::allow(CheckBans check,
         if((**it).applies(site, name, trust)) {
             print_log("%s(%s) denied by %s",
                       check == checkCreate ? "create" : "login",
-                      site, (const char*) (**it).mSite);
+                      site, (**it).mSite.c_str());
             return false;
         }
 
@@ -301,10 +301,10 @@ gobble:
 }
 
 bool SiteBan::write(ostream& str) const {
-    str << (mAllow ? "allow " : "deny ") << (const char*) mSite << ' ' << mTrust;
-    str << ' ' << (mName ? (const char*) mName : "*");
+    str << (mAllow ? "allow " : "deny ") << mSite << ' ' << mTrust;
+    str << ' ' << (mName ? mName : "*");
     if(mComment)
-        str << ' ' << (const char*) mComment;
+        str << ' ' << mComment;
 
     return true;
 }

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:12 $
+*  $Revision: 1.95 $
 */
 #include "system.h"
 
@@ -78,7 +78,7 @@ bool pet_shops(SPEC_ROOM_ARGS) {
             return true;
         }
 
-        argument = one_argument((const char *)arg, buf);
+        argument = one_argument(reinterpret_cast<const char*>(arg), buf);
         only_argument(argument, pet_name);
         /* Pet_Name is for later use when I feel like it */
 
@@ -175,7 +175,7 @@ bool dump(SPEC_ROOM_ARGS) {
     if(type != occurCommand || cmd != cmdDrop)
         return false;
 
-    do_drop(ch, (const char *) arg, cmdDrop);
+    do_drop(ch, reinterpret_cast<const char*>(arg), cmdDrop);
 
     value = 0;
 
@@ -188,7 +188,7 @@ bool dump(SPEC_ROOM_ARGS) {
             if((k->cost <= 0) || (k->type_flag == ITEM_SCROLL))
                 value += 1;
             else
-                value += bound(1, (int) k->cost / 4, 1000);
+                value += bound(1l, k->cost / 4, 1000l);
 
             extract_obj(k);
         } else {
@@ -223,7 +223,7 @@ bool Donation(SPEC_ROOM_ARGS) {
     if ((type != occurCommand) || ((cmd != cmdGet) && (cmd != cmdTake)))
         return false;
 
-    tmp = one_argument((const char *)arg, check);
+    tmp = one_argument(reinterpret_cast<const char*>(arg), check);
 
     if (*check) {
         if (strncmp(check, "all", 3)==0) {
@@ -259,13 +259,13 @@ bool feed_lock(SPEC_ROOM_ARGS) {
     if ((type != occurCommand) || (cmd != cmdUnlock))
         return false;
 
-    if(find_container(ch, (const char *) arg, NULL, &door))
+    if(find_container(ch, reinterpret_cast<const char*>(arg), NULL, &door))
         return false;
     exit = EXIT(real_roomp(ch->in_room), door);
     if (!(obj=find_key(ch, exit->key)))
         return false;
     if (IS_SET(exit->exit_info, EX_LOCKED)) {
-        do_unlock(ch, (const char *)arg, cmdUnlock);
+        do_unlock(ch, reinterpret_cast<const char *>(arg), cmdUnlock);
         act("The Lock looks at $p.\n\rthe Lock grins evily.\n\r\n\r",
             true,ch,obj,0,ACT_TO_ROOM|ACT_TO_CHAR);
         act("Hey!. The Lock has eaten $p.\n\r",
@@ -375,7 +375,7 @@ bool bank (SPEC_ROOM_ARGS) {
     if(type != occurCommand || (cmd != cmdDeposit && cmd != cmdWithdraw && cmd != cmdBalance))
         return false;
 
-    money = atoi((const char *) arg);
+    money = atoi(reinterpret_cast<const char *>(arg));
 
     if (IS_NPC(ch)) {
         send_to_char("I'm sorry, but we don't deal with monsters!  Shoo!\n\r",
@@ -459,7 +459,7 @@ bool pawnshop (SPEC_ROOM_ARGS) {
         break;
 
     case cmdValue:
-        only_argument((const char *) arg, argm);
+        only_argument(reinterpret_cast<const char *>(arg), argm);
         if(!(*argm)) {
             send_to_char("What do you want to value??\n\r", ch);
             return true;
@@ -477,8 +477,8 @@ bool pawnshop (SPEC_ROOM_ARGS) {
         }
 
         cost = temp1->cost;
-        vone = (int)(cost*.15);
-        vtwo = (int)(cost*.31);
+        vone = static_cast<int>(cost*.15);
+        vtwo = static_cast<int>(cost*.31);
 
         if(vtwo>100000)
             vtwo=100000;	/* max of 100k for any single item */
@@ -493,7 +493,7 @@ bool pawnshop (SPEC_ROOM_ARGS) {
         break;
 
     case cmdSell:
-        only_argument((const char *) arg, argm);
+        only_argument(reinterpret_cast<const char *>(arg), argm);
 
         if(!(*argm)) {
             send_to_char("What do you want to pawn??\n\r", ch);
@@ -620,7 +620,7 @@ void LoadRoomObjects(room_data* rp)
 	if(node->getNodeType() == DOMNode::ELEMENT_NODE &&
 	   0 == XMLString::compareString(node->getNodeName(), objEltName))
 	{
-	    obj_data*	obj = new obj_data((DOMElement*) node);
+	    obj_data*	obj = new obj_data(dynamic_cast<DOMElement*>(node));
 	   
 	    obj_to_world(obj, true);
 	    obj_to_room(obj, rp->number);
@@ -630,7 +630,7 @@ void LoadRoomObjects(room_data* rp)
 
 class rs_event_t : public event_t {
 public:
-    rs_event_t(dword room, SpecialProc* proc) :
+    rs_event_t(dword room, SpecialProc<room_data>* proc) :
     event_t("room saver: %ld", room) {
         m_room = room;
         m_proc = proc;
@@ -650,8 +650,8 @@ public:
     }
 
 private:
-    dword		m_room;
-    SpecialProc*	m_proc;
+    dword			m_room;
+    SpecialProc<room_data>*	m_proc;
 };
 
 bool room_saver(SPEC_ROOM_ARGS) {
@@ -660,7 +660,7 @@ bool room_saver(SPEC_ROOM_ARGS) {
     switch(type) {
     case occurDelete:
         if(sp->extra) {
-            delete (rs_event_t*) sp->extra;
+            delete reinterpret_cast<rs_event_t*>(sp->extra);
             sp->extra = 0;
         }
         break;
@@ -672,7 +672,8 @@ bool room_saver(SPEC_ROOM_ARGS) {
         break;
 
     case occurDropped: {
-            const obj_data* obj_tmp = (const obj_data*) arg;
+            const obj_data* obj_tmp =
+		reinterpret_cast<const obj_data*>(arg);
             obj_data* obj = const_cast<obj_data*>(obj_tmp);
             
             if(obj->type_flag == ITEM_CONTAINER) {
@@ -710,7 +711,7 @@ bool room_saver(SPEC_ROOM_ARGS) {
         if(!loading && !sp->extra) {
             rs_event_t*	event = new rs_event_t(targ->number, sp);
             event->queue(next_pulse(1), true);
-            sp->extra = (dword) event;
+            sp->extra = reinterpret_cast<dword>(event);
         }
         return true;
 
@@ -803,7 +804,7 @@ public:
 
     virtual bool Huh(SPEC_CLASS_ROOM_ARGS) {
         char buf[256];
-        const char* argument = (const char*) arg;
+        const char* argument = reinterpret_cast<const char*>(arg);
 
         // check if this is an arbitrary command
         if(mCmdNo != cmd_fake || mCommand == NULL)
@@ -833,7 +834,7 @@ public:
     }
 
     virtual bool Command(SPEC_CLASS_ROOM_ARGS) {
-        const char* argument = (const char*) arg;
+        const char* argument = reinterpret_cast<const char*>(arg);
 
         if(mCmdNo == cmd_fake || cmd != mCmdNo)
             return false;
@@ -998,7 +999,8 @@ password_room::password_room(room_data* rp, const char*& options)
 }
 
 bool password(SPEC_ROOM_ARGS) {
-    return special_glue(targ, ch, type, cmd, arg, sp, (password_room*) 0);
+    return special_glue(targ, ch, type, cmd, arg, 
+			sp, reinterpret_cast<password_room*>(0));
 }
 
 class magic_path_room : public special_procedure<room_data> {
@@ -1173,7 +1175,8 @@ magic_path_room::magic_path_room(room_data* rp, const char*& options)
 }
 
 bool magic_path(SPEC_ROOM_ARGS) {
-    return special_glue(targ, ch, type, cmd, arg, sp, (magic_path_room*) 0);
+    return special_glue(targ, ch, type, cmd, arg, 
+			sp, reinterpret_cast<magic_path_room*>(0));
 }
 
 bool kill_shift(SPEC_ROOM_ARGS) {

@@ -7,35 +7,34 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/02/25 06:34:13 $
-*  $Revision: 1.108 $
+*  $Author: smith $
+*  $Date: 2003/03/02 20:46:30 $
+*  $Revision: 1.109 $
  ************************************************************************* */
 
 #include <sys/types.h>
-#include <typeinfo>
 
 #if !defined(__GNUC__) || __GNUC__ < 2 || (__GNUC_MINOR__ < 6 && __GNUC__ == 2)
 typedef ubyte bool;
 #endif
 
-typedef long	GAMEDATA;
-typedef long 	EVENTDATA;
-typedef dword	experience_t;
-
 #include <cstdio>
-#include "util_mem.h"
-
-#include "sstring.h"
-#include "values.h"
-
 #include <vector>
 #include <algorithm>
 #include <list>
 #include <deque>
 #include <map>
-#include "CAliases.h"
 
+typedef long	GAMEDATA;
+typedef long 	EVENTDATA;
+typedef dword	experience_t;
+
+#include "util_mem.h"
+#include "sstring.h"
+#include "values.h"
+#include "occur_types.h"
+#include "CAliases.h"
+#include "cmdtab.h"
 
 #define MAX_STRING_LENGTH   4096
 #define MAX_INPUT_LENGTH     160
@@ -71,25 +70,37 @@ public:
 class DOMElement;
 class DOMDocument;
 
+template <typename __type>
 class SpecialProc {
 public:
-    SpecialProc(const char* iName, dword iInterest,
-                dword iExtra, void* iProc) {
-        name = iName;
-        proc = iProc;
-        interest = iInterest;
-        extra = iExtra;
+    typedef bool (*__proc)(__type* targ,
+			   char_data* ch,
+			   OccurType type,
+			   CmdType cmd,
+			   const void* arg,
+			   SpecialProc<__type>* sp);
+
+    SpecialProc(const char* iName,
+		dword iInterest,
+                dword iExtra,
+		__proc iProc)
+        : name(iName),
+	  proc(iProc),
+	  interest(iInterest),
+	  extra(iExtra)
+    {
     }
-    SpecialProc(const SpecialProc& iSrc) {
-        name = iSrc.name;
-        proc = iSrc.proc;
-        interest = iSrc.interest;
-        extra = iSrc.extra;
+    SpecialProc(const SpecialProc& iSrc)
+        : name(iSrc.name),
+	  proc(iSrc.proc),
+	  interest(iSrc.interest),
+	  extra(iSrc.extra)
+    {
     }
     ~SpecialProc(void) {}
 
     sstring_t		name;
-    void*		proc;	// type checked BEFORE we create
+    __proc		proc;
     dword		interest;
     dword		extra;
 };
@@ -359,7 +370,7 @@ public:
     EVENTDATA   corpse_timer;
     EVENTDATA   sound_timer;
 
-    vector<SpecialProc>	specials;
+    vector<SpecialProc<obj_data> >	specials;
 
     void		set_modified(void);
 
@@ -464,7 +475,7 @@ public:
     room_direction_data *dir_option[6]; /* Directions           */
     FLAGS room_flags;		/* DEATH,DARK ... etc                 */
 
-    vector<SpecialProc> specials;	// special proc list
+    vector<SpecialProc<room_data> > specials;	// special proc list
 
     GDLIST contents;		/* List of items in room              */
     GDLIST people;	
@@ -686,7 +697,7 @@ public:
 
     GAMEDATA			reply_to;
 
-    vector<SpecialProc>		specials;
+    vector<SpecialProc<char_data> >		specials;
 
     sstring_t			notes;
 

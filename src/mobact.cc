@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:39 $
-*  $Revision: 1.53 $
+*  $Date: 2002/12/12 13:30:45 $
+*  $Revision: 1.54 $
  ************************************************************************* */
 
 #include "system.h"
@@ -563,7 +563,7 @@ bool go_direction(char_data *ch, int dir, int tracking) {
             return false;
     }
     if (!IS_SET(EXIT(rp,dir)->exit_info, EX_CLOSED)) {
-        do_move(ch, "", (CmdType) (dir+1));
+        do_move(ch, "", static_cast<CmdType>(dir+1));
         return true;
     } else if ( IsHumanoid(ch) && !IS_SET(EXIT(rp,dir)->exit_info, EX_LOCKED) ) {
         open_door(ch, dir);

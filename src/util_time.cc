@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1996 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2002/06/12 08:32:19 $						  *
-*  $Revision: 1.11 $							  *
+*  $Author: smith $							  *
+*  $Date: 2002/11/09 16:38:43 $						  *
+*  $Revision: 1.12 $							  *
 */
 
 #include "system.h"
@@ -48,7 +48,8 @@ timeval timeadd(timeval a, timeval b) {
 }
 
 double tv_double(timeval a) {
-    return (double) a.tv_sec + (double) a.tv_usec / 1000000.;
+    return (static_cast<double>(a.tv_sec) +
+	    static_cast<double>(a.tv_usec) / 1000000.);
 }
 
 void tr_reset(time_record* rec, const char* name) {
@@ -73,7 +74,7 @@ void tr_end(time_record* rec) {
 
 double tr_average(time_record* rec) {
     if(rec->count)
-        return tv_double(rec->time) / (double) rec->count;
+        return tv_double(rec->time) / static_cast<double>(rec->count);
     else
         return 0.;
 }

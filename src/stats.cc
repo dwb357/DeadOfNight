@@ -1,9 +1,9 @@
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $							  *
-*  $Date: 2002/05/24 14:58:21 $						  *
-*  $Revision: 1.9.2.1 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/06/12 08:32:19 $						  *
+*  $Revision: 1.10 $							  *
 */
 #include "system.h"
 
@@ -32,7 +32,9 @@ static int collector_running = 0;
 extern "C" {
 #endif
 
+#ifndef HAVE_UNISTD_H
     int unlink(const char*);
+#endif
 
 #ifdef __cplusplus
 };

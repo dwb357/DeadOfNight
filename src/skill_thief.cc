@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:12 $
+*  $Revision: 1.69 $
 */
 #include "system.h"
 
@@ -328,7 +328,7 @@ void do_backstab(COMMAND_ARGS) {
     if(ch->fighting == victim->Ident()) {
         if (!victim->binded_by &&
                 AWAKE(victim) &&
-                number(1,99) <= (100/max((byte) 1, victim->attackers))) {
+                number(1,99) <= (100/max(1, victim->attackers))) {
             act("$N is infuriated by your attack and turns to face you!",
                 false, ch, 0, victim, TO_CHAR);
             act("$N is infuriated and turns to face $n!",
@@ -664,7 +664,7 @@ void do_steal(COMMAND_ARGS) {
         }
     } else {
         /* Steal some gold coins */
-        gold = (int) ((GET_GOLD(victim)*number(1,10))/100);
+        gold = GET_GOLD(victim) * number(1,10) / 100;
         if (gold > 0) {
             GET_GOLD(ch) += gold;
             GET_GOLD(victim) -= gold;
@@ -848,7 +848,7 @@ int search_exit(char_data* ch, room_data* rp,
             seen = number(1,100) < chance;
             if(seen) {
                 print_ch(ch, "You find a secret exit to the %s.\n\r",
-                         (const char*) dirs[dir]);
+                         dirs[dir]);
                 found++;
             }
         }
@@ -860,13 +860,13 @@ int search_exit(char_data* ch, room_data* rp,
             else if((dest->room_flags & DEATH) &&
                     (number(1, 100) < chance)) {
                 print_ch(ch, "You find a fatal trap to the %s.\n\r",
-                         (const char*) dirs[dir]);
+                         dirs[dir]);
                 found++;
             } else if((dest->tele_targ > 0) &&
                       (dest->tele_time > 0) &&
                       (number(1, 100) < chance)) {
                 print_ch(ch, "You find a shifting mechanism near the %s.\n\r",
-                         (const char*) dirs[dir]);
+                         dirs[dir]);
                 found++;
             }
         }
@@ -939,7 +939,7 @@ void do_climb(COMMAND_ARGS) {
             desc = exit->keyword;
         else {
             desc = buf;
-            snprintf(buf, sizeof(buf), "the exit to the %s", (const char*) dirs[dir]);
+            snprintf(buf, sizeof(buf), "the exit to the %s", dirs[dir]);
         }
 
         act("You scale $T.", false, ch, NULL, desc, TO_CHAR);
@@ -956,7 +956,7 @@ void do_climb(COMMAND_ARGS) {
                 desc = exit->keyword;
             else {
                 desc = buf;
-                snprintf(buf, sizeof(buf), "the exit to the %s", (const char*) dirs[dir]);
+                snprintf(buf, sizeof(buf), "the exit to the %s", dirs[dir]);
             }
 
             act("$n drops down from $T.", true, ch, NULL, desc, TO_ROOM);

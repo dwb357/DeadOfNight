@@ -6,9 +6,9 @@
 *		      robert@diku.dk (Robert Martin-Legene),             *
 *                           DikuMud is a copyright (c) of the Diku Group *
 *									  *
-*  $Author$							  *
-*  $Date$						  *
-*  $Revision$							  *
+*  $Author: dwb $							  *
+*  $Date: 2003/02/25 06:34:13 $						  *
+*  $Revision: 1.25 $							  *
 \************************************************************************/
 
 #include "system.h"
@@ -140,7 +140,7 @@ void do_whod (COMMAND_ARGS)
     if (!*buf)
     {
         send_to_char("Current WHOD mode:\n\r------------------\n\r", ch);
-        snprintbit((long) whod_mode,modes, buf,sizeof(buf));
+        snprintbit(whod_mode,modes, buf,sizeof(buf));
         strncat(buf,"\n\r",sizeof(buf));
         send_to_char(buf,ch);
         return;
@@ -279,8 +279,9 @@ void whod_loop(void)
         if (FD_ISSET(whod_socket,&in)) 
 	{
             size = sizeof(newaddr);
-            if((whod_request = accept(whod_socket,
-				      (sockaddr*) &newaddr, &size)) < 0) 
+            if((whod_request = accept(whod_socket, 
+				      reinterpret_cast<sockaddr*>(&newaddr),
+				      &size)) < 0) 
 	    {
                 perror("WHOD - Accept");
                 return;
@@ -288,7 +289,9 @@ void whod_loop(void)
 
             /* find info */
             size = sizeof(newaddr);
-            if(getpeername(whod_request, (sockaddr*) &newaddr, &size) < 0)
+            if(getpeername(whod_request,
+			   reinterpret_cast<sockaddr*>(&newaddr),
+			   &size) < 0)
 	    {
                 perror("getpeername");
 		close(whod_request);

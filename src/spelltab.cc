@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:43 $
-*  $Revision: 1.67 $
+*  $Author: sedmonds $
+*  $Date: 2003/03/04 04:29:53 $
+*  $Revision: 1.68 $
  */
 
 #include "system.h"
@@ -65,8 +65,8 @@ void spell_info::MakeList(void) {
 void spell_info::Register(spell_info* spell) {
     MakeList();
 
-    if(spell->skill < 0 || spell->skill >= (int) spell_list->size()) {
-        print_log("Illegal spell #%d: %s", spell->skill, (const char*) spell->name);
+    if(spell->skill < 0 || spell->skill >= static_cast<int>(spell_list->size())) {
+        print_log("Illegal spell #%d: %s", spell->skill, spell->name);
         return;
     }
 
@@ -74,7 +74,7 @@ void spell_info::Register(spell_info* spell) {
 
     if(*it && (*it != spell)) {
         print_log("Duplicate spell #%d: %s != %s",
-                  spell->skill, (const char*) spell->name, (const char*) (*it)->name);
+                  spell->skill, spell->name, (*it)->name);
     }
 
     (*spell_list)[spell->skill] = spell;
@@ -87,8 +87,8 @@ void spell_info::Unregister(spell_info* spell) {
     if(!spell_list)
         return;
 
-    if(spell->skill < 0 || spell->skill >= (int) spell_list->size()) {
-        print_log("Illegal spell #%d: %s", spell->skill, (const char*)spell->name);
+    if(spell->skill < 0 || spell->skill >= static_cast<int>(spell_list->size())) {
+        print_log("Illegal spell #%d: %s", spell->skill, spell->name);
         return;
     }
 
@@ -114,7 +114,7 @@ spell_info::iterator	spell_info::end(void) {
 spell_info* spell_info::SpellByNumber(int iNumber) {
     if(!spell_list)
         return NULL;
-    else if(iNumber >= 0 && iNumber < (int) spell_list->size())
+    else if(iNumber >= 0 && iNumber < static_cast<int>(spell_list->size()))
         return (*spell_list)[iNumber];
     else
         return NULL;
@@ -122,7 +122,7 @@ spell_info* spell_info::SpellByNumber(int iNumber) {
 
 spell_info* spell_info::SpellByName(const char* name, bool* oAmbig) {
     iterator	it;
-    int		len = strlen(name);
+    size_t	len = strlen(name);
     spell_info*	found = NULL;
 
     if(oAmbig)
@@ -131,12 +131,12 @@ spell_info* spell_info::SpellByName(const char* name, bool* oAmbig) {
     for(it = spell_list->begin() ; it != spell_list->end() ; ++it) {
         spell_info*	info = *it;
         if(info) {
-            int		match;
+            size_t	match;
 
             /* check for exact, full match */
             if((match = matchlen(name, info->name)) == len) {
                 /* exact match? */
-		if((int) strlen(info->name) == len)
+		if(strlen(info->name) == len)
                     return info;
 
                 /* partial match */
@@ -213,9 +213,9 @@ staff:
         print_log("Screw-up in do_spell : spell=%d, type=%d", skill, type);
         return;
     }
-    char_data* victim=NULL;
-    if (target && typeid(*target)==typeid(char_data))
-        victim=(char_data*) target;
+
+    char_data* victim = dynamic_cast<char_data*>(target);
+
     if(IS_SET(targets, TAR_VIOLENT) &&
             !IS_SET(targets, TAR_AREA) &&
             (ch != victim) &&

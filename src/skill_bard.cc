@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/12/12 13:30:46 $
-*  $Revision: 1.82 $
+*  $Date: 2003/01/20 01:54:22 $
+*  $Revision: 1.83 $
 */
 #include "system.h"
 
@@ -197,7 +197,7 @@ public:
 #define GETN(fld) \
 { \
     long tmp; \
-    if(!parse_number("song file", #fld, vnum, (const char**) &ptr, &tmp)) \
+    if(!parse_number("song file", #fld, vnum, &ptr, &tmp)) \
 	break; \
     fld = tmp; \
 }
@@ -217,7 +217,7 @@ retry:
         if(buf[0] != '#')
             log_expect(file, vnum, "#", buf);
 
-        char* ptr = buf + 1;
+        const char* ptr = buf + 1;
         GETN(vnum);
 
         SongInfo*	song = find(vnum);
@@ -287,7 +287,7 @@ retry:
         if(buf[0] != '#')
             log_expect(file, vnum, "#", buf);
 
-        char* ptr = buf + 1;
+        const char* ptr = buf + 1;
         GETN(vnum);
 
         // get the info!
@@ -526,20 +526,22 @@ void unload_songs(const char* file) {
 }
 
 SongInfo* SongInfo::find(const char* name) {
-    SongInfo*	song = (SongInfo*) spell_info::SpellByName(name, NULL);
+    SongInfo*	song = reinterpret_cast<SongInfo*>(spell_info::SpellByName(name, NULL));
 
     return (song && song->type() == SPELL_TYPE_SONG) ? song : 0;
 }
 
 SongInfo* SongInfo::find(int num) {
-    SongInfo*	song = (SongInfo*) spell_info::SpellByNumber(num);
+    SongInfo*	song = reinterpret_cast<SongInfo*>(spell_info::SpellByNumber(num));
 
     return (song && song->type() == SPELL_TYPE_SONG) ? song : 0;
 }
 
 
 bardic_event_t::bardic_event_t(char_data* singer, SongInfo* song, int line)
-        : event_t("sing: %s %s", GET_NAME(singer).c_str(), (const char*) song->title) {
+        : event_t("sing: %s %s",
+		  GET_NAME(singer).c_str(),
+		  song->title.c_str()) {
     m_song = song;
     m_line = line;
     m_singer = singer->Ident();
@@ -665,8 +667,8 @@ void bardic_event_t::process(int now) {
 
     // sing it baby!
     if(*line) {
-        act("You sing '$T'", false, ch, NULL, (const char*) line, TO_CHAR);
-        act("$n sings '$T'", false, ch, NULL, (const char*) line, TO_ROOM);
+        act("You sing '$T'", false, ch, NULL, line, TO_CHAR);
+        act("$n sings '$T'", false, ch, NULL, line, TO_ROOM);
     }
 
     // take the affect if it's supposed to happen now, if they've
@@ -865,8 +867,8 @@ public:
                TAR_SONG | TAR_AREA | TAR_VIOLENT, levels) {}
 
     virtual void spell(SPELL_ARGS) {
-        if (target && typeid(*target)==typeid(char_data)) {
-             char_data* tar_ch = (char_data*) target;
+	char_data* tar_ch = dynamic_cast<char_data*>(target);
+        if (tar_ch) {
              add_song_affect(ch, tar_ch, duration, skill,
                             APPLY_DEX, -(level + 9) / 10, 0,
                             APPLY_SPEED, -1, 0,
@@ -1786,14 +1788,14 @@ void do_songs(COMMAND_ARGS) {
     sb.printf("Level Name            Title\n\r");
 
     while(!skills.empty()) {
-        SongInfo*	song = (SongInfo*) skills.top();
+        SongInfo*	song = dynamic_cast<SongInfo*>(skills.top());
         skills.pop();
 
         if(song->type() == SPELL_TYPE_SONG && song->title)
             sb.printf(" %3d  %-15s %s\n\r",
                       song->min_level[BARD_LEVEL_IND],
-                      (const char*) song->name,
-                      (const char*) song->title);
+                      song->name,
+                      song->title.c_str());
     }
 
     sb.page_string(ch);

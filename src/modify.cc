@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2003/03/02 08:58:58 $
-*  $Revision: 1.33 $
+*  $Date: 2003/03/29 05:24:57 $
+*  $Revision: 1.34 $
 ************************************************************************ */
 
 #include "system.h"
@@ -721,7 +721,7 @@ void page_string(descriptor_data *d, const char *str, int keep_internal) {
 }
 
 void show_string(descriptor_data *d, const char *input) {
-    register char *src;
+    const char *src;
     int lines = 0;
 
     while(isspace(*input))
@@ -739,7 +739,10 @@ void show_string(descriptor_data *d, const char *input) {
     lines = 0;
     int i=0;
     // FIXME: THIS IS A CLUDGE - should fix someday.
-    for(src = (char*) ((const char*)d->showstr_head) + d->showstr_point; *src ; src++, i++) {
+    for(src = d->showstr_head.c_str() + d->showstr_point ;
+	*src ;
+	src++, i++)
+    {
         if(src[0] == '\n') {
             lines++;
             if(src[1] == '\r')
@@ -759,9 +762,9 @@ void show_string(descriptor_data *d, const char *input) {
 
     /* display the page we found */
     char saved = *src;
-    *src = 0;
-    SEND_TO_Q((const char*)d->showstr_head + d->showstr_point, d);
-    *src = saved;
+    *const_cast<char*>(src) = 0;
+    SEND_TO_Q(d->showstr_head.c_str() + d->showstr_point, d);
+    *const_cast<char*>(src) = saved;
 
     /* update pointer for next stuff to show */
     d->showstr_point += i;

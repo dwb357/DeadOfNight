@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:04:53 $
+*  $Revision: 1.22 $
 */
 
 #include "system.h"
@@ -59,7 +59,7 @@ void ring_log(ring_log_t* log, const char* fmt, ...) {
     while(*fmt) {
         if(!formatted && *fmt == '%') {
             // if there's room, just printf into the ringlog directly
-            if((size_t) (end - ptr) >= sizeof(buf)) {
+            if(static_cast<size_t>(end - ptr) >= sizeof(buf)) {
                 va_start(args, fmt);
                 vsnprintf(ptr, end - ptr, fmt, args);
                 va_end(args);

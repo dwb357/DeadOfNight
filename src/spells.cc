@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/30 20:57:43 $
-*  $Revision: 1.60 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:15:01 $
+*  $Revision: 1.61 $
 ************************************************************************* */
 
 #include "system.h"
@@ -286,7 +286,7 @@ public:
         mob->hit = bound(1,
                          ((mob->max_hit * GET_HIT(ch)) /
                           (GET_MAX_HIT(ch) ? GET_MAX_HIT(ch) : 1)),
-                         (int) mob->max_hit);
+			 static_cast<int>(mob->max_hit));
 
         use_mana(mob, 30);
 
@@ -466,16 +466,15 @@ private:
 
 
 const PolyType monsum_list[] = {
-                                          { "goblin",		5, MOB_FIRST_MONSUM
-                                          },
-                                          { "orc",		10, MOB_FIRST_MONSUM + 1 },
-                                          { "kobold",		15, MOB_FIRST_MONSUM + 2 },
-                                          { "bugbear",	20, MOB_FIRST_MONSUM + 3 },
-                                          { "cockatrice",	25, MOB_FIRST_MONSUM + 4 },
-                                          { "griffon",	30, MOB_FIRST_MONSUM + 5 },
-                                          { "behir",		50, MOB_FIRST_MONSUM + 6 },
-                                          { (const char*) 0 }
-                                      };
+    { "goblin",		5, MOB_FIRST_MONSUM    },
+    { "orc",		10, MOB_FIRST_MONSUM + 1 },
+    { "kobold",		15, MOB_FIRST_MONSUM + 2 },
+    { "bugbear",	20, MOB_FIRST_MONSUM + 3 },
+    { "cockatrice",	25, MOB_FIRST_MONSUM + 4 },
+    { "griffon",	30, MOB_FIRST_MONSUM + 5 },
+    { "behir",		50, MOB_FIRST_MONSUM + 6 },
+    { 0 }
+};
 static byte monsum_levels[NCLASS] = { 5, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 static SPELL_CLASS(summoning) monsum_register(
     "monsum", SPELL_MONSUM, 12, 20,
@@ -485,16 +484,15 @@ static SPELL_CLASS(summoning) monsum_register(
 
 
 static const PolyType ansum_list[] = {
-            { "fox",		5,  MOB_FIRST_ANSUM + 0
-            },
-            { "owl",		10, MOB_FIRST_ANSUM + 1 },
-            { "stag",		15, MOB_FIRST_ANSUM + 2 },
-            { "cougar",		20, MOB_FIRST_ANSUM + 3 },
-            { "grizzly",	25, MOB_FIRST_ANSUM + 4 },
-            { "treant",		30, MOB_FIRST_ANSUM + 5 },
-            { "giant",		50, MOB_FIRST_ANSUM + 6 },
-            { (const char*) 0 }
-        };
+    { "fox",		5,  MOB_FIRST_ANSUM + 0 },
+    { "owl",		10, MOB_FIRST_ANSUM + 1 },
+    { "stag",		15, MOB_FIRST_ANSUM + 2 },
+    { "cougar",		20, MOB_FIRST_ANSUM + 3 },
+    { "grizzly",	25, MOB_FIRST_ANSUM + 4 },
+    { "treant",		30, MOB_FIRST_ANSUM + 5 },
+    { "giant",		50, MOB_FIRST_ANSUM + 6 },
+    { 0 }
+};
 static byte ansum_levels[NCLASS] = { 0, 0, 0, 0, 0, 5, 0, 0, 0, 0 };
 static SPELL_CLASS(summoning) ansum_register(
     "ansum", SPELL_ANSUM, 12, 25,

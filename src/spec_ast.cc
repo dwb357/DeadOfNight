@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:41 $
-*  $Revision: 1.30 $
+*  $Date: 2002/12/12 13:30:48 $
+*  $Revision: 1.31 $
 */
 #include "system.h"
 
@@ -61,7 +61,7 @@ bool astral_pool(SPEC_MOB_ARGS) {
     if (type != occurCommand || (cmd!=cmdEnter && cmd!=cmdLook && cmd!=cmdExamine))
         return false;
 
-    one_argument((const char *) arg, buf);
+    one_argument(reinterpret_cast<const char *>(arg), buf);
     if (!*buf)
         return false;
     if (targ != get_char_room_vis(ch, buf))
@@ -374,7 +374,7 @@ bool astral_berry(SPEC_OBJ_ARGS) {
     if (type != occurCommand || cmd != cmdEat)
         return false;
 
-    if(!(berry = get_obj_in_list_vis(ch, (const char*) arg, ch->carrying))) {
+    if(!(berry = get_obj_in_list_vis(ch, reinterpret_cast<const char*>(arg), ch->carrying))) {
         send_to_char("You can't find it!\n\r", ch);
         return true;
     }
@@ -387,11 +387,11 @@ bool astral_berry(SPEC_OBJ_ARGS) {
         return true;
     }
 
-    do_eat(ch, (const char *) arg, cmdEat);
+    do_eat(ch, reinterpret_cast<const char *>(arg), cmdEat);
 
     /* now let's see if they still have the object, if they do, for
        some reason they couldn't eat it */
-    if(get_obj_in_list_vis(ch, (const char*) arg, ch->carrying) == berry)
+    if(get_obj_in_list_vis(ch, reinterpret_cast<const char*>(arg), ch->carrying) == berry)
         return true;
 
     /* looks like they managed to eat it, go ahead and transport them */
@@ -447,7 +447,7 @@ bool gate_proc(SPEC_MOB_ARGS) {
         if (cmd!=cmdEnter && cmd!=cmdLook && cmd!=cmdExamine)
             return false;
 
-        one_argument((const char *) arg, buf);
+        one_argument(reinterpret_cast<const char *>(arg), buf);
         if (!*buf)
             return false;
 

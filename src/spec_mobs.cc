@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:12 $
+*  $Revision: 1.146 $
 */
 
 #include "system.h"
@@ -89,7 +89,7 @@ bool mayor(SPEC_MOB_ARGS) {
     case '1' :
     case '2' :
     case '3' :
-        do_move(targ,"",(CmdType) (path[index]-'0'+1));
+        do_move(targ,"", static_cast<CmdType>(path[index]-'0'+1));
         break;
 
     case 'W' :
@@ -155,7 +155,6 @@ bool mayor(SPEC_MOB_ARGS) {
 
 bool RepairGuy(SPEC_MOB_ARGS) {
     int cost, ave;
-    const obj_data *obj_tmp;
     obj_data *obj;
     bool super;
     char buf[256];
@@ -166,9 +165,7 @@ bool RepairGuy(SPEC_MOB_ARGS) {
     if (!AWAKE(targ))
         return false;
 
-    obj_tmp = (const obj_data*) arg;
-
-    obj  = const_cast<obj_data*>(obj_tmp);
+    obj = const_cast<obj_data*>(reinterpret_cast<const obj_data*>(arg));
 
     if(ITEM_TYPE(obj) != ITEM_ARMOR ||
             obj->value[1] <= 0 ||
@@ -266,7 +263,6 @@ return_it:
 
 bool WeaponGuy(SPEC_MOB_ARGS) {
     int cost, ave;
-    const obj_data *obj_tmp;
     obj_data *obj;
     obj_data *nw = 0;
     bool super;
@@ -278,8 +274,7 @@ bool WeaponGuy(SPEC_MOB_ARGS) {
     if (!AWAKE(targ))
         return false;
 
-    obj_tmp = (const obj_data*) arg;
-    obj = const_cast<obj_data*>(obj_tmp);
+    obj = const_cast<obj_data*>(reinterpret_cast<const obj_data*>(arg));
 
     if(ITEM_TYPE(obj) != ITEM_WEAPON ||
        GetObjectLevel(obj) > GET_MAX_LEVEL(ch) ||
@@ -3120,7 +3115,7 @@ bool liquid_proc(SPEC_MOB_ARGS) {
         if(cmd != cmdLook && cmd != cmdExamine) // not look or examine
             return false;
 
-        if(targ != get_char_room_vis(ch, (const char *) arg)) // not targeting pool
+        if(targ != get_char_room_vis(ch, reinterpret_cast<const char *>(arg))) // not targeting pool
             return false;
 
         send_to_char("The pool seems almost alive as the murky liquid swirls about.\n\r", ch);
@@ -3186,7 +3181,7 @@ bool cocoon_proc(SPEC_MOB_ARGS) {
         if(cmd != cmdLook && cmd != cmdExamine) // not look or examine
             return false;
 
-        if(targ != get_char_room_vis(ch, (const char *) arg)) // not targeting pool
+        if(targ != get_char_room_vis(ch, reinterpret_cast<const char *>(arg))) // not targeting pool
             return false;
 
         send_to_char(
@@ -3326,15 +3321,15 @@ bool punching_bag(SPEC_MOB_ARGS) {
         switch(cmd) {
         case updateHP:
             snprintf(buf, sizeof(buf), "I used %d hp now %d/%d",
-                     (int) arg, GET_HIT(targ), GET_MAX_HIT(targ));
+                     reinterpret_cast<int>(arg), GET_HIT(targ), GET_MAX_HIT(targ));
             break;
         case updateMana:
             snprintf(buf, sizeof(buf), "I used %d mana now %d/%d",
-                     (int) arg, GET_MANA(targ), GET_MAX_MANA(targ));
+                     reinterpret_cast<int>(arg), GET_MANA(targ), GET_MAX_MANA(targ));
             break;
         case updateMove:
             snprintf(buf, sizeof(buf), "I used %d move now %d/%d",
-                     (int) arg, GET_MOVE(targ), GET_MAX_MOVE(targ));
+                     reinterpret_cast<int>(arg), GET_MOVE(targ), GET_MAX_MOVE(targ));
             break;
         default:
             break;
@@ -3366,7 +3361,7 @@ bool pawn_owner (SPEC_MOB_ARGS) {
         break;
 
     case cmdValue:
-        only_argument((const char *) arg, argm);
+        only_argument(reinterpret_cast<const char *>(arg), argm);
         if(!(*argm)) {
             snprintf(buf, sizeof(buf),  "%s What do you want to value??", GET_REAL_NAME(ch).c_str());
             do_tell(targ, buf, cmdTell);
@@ -3394,8 +3389,8 @@ bool pawn_owner (SPEC_MOB_ARGS) {
         }
 
         cost = obj->cost;
-        vone = (int)(cost * 0.15);
-        vtwo = (int)(cost * 0.31);
+        vone = static_cast<int>(cost * 0.15);
+        vtwo = static_cast<int>(cost * 0.31);
 
         if(vtwo > 100000)
             vtwo = 100000;	/* max of 100k for any single item */
@@ -3412,7 +3407,7 @@ bool pawn_owner (SPEC_MOB_ARGS) {
         break;
 
     case cmdSell:
-        only_argument((const char *) arg, argm);
+        only_argument(reinterpret_cast<const char *>(arg), argm);
 
         if(!(*argm)) {
             snprintf(buf, sizeof(buf),  "%s What do you want to pawn??", GET_REAL_NAME(ch).c_str());
@@ -3493,7 +3488,7 @@ int SpellCost(char_data* ch, spell_info* spell) {
 bool caster_for_hire(SPEC_MOB_ARGS) {
     spell_info*		info;
     int			cost;
-    const char*		ptr = (const char*) arg;
+    const char*		ptr = reinterpret_cast<const char*>(arg);
     char		buf[256];
 
     /* make sure we're doing a buy, we don't do anything else */
@@ -3585,7 +3580,7 @@ public:
 
 bool death_knell(SPEC_MOB_ARGS) {
     return special_glue(targ, ch, type, cmd, arg, sp,
-                        (death_knell_object*) 0);
+                        reinterpret_cast<death_knell_object*>(0));
 }
 
 class object_tracker_mobile : public special_procedure<char_data> {
@@ -3844,7 +3839,7 @@ public:
 
 bool herohunter(SPEC_MOB_ARGS) {
     return special_glue(targ, ch, type, cmd, arg, sp,
-                        (herohunter_proc*) 0);
+                        reinterpret_cast<herohunter_proc*>(0));
 }
 
 class ringwraith_proc : public object_tracker_mobile {
@@ -3889,5 +3884,5 @@ public:
 
 bool Ringwraith(SPEC_MOB_ARGS) {
     return special_glue(targ, ch, type, cmd, arg, sp,
-                        (ringwraith_proc*) 0);
+                        reinterpret_cast<ringwraith_proc*>(0));
 }

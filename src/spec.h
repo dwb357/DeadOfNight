@@ -11,8 +11,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:41 $
-*  $Revision: 1.57 $
+*  $Date: 2002/12/12 13:30:48 $
+*  $Revision: 1.58 $
 */
 
 #ifdef LATTIMORE
@@ -166,7 +166,7 @@ bool magic_path(SPEC_ROOM_ARGS);
 
 /* for scripts */
 bool script_special(game_data *targ, char_data *ch, OccurType type,
-                   CmdType cmd, const void *arg, SpecialProc *spec);
+		    CmdType cmd, const void *arg, SpecialProc<game_data>* spec);
 
 /* utilities */
 void npc_steal(char_data *ch,char_data *victim);
@@ -204,31 +204,32 @@ protected:
 {							\
     option,						\
     base_special_procedure::opt_int,			\
-    { (int base_special_procedure::*) & variable },	\
-    { (int) default }					\
+    { reinterpret_cast<int base_special_procedure::*>(&variable) },	\
+    { static_cast<int>(default) }					\
 }
 
 #define BSP_BOOL(option, variable, default)		\
 {							\
     option,						\
     base_special_procedure::opt_bool,			\
-    { (int base_special_procedure::*) & variable },	\
-    { (int) default }					\
+    { reinterpret_cast<int base_special_procedure::*>(&variable) },	\
+    { static_cast<int>(default) }					\
 }
 
 #define BSP_STR(option, variable, default)		\
 {							\
     option,						\
     base_special_procedure::opt_str,			\
-    { (int base_special_procedure::*) & variable },	\
-    { (int) default }					\
+    { reinterpret_cast<int base_special_procedure::*>(&variable) },	\
+    { reinterpret_cast<int>(default) }					\
 }
+
 #define BSP_SSTR(option, variable, default)		\
 {							\
     option,						\
     base_special_procedure::opt_sstr,			\
-    { (int base_special_procedure::*) & variable },	\
-    { (int) default }					\
+    { reinterpret_cast<int base_special_procedure::*>(&variable) },	\
+    { reinterpret_cast<int>(default) }					\
 }
 
 public:
@@ -275,7 +276,7 @@ public:
 
     virtual bool handle_occur(T* targ, char_data* ch,
                               OccurType type, CmdType cmd, const void* arg,
-                              SpecialProc* sp) {
+                              SpecialProc<T>* sp) {
         switch(type) {
 #define HANDLER(event)				\
 	case occur##event:	return event(targ, ch, cmd, arg, sp)
@@ -315,14 +316,14 @@ public:
         return false;
     }
 
-#define SPEC_CLASS_MOB_ARGS char_data* targ, char_data* ch, CmdType cmd, const void* arg, SpecialProc* sp
-#define SPEC_CLASS_OBJ_ARGS obj_data* targ, char_data* ch, CmdType cmd, const void* arg, SpecialProc* sp
-#define SPEC_CLASS_ROOM_ARGS room_data* targ, char_data* ch, CmdType cmd, const void* arg, SpecialProc* sp
+#define SPEC_CLASS_MOB_ARGS char_data* targ, char_data* ch, CmdType cmd, const void* arg, SpecialProc<char_data>* sp
+#define SPEC_CLASS_OBJ_ARGS obj_data* targ, char_data* ch, CmdType cmd, const void* arg, SpecialProc<obj_data>* sp
+#define SPEC_CLASS_ROOM_ARGS room_data* targ, char_data* ch, CmdType cmd, const void* arg, SpecialProc<room_data>* sp
 
 #define HANDLER(event)				\
 virtual bool event(T* targ, char_data* ch,	\
 		   CmdType cmd, const void* arg,	\
-		   SpecialProc* sp)		\
+		   SpecialProc<T>* sp)		\
 {						\
     return false;				\
 }
@@ -363,14 +364,14 @@ virtual bool event(T* targ, char_data* ch,	\
 template <class T, class N>
 bool special_glue(T* targ, char_data* ch,
                  OccurType type, CmdType cmd,
-                 const void* arg, SpecialProc* sp,
+                 const void* arg, SpecialProc<T>* sp,
                  N* dummy) {
-    N* obj = (N*) sp->extra;
-    const char* args = (const char*) arg;
+    N* obj = reinterpret_cast<N*>(sp->extra);
+    const char* args = reinterpret_cast<const char*>(arg);
 
     switch(type) {
     case occurInit:
-        sp->extra = (dword) new N(targ, args);
+        sp->extra = reinterpret_cast<dword>(new N(targ, args));
         break;
 
     case occurFree:

@@ -99,6 +99,7 @@ private:
     void	MakeMap(void);
 };
 
+void Usage(void) __attribute__ ((noreturn));
 void Usage(void)
 {
     cerr << "usage: " << program_name << 

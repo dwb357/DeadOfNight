@@ -1,9 +1,9 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
  *
- *  $Author$
- *  $Date$
- *  $Revision$
+ *  $Author: dwb $
+ *  $Date: 2003/02/25 06:34:12 $
+ *  $Revision: 1.51 $
  */
 
 #include "system.h"
@@ -41,7 +41,7 @@ bool GainLevel(char_data *ch, int clss, char_data* mast);
 
 bool GuildMaster(char_data* targ, char_data* ch, OccurType type, CmdType cmd, const void* arg, int clss,
                 int fight[][MAX_SET_SIZE], int peace[][MAX_SET_SIZE]) {
-    const char* argument = (const char*) arg;
+    const char* argument = reinterpret_cast<const char*>(arg);
     switch(type) {
     case occurCreate:
         init_atts(targ, 100, 100);
@@ -172,7 +172,7 @@ void ShowPracs(char_data* ch, int max, int clss) {
 
         if(spell->CanLearn(ch))
             print_ch(ch,"[%d] %s (%s)\n\r",
-                     spell->min_level[clss], (const char*) spell->name,
+                     spell->min_level[clss], spell->name,
                      how_good(GET_SKILL(ch, spell->skill)));
     }
 }
@@ -243,7 +243,7 @@ bool mage_guildmasters(SPEC_MOB_ARGS) {
                                            {0}
                                        };
 
-    return GuildMaster(targ, ch, type, cmd, (const char *) arg,
+    return GuildMaster(targ, ch, type, cmd, reinterpret_cast<const char *>(arg),
                        MAGE_LEVEL_IND, fight, peace);
 }
 
@@ -264,7 +264,7 @@ bool cleric_guildmasters(SPEC_MOB_ARGS) {
                                            {0}
                                        };
 
-    return GuildMaster(targ, ch, type, cmd, (const char *) arg,
+    return GuildMaster(targ, ch, type, cmd, reinterpret_cast<const char *>(arg),
                        CLERIC_LEVEL_IND, fight, peace);
 }
 
@@ -279,7 +279,7 @@ bool thief_guildmasters (SPEC_MOB_ARGS) {
                                            {0}
                                        };
 
-    return GuildMaster(targ, ch, type, cmd, (const char *) arg,
+    return GuildMaster(targ, ch, type, cmd, reinterpret_cast<const char *>(arg),
                        THIEF_LEVEL_IND, fight, peace);
 }
 
@@ -293,7 +293,7 @@ bool warrior_guildmasters (SPEC_MOB_ARGS) {
                                            {0}
                                        };
 
-    return GuildMaster(targ, ch, type, cmd, (const char *) arg,
+    return GuildMaster(targ, ch, type, cmd, reinterpret_cast<const char *>(arg),
                        WARRIOR_LEVEL_IND, fight, peace);
 }
 
@@ -310,7 +310,7 @@ bool paladin_guildmasters(SPEC_MOB_ARGS) {
                                            {0}
                                        };
 
-    return GuildMaster(targ, ch, type, cmd, (const char *) arg,
+    return GuildMaster(targ, ch, type, cmd, reinterpret_cast<const char *>(arg),
                        PALADIN_LEVEL_IND, fight, peace);
 }
 
@@ -327,7 +327,7 @@ bool druid_guildmasters (SPEC_MOB_ARGS) {
                                            {0}
                                        };
 
-    return GuildMaster(targ, ch, type, cmd, (const char *) arg,
+    return GuildMaster(targ, ch, type, cmd, reinterpret_cast<const char *>(arg),
                        DRUID_LEVEL_IND, fight, peace);
 }
 
@@ -343,7 +343,7 @@ bool psi_guildmasters (SPEC_MOB_ARGS) {
                                            {0}
                                        };
 
-    return GuildMaster(targ, ch, type, cmd, (const char *) arg,
+    return GuildMaster(targ, ch, type, cmd, reinterpret_cast<const char *>(arg),
                        PSI_LEVEL_IND, fight, peace);
 }
 
@@ -357,17 +357,17 @@ bool ranger_guildmasters (SPEC_MOB_ARGS) {
                                            {0}
                                        };
 
-    return GuildMaster(targ, ch, type, cmd, (const char *) arg,
+    return GuildMaster(targ, ch, type, cmd, reinterpret_cast<const char *>(arg),
                        RANGER_LEVEL_IND, fight, peace);
 }
 
 bool shifter_guildmasters (SPEC_MOB_ARGS) {
-    return GuildMaster(targ, ch, type, cmd, (const char *) arg,
+    return GuildMaster(targ, ch, type, cmd, reinterpret_cast<const char *>(arg),
                        SHIFTER_LEVEL_IND, NULL, NULL);
 }
 
 bool bard_guildmasters (SPEC_MOB_ARGS) {
-    return GuildMaster(targ, ch, type, cmd, (const char *) arg,
+    return GuildMaster(targ, ch, type, cmd, reinterpret_cast<const char *>(arg),
                        BARD_LEVEL_IND, NULL, NULL);
 }
 
@@ -396,18 +396,18 @@ void do_practice(COMMAND_ARGS) {
 
         if(type != spell->type()) {
             sb.printf("\n\r%s have the following %ss:\n\r",
-                      (const char*) pc_class_plurals[clss], spell->stype());
+                      pc_class_plurals[clss], spell->stype());
             sb.printf("Level  %s\n\r", spell->stype());
             type = spell->type();
         }
 
         if(GET_LEVEL(ch, clss))
             sb.printf("[%2d]   %-20s (%s)\n\r",
-                      spell->min_level[clss], (const char*) spell->name,
+                      spell->min_level[clss], spell->name,
                       how_good(GET_SKILL(ch, spell->skill)));
         else
             sb.printf("[%2d]   %-20s\n\r",
-                      spell->min_level[clss], (const char*) spell->name);
+                      spell->min_level[clss], spell->name);
     }
 
     sb.append("\n\r");

@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:56 $
-*  $Revision: 1.15 $
+*  $Author: sedmonds $
+*  $Date: 2003/01/02 07:25:31 $
+*  $Revision: 1.16 $
  */
 
 #include "system.h"
@@ -65,7 +65,7 @@ void DumpParseTable(parse_table* table, int indent) {
         if(entry->key) {
             fprintf(stderr, "%.*s%2d - %s\n", indent,
                     "                                               ",
-                    entry->same_len, (const char*) entry->key);
+                    entry->same_len, entry->key);
             if(entry->next)
                 DumpParseTable(entry->next, indent + 2);
         }

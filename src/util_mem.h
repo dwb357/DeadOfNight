@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/22 06:23:28 $
-*  $Revision: 1.13.2.1 $
+*  $Date: 2002/06/12 08:32:19 $
+*  $Revision: 1.14 $
 */
 
 #include <cstdio>
@@ -44,12 +44,12 @@ void dump_allocs(FILE* fp);
 
 #define CREATE(result, type, number) \
 do { \
-    (result) = (type*) debug_calloc(sizeof(type), (number)); \
+    (result) = reinterpret_cast<type*>(debug_calloc(sizeof(type), (number))); \
 } while(0)
 
 #define RECREATE(result, type, number) \
 do { \
-    (result) = (type*) debug_realloc((result), sizeof(type), (number)); \
+    (result) = reinterpret_cast<type*>(debug_realloc((result), sizeof(type), (number))); \
 } while(0)
 
 #define FREE(obj) \

@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/09 05:15:01 $
-*  $Revision: 1.27 $
+*  $Date: 2002/11/09 16:38:43 $
+*  $Revision: 1.28 $
 */
 #define str_dup(str)	__strdup(str, __FILE__, __LINE__)
 char* __strdup(const char* str, const char* file, int line);
@@ -14,7 +14,7 @@ int scan_number(const char* text, int* rval);
 int str_cmp(const char*, const char*);
 int strn_cmp(const char*, const char*, int);
 char *str_str(char *cs, char *ct);
-void snprintbit(unsigned long vector, const char* names[], char* result, int bufsize);
+void snprintbit(FLAGS vector, const char* names[], char* result, int bufsize);
 FLAGS getbit(const char* string, const char* names[]);
 void snprinttype(int type, const char* names[], char* result, int bufsize);
 bool getnall(const char* name, char* newname, int bufsize);
@@ -47,7 +47,7 @@ bool wild_cmp(const char *s1, const char *s2);
 int newstrlen(const char* str);
 char* strn_cat(char* dest, const char* src, int max);
 void strip_pad(char* buffer);
-int matchlen(const char* a, const char* b);
+size_t matchlen(const char* a, const char* b);
 const char* skip_spaces(const char* string);
 void lcase(char* string);
 

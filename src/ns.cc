@@ -5,9 +5,9 @@
 *
 *  Usage: contains functions ns lookup and ident
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:12 $
+*  $Revision: 1.31 $
 **************************************************************************/
 
 #include "system.h"
@@ -155,11 +155,12 @@ descriptor_data*	find_ns_desc(process_t* proc) {
 }
 
 /* print an internet host address prettily */
-void printhost(in_addr* addr, char* buf) {
+void printhost(in_addr* addr, char* buf)
+{
     hostent	*h;
     const char	*s;
 
-    h = gethostbyaddr((char*) addr, sizeof(*addr),AF_INET);
+    h = gethostbyaddr(reinterpret_cast<char*>(addr), sizeof(*addr), AF_INET);
     s = (h==NULL) ? 0 : h->h_name;
 
     strcpy(buf, s ? s : inet_ntoa(*addr));

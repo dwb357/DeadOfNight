@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:12 $
+*  $Revision: 1.53 $
 */
 #include "system.h"
 
@@ -56,7 +56,7 @@ bool soap(SPEC_OBJ_ARGS) {
     if((obj = FindObject(ch->equipment[WEAR_OFFHAND])) != targ)
         return false;
 
-    argument = one_argument((const char *) arg, dummy);
+    argument = one_argument(reinterpret_cast<const char *>(arg), dummy);
     if(!(*dummy))
         return false;
     only_argument(argument, name);
@@ -105,7 +105,7 @@ bool nodrop(SPEC_OBJ_ARGS) {
         return false;
     }
 
-    argument = one_argument((const char *) arg, obj_name);
+    argument = one_argument(reinterpret_cast<const char *>(arg), obj_name);
     if (!*obj_name)
         return false;
 
@@ -263,7 +263,7 @@ bool obj_hero_ring(SPEC_OBJ_ARGS) {
         return false;
     }
 
-    argument = one_argument((const char *) arg, obj_name);
+    argument = one_argument(reinterpret_cast<const char *>(arg), obj_name);
     if (!*obj_name)
         return false;
 
@@ -456,7 +456,7 @@ bool Fountain(SPEC_OBJ_ARGS) {
         return false;
 
     if(cmd == cmdFill) {
-        one_argument((const char *) arg, buf); /* buf = object */
+        one_argument(reinterpret_cast<const char *>(arg), buf);
         bits = generic_find(buf, FIND_OBJ_INV | FIND_OBJ_ROOM |
                             FIND_OBJ_EQUIP, ch, &tmp_char, &obj);
 
@@ -492,7 +492,7 @@ bool Fountain(SPEC_OBJ_ARGS) {
             act("$n fills $p with water.", false, ch,obj,0,TO_ROOM);
         }
     } else if(cmd == cmdDrink) {
-        only_argument((const char*) arg,buf);
+        only_argument(reinterpret_cast<const char*>(arg), buf);
 
         if (str_cmp(buf, "fountain") && str_cmp(buf, "water")) {
             return false;
@@ -539,7 +539,7 @@ bool atm_machine(SPEC_OBJ_ARGS) {
     if(type != occurCommand || (cmd != cmdDeposit && cmd != cmdWithdraw && cmd != cmdBalance))
         return false;
 
-    money = atoi((const char *) arg);
+    money = atoi(reinterpret_cast<const char *>(arg));
 
     if (IS_NPC(ch)) {
         send_to_char("We're sorry, but you don't have an account here.\n\r",
@@ -658,7 +658,7 @@ public:
 	   return false;
 
 	char		name[MAX_INPUT_LENGTH];
-	const char*	argument = one_argument((const char*) arg, name);
+	const char*	argument = one_argument(reinterpret_cast<const char*>(arg), name);
 	obj_data*	target;
 
 	if((target = get_obj_vis_accessible(ch, name)) != targ)
@@ -741,7 +741,8 @@ private:
 
 
 bool book(SPEC_OBJ_ARGS) {
-    return special_glue(targ, ch, type, cmd, arg, sp, (book_proc*) 0);
+    return special_glue(targ, ch, type, cmd, arg,
+			sp, reinterpret_cast<book_proc*>(0));
 }
 
 class range_gate_proc : public special_procedure<obj_data> {
@@ -789,7 +790,7 @@ public:
     }
 
     virtual bool Command(SPEC_CLASS_OBJ_ARGS) {
-        const char* argument = (const char*) arg;
+        const char* argument = reinterpret_cast<const char*>(arg);
 
         // only enter is important
         if(cmd != cmdEnter)
@@ -800,7 +801,7 @@ public:
             argument++;
 
         // make sure they're entering this gate
-        if(!isname((const char*) argument, OBJ_NAME(targ)))
+        if(!isname(reinterpret_cast<const char*>(argument), OBJ_NAME(targ)))
             return false;
 
         // make sure there's somewhere to go
@@ -871,5 +872,6 @@ base_special_procedure::option_list	range_gate_proc::mOptions[] = {
         };
 
 bool range_gate(SPEC_OBJ_ARGS) {
-    return special_glue(targ, ch, type, cmd, arg, sp, (range_gate_proc*) 0);
+    return special_glue(targ, ch, type, cmd, arg, sp, 
+			reinterpret_cast<range_gate_proc*>(0));
 }

@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2002/11/09 16:38:43 $						  *
-*  $Revision: 1.21 $							  *
+*  $Date: 2002/12/12 13:30:49 $						  *
+*  $Revision: 1.22 $							  *
  */
 
 #include "system.h"
@@ -28,7 +28,7 @@ public:
 };
 
 static bool named_char_in_room(int room_nr, void* c_data) {
-    ncir_data*		ncir = (ncir_data*) c_data;
+    ncir_data*		ncir = reinterpret_cast<ncir_data*>(c_data);
     room_data*	roomp;
 
     if((roomp = real_roomp(room_nr)) != 0) {
@@ -63,7 +63,7 @@ public:
 };
 
 static bool full_name_in_room(int room_nr, void* c_data) {
-    fnir_data*		fnir = (fnir_data*) c_data;
+    fnir_data*		fnir = reinterpret_cast<fnir_data*>(c_data);
     room_data*	roomp;
 
     if((roomp = real_roomp(room_nr)) != 0) {
@@ -100,7 +100,7 @@ static bool char_in_room(int room_nr, void* c_data) {
 
     if((roomp = real_roomp(room_nr)) != 0) {
         CHAR_IN_GDLIST(ch, roomp->people) {
-            if(ch == (char_data*) c_data)
+            if(ch == reinterpret_cast<char_data*>(c_data))
                 return true;
         } END;
     }
@@ -121,11 +121,12 @@ track_path* path_to_char(int in_room, char_data* ch,
 
 /* build a path to a given room */
 static bool same_room_nr(int room_nr, void* c_data) {
-    return room_nr == (int) c_data;
+    return room_nr == reinterpret_cast<int>(c_data);
 }
 
 track_path* path_to_room(int in_room, int to_room, int depth, int flags) {
-    return path_build(in_room, same_room_nr, (void*) to_room, depth, flags);
+    return path_build(in_room, same_room_nr,
+		      reinterpret_cast<void*>(to_room), depth, flags);
 }
 
 /* return the next step to take to get us to the target room */

@@ -1,7 +1,7 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
+*  $Author: smith $
 */
 #include "system.h"
 
@@ -280,8 +280,9 @@ void weaken_stun(char_data* ch, int damage) {
     for(list<affected_type*>::iterator hjp = ch->affected.begin() ; hjp !=ch->affected.end(); hjp++) {
         for(int i = 0 ; i < (*hjp)->count() ; ++i) {
             if((*hjp)->bitvector(i) & AFF_PARALYSIS) {
-                stun_event* evt = (stun_event*) (*hjp);
-                evt->weaken(damage);
+                stun_event* evt = dynamic_cast<stun_event*>(*hjp);
+		if(evt)
+		    evt->weaken(damage);
                 break;
             }
         }
@@ -671,13 +672,13 @@ void do_track(COMMAND_ARGS) {
         tmp_ch = FindChar(ch->hunt_info->victim);
         if(tmp_ch &&IsHumanoid(tmp_ch))
             print_ch(ch, "You see a faint trail of footprints leading %s\n\r",
-                     (const char*) dirs[path_dir(ch->in_room, ch->hunt_info)]);
+                     dirs[path_dir(ch->in_room, ch->hunt_info)]);
         else if(tmp_ch && IsOoze(tmp_ch))
             print_ch(ch, "You see a faint slime trail leading %s\n\r",
-                     (const char*) dirs[path_dir(ch->in_room, ch->hunt_info)]);
+                     dirs[path_dir(ch->in_room, ch->hunt_info)]);
         else
             print_ch(ch, "You see a faint trail leading %s\n\r",
-                     (const char*) dirs[path_dir(ch->in_room, ch->hunt_info)]);
+                     dirs[path_dir(ch->in_room, ch->hunt_info)]);
     }
 
     WAIT_STATE(ch, PULSE_VIOLENCE*1);
@@ -752,10 +753,10 @@ int track(char_data *ch)
 	    mesg = "trail";
 
 	// mumble something about which way to go
-	print_ch(ch, "##You see a faint %s to the %s\n\r", mesg, (const char*) dirs[code]);
+	print_ch(ch, "##You see a faint %s to the %s\n\r", mesg, dirs[code]);
     }
     else
-	print_ch(ch, "##Your destination lies to the %s\n\r", (const char*) dirs[code]);
+	print_ch(ch, "##Your destination lies to the %s\n\r", dirs[code]);
 
     // return the appropriate direction
     ring_log(NULL, "Track: Return %d\n", code);

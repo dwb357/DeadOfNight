@@ -7,9 +7,9 @@
 *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:13 $
+*  $Revision: 1.56 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -234,17 +234,17 @@ inline int GET_ARMOR(char_data* ch) {
 
 #define GET_MAX_HIT(ch) hit_limit(ch)
 
-#define GET_HIT(ch)     bound((word) -10, (ch)->hit, GET_MAX_HIT(ch))
+#define GET_HIT(ch)     bound(static_cast<word>(-10), (ch)->hit, GET_MAX_HIT(ch))
 
 #define GET_FLEE(ch)	((ch)->flee ? (ch)->flee : (GET_MAX_HIT(ch) / 5))
 
 #define GET_MAX_MOVE(ch) move_limit(ch)
 
-#define GET_MOVE(ch)    bound((word) 0, (ch)->move, GET_MAX_MOVE(ch))
+#define GET_MOVE(ch)    bound(static_cast<word>(0), (ch)->move, GET_MAX_MOVE(ch))
 
 #define GET_MAX_MANA(ch) mana_limit(ch)
 
-#define GET_MANA(ch)    bound((word) 0, (ch)->mana, GET_MAX_MANA(ch))
+#define GET_MANA(ch)    bound(static_cast<word>(0), (ch)->mana, GET_MAX_MANA(ch))
 
 #define GET_GOLD(ch)    ((ch)->gold)
 
@@ -258,7 +258,7 @@ inline int GET_ARMOR(char_data* ch) {
 
 #define GET_SEX(ch)     ((ch)->sex)
 
-#define GET_RACE_NAME(ch) ((const char*) race_info[GET_RACE(ch)].name)
+#define GET_RACE_NAME(ch) (race_info[GET_RACE(ch)].name)
 
 #define GET_HITROLL(ch) ((ch)->hitroll)
 
@@ -354,7 +354,7 @@ bool CAN_GO_HUMAN(room_data* rp, int door);
 #define IS_EVIL(ch)	(GET_ALIGNMENT(ch) <= MAX_EVIL)
 #define IS_NEUTRAL(ch)	(!IS_GOOD(ch) && !IS_EVIL(ch))
 
-#define ITEM_TYPE(obj)  ((int)(obj)->type_flag)
+#define ITEM_TYPE(obj)  static_cast<int>(obj->type_flag)
 
 #define MOUNTED(ch) ((ch)->mounted_on)
 #define RIDDEN(ch) ((ch)->ridden_by)
@@ -371,7 +371,7 @@ extern experience_t EXP_TO_LEVEL(char_data* ch, int level);
 
 inline int GET_SKILL(char_data* ch, int skill_no)
 {
-    if(skill_no < 0 || skill_no >= (int) ch->skills.size())
+    if(skill_no < 0 || skill_no >= static_cast<int>(ch->skills.size()))
         return IS_PC(ch) ? 0 : GET_MAX_LEVEL(ch);
 
     return ch->skills[skill_no];
@@ -379,7 +379,7 @@ inline int GET_SKILL(char_data* ch, int skill_no)
 
 inline bool IS_RECOGNIZED(char_data* ch, int skill_no)
 {
-    if(skill_no < 0 || skill_no >= (int) ch->skills.size())
+    if(skill_no < 0 || skill_no >= static_cast<int>(ch->skills.size()))
 	return !IS_PC(ch);
 
     return ch->skills[skill_no] > 0;
@@ -387,7 +387,7 @@ inline bool IS_RECOGNIZED(char_data* ch, int skill_no)
 
 inline void SET_SKILL(char_data* ch, int skill_no, int skill)
 {
-    if(skill_no < 0 || skill_no >= (int) ch->skills.size())
+    if(skill_no < 0 || skill_no >= static_cast<int>(ch->skills.size()))
 	return;
 
     ch->skills[skill_no] = skill;
@@ -395,7 +395,7 @@ inline void SET_SKILL(char_data* ch, int skill_no, int skill)
 
 inline void ADD_SKILL(char_data* ch, int skill_no, int amt)
 {
-    if(skill_no < 0 || skill_no >= (int) ch->skills.size())
+    if(skill_no < 0 || skill_no >= static_cast<int>(ch->skills.size()))
 	return;
 
     ch->skills[skill_no] += amt;

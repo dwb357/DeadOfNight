@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/20 02:17:45 $
-*  $Revision: 1.30 $
+*  $Author: smith $
+*  $Date: 2002/11/08 05:46:43 $
+*  $Revision: 1.31 $
  */
 
 #include "system.h"
@@ -37,9 +37,12 @@ bool NewSkillSave(char_data* ch, char_data* vic,
         return true;		/* with anything more... */
 
     if(skillNo &&
-            (ch->skills.empty() || !(skill = (double) GET_SKILL(ch, skillNo))))
+       (ch->skills.empty() ||
+	GET_SKILL(ch, skillNo) == 0))
         return true;		/* if they don't have the skill yet */
-    /* they automatically fail */
+				/* they automatically fail */
+
+    skill = static_cast<double>(GET_SKILL(ch, skillNo));
 
     // positive extra mods reduce the chance of the spell succeeding
     chance = 50. - extraMods * 5.;

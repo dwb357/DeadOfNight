@@ -3,8 +3,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:39 $
-*  $Revision: 1.18 $
+*  $Date: 2002/12/12 13:30:45 $
+*  $Revision: 1.19 $
 ************************************************************************* */
 
 #include "system.h"
@@ -72,57 +72,49 @@ bool OccurToPresent(char_data* ch, OccurType type,
     return false;
 }
 
+template <typename __type>
+bool SendOccur(__type* targ,
+	       char_data* sender,
+	       OccurType type,
+	       CmdType subType,
+	       const char* argument)
+{
+    typename std::vector<SpecialProc<__type> >::iterator it;
+    int interest = (1 << type);
+
+    for(it = targ->specials.begin() ; it != targ->specials.end() ; ++it)
+	if((*it).proc &&
+	   ((*it).interest & interest) &&
+	   (((*it).proc)(targ, sender, type, subType, argument, &(*it))))
+	    return true;
+
+    return false;
+}
+
 bool OccurToMob(char_data* targ,
                 char_data* sender,
                 OccurType type,
                 CmdType subType,
-                const char* argument) {
-    MobOccurHandler	proc;
-    InterestType	interest = (InterestType) (1 << type);
-
-    for(unsigned int i=0;i< targ->specials.size() ;++i) {
-        if((proc = (MobOccurHandler) targ->specials[i].proc) != NULL &&
-                (targ->specials[i].interest & interest) &&
-                (*proc)(targ, sender, type, subType, argument, &targ->specials[i]))
-            return true;
-    }
-
-    return false;
+                const char* argument)
+{
+    return SendOccur(targ, sender, type, subType, argument);
 }
 
 bool OccurToObj(obj_data* targ,
                 char_data* sender,
                 OccurType type,
                 CmdType subType,
-                const char* argument) {
-    ObjOccurHandler	proc;
-    InterestType	interest = (InterestType) (1 << type);
-
-    for(unsigned int i=0;i< targ->specials.size() ;++i) {
-        if((proc = (ObjOccurHandler) targ->specials[i].proc) != NULL &&
-                (targ->specials[i].interest & interest) &&
-                (*proc)(targ, sender, type, subType, argument, &targ->specials[i]))
-            return true;
-    }
-
-    return false;
+                const char* argument)
+{
+    return SendOccur(targ, sender, type, subType, argument);
 }
 
 bool OccurToRoom(room_data* targ,
                  char_data* sender,
                  OccurType type,
                  CmdType subType,
-                 const char* argument) {
-    RoomOccurHandler	proc;
-    InterestType	interest = (InterestType) (1 << type);
-
-    for(unsigned int i=0;i< targ->specials.size() ;++i) {
-        if((proc = (RoomOccurHandler) targ->specials[i].proc) != NULL &&
-                (targ->specials[i].interest & interest) &&
-                (*proc)(targ, sender, type, subType, argument, &targ->specials[i]))
-            return true;
-    }
-
-    return false;
+                 const char* argument) 
+{
+    return SendOccur(targ, sender, type, subType, argument);
 }
 

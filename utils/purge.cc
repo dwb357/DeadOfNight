@@ -32,6 +32,7 @@ int purge(struct char_data* ch);
 #define MORTAL_MAX_AGE		30
 #define IMMORTAL_MAX_AGE	90
 
+void Usage(const char* name) __attribute__((noreturn));
 void Usage(const char* name)
 {
     fprintf(stderr,

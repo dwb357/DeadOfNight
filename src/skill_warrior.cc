@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/12/12 13:30:47 $
-*  $Revision: 1.73 $
+*  $Author: sedmonds $
+*  $Date: 2003/03/04 04:29:53 $
+*  $Revision: 1.74 $
 */
 #include "system.h"
 
@@ -170,12 +170,12 @@ void push_message(char_data *ch, char_data *victim, int dir, bool succeed) {
     char buf[MAX_STRING_LENGTH];
     if (succeed) {
         snprintf(buf, sizeof(buf), "$n throws $mself against you, pushing you %s!",
-                 (const char*) dir_desc[dir]);
+                 dir_desc[dir]);
         act(buf,false,ch,0,victim,TO_VICT);
         snprintf(buf, sizeof(buf), "You throw yourself against $N and push $M %s!",
-                 (const char*) dir_desc[dir]);
+                 dir_desc[dir]);
         act(buf,false,ch,0,victim,TO_CHAR);
-        snprintf(buf, sizeof(buf), "$n throws $mself against $N and pushes $M out of the room %s!", (const char*) dir_desc[dir]);
+        snprintf(buf, sizeof(buf), "$n throws $mself against $N and pushes $M out of the room %s!", dir_desc[dir]);
         act(buf,false,ch,0,victim,TO_NOTVICT);
     } else {
         snprintf(buf, sizeof(buf), "$n throws $mself against you, but fails to accomplish anything.");
@@ -445,8 +445,8 @@ void do_doorbash(COMMAND_ARGS) {
         }
     }
 
-    act("$n charges $Twards.", false, ch, 0, (const void*) dirs[dir], TO_ROOM);
-    print_ch(ch, "You charge %swards.\n\r", (const char*) dirs[dir]);
+    act("$n charges $Twards.", false, ch, 0, dirs[dir], TO_ROOM);
+    print_ch(ch, "You charge %swards.\n\r", dirs[dir]);
 
     WAIT_STATE(ch, PULSE_VIOLENCE*3);
 
@@ -482,7 +482,7 @@ void do_doorbash(COMMAND_ARGS) {
           unlock and open the door
         */
         act("$n slams into the $T, and it bursts open!",
-            false, ch, 0, (void*) fname(exitp->keyword), TO_ROOM);
+            false, ch, 0, reinterpret_cast<void*>(fname(exitp->keyword)), TO_ROOM);
         print_ch(ch, "You slam into the %s, and it bursts open!\n\r",
                  exitp->keyword ? fname(exitp->keyword) : "door");
         raw_unlock_door(ch, exitp, dir);
@@ -625,8 +625,9 @@ void do_charge(COMMAND_ARGS) {
         char_to_room(ch, was_in);
 
         act("$n charges $T.",
-            true, ch, NULL, (const void*) dirs[dir], TO_ROOM);
-        print_ch(ch, "You charge %s.\n\r", (const char*) dirs[dir]);
+            true, ch, NULL,
+	    reinterpret_cast<const void*>(dirs[dir]), TO_ROOM);
+        print_ch(ch, "You charge %s.\n\r", dirs[dir]);
 
         char_from_room(ch);
         char_to_room(ch, now_in);
@@ -634,10 +635,10 @@ void do_charge(COMMAND_ARGS) {
         do_look(ch, "", cmd_fake);
 
         char buf[80];
-        snprintf(buf, sizeof(buf),  "$n charges $N from the %s.", (const char*) dirs[rev_dir[dir]]);
+        snprintf(buf, sizeof(buf),  "$n charges $N from the %s.", dirs[rev_dir[dir]]);
         act(buf, true, ch, NULL, targ, TO_ROOM);
 
-        snprintf(buf, sizeof(buf),  "$n charges you from the %s.", (const char*) dirs[rev_dir[dir]]);
+        snprintf(buf, sizeof(buf),  "$n charges you from the %s.", dirs[rev_dir[dir]]);
         act(buf, true, ch, NULL, targ, TO_VICT);
     }
 
@@ -692,8 +693,8 @@ void do_charge(COMMAND_ARGS) {
             char_to_room(ch, was_in);
 
             act("$n charges $T.",
-                true, ch, NULL, (const void*) dirs[dir], TO_ROOM);
-            print_ch(ch, "Your momentum carries you %s.\n\r", (const char*) dirs[dir]);
+                true, ch, NULL, dirs[dir], TO_ROOM);
+            print_ch(ch, "Your momentum carries you %s.\n\r", dirs[dir]);
 
             char_from_room(ch);
             char_to_room(ch, now_in);
@@ -701,7 +702,7 @@ void do_charge(COMMAND_ARGS) {
             do_look(ch, "", cmd_fake);
 
             act("$n charges in from the $T.",
-                true, ch, NULL, (const void*) dirs[rev_dir[dir]], TO_ROOM);
+                true, ch, NULL, dirs[rev_dir[dir]], TO_ROOM);
 
             set_charging(targ, ch, dir);
             WAIT_STATE(ch, PULSE_VIOLENCE * 2);
@@ -842,7 +843,7 @@ const forge_info_t forge_info[] = {
                                       { "sword",	VNUM_FORGE_SWORD,	2 },
                                       { "spear",	VNUM_FORGE_SPEAR,	3 },
                                       { "axe",	VNUM_FORGE_AXE,		3 },
-                                      { (const char*) NULL }
+                                      { NULL }
                                   };
 
 void forge_weapon(char_data *ch, const char* args) {
@@ -1055,7 +1056,7 @@ void warrior_repair(char_data *ch, const char* args) {
 
 bool forge(SPEC_ROOM_ARGS) {
     char buf[MAX_INPUT_LENGTH];
-    const char* args = (const char*) arg;
+    const char* args = reinterpret_cast<const char*>(arg);
 
     if(type != occurHuh)
         return false;
