@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/04/07 22:40:59 $
-*  $Revision: 1.57 $
+*  $Date: 1996/04/11 19:10:04 $
+*  $Revision: 1.58 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1400,7 +1400,7 @@ void do_exits(struct char_data *ch, char *argument, int)
 					"%s - %s", dirs[door],
 					to->name);
 			    if(IS_SET(exitdata->exit_info, EX_ISDOOR))
-				strcat(buf, " (door");
+				strcat(buf, " (door)");
 			}
 			strcat(buf, "\n\r");
 		    }
