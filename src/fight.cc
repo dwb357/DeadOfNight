@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/07 02:47:07 $
-*  $Revision: 1.194 $
+*  $Date: 1999/06/07 03:12:29 $
+*  $Revision: 1.195 $
 */
 
 #include "config.h"
@@ -1669,8 +1669,7 @@ int DamageTrivia(char_data *ch, char_data *v,
 	bit_affect_from_char(ch, AFF_SNEAK);
 
     if(parry_check(ch, v, type))
-    {
-    }
+	dam = 0;
    
     if(IS_AFFECTED(v, AFF_SANCTUARY))
 	dam = max((int)(dam/2), 0); /* sanc = 1/2 damage */
