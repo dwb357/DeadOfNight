@@ -261,11 +261,15 @@ of a man wearing a robe and pointy hat.  As you look more closely at the
 base of the statue you can barely make out one word.  It looks like
 Fizban.
 ~
-0 576 3
+0 0 3
 D0
 ~
 ~
 0 0 31079
+D1
+~
+~
+0 0 7132
 D5
 ~
 trapdoor~
@@ -283,7 +287,7 @@ shiver down your spine.
 D4
 ~
 trapdoor~
-1 0 7110
+1 0 7132
 D5
 You see a small stone room with two torches lighting it.  It appears to
 be some sort of checkpoint.  Are you sure you're supposed to be here?~
@@ -345,7 +349,7 @@ D3
 S
 #7120
 Kranar's Magic Shop~
-  Kranar is hear faithfully mixing potions.  You've heard that he is as
+  Kranar is here faithfully mixing potions.  You've heard that he is as
 old as the stone you stand on and wonder if his skills are still sharp.
 ~
 0 33528 0
@@ -383,7 +387,7 @@ Good Will~
 up to you and asks if you have any items you'd like to donate for the
 less fortunate?
 ~
-0 33400 0
+0 33404 0
 D3
 ~
 ~
@@ -394,7 +398,7 @@ Diablo Bank and Trust~
   A very burly man stands at the counter counting money.  "WELL?  Did you
 need something or not?" he hollars.
 ~
-0 33528 0
+0 33532 0
 D1
 ~
 ~
@@ -481,6 +485,10 @@ D0
 ~
 ~
 0 0 7131
+D2
+~
+~
+0 0 7133
 D3
 ~
 ~
@@ -492,7 +500,7 @@ Zifnab's Office~
 cluttered with papers and other items.  It looks like Zifnab is busy
 planning the future of the clan.
 ~
-0 616 0
+0 2616 0
 D1
 ~
 ~
@@ -503,7 +511,7 @@ The Vault~
   You've entered a large vault.  It looks as though it's strong enough to
 save things even if the world crashed.
 ~
-0 33400 0
+0 33404 0
 D1
 ~
 ~
@@ -513,10 +521,32 @@ room_saver
 S
 #7131
 The Diablo Board Room~
-  You see a large Black Board on the wall.
+  You've entered a very quiet room with a large black board on the wall.
 ~
 0 34556 0
 D2
+~
+~
+0 0 7128
+S
+#7132
+A Thicket of Bushes~
+You have wandered into a thicket of thorny bushes.  Curiously enough
+there appear to be lots of boot prints coming out of the thicket.
+~
+0 0 3
+D3
+~
+~
+0 0 7110
+S
+#7133
+Diablo Player Board Room~
+  You've entered a very quiet room.  A large board is on the wall.  It
+appears to have messages written on it.
+~
+0 36604 0
+D0
 ~
 ~
 0 0 7128
@@ -530,7 +560,7 @@ A Solarian Guard stands here, carefully checking credentials.~
 this guy just to get out of some lousy rose garden.
 ~
 65562 33554564 1000 A 5
-60 -20 -20 2400 60d8
+60 -20 -20 3400 8d8+60
 0 0
 7 7 4 0 526336 0
 P
@@ -542,7 +572,7 @@ Van Helsing stands here guarding the ZHA's from intruders.
 ~
 ~
 3 0 0 A 1
-10 15 15 10d8+20 1d8
+10 15 15 10d8+20 1d8+10
 0 0
 7 7 1
 P
@@ -555,11 +585,16 @@ Lom hobbles about.~
 skull on it to help himself around the room.
 ~
 2 134217728 -1000 A 0
-10 20 20 20d16 5d8
+50 20 20 100d16 5d8
 5400 65003
 7 7 4 0 2048 0
 P
-shop_keeper
+caster_for_hire
+P
+generic_mage
+S
+What can I do for you?
+~
 #7111
 kranar~
 Kranar~
@@ -620,7 +655,7 @@ A huge Guard stands here asking for your identification.
   You see a huge man towering over you.  He is asking you for your papers
 and you feel that you had better oblige him.~
 6 33816580 -1000 A 4
-50 20 20 200d16+400 10d6
+50 -20 -20 200d16+400 6d6+50
 5400 1000000
 7 7 3 0 526336 0
 P
@@ -636,7 +671,7 @@ A Diablo watchman keeps an eye out for intruders.
 you're glad you are a clan member and not an intruder.
 ~
 76 33817088 -1000 A 2
-25 20 20 200d16 10d16
+25 -8 -8 90d16 4d4+15
 -1 1200 300000 2
 7 7 4 0 2048 0
 S
@@ -646,11 +681,11 @@ diablo repair man~
 The Diablo repair man~
 The Diablo Repair man stands here repairing something.
 ~
-You look at a tall man with nimble fingers.  He is fixing someone's
+  You look at a tall man with nimble fingers.  He is fixing someone's
 armor.
 ~
-67 0 -1000 A 2
-50 20 20 300d16 10d16
+67 0 -1000 A 4
+50 -20 -20 300d16 6d6+50
 3214 1000000
 7 7 1
 P
@@ -870,18 +905,18 @@ A large fountain is here.
 ~
 12 1 0 0
 0 0 0 0
-0 0 0
+100000 0 0
 P
 fountain
 #7119
-diablo board~
+Diablo Clan board~
 a black board~
-A Black Board is on the wall.
+A board labelled Zifnab's board is here.
 ~
 ~
 24 0 0 0
 0 0 0 0
-0 0 0
+10000 0 0
 P
 board
 #7120
@@ -890,7 +925,7 @@ silky grey gloves~
 A pair of silky grey gloves is on the ground. 
 ~
 ~
-11 0 129 2684354616
+11 33554432 129 2684354616
 0 0 0 0
 2 43000 3000
 A
@@ -900,8 +935,8 @@ A
 L
 20
 #7121
-pint guiness~
-A pint of Guinness~
+pint beer ~
+A Frosty Pint~
 You see a pint of dark beer.
 ~
 ~
@@ -914,10 +949,9 @@ pint guiness~
 face in the foam with your finger.
 ~
 #7122
-black label shot~
-A shot of Black Label~
-You gaze lovingly at a small shot glass of beautiful amber liquid.
-
+shot glass whiskey~
+A crystal shot glass ~
+A lovely shot glass with amber liquid sits on the bar.
 ~
 ~
 17 16 1 0
@@ -936,6 +970,17 @@ A
 29 16
 L
 15
+#7124
+Diablo member board~
+~
+A board labelled clan member to clan member is here.
+~
+~
+24 0 0 0
+0 0 0 0
+10000 0 0
+P
+board
 #ZONE
 #1
 Clan Halls~
@@ -983,11 +1028,11 @@ O 0 7118 1 7121			fountain
 S
 #SHOPS
 #7111
-7110
-7114
-7115
 7116
+7114
 7120
+7115
+7110
 0.5
 1.1
 4
