@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/02/06 01:47:31 $
-*  $Revision: 1.74 $
+*  $Date: 1998/02/16 00:05:39 $
+*  $Revision: 1.75 $
  */
 
 
@@ -1074,6 +1074,8 @@ int read_player(struct char_data* ch, FILE* fp, int flags)
 
     ch->affected_by &= ~AFF_MEDITATE;
 
+    SET_MAX_LEVEL(ch);
+    SET_MOB_LEVEL(ch);
     SetRacialAttribs(ch);
     SetClassAttribs(ch);
 
@@ -1478,6 +1480,7 @@ void advance_level(struct char_data *ch, int clss)
 
     SET_MAX_LEVEL(ch);
     SET_MOB_LEVEL(ch);
+    SetClassAttribs(ch);
 
     add_char_to_hero_list(ch);
     
