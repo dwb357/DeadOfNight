@@ -260,20 +260,20 @@ of the forest.
 ~
 0 0 2
 D0
-~
 A narrow trail leads north into the dark forest.~
+~
 0 0 31078
 D1
-~
 A worn road leads to the east.~
+~
 0 0 31059
 D2
-~
 The road leads south across a bridge towards Pangaea.~
+~
 0 0 31018
 D3
-~
 The road heads west along the Great Inland Sea.~
+~
 0 0 31016
 E
 sign~
@@ -1183,12 +1183,12 @@ nests and small animals rustling the dry underbrush.
 ~
 0 0 0
 D2
-~
 The trail leads back to the Central Highway.~
+~
 0 0 31017
 D3
-~
 To the west, the trail plunges deeper into the darkening woods.~
+~
 0 0 31079
 S
 #31079
@@ -1199,12 +1199,12 @@ and civilization.
 ~
 0 0 0
 D0
-~
 The trail heads deeper into the forest.~
+~
 0 0 31080
 D1
-~
 The trail leads back through the forest to the Central Highway.~
+~
 0 0 31078
 S
 #31080
