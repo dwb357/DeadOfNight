@@ -5,8 +5,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2001/12/27 11:02:08 $						  *
-*  $Revision: 1.28.2.1.2.1 $							  *
+*  $Date: 2001/12/27 15:49:15 $						  *
+*  $Revision: 1.28.2.1.2.2 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -110,7 +110,7 @@ void another_hour(int mode)
 			}
 			else if(!IS_GOD(mob))
 			{
-			    use_hp(mob, number(10, 45));
+			    mob->use_hp(number(10, 45));
 			    mob->update_pos();
 			    if(GET_POS(mob)==POSITION_DEAD) {
 				/* Colorizes earthquake death messages - Sadis 9/25/01 */

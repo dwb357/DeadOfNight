@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:04 $
-*  $Revision: 1.254.2.4.2.1 $
+*  $Date: 2001/12/27 15:49:12 $
+*  $Revision: 1.254.2.4.2.2 $
 */
 
 #include "config.h"
@@ -218,7 +218,7 @@ public:
 		else if(attacker->binding) {
 		    attacker->deal_binding();
 		    if ((victim = FindChar(attacker->binding)))
-		        OccurToMob(attacker, victim, occurBindAction, 0, NULL );
+		        attacker->OccurToMob(victim, occurBindAction, 0, NULL );
 		}
 		else if((victim = FindChar(attacker->fighting)))
 		{
@@ -236,7 +236,7 @@ public:
 		    {
 			StandUp(attacker);
 		    }
-		    else if(!OccurToMob(attacker, victim, occurCombat, 0, NULL))
+		    else if(!attacker->OccurToMob(victim, occurCombat, 0, NULL))
 		    {
 			int			skill = 0;
 			obj_data*	weapon = 0;
@@ -246,7 +246,7 @@ public:
 			if((victim = FindChar(attacker->fighting)) &&
 			   (weapon = FindObject(attacker->equipment[WEAR_OFFHAND])) &&
 			   (weapon->type_flag == ITEM_WEAPON) &&
-			   can_do(attacker, SKILL_DUAL_WIELD, TRUE) &&
+			   attacker->can_do(SKILL_DUAL_WIELD, TRUE) &&
 			   (skill = attacker->skills[SKILL_DUAL_WIELD].learned))
 			{
 			    if(number(0, MAX_STAT) < (GET_DEX(attacker) * skill / 100))
@@ -260,7 +260,7 @@ public:
 			}
 		    }
 		}
-		else if((victim = FindAHatee(attacker)) && victim->attackers < 6)
+		else if((victim = attacker->FindAHatee()) && victim->attackers < 6)
 		    attacker->hit_mob(victim, TYPE_MELEE);
 		else if((victim = attacker->FindAnAttacker()) && victim->attackers < 6)
 		    attacker->hit_mob(victim, TYPE_MELEE);
@@ -336,7 +336,7 @@ public:
 		    TRUE,charger,0,victim,TO_VICT);
 		charger->hit_mob(victim, TYPE_MELEE);
 	    }
-	    else if(clearpath(charger, charger->in_room, m_dir))
+	    else if(charger->clearpath(charger->in_room, m_dir))
 	    {
 		do_move(charger, "\0", m_dir + 1);
 	    }
@@ -592,7 +592,7 @@ int char_data::StartFight(char_data* opp,
 	opp->set_fighting(this);
 
     if(attack && !IS_PC(this) && fighting == opp->Ident())
-	do_attack(this, opp);
+	do_attack(opp);
 
     return 1;
 }
@@ -609,14 +609,14 @@ void char_data::set_fighting(char_data *vict)
     if(GET_POS(this) <= POSITION_STUNNED)
 	return;
 
-    if(affected_by_spell(this, SKILL_CHAMELEON)) {
-      affect_from_char(this, SKILL_CHAMELEON);
+    if(affected_by_spell(SKILL_CHAMELEON)) {
+      affect_from_char(SKILL_CHAMELEON);
       send_to_char("You reveal yourself...\n\r");
       act("$n reveals $mself...",TRUE,this,0,0,TO_ROOM);
     }
 
-    if(affected_by_spell(vict, SKILL_CHAMELEON)) {
-      affect_from_char(vict, SKILL_CHAMELEON);
+    if(vict->affected_by_spell(SKILL_CHAMELEON)) {
+      vict->affect_from_char(SKILL_CHAMELEON);
       vict->send_to_char("You reveal yourself...\n\r");
       act("$n reveals $mself...",TRUE,vict,0,0,TO_ROOM);
     }
@@ -627,7 +627,7 @@ void char_data::set_fighting(char_data *vict)
       act("$n comes out of hiding...",TRUE,this,0,0,TO_ROOM);
     }
 
-    if(affected_by_spell(vict, SONG_DANCING)) {
+    if(vict->affected_by_spell(SONG_DANCING)) {
 	REMOVE_BIT(vict->affected_by, AFF_DANCING);
 	act("$n stops dancing.", TRUE, vict, 0, 0, TO_ROOM);
     }
@@ -660,7 +660,7 @@ void char_data::set_fighting(char_data *vict)
 	{
 	    if(IS_AFFECTED(m, AFF_HOLY_VEIL))
 	    {
-		bit_affect_from_char(m, AFF_HOLY_VEIL);
+		m->bit_affect_from_char(AFF_HOLY_VEIL);
 		m->send_to_char("You abandon your holy protection.\n\r");
 	    }
 
@@ -685,7 +685,7 @@ void char_data::set_fighting(char_data *vict)
 	stop_follower(this, FALSE);
 
     if(IS_AFFECTED(this, AFF_SLEEP))
-	affect_from_char(this,SPELL_SLEEP);
+	affect_from_char(SPELL_SLEEP);
   
     if(GET_POS(this) == POSITION_SLEEPING)
 	SET_POS(this, POSITION_RESTING);
@@ -705,7 +705,7 @@ void char_data::set_fighting(char_data *vict)
 	timers[COMBAT_TIMER]->queue(next_pulse(wait), TRUE);
     }
 
-    update_regens(this, updateAll);
+    update_regens(updateAll);
 }
 
 void char_data::deal_binding()
@@ -747,7 +747,7 @@ void char_data::deal_bound()
     else if(IS_AFFECTED(this, AFF_PARALYSIS) || !AWAKE(this))
     {
     }
-    else if(NewSkillSave(victim,this,
+    else if(victim->NewSkillSave(this,
 			  SKILL_BIND,0,IMM_HOLD))
     {
 	act("You are thrown to the ground as $N struggles free!",
@@ -861,7 +861,7 @@ void char_data::stop_fighting()
     if(GET_POS(this) != POSITION_DEAD)
 	REMOVE_BIT(mob_act, ACT_PATTACK);
     
-    update_regens(this, updateAll);
+    update_regens(updateAll);
 }
 
 #define MAX_NPC_CORPSE_TIME 3
@@ -1155,8 +1155,8 @@ void char_data::raw_kill()
     
 	EACH_CHARACTER(pud)
 	{
-	    RemHated(pud, this);
-	    RemFeared(pud, this);
+	    pud->RemHated(this);
+	    pud->RemFeared(this);
 	}
 	END;
     }
@@ -1175,7 +1175,7 @@ void char_data::raw_kill()
 	/*
 	  remove the problem with poison, and other spells
 	*/
-	affect_remove_all(this);
+	affect_remove_all();
 
 	// heal them up a bit (or a lot if CHAOS is set)
 	if(CHAOS==1)
@@ -1187,7 +1187,7 @@ void char_data::raw_kill()
 	else
 	    GET_HIT(this) = 1;
 	update_pos();
-	update_regens(this, updateAll);
+	update_regens(updateAll);
     
 	/*
 	  give them some food and water so they don't whine.
@@ -1204,12 +1204,12 @@ void char_data::raw_kill()
 	REMOVE_BIT(mob_act, ACT_PATTACK);
 
 	// and finally save them to avoid duplication issues
-	SaveChar(NULL, this, AUTO_RENT, TRUE);
+	SaveChar(NULL, AUTO_RENT, TRUE);
 
 	actor_died(this);
     }
     else
-	extract_char(this);
+	extract_char();
 }
 
 void die(char_data* ch)
@@ -1229,8 +1229,8 @@ void die(char_data* ch)
 	{
 	    pers->char_from_room();
 	    pers->char_to_room(ch->in_room);
-	    SwitchStuff(ch, pers);
-	    extract_char(ch);
+	    ch->SwitchStuff(ch);
+	    ch->extract_char();
 	    ch = pers;
 	}
     }
@@ -1256,8 +1256,8 @@ void die(char_data* ch)
 	
 	/* lose a level */
 	GET_LEVEL(ch, clss) = lev - 1;
-	SET_MAX_LEVEL(ch);
-	SET_MOB_LEVEL(ch);
+	ch->SET_MAX_LEVEL();
+	ch->SET_MOB_LEVEL();
 	
 	/* if we could gain before, set exp to 1 shy of gaining, otherwise 0 */
 	if(GET_EXP(ch) > EXP_TO_LEVEL(ch, lev))
@@ -1266,9 +1266,9 @@ void die(char_data* ch)
 	    GET_EXP(ch) = 0;
 
 	/* reset title */
-	add_char_to_hero_list(ch);
+	ch->add_char_to_hero_list();
 
-	update_speed(ch);
+	ch->update_speed();
     }
     
     ch->raw_kill();
@@ -1546,11 +1546,11 @@ int DamDetailsOk(char_data *ch, char_data *v, int dam, int type)
   if(MOUNTED(ch)) {
     if(MOUNTED(ch) == v->Ident()) {
       FallOffMount(ch, v);
-      Dismount(ch, POSITION_SITTING);
+      ch->Dismount(POSITION_SITTING);
     }
   }
 
-  return(TRUE);
+  return TRUE;
 
 }
 
@@ -1622,9 +1622,9 @@ bool dance_check(char_data* attack, char_data* vict, int type)
     int mod = (dex_app[GET_DEX(vict)].reaction -
 	       dex_app[GET_DEX(attack)].reaction);
 	
-    if(!NewSkillSave(vict, attack, SKILL_DANCE, mod, 0))
+    if(!vict->NewSkillSave(attack, SKILL_DANCE, mod, 0))
     {
-	if(!NewSkillSave(vict, attack, SKILL_DANCE, mod, 0)
+	if(!vict->NewSkillSave(attack, SKILL_DANCE, mod, 0)
 		&& vict->in_room==attack->in_room)
 	{
 	    ring_log(NULL, "dance: %s return %s\n", GET_NAME(vict), GET_NAME(attack));
@@ -1688,7 +1688,7 @@ bool parry_check(char_data* attack, char_data* vict, int type)
 
     int mod = dex_app[GET_DEX(vict)].reaction - dex_app[GET_DEX(attack)].reaction;
 	
-    if(!NewSkillSave(vict, attack, SKILL_PARRY, mod, 0))
+    if(!vict->NewSkillSave(attack, SKILL_PARRY, mod, 0))
     {
 	act("You parry $N's attack.", FALSE, vict, NULL, attack, TO_CHAR);
 	act("$n parries your attack.", FALSE, vict, NULL, attack, TO_VICT);
@@ -1711,10 +1711,10 @@ bool dance_or_parry(char_data* attack, char_data* vict, int type)
     if(GET_POS(vict) < POSITION_STANDING)
 	return false;
 
-    if(can_do(vict, SKILL_DANCE, true))
+    if(vict->can_do(SKILL_DANCE, true))
 	which |= 1;
 
-    if(can_do(vict, SKILL_PARRY, true))
+    if(vict->can_do(SKILL_PARRY, true))
 	which |= 2;
 
     if(which == 0)
@@ -1779,7 +1779,7 @@ int DamageTrivia(char_data *ch, char_data *v,
     }
 
     if(IS_AFFECTED(ch, AFF_PARALYSIS))
-	weaken_stun(ch, dam);
+	ch->weaken_stun(dam);
 
     if(IS_PC(v) &&
        ((!v->desc) && !IS_IMMORTAL(v))) {
@@ -1794,7 +1794,7 @@ int DamageTrivia(char_data *ch, char_data *v,
 	}
 	exp = GET_MAX_LEVEL(v)*30000;
 	if(GET_MAX_LEVEL(v)<6) exp =1000;
-	if((lvls = HowManyClasses(v)) != 0)
+	if((lvls = v->HowManyClasses()) != 0)
 	    exp /= lvls;
 	GET_EXP(v)-=exp;
 	if(GET_EXP(v)<0) GET_EXP(v)=0;
@@ -1813,17 +1813,17 @@ int DamageTrivia(char_data *ch, char_data *v,
 	if(!RideCheck(v, -(dam/2))) {
 	    FallOffMount(v, tmp);
 	    WAIT_STATE(v, PULSE_VIOLENCE*2);
-	    Dismount(v, POSITION_SITTING);
+	    v->Dismount(POSITION_SITTING);
 	}
     } else if((tmp = FindChar(RIDDEN(v)))) {
 	if(!RideCheck(tmp, -dam)) {
 	    FallOffMount(tmp, v);
 	    WAIT_STATE(tmp, PULSE_VIOLENCE*2);
-	    ThrowRider(v, POSITION_SITTING);
+	    v->ThrowRider(POSITION_SITTING);
 	}
     }
 
-    return(dam);
+    return dam;
 }
 
 
@@ -1840,7 +1840,7 @@ int DoDamage(char_data *ch, char_data *v, int dam, int type)
 	gain_exp(ch, (int) exp, TRUE);
     }
 
-    use_hp(v, dam);
+    v->use_hp(dam);
     v->update_pos(); 
 
     if(GET_POS(v) == POSITION_DEAD)
@@ -1917,7 +1917,7 @@ void FireShieldCheck(char_data* ch, char_data* v,
     
     DamageStuff(v, SPELL_FIRESHIELD, dam);
 
-    use_hp(v, dam);
+    v->use_hp(dam);
     v->update_pos();
     if(GET_POS(v) == POSITION_DEAD)
     {
@@ -2019,7 +2019,7 @@ void DamageMessages(char_data *ch, char_data *v, int dam,
     
     default:			/* >= POSITION SLEEPING */
     
-	max_hit=hit_limit(v);
+	max_hit=v->hit_limit();
     
 	if(dam > (max_hit/5)) {
 	    act("That Really HURT!",FALSE, v, 0, 0, TO_CHAR);  
@@ -2078,7 +2078,7 @@ int LifeSavers(char_data* ch)
 	    location = ROOM_RECALL;
 
 	if(!IS_PC(ch))
-	    extract_char(ch);
+	    ch->extract_char();
 	else
 	{
 	    affected_type* aff;
@@ -2130,8 +2130,8 @@ int DamageEpilog(char_data *ch, char_data *victim, int death_type)
 	{
 	    if(!IS_PC(victim))
 	    {
-		OccurToMob(victim, ch, occurDeath, 0, NULL);
-		OccurToMob(ch, victim, occurKill, 0, NULL);
+		victim->OccurToMob(ch, occurDeath, 0, NULL);
+		ch->OccurToMob(victim, occurKill, 0, NULL);
 	    
 		death_exp(ch, victim);
 	    }
@@ -2143,8 +2143,8 @@ int DamageEpilog(char_data *ch, char_data *victim, int death_type)
 	{
 	    if(!IS_PC(ch))
 	    {
-		OccurToMob(ch, victim, occurDeath, 0, NULL);
-		OccurToMob(victim, ch, occurKill, 0, NULL);
+		ch->OccurToMob(victim, occurDeath, 0, NULL);
+		victim->OccurToMob(ch, occurKill, 0, NULL);
 
 		death_exp(victim, ch);
 	    }
@@ -2452,33 +2452,33 @@ int HitCheckDeny(char_data *ch, char_data *victim, int type)
     if((ch->attackers >= 6) && (victim->fighting != ch->Ident()) &&
 	ch->fighting != victim->Ident()) {
 	ch->send_to_char("There are too many other people in the way.\n\r");
-	return(TRUE);
+	return TRUE;
     }
 
     if(victim == ch) {
-	if(Hates(ch,victim)) {
-	    RemHated(ch, victim);
+	if(ch->Hates(victim)) {
+	    ch->RemHated(victim);
 	}
-	return(TRUE);
+	return TRUE;
     }
 
 #if 0
     if(GET_POS(victim) == POSITION_DEAD)
-	return(TRUE);
+	return TRUE;
 #endif
     char_data* tmp;
     if((tmp = FindChar(MOUNTED(ch)))) {
 	if(!RideCheck(ch, -5)) {
 	    FallOffMount(ch, tmp);
-	    Dismount(ch, POSITION_SITTING);
-	    return(TRUE);
+	    ch->Dismount(POSITION_SITTING);
+	    return TRUE;
 	}
     } else {
 	if((tmp = FindChar(RIDDEN(ch)))) {
 	    if(!RideCheck(tmp,-10)) {
 		FallOffMount(tmp, ch);
-		ThrowRider(ch, POSITION_SITTING);
-		return(TRUE);
+		ch->ThrowRider(POSITION_SITTING);
+		return TRUE;
 	    }
 	}
     }
@@ -2544,7 +2544,7 @@ int HitOrMiss(char_data *ch, char_data *victim, int calc_thaco)
     int diceroll, victim_ac, scoot;
 
     if(!AWAKE(victim) || IS_AFFECTED(victim, AFF_PARALYSIS) ||
-	affected_by_spell(victim, SPELL_WEB))
+	victim->affected_by_spell(SPELL_WEB))
 	return (2);
 
     if(IS_AFFECTED(victim,AFF_ILLUSION) &&
@@ -2555,7 +2555,7 @@ int HitOrMiss(char_data *ch, char_data *victim, int calc_thaco)
 	int images = (GET_MAX_LEVEL(victim) + 9) / 10;
 
 	images = min(images, 9);
-	if(!OnlyClass(victim, CLASS_PSI))
+	if(!victim->OnlyClass(CLASS_PSI))
 	    images /= 2;
 	images = max(images, 2);
 
@@ -2643,8 +2643,8 @@ int GetWeaponDam(char_data *ch, char_data *v,
     typemod = 0;
 
     if(!wielded) { 
-      if(affected_by_spell(ch, SPELL_STONE_FIST) &&
-         !affected_by_spell(ch, SKILL_FORM)      &&
+      if(ch->affected_by_spell(SPELL_STONE_FIST) &&
+         !ch->affected_by_spell(SKILL_FORM)      &&
          (w_type == TYPE_BITE || w_type == TYPE_STING    ||
           w_type == TYPE_PIERCE || w_type == TYPE_CLEAVE ||
           w_type == TYPE_STAB || w_type == TYPE_WHIP ||
@@ -2758,9 +2758,9 @@ void char_data::hit_mob(char_data *victim, int type)
     {
 	if(number(1,101) >
 	   (GET_MAX_LEVEL(this) / 2 + GET_CON(this) * 2 + number(1,10)))
-	    use_move(this, 1);
+	    use_move(1);
     } else
-	use_move(this, 1);
+	use_move(1);
   
 
     if(HitCheckDeny(this, victim, type)) return;
@@ -2843,8 +2843,8 @@ void char_data::range_hit(char_data *targ,
      act(buf, TRUE,targ,missile,0,TO_ROOM);
 
      if(!IS_PC(targ)) {
-       AddHated(targ,this);
-       cdir = can_see_linear(targ,this,&rng,&cdr);
+       targ->AddHated(this);
+       cdir = targ->can_see_linear(this,&rng,&cdr);
        if(cdir!=-1 && GET_POS(targ)>POSITION_SLEEPING && !targ->fighting) {
          StandUp(targ);
          act("$n roars angrily and charges!",TRUE,targ,0,0,TO_ROOM);
@@ -2864,8 +2864,8 @@ void char_data::range_hit(char_data *targ,
 
    if(!damage(targ, dam, TYPE_RANGEWEAPON, missile)) {
      if(!IS_PC(targ)) {
-       AddHated(targ,this);
-       cdir = can_see_linear(targ,this,&rng,&cdr);
+       targ->AddHated(this);
+       cdir = targ->can_see_linear(this,&rng,&cdr);
        if(cdir!=-1 && GET_POS(targ)>POSITION_SLEEPING && !targ->fighting) {
          StandUp(targ);
          act("$n roars angrily and charges!",TRUE,targ,0,0,TO_ROOM);
@@ -3790,7 +3790,7 @@ char_data* char_data::FindVictim(bool metaAgg)
 	if(metaAgg)
 	{
 	    // skip those of the same race
-	    if(SameRace(this, tmp_ch))
+	    if(SameRace(tmp_ch))
 		continue;
 	}
 	// non-meta agg just skips those that aren't pc's or polied

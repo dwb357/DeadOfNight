@@ -2,8 +2,8 @@
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:06 $
-*  $Revision: 1.39.2.3.2.1 $
+*  $Date: 2001/12/27 15:49:13 $
+*  $Revision: 1.39.2.3.2.2 $
  */
 
 #include "config.h"
@@ -147,7 +147,7 @@ public:
     
 	BEGIN_ACTOR(m)
 	    {
-		mobile_activity(m);
+		m->mobile_activity();
 	    }
 	ACTOR_FAILED
 	    {
@@ -266,7 +266,7 @@ void purge_mobiles(void)
 	BEGIN_ACTOR(ch)
 	{
 	    fprintf(stderr, "Undeleted character: %s\n", GET_IDENT(ch));
-	    extract_char(ch);
+	    ch->extract_char();
 	}
 	END_ACTOR;
     }
@@ -303,12 +303,12 @@ void char_data::char_to_world()
 
     queue_mobile_activity();
 
-    OccurToMob(this, 0, occurCreate, 0, NULL);
+    OccurToMob(0, occurCreate, 0, NULL);
 }
 
 void char_data::char_from_world()
 {
-    OccurToMob(this, 0, occurDelete, 0, NULL);
+    OccurToMob(0, occurDelete, 0, NULL);
     
     if(nr >= 0)
     {
@@ -895,14 +895,14 @@ void affected_type::transfer(char_data* to, char_data* from)
 void affected_type::affect(void)
 {
     for(int i = 0 ; i < m_count ; ++i)
-	affect_modify(holder(), m_affs[i].m_location, m_affs[i].m_modifier, 
+	holder()->affect_modify(m_affs[i].m_location, m_affs[i].m_modifier, 
 		      m_affs[i].m_bitvector, TRUE);
 }
 
 void affected_type::unaffect(void)
 {
     for(int i = 0 ; i < m_count ; ++i)
-	affect_modify(holder(), m_affs[i].m_location, m_affs[i].m_modifier, 
+	holder()->affect_modify(m_affs[i].m_location, m_affs[i].m_modifier, 
 		      m_affs[i].m_bitvector, FALSE);
 }
 
@@ -970,7 +970,7 @@ void affected_type::pay_costs(void)
 	    m_duration = -1;
 	else
 	{
-	    use_mana(c, m_mana_cost);
+	    c->use_mana(m_mana_cost);
 
 	    spell_info* info = spell_by_number(m_type);
 

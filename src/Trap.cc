@@ -3,8 +3,8 @@
   * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:02 $
-*  $Revision: 1.20.2.2.2.1 $
+*  $Date: 2001/12/27 15:49:10 $
+*  $Revision: 1.20.2.2.2.2 $
 */
 
 #include "config.h"
@@ -159,7 +159,7 @@ void TrapDamage(char_data *v, int damtype, int amnt, obj_data *t)
 
     amnt=max(amnt,0);
 
-    use_hp(v, amnt);
+    v->use_hp(amnt);
 
     v->update_pos();
 
@@ -346,8 +346,8 @@ void do_death_trap(char_data* v)
 	tmp = pop_character(v);
 	tmp->char_from_room();
 	tmp->char_to_room(v->in_room);
-	SwitchStuff(v, tmp);
-	extract_char(v);
+	v->SwitchStuff(tmp);
+	v->extract_char();
 	v = tmp;
     }
 
@@ -358,7 +358,7 @@ void do_death_trap(char_data* v)
     v->send_to_char("You bite the big one in a DT!\n\r");
     v->char_to_room(ROOM_PORTAL);
 
-    SaveChar(NULL, v, AUTO_RENT, TRUE);
+    v->SaveChar(NULL, AUTO_RENT, TRUE);
 }
 
 

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:06 $
-*  $Revision: 1.17.4.1 $
+*  $Date: 2001/12/27 15:49:13 $
+*  $Revision: 1.17.4.2 $
 */
 #include "config.h"
 
@@ -57,7 +57,7 @@ void do_brew(COMMAND_ARGS)
     char name[MAX_INPUT_LENGTH];
     brew_stuff* ptr;
 
-    if(!can_do(ch, SKILL_BREW, FALSE))
+    if(!ch->can_do(SKILL_BREW, FALSE))
 	return;
 
     only_argument(argument,name);
@@ -100,7 +100,7 @@ void do_brew(COMMAND_ARGS)
  
     if(number(1,101)>ch->skills[SKILL_BREW].learned && !IS_IMMORTAL(ch)) 
     {
-	charge_mana(ch, SKILL_BREW, FALSE);
+	ch->charge_mana(SKILL_BREW, FALSE);
 	ch->send_to_char("Oops... you really messed it up this time.\n\r");
 	if(IS_PC(ch))
 	    LearnFromMistake(ch, SKILL_BREW, 0);
@@ -110,7 +110,7 @@ void do_brew(COMMAND_ARGS)
 	    ch->send_to_char("In fact, it blows up right in your face!\n\r");
 	    act("$n brews a volatile potion which blows up!",
 		TRUE,ch,0,0,TO_ROOM);
-	    use_hp(ch, dice(1, GET_MAX_LEVEL(ch)));
+	    ch->use_hp(dice(1, GET_MAX_LEVEL(ch)));
 	    ch->update_pos();
 	    if(GET_POS(ch)>POSITION_STUNNED)
 		ch->position = POSITION_STUNNED;
@@ -120,7 +120,7 @@ void do_brew(COMMAND_ARGS)
 	return;
     }
 
-    charge_mana(ch, SKILL_BREW, TRUE);
+    ch->charge_mana(SKILL_BREW, TRUE);
     if(!(obj=make_object(ptr->index, VIRTUAL))) 
     {
 	ch->send_to_char("This skill is experiencing technical difficulty.\n\r");
@@ -166,7 +166,7 @@ void do_tan(COMMAND_ARGS)
     };
     const tan_type_t* type;
 
-    if(!can_do(ch, SKILL_TAN, FALSE))
+    if(!ch->can_do(SKILL_TAN, FALSE))
 	return;
 
     only_argument(argument,name);
@@ -205,13 +205,13 @@ void do_tan(COMMAND_ARGS)
   
     if(number(1,101) > ch->skills[SKILL_TAN].learned) 
     {
-	charge_mana(ch, SKILL_TAN, FALSE);
+	ch->charge_mana(SKILL_TAN, FALSE);
 	LearnFromMistake(ch, SKILL_TAN, 0);
 	ch->send_to_char("You botch the effort miserably.\n\r");
     }
     else 
     {
-	charge_mana(ch, SKILL_TAN, TRUE);
+	ch->charge_mana(SKILL_TAN, TRUE);
 	level = GET_MAX_LEVEL(ch) / 5 + dice(1,4) + 1;
   
 	if(!(obj = make_object(type->vnum, VIRTUAL)))

@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:26 $
-*  $Revision: 1.41 $
+*  $Date: 2001/12/27 11:02:05 $
+*  $Revision: 1.41.4.1 $
 */
 
 #include "config.h"
@@ -528,7 +528,7 @@ void game_loop(int s)
 		    else
 		    {
 			ring_log(0, "do command: %s: %s\n", STATE_NAME(point), comm);
-			command_interpreter(point->character, comm, 1);
+			point->character->command_interpreter(comm, 1);
 		    }
 		}
 		else

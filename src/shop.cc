@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:06 $
-*  $Revision: 1.38.2.1.2.1 $
+*  $Date: 2001/12/27 15:49:13 $
+*  $Revision: 1.38.2.1.2.2 $
 ************************************************************************* */
 
 #include "config.h"
@@ -676,7 +676,7 @@ shop_data* shop_find(int nr)
     return NULL;
 }
 
-void check_shops(char_data* ch)
+void char_data::check_shops()
 {
     char_data*	mob;
     MobOccurHandler	proc = MobProcByName("shop_keeper");
@@ -684,7 +684,7 @@ void check_shops(char_data* ch)
     
     EACH_CHARACTER(mob)
     {
-	if(MobHasProc(mob, proc))
+	if(mob->MobHasProc(proc))
 	{
 	    shop_data*	shop = shop_find(mob->nr);
 
@@ -717,5 +717,5 @@ void check_shops(char_data* ch)
     }
     END;
 
-    sb.page_string(ch);
+    sb.page_string(this);
 }

@@ -4,8 +4,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:05 $
-*  $Revision: 1.28.2.2.2.1 $
+*  $Date: 2001/12/27 15:49:13 $
+*  $Revision: 1.28.2.2.2.2 $
 */
 
 #include "config.h"
@@ -27,8 +27,25 @@
 #include "util_str.h"
 #include "spelltab.h"
 
-void SwitchStuff( char_data *giver, char_data *taker)
+int char_data::CHARM_COST(char_data* vict)  {
+    return (GET_MAX_LEVEL(vict) + 9) / 10;
+};
+
+void char_data::MakeCharmed(char_data* victim,
+                        int level_in, int spell_type, int bonus,
+                        bool summoned = TRUE) {
+    MakeCharmed(victim, level_in, spell_type,
+                bonus, CHARM_COST(victim), summoned);
+}
+
+void char_data::MakeCharmed(char_data* victim,
+                        bool summoned = TRUE)
 {
+    MakeCharmed(victim, GET_MAX_LEVEL(this),
+                0, 0, 0, summoned);
+}
+
+void char_data::SwitchStuff(char_data *taker) {
     obj_data *obj;
     int j;
   
@@ -37,48 +54,48 @@ void SwitchStuff( char_data *giver, char_data *taker)
      *  taker
      */
   
-    while(!giver->carrying.empty())
+    while(!carrying.empty())
     {
-	obj = FindObject(giver->carrying.back());
+	obj = FindObject(carrying.back());
 	if (obj) {
 	    obj_from_char(obj);
 	    obj_to_char(obj, taker);
 	}
 	else {
 	    print_log("Bad stuff happening with mob inventories in SwitchStuff");
-	    giver->carrying.pop_back();
+	    carrying.pop_back();
 	}
     }
   
     for (j = 1; j< MAX_WEAR; j++) {
-	if (giver->equipment[j]) {
-	    obj = giver->unequip_char(j);
+	if (equipment[j]) {
+	    obj = unequip_char(j);
 	    obj_to_char(obj, taker);
 	}
     }
   
     // if the target isn't sexless, transfer their sex
     if(IS_NPC(taker) && taker->sex != SEX_NEUTRAL)
-	taker->sex = giver->sex;
+	taker->sex = sex;
 
     /*
      *    gold...
      */
 
-    GET_GOLD(taker) = GET_GOLD(giver);
+    GET_GOLD(taker) = GET_GOLD(this);
   
     /*
      *   hit point, mana, movement, experience, align
      */
 
-    GET_MANA(taker)=GET_MANA(giver);
-    GET_MOVE(taker)=GET_MOVE(giver);
-    GET_HIT(taker)=GET_HIT(giver);
+    GET_MANA(taker)=GET_MANA(this);
+    GET_MOVE(taker)=GET_MOVE(this);
+    GET_HIT(taker)=GET_HIT(this);
 
-    update_regens(taker, updateAll);
+    taker->update_regens(updateAll);
   
-    GET_EXP(taker) = GET_EXP(giver);
-    GET_ALIGNMENT(taker) = GET_ALIGNMENT(giver);
+    GET_EXP(taker) = GET_EXP(this);
+    GET_ALIGNMENT(taker) = GET_ALIGNMENT(this);
 
     /*
      *  set savings throws, etc, if going into a mob
@@ -87,8 +104,8 @@ void SwitchStuff( char_data *giver, char_data *taker)
     /*
      *  transfer class, level, spells/skills
      */
-    taker->trust = giver->trust;
-    taker->god_cmds = giver->god_cmds;
+    taker->trust = trust;
+    taker->god_cmds = god_cmds;
     
 #if 0
     /* transfer skills backwards so they learn as well */
@@ -96,12 +113,12 @@ void SwitchStuff( char_data *giver, char_data *taker)
 #endif
     {
 	// copy over class and levels
-	taker->clss = giver->clss;
+	taker->clss = clss;
 	for (j = 0;j<=MAX_LEVEL_IND;j++) {
-	    taker->level[j] = giver->level[j];
-	    taker->high_level[j] = giver->high_level[j];
+	    taker->level[j] = level[j];
+	    taker->high_level[j] = high_level[j];
 	}
-	SET_MAX_LEVEL(taker);
+	taker->SET_MAX_LEVEL();
 
 	// reset racial abilities, some may be level-specific
 	taker->SetRacialAttribs();
@@ -110,23 +127,23 @@ void SwitchStuff( char_data *giver, char_data *taker)
 	if (!taker->skills)
 	    taker->SpaceForSkills();
 	for (j = 0; j< MAX_SKILLS; j++) {
-	    taker->skills[j].learned = giver->skills[j].learned;
-	    taker->skills[j].recognize = giver->skills[j].recognize;
+	    taker->skills[j].learned = skills[j].learned;
+	    taker->skills[j].recognize = skills[j].recognize;
 	}
     }
 
     /*
      *  aliases
      */
-    taker->aliases = giver->aliases;
-    giver->aliases = 0;
+    taker->aliases = aliases;
+    aliases = 0;
 
     /*
      *  transfer hunger/thirst conditions
      */
-    taker->conditions[FULL] = max(giver->conditions[FULL], (byte) 1);
-    taker->conditions[THIRST] = max(giver->conditions[THIRST], (byte) 1);
-    taker->conditions[DRUNK] = max(giver->conditions[DRUNK], (byte) 0);
+    taker->conditions[FULL] = max(conditions[FULL], (byte) 1);
+    taker->conditions[THIRST] = max(conditions[THIRST], (byte) 1);
+    taker->conditions[DRUNK] = max(conditions[DRUNK], (byte) 0);
 
     /*
      *  set the timer to 0 to avoid any autorent timer conflictions...
@@ -134,152 +151,145 @@ void SwitchStuff( char_data *giver, char_data *taker)
     if (!IS_NPC(taker))
 	taker->timer=0;
 
-    taker->birth=giver->birth;
+    taker->birth=birth;
 
     /*
      *  transfer special flags and all affects
      */
-    taker->flags = giver->flags;
-    taker->guild = giver->guild;
-    taker->guild_level = giver->guild_level;
+    taker->flags = flags;
+    taker->guild = guild;
+    taker->guild_level = guild_level;
 
-    trans_affects(giver, taker);
+    trans_affects(taker);
 
     /*
      * transfer some ACT_* flags
      */
 #define PORT_FLAGS	ACT_IT
     taker->mob_act = ((taker->mob_act & ~PORT_FLAGS) |
-		      (giver->mob_act & PORT_FLAGS));
+		      (mob_act & PORT_FLAGS));
 }
 
 
-void FailCharm(char_data *victim, char_data *ch)
-{
+void char_data::FailCharm(char_data *victim) {
   if (IS_NPC(victim)) {
-      ch->StartFight(victim, 0, true);
+      StartFight(victim, 0, true);
   } else {
     victim->send_to_char("You feel charmed, but the feeling fades.\n\r");
   }
 }
 
-void FailSleep(char_data *victim, char_data *ch)
-{
-  
+void char_data::FailSleep(char_data *victim) {  
   victim->send_to_char("You feel sleepy for a moment,but then you recover\n\r");
   if (IS_NPC(victim))
     if ((!victim->fighting) && (GET_POS(victim) > POSITION_SLEEPING))
-	ch->StartFight(victim, 0, true);
+	StartFight(victim, 0, true);
 }
 
 
-void FailPara(char_data *victim, char_data *ch)
-{
+void char_data::FailPara(char_data *victim) {
   victim->send_to_char("You feel frozen for a moment,but then you recover\n\r");
   if (IS_NPC(victim))
     if ((!victim->fighting) && (GET_POS(victim) > POSITION_SLEEPING))
-	ch->StartFight(victim, 0, true);
+	StartFight(victim, 0, true);
 }
 
-void FailCalm(char_data *victim, char_data *ch)
-{
+void char_data::FailCalm(char_data *victim) {
     victim->send_to_char("You feel happy and easygoing, but the effect soon fades.\n\r");
     if (IS_NPC(victim))
-	ch->StartFight(victim, 0, true);
+	StartFight(victim, 0, true);
 }
 
-int summon_check(char_data* ch)
-{
-    room_data* rp = real_roomp(ch->in_room);
+int char_data::summon_check() {
+    room_data* rp = real_roomp(in_room);
 
     if(IS_SET(rp->room_flags, NO_SUMMON))
     {
-	ch->send_to_char("A mysterious force prevents your summoning\n\r");
+	send_to_char("A mysterious force prevents your summoning\n\r");
 	return 1;
     }
 
     return 0;
 }
 
-void identify(char_data* ch, obj_data* obj)
+void char_data::identify(obj_data* obj)
 {
     bool found = false;
     obj_affected_type *aff;
-    time_info_data age(char_data *ch);
     int i;
     char buf[MAX_STRING_LENGTH],
 	buf2[MAX_STRING_LENGTH],
 	buf3[MAX_STRING_LENGTH];
  
 
-    ch->send_to_char("You feel informed:\n\r");
+    send_to_char("You feel informed:\n\r");
    
-    print_ch(ch, "Object '%s', Item type: ", OBJ_NAME(obj));
+    print_ch(this, "Object '%s', Item type: ", OBJ_NAME(obj));
     sprinttype(GET_ITEM_TYPE(obj),item_types,buf);
-    ch->send_to_char(buf);
-    ch->send_to_char("\n\r");
+    send_to_char(buf);
+    send_to_char("\n\r");
    
-    ch->send_to_char("Item is: ");
+    send_to_char("Item is: ");
     sprintbit( obj->extra_flags,extra_bits,buf);
-    ch->send_to_char(buf);
-    ch->send_to_char("\n\r");
+    send_to_char(buf);
+    send_to_char("\n\r");
 
-    print_ch(ch, "Level: %d  Rest: ", obj->level);
+    print_ch(this, "Level: %d  Rest: ", obj->level);
     if(!obj->rest_flags)
-	ch->send_to_char("NONE\n\r");
+	send_to_char("NONE\n\r");
     else
     {
 	sprintbit(obj->rest_flags, rest_bits, buf);
-	ch->send_to_char(buf);
-	ch->send_to_char("\n\r");
+	send_to_char(buf);
+	send_to_char("\n\r");
     }
   
-    print_ch(ch,"Weight: %ld, Value: %ld, Rent cost: %ld\n\r",
+    print_ch(this,"Weight: %ld, Value: %ld, Rent cost: %ld\n\r",
 	     obj->weight, obj->cost,
 	     obj->cost_per_day);
 
     switch (GET_ITEM_TYPE(obj)) {
     case ITEM_SCROLL:
     case ITEM_POTION:
-	print_ch(ch, "Level %ld spells of:\n\r",   obj->value[0]);
+	print_ch(this, "Level %ld spells of:\n\r",   obj->value[0]);
 	if (obj->value[1] >= 1) {
-	    print_ch(ch, "  %s\n\r", spell_name(obj->value[1]));
+	    print_ch(this, "  %s\n\r", spell_name(obj->value[1]));
 	}
 	if (obj->value[2] >= 1) {
-	    print_ch(ch, "  %s\n\r", spell_name(obj->value[2]));
+	    print_ch(this, "  %s\n\r", spell_name(obj->value[2]));
 	}
 	if (obj->value[3] >= 1) {
-	    print_ch(ch, "  %s\n\r", spell_name(obj->value[3]));
+	    print_ch(this, "  %s\n\r", spell_name(obj->value[3]));
 	}
 	break;
 
     case ITEM_WAND:
     case ITEM_STAFF:
-	print_ch(ch, "Has %ld charges, with %ld charges left.\n\r",
+	print_ch(this, "Has %ld charges, with %ld charges left.\n\r",
 		 obj->value[1],
 		 obj->value[2]);
 
-	print_ch(ch, "Level %ld spell of:\n\r",    obj->value[0]);
+	print_ch(this, "Level %ld spell of:\n\r",    obj->value[0]);
 
 	if (obj->value[3] >= 1) {
-	    print_ch(ch, "  %s\n\r", spell_name(obj->value[3]));
+	    print_ch(this, "  %s\n\r", spell_name(obj->value[3]));
 	}
 	break;
 
     case ITEM_WEAPON:
-	print_ch(ch, "Damage: %s for %ldd%ld\n\r", 
+	print_ch(this, "Damage: %s for %ldd%ld\n\r", 
 		 attack_hit_text[obj->value[3]].plural,
 		 obj->value[1], obj->value[2]);
 	break;
 
     case ITEM_FIREWEAPON:
-	print_ch(ch, "Max range is %ld rooms\n\rType of bow [must match arrow type #] is %ld\n\r",
+	print_ch(this, "Max range is %ld rooms\n\rType of bow [must match arrow type #] is %ld\n\r",
 		 obj->value[2],
 		 obj->value[3]);
 	break;
 
     case ITEM_MISSILE:
-	print_ch(ch,
+	print_ch(this,
 		 "Change of breaking on impact is %ld%%\n\r"
 		 "Damage is %ldD%ld\n\r"
 		 "Type of arrow [must match bow type #] is %ld\n\r",
@@ -290,19 +300,19 @@ void identify(char_data* ch, obj_data* obj)
 	break;
 
     case ITEM_ARMOR:
-	print_ch(ch, "AC-apply is %ld\n\r", obj->value[0]);
+	print_ch(this, "AC-apply is %ld\n\r", obj->value[0]);
 	break;
 
     case ITEM_INSTRUMENT:
 	sprinttype(obj->value[0], instrument_types, buf);
-	print_ch(ch, "Instrument type is: %s\n\r", buf);
+	print_ch(this, "Instrument type is: %s\n\r", buf);
 	break;
     }
 
     for (aff = obj->affected, i=0 ; i<MAX_OBJ_AFFECT ; aff++, i++) {
 	if((aff->location != APPLY_NONE) && (aff->modifier != 0)) {
 	    if (!found) {
-		ch->send_to_char("Can affect you as:\n\r");
+		send_to_char("Can affect you as:\n\r");
 		found = TRUE;
 	    }
 
@@ -310,12 +320,12 @@ void identify(char_data* ch, obj_data* obj)
 	    switch(aff->location) {
 	    case APPLY_SPELL:
 		sprintbit(aff->modifier, affected_bits, buf3);
-		print_ch(ch, "    Affects: %s By %s\n\r", buf2, buf3);
+		print_ch(this, "    Affects: %s By %s\n\r", buf2, buf3);
 		break;
 
 	    case APPLY_WEAPON_SPELL:
 	    case APPLY_EAT_SPELL:
-		print_ch(ch, "    Affects: %s By %s\n\r", buf2,
+		print_ch(this, "    Affects: %s By %s\n\r", buf2,
 			 spell_name(aff->modifier));
 		break;
 
@@ -323,11 +333,11 @@ void identify(char_data* ch, obj_data* obj)
 	    case APPLY_IMMUNE:
 	    case APPLY_SUSC:
 		sprintbit(aff->modifier, immunity_names, buf3);
-		print_ch(ch, "    Affects: %s By %s\n\r", buf2, buf3);
+		print_ch(this, "    Affects: %s By %s\n\r", buf2, buf3);
 		break;
 
 	    default:
-		print_ch(ch, "    Affects: %s By %ld\n\r", buf2,aff->modifier);
+		print_ch(this, "    Affects: %s By %ld\n\r", buf2,aff->modifier);
 	    }
 	}
     }

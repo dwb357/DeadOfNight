@@ -6,8 +6,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:07 $
-*  $Revision: 1.51.4.1 $
+*  $Date: 2001/12/27 15:49:15 $
+*  $Revision: 1.51.4.2 $
 ************************************************************************* */
 
 #include "config.h"
@@ -61,7 +61,7 @@ class SPELL_CLASS(knock) : public SpellInfo
 	case SPELL_TYPE_SCROLL:
 	case SPELL_TYPE_WAND: {
 
-	    if((error = find_container(ch, arg, &obj, &door)) != NULL)
+	    if((error = ch->find_container(arg, &obj, &door)) != NULL)
 		ch->send_to_char(error);
 	    else if(obj)
 	    {
@@ -285,10 +285,10 @@ public:
         mob->apply_saving_throw[4]=0;
 
 	/* give all the chars eq/etc to the poly */
-	SwitchStuff(ch, mob);
+	ch->SwitchStuff(mob);
 
 	/* stat the poly eating */
-	start_eating(mob);
+	mob->start_eating();
 
 	/* combine names of poly and player */
 	snprintf(buf, sizeof(buf), "%s %s", GET_IDENT(mob), GET_IDENT(ch));
@@ -307,7 +307,7 @@ public:
 			  (GET_MAX_HIT(ch) ? GET_MAX_HIT(ch) : 1)), 
 			 (int) mob->max_hit);
   
-	use_mana(mob, 30);
+	mob->use_mana(30);
 
 	/* bring the poly form into the room */
 	mob->char_to_room(room);
@@ -432,7 +432,7 @@ class SPELL_CLASS(summoning) : public SpellInfo
 	if(!CountFollowers(ch, NULL))
 	    return;
 
-	if(summon_check(ch))
+	if(ch->summon_check())
 	    return;
 
 	one_argument(arg, buffer);
@@ -467,7 +467,7 @@ class SPELL_CLASS(summoning) : public SpellInfo
 	if (IS_SET(victim->mob_act, ACT_HUGE) && 
 	    IS_SET(real_roomp(ch->in_room)->room_flags, INDOORS)) {
 	    ch->send_to_char("It's way too big to fit in this room!\n\r");
-	    extract_char(victim);
+	    victim->extract_char();
 	    return NULL;
 	}
 
@@ -479,7 +479,7 @@ class SPELL_CLASS(summoning) : public SpellInfo
 	    FALSE, ch, 0, victim, TO_CHAR);
 
 	/* make the pet charmed */
-	MakeCharmed(ch, victim, level, skill, -4, FALSE);
+	ch->MakeCharmed(victim, level, skill, -4, FALSE);
 
 	victim->exp = 0;
 
@@ -595,8 +595,8 @@ class SPELL_CLASS(conjure_elemental) : public SPELL_CLASS(summoning)
 	    if(victim)
 	    {
 		victim->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
-		SET_MAX_LEVEL(victim);
-		SET_MOB_LEVEL(victim);
+		victim->SET_MAX_LEVEL();
+		victim->SET_MOB_LEVEL();
 		victim->SetRacialAttribs();
 		victim->max_hit = victim->hit = dice(GET_MAX_LEVEL(ch), 20);
 		victim->exp = 0;

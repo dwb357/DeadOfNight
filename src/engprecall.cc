@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:25 $
-*  $Revision: 1.21 $
+*  $Date: 2001/12/27 11:02:04 $
+*  $Revision: 1.21.4.1 $
 */
 
 #include <cstdio>
@@ -394,7 +394,7 @@ void pre_lesser_gate(char_data* ch, char_data* vict)
     snprintf(buf, sizeof(buf), " #c%ld", vict->Ident());
     do_gateway(ch, buf, 383);
 
-    command_interpreter(ch, "enter gate", false);
+    ch->command_interpreter("enter gate", false);
 
     if(ch->in_room == vict->in_room)
 	ch->StartFight(vict, true, true);

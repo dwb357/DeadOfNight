@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:25 $
-*  $Revision: 1.24 $
+*  $Date: 2001/12/27 11:02:04 $
+*  $Revision: 1.24.4.1 $
 */
 
 #include "config.h"
@@ -170,7 +170,7 @@ char_data *get_a_victim (char_data *ch, spell_info *ability)
        {
 	   char_data*	targ = FindChar(*it);
 
-	   if(targ && Hates(ch, targ) && travel_check(ch, targ))
+	   if(targ && ch->Hates(targ) && travel_check(ch, targ))
 	   {
 	       if(ability->skill != SPELL_NATURE_WALK ||
 		  (wilderness(ch) && wilderness(targ)))

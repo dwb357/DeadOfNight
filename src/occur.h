@@ -4,15 +4,18 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.20 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/04 04:38:23 $
+*  $Revision: 1.21 $
  */
 #ifndef __EVENTS__
 #include "events.h"
 #endif
 
-#include "structs.h"
+class room_data;
+class char_data;
+class obj_data;
+class SpecialProc;
 
 enum OccurType
 {
@@ -90,13 +93,15 @@ enum InterestType
     interestAll = -1
     };
 
-typedef int (*MobOccurHandler)(struct char_data* target,
-			       struct char_data* sender,
-			       OccurType type,
-			       int subType,
-			       const void* argument,
-			       SpecialProc *sp);
-    
+typedef int (*MobOccurHandler)(char_data* target,
+                               char_data* sender,
+                               OccurType type,
+                               int subType,
+                               const void* argument,
+                               SpecialProc *sp);
+
+
+
 typedef int (*ObjOccurHandler)(struct obj_data* target,
 			       struct char_data* sender,
 			       OccurType type,
@@ -111,17 +116,6 @@ typedef int (*RoomOccurHandler)(struct room_data* target,
 				const void* argument,
 				SpecialProc *sp);
 
-bool OccurToPresent(struct char_data* ch, // check everything in same room
-		    OccurType type,
-		    int subType,
-		    const char* argument);
-
-bool OccurToMob(struct char_data* targ,
-		struct char_data* sender,
-		OccurType type,
-		long subType,
-		const char* argument);
-
 bool OccurToObj(struct obj_data* targ,
 		 struct char_data* sender,
 		 OccurType type,
@@ -134,11 +128,9 @@ bool OccurToRoom(struct room_data* targ,
 		 long subType,
 		 const char* argument);
 
-int	AddMobProc(struct char_data* mob, const char* name);
 int	AddObjProc(struct obj_data* obj, const char* name);
 int	AddRoomProc(struct room_data* room, const char* name);
 
-int	MobHasProc(struct char_data* mob, MobOccurHandler proc);
 int	ObjHasProc(struct obj_data* obj, ObjOccurHandler proc);
 int	RoomHasProc(struct room_data* room, RoomOccurHandler proc);
 

@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:03 $
-*  $Revision: 1.78.2.3.2.1 $
+*  $Date: 2001/12/27 15:49:11 $
+*  $Revision: 1.78.2.3.2.2 $
 ************************************************************************* */
 
 #include "config.h"
@@ -242,7 +242,7 @@ void do_quit(COMMAND_ARGS)
 
     StuffToRoom(ch, ch->in_room);
     
-    if(SaveChar(NULL, ch, AUTO_RENT, TRUE))
+    if(ch->SaveChar(NULL, AUTO_RENT, TRUE))
     {
 	ch->send_to_char("!!! SAVE FAILED !!!\n\r");
 	return;
@@ -252,7 +252,7 @@ void do_quit(COMMAND_ARGS)
 
     print_see_log(ch, "%s quits", GET_NAME(ch));
     
-    extract_char(ch);
+    ch->extract_char();
 }
 
 
@@ -270,12 +270,12 @@ void do_save(COMMAND_ARGS)
     if(!IS_PC(ch) || (ch->in_room == 3))
 	return;
     
-    equip_align_update(ch);
+    ch->equip_align_update();
     
     if(cmd)
 	ch->send_to_char("Saving.\n\r");
 
-    if(SaveChar(NULL, ch, CRASH_RENT, TRUE) && cmd)
+    if(ch->SaveChar(NULL, CRASH_RENT, TRUE) && cmd)
 	ch->send_to_char("!!!SAVE FAILED!!!\n\r");
 }
 
@@ -1072,29 +1072,27 @@ void do_use(COMMAND_ARGS)
     ch->send_to_char("Use is normally only for wand's and staff's.\n\r");
 }
 
-void Dismount(char_data *rider, int pos)
-{
-    char_data* horse = FindChar(MOUNTED(rider));
+void char_data::Dismount(int pos) {
+    char_data* horse = FindChar(MOUNTED(this));
     if (!horse) {
-        print_log("Dismount called on %s, with no valid mount",GET_NAME(rider));
-        MOUNTED(rider) = 0;
+        print_log("Dismount called on %s, with no valid mount",GET_NAME(this));
+        MOUNTED(this) = 0;
         return;
     }
-    MOUNTED(rider) = 0;
+    MOUNTED(this) = 0;
     RIDDEN(horse) = 0;
-    SET_POS(rider, pos);
+    SET_POS(this, pos);
 }
 
-void ThrowRider(char_data *horse, int pos)
-{
-    char_data* rider = FindChar(RIDDEN(horse));
+void char_data::ThrowRider(int pos) {
+    char_data* rider = FindChar(RIDDEN(this));
     if (!rider) {
-        print_log("ThrowRider called on %s, with no valid rider",GET_NAME(horse));
-        RIDDEN(horse) = 0;
+        print_log("ThrowRider called on %s, with no valid rider",GET_NAME(this));
+        RIDDEN(this) = 0;
         return;
     }
     MOUNTED(rider) = 0;
-    RIDDEN(horse) = 0;
+    RIDDEN(this) = 0;
     SET_POS(rider, pos);
 }
 
@@ -1184,7 +1182,7 @@ void do_mount(COMMAND_ARGS)
 	act("You dismount from $N.", FALSE, ch, 0, horse, TO_CHAR);
 	act("$n dismounts from $N.", FALSE, ch, 0, horse, TO_NOTVICT);
 	act("$n dismounts from you", FALSE, ch, 0, horse, TO_VICT);
-	Dismount(ch, POSITION_STANDING);
+	ch->Dismount(POSITION_STANDING);
 	return;
     }
 }

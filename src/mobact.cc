@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:04 $
-*  $Revision: 1.44.2.1 $
+*  $Date: 2001/12/27 11:02:05 $
+*  $Revision: 1.44.2.1.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -41,7 +41,6 @@
 
 /* forward declarations */
 int AssistFriend( char_data *ch);
-int SameRace( char_data *ch1, char_data *ch2);
 int MobFriend( char_data *ch, char_data *f);
 int mobile_sounds(char_data* ch);
 
@@ -53,7 +52,7 @@ char_data *aggro_scan(char_data *mob, int range, int cnd, int *tdr)
 	r = 0;
 	rm = mob->in_room;
 	while (r<range) {
-	    if (clearpath(mob, rm,i)) {
+	    if (mob->clearpath(rm,i)) {
 		rm = real_roomp(rm)->dir_option[i]->to_room;
 		r++;
 		CHAR_IN_CHARLIST(spud, real_roomp(rm)->people)
@@ -96,7 +95,7 @@ int mobile_guardian(char_data *ch)
 	    if(!targ)
 		return FALSE;
 	    
-	    if (!SameRace(targ, ch)) 
+	    if (!targ->SameRace(ch)) 
 	    {
 		if (IsHumanoid(ch)) 
 		{
@@ -120,30 +119,30 @@ int mobile_guardian(char_data *ch)
     return FALSE;
 }
 
-int mobile_wander(char_data *ch)
+int char_data::mobile_wander()
 {
     int	door = 0;
     room_direction_data	*exitp = 0;
     room_data*	rp = 0;
     room_data*	dst;
   
-    if(GET_POS(ch) != POSITION_STANDING ||
+    if(GET_POS(this) != POSITION_STANDING ||
        (door = number(0, 15)) > 5 ||
-       (rp = real_roomp(ch->in_room)) == NULL ||
+       (rp = real_roomp(in_room)) == NULL ||
        (exitp = EXIT(rp, door)) == NULL ||
        !exit_ok(exitp, &dst) ||
        IS_SET(dst->room_flags, NO_MOB) ||
        IS_SET(dst->room_flags, DEATH) ||
-       (IS_SET(ch->mob_act, ACT_STAY_ZONE) &&
-	(rp->zone != real_roomp(ch->in_room)->zone)))
+       (IS_SET(mob_act, ACT_STAY_ZONE) &&
+	(rp->zone != real_roomp(in_room)->zone)))
 	return FALSE;
   
-    if (IsHumanoid(ch) ? CAN_GO_HUMAN(rp, door) : CAN_GO(rp, door)) {
-	if (ch->last_direction == door) {
-	    ch->last_direction = -1;
+    if (IsHumanoid(this) ? CAN_GO_HUMAN(rp, door) : CAN_GO(rp, door)) {
+	if (last_direction == door) {
+	    last_direction = -1;
 	} else {
-	    ch->last_direction = door;
-	    go_direction(ch, door, 0);
+	    last_direction = door;
+	    go_direction(door, 0);
 	    return TRUE;
 	}
     }
@@ -170,42 +169,42 @@ void FoundHated (char_data *ch, char_data *targ)
   ch->hit_mob(targ, 0);
 }
 
-int MobHunt(char_data *ch)
+int char_data::MobHunt()
 {
   int res, dest;
   char_data* vict;
   
-  if(IS_PC(ch))
+  if(IS_PC(this))
       return 0;
 
-  if(!ch->hunt_info)
+  if(!hunt_info)
     return 0;
   
-  if(ch->persist<=0)
+  if(persist<=0)
   {
-    ClearHunt(ch);
+    ClearHunt(this);
     return 0;
   }
 
-  ch->persist -= 1;
-  vict = ch->hunt_info->victim;
-  dest = ch->hunt_info->dest;
+  persist -= 1;
+  vict = hunt_info->victim;
+  dest = hunt_info->dest;
 
-  if((res = track(ch)) != -1)
+  if((res = track(this)) != -1)
   {
-    go_direction(ch, res, 1);
+    go_direction(res, 1);
     if(vict)
     {
-      if(vict->in_room == ch->in_room)
+      if(vict->in_room == in_room)
       {
-	if(Hates(ch, vict))
-	  FoundHated (ch, vict);
-	ClearHunt(ch);
+	if(Hates(vict))
+	  FoundHated(this, vict);
+	ClearHunt(this);
       }
     }
-    else if(dest == ch->in_room)
+    else if(dest == in_room)
     {
-      ClearHunt(ch);
+      ClearHunt(this);
     }
     return 1;
   }
@@ -244,153 +243,149 @@ int MobScavenge(char_data *ch)
     return FALSE;
 }
 
-void do_attack(char_data* ch, char_data* vict)
-{
-    if(!OccurToMob(ch, vict, occurFume, 0, NULL))
-	ch->hit_mob(vict, 0);
+void char_data::do_attack(char_data* vict) {
+    if(!OccurToMob(vict, occurFume, 0, NULL))
+	hit_mob(vict, 0);
 }
 
-void mobile_activity(char_data *ch)
-{
+void char_data::mobile_activity() {
     char_data *tmp_ch = 0;
  
     // has the mob croaked already and it got missed?
-    if(ch->Ident() == -1)
+    if(Ident() == -1)
     {
 	print_log("mobile_activity: %s says, \"But I'm dead!\"",
-		  GET_NAME(ch));
+		  GET_NAME(this));
 	return;
     }
 
     /* polies don't do auto actions */
-    if(IS_SET(ch->mob_act, ACT_POLYSELF))
+    if(IS_SET(mob_act, ACT_POLYSELF))
 	return;
 
-    if(IS_PC(ch)) 
+    if(IS_PC(this)) 
     {
-	print_log("mobile_activity: %s is a pc!", GET_NAME(ch));
+	print_log("mobile_activity: %s is a pc!", GET_NAME(this));
 	return;
     }
 
     /* some status checking for errors */
-    if(!real_roomp(ch->in_room))
+    if(!real_roomp(in_room))
     {
 	print_log("Room %d nonexistent: moving %s to RECALL", 
-		  ch->in_room, GET_NAME(ch));
-	ch->char_from_room();
-	ch->char_to_room(ROOM_RECALL);
+		  in_room, GET_NAME(this));
+	char_from_room();
+	char_to_room(ROOM_RECALL);
     }
 
     /* bound mobs are unable to do specials */
-    if (ch->binded_by)
+    if (binded_by)
 	return;
     
     /* neither do lurkers */
-    if(IS_SET(ch->mob_act, ACT_LURKER))
+    if(IS_SET(mob_act, ACT_LURKER))
 	return;
     
-    if(MobHunt(ch))
+    if(MobHunt())
 	return;
     
     /* check to see if the monster is possessed */
-    ring_log(0, "Doing mob actions: %s\n", GET_NAME(ch));
+    ring_log(0, "Doing mob actions: %s\n", GET_NAME(this));
     
     /* if we're already fighting or sleeping don't do any of this stuff */
-    if(ch->fighting)
+    if(fighting)
 	return;
     
-    if(OccurToMob(ch, NULL, occurIdle, 0, NULL))
+    if(OccurToMob(NULL, occurIdle, 0, NULL))
 	return;
 	
-    if(!AWAKE(ch))
+    if(!AWAKE(this))
 	return;
     
-    if(AssistFriend(ch))
+    if(AssistFriend(this))
 	return;
     
-    if (IS_SET(ch->mob_act, ACT_SCAVENGER) && MobScavenge(ch))
+    if (IS_SET(mob_act, ACT_SCAVENGER) && MobScavenge(this))
 	return;
 
-    if (!IS_SET(ch->mob_act, ACT_SENTINEL) && mobile_wander(ch))
+    if (!IS_SET(mob_act, ACT_SENTINEL) && mobile_wander())
 	return;
 
-    if ((GET_HIT(ch) < (GET_MAX_HIT(ch)/2)) &&
-	IS_SET(ch->mob_act, ACT_AFRAID) &&
-	((tmp_ch = FindAFearee(ch)) != NULL))
+    if ((GET_HIT(this) < (GET_MAX_HIT(this)/2)) &&
+	IS_SET(mob_act, ACT_AFRAID) &&
+	((tmp_ch = FindAFearee()) != NULL))
     {
-	do_flee(ch, "", 0);
+	do_flee(this, "", 0);
 	return;
     }
     
-    if (IS_SET(ch->mob_act, ACT_HATEFUL) && (tmp_ch = FindAHatee(ch)))
+    if (IS_SET(mob_act, ACT_HATEFUL) && (tmp_ch = FindAHatee()))
     {
-	FoundHated (ch, tmp_ch);
+	FoundHated (this, tmp_ch);
 	return;
     }
 
-    if (IS_SET(ch->mob_act, ACT_AFRAID) &&
-	(tmp_ch = FindAFearee(ch))!= NULL)
+    if (IS_SET(mob_act, ACT_AFRAID) &&
+	(tmp_ch = FindAFearee())!= NULL)
     {
-	do_flee(ch, "", 0);
+	do_flee(this, "", 0);
 	return;
     }
 
-    if (IS_SET(ch->mob_act, ACT_AGGRESSIVE) ||
-	IS_SET(ch->mob_act, ACT_META_AGG))
+    if (IS_SET(mob_act, ACT_AGGRESSIVE) ||
+	IS_SET(mob_act, ACT_META_AGG))
     {
-	tmp_ch = ch->FindVictim(IS_SET(ch->mob_act, ACT_META_AGG));
+	tmp_ch = FindVictim(IS_SET(mob_act, ACT_META_AGG));
 	if (tmp_ch)
 	{
-	    if (ch->check_peaceful(
-"You can't seem to exercise your violent tendencies.\n\r"))
+	    if (check_peaceful("You can't seem to exercise your violent tendencies.\n\r"))
 	    {
-		act("$n growls impotently", TRUE, ch, 0, 0, TO_ROOM);
+		act("$n growls impotently", TRUE, this, 0, 0, TO_ROOM);
 		return;
 	    }
 
 	    /* check to see if the player is aggressive */
 	    if(IS_SET(tmp_ch->flags, PLR_AGGR) &&
 	       (!tmp_ch->fighting) &&
-	       CAN_SEE(tmp_ch, ch))
+	       CAN_SEE(tmp_ch, this))
 	    {
 		act("$n fumes with rage and attacks $N for no reason!",
-		    TRUE,tmp_ch,0,ch,TO_ROOM);
+		    TRUE,tmp_ch,0,this,TO_ROOM);
 		act("You fume with rage and heroically attack $N!",
-		    FALSE,tmp_ch,0,ch,TO_CHAR);
-		tmp_ch->hit_mob(ch, 0);
+		    FALSE,tmp_ch,0,this,TO_CHAR);
+		tmp_ch->hit_mob(this, 0);
 		return;
 	    }
 
-	    do_attack(ch, tmp_ch);
+	    do_attack(tmp_ch);
 	    return;
 	}
     }
 
-    if (IS_SET(ch->mob_act, ACT_GUARDIAN) && mobile_guardian(ch))
+    if (IS_SET(mob_act, ACT_GUARDIAN) && mobile_guardian(this))
 	return;
 }
   
   
   
-int SameRace( char_data *ch1, char_data *ch2)
-{    
-    if ((!ch1) || (!ch2))
-      return(FALSE);
+int char_data::SameRace(char_data *ch2) {    
+    if (!ch2)
+      return FALSE;
     
-    if (ch1 == ch2)
-      return(TRUE);
+    if (this == ch2)
+      return TRUE;
     
-    if (IS_NPC(ch1) && IS_NPC(ch2) && ch1->nr == ch2->nr)
-	return (TRUE);
+    if (IS_NPC(this) && IS_NPC(ch2) && nr == ch2->nr)
+	return TRUE;
     
-    if (in_group(ch1,ch2))
-      return(TRUE);
+    if (in_group(this,ch2))
+      return TRUE;
     
-    if (GET_RACE(ch1) == GET_RACE(ch2)) {
-      return(TRUE);
+    if (GET_RACE(this) == GET_RACE(ch2)) {
+      return TRUE;
     }
     
-    return(FALSE);
+    return FALSE;
 }
   
 int AssistFriend( char_data *ch)
@@ -462,25 +457,23 @@ int AssistFriend( char_data *ch)
     return FALSE;
 }
   
-obj_data* FindABetterWeapon(char_data *mob, obj_data* best, obj_data* obj)
-{
+obj_data* char_data::FindABetterWeapon(obj_data* best, obj_data* obj) {
     if(!best || !IS_WEAPON(best))
 	return obj;
 
     if(!obj || !IS_WEAPON(obj))
 	return best;
 
-    return GetDamage(best, mob) >= GetDamage(obj, mob) ? best : obj;
+    return GetDamage(best, this) >= GetDamage(obj, this) ? best : obj;
 }
     
-obj_data* FindABetterWeapon(char_data *mob, obj_data* best, OBJLIST& list)
-{
-    int		dam = best ? GetDamage(best, mob) : 0;
+obj_data* char_data::FindABetterWeapon(obj_data* best, OBJLIST& list) {
+    int		dam = best ? GetDamage(best, this) : 0;
 
     OBJ_IN_OBJLIST(obj, list)
 	if(IS_WEAPON(obj))
 	{
-	    int		t = GetDamage(obj, mob);
+	    int		t = GetDamage(obj, this);
 
 	    if(!best || (t > dam))
 	    {
@@ -493,8 +486,7 @@ obj_data* FindABetterWeapon(char_data *mob, obj_data* best, OBJLIST& list)
     return best;
 }
 
-void FindABetterWeapon(char_data *mob)
-{
+void char_data::FindABetterWeapon() {
     obj_data *best;
     obj_data *item;
     /*
@@ -503,27 +495,27 @@ void FindABetterWeapon(char_data *mob)
     */
   
     /* check whether this mob can wield */
-    if (!HasHands(mob)) return;
+    if (!HasHands(this)) return;
   
-    if (!real_roomp(mob->in_room)) return;
+    if (!real_roomp(in_room)) return;
   
     /* check room */
-    best = FindABetterWeapon(mob, NULL, real_roomp(mob->in_room)->contents);
+    best = FindABetterWeapon(NULL, real_roomp(in_room)->contents);
 
     /* check inv */
-    best = FindABetterWeapon(mob, best, mob->carrying);
+    best = FindABetterWeapon(best, carrying);
 
     /* check current weapon */
-    best = FindABetterWeapon(mob, best, FindObject(mob->equipment[WEAR_ONHAND]));
+    best = FindABetterWeapon(best, FindObject(equipment[WEAR_ONHAND]));
     // direct pass OK, FindABetterWeapon understands NULL.
 
     if(!best)
 	return;
 
-    if (GetHandDamage(mob) > GetDamage(best, mob))
+    if (GetHandDamage(this) > GetDamage(best, this))
     {
-	if ((item=FindObject(mob->equipment[WEAR_ONHAND]))) {
-	    do_remove(mob, OBJ_NAME(item), 0);
+	if ((item=FindObject(equipment[WEAR_ONHAND]))) {
+	    do_remove(this, OBJ_NAME(item), 0);
 	}
     }
     else
@@ -531,16 +523,16 @@ void FindABetterWeapon(char_data *mob)
 	/*
 	  out with the old, in with the new
 	*/
-	if (best->carried_by == mob->Ident()) {
-	    if ((item=FindObject(mob->equipment[WEAR_ONHAND]))) {
-		do_remove(mob, OBJ_NAME(item), 0);
+	if (best->carried_by == Ident()) {
+	    if ((item=FindObject(equipment[WEAR_ONHAND]))) {
+		do_remove(this, OBJ_NAME(item), 0);
 	    }
-	    do_wield(mob, OBJ_NAME(best), 0);
-	} else if (best->equipped_by == mob->Ident()) {
+	    do_wield(this, OBJ_NAME(best), 0);
+	} else if (best->equipped_by == Ident()) {
 	    /* do nothing */
 	    return;
 	} else {
-	    do_get(mob, OBJ_NAME(best), 0);
+	    do_get(this, OBJ_NAME(best), 0);
 	}      
     }
 }
@@ -556,7 +548,7 @@ int MobFriend( char_data *ch, char_data *f)
     if(ch->master == f->Ident())	
 	return TRUE;
     
-    if (SameRace(ch, f)) {
+    if (ch->SameRace(f)) {
 	if (IS_GOOD(ch)) {
 	    return IS_GOOD(f);
 	} else if (IS_NPC(f))
@@ -600,14 +592,13 @@ int mobile_sounds(char_data* ch)
     return 0;
 }
 
-int go_direction(char_data *ch, int dir, int tracking)
-{
-    room_data *rp = real_roomp(ch->in_room);
+int char_data::go_direction(int dir, int tracking) {
+    room_data *rp = real_roomp(in_room);
     room_data *new_room;
     
-    if (ch->fighting)
+    if (fighting)
 	return 0;
-    if (!IS_PC(ch))
+    if (!IS_PC(this))
     {
 	new_room=real_roomp(rp->dir_option[dir]->to_room);
 	if(!tracking)
@@ -615,18 +606,18 @@ int go_direction(char_data *ch, int dir, int tracking)
 	    if(IS_SET(new_room->room_flags, NO_MOB))
 		return 0;
 	}
-	if(IS_SET(ch->mob_act, ACT_STAY_ZONE) &&
+	if(IS_SET(mob_act, ACT_STAY_ZONE) &&
 	   new_room->zone != rp->zone)
 	    return 0;
     }
     if (!IS_SET(EXIT(rp,dir)->exit_info, EX_CLOSED))
     {
-	do_move(ch, "", dir+1);
+	do_move(this, "", dir+1);
 	return 1;
     }
-    else if ( IsHumanoid(ch) && !IS_SET(EXIT(rp,dir)->exit_info, EX_LOCKED) )
+    else if ( IsHumanoid(this) && !IS_SET(EXIT(rp,dir)->exit_info, EX_LOCKED) )
     {
-	open_door(ch, dir);
+	open_door(dir);
 	return 1;
     }
     return 0;

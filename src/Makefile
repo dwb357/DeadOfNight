@@ -1,9 +1,9 @@
 #
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
-#  $Author: dwb $
-#  $Date: 2000/10/18 23:16:50 $
-#  $Revision: 1.99 $
+#  $Author: smith $
+#  $Date: 2001/09/07 11:51:55 $
+#  $Revision: 1.100 $
 #
 
 # options to be set either by uncommenting or on the command line
@@ -16,7 +16,7 @@
 # Basic Options
 #
 PROF		:=
-OPT		:= -O2
+OPT		:= 
 SYM		:= -g
 SYS		:= -Wall -Wno-switch -fexceptions
 JOBS		:= -pipe

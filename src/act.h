@@ -5,15 +5,14 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:01 $
-*  $Revision: 1.49.4.2 $
+*  $Date: 2001/12/27 11:02:02 $
+*  $Revision: 1.49.4.2.2.1 $
 */
 
 #include "structs.h"
 
 int shifter_form_test(int position);
 int shifter_plate_test(int position);
-void trans_affects(char_data *from, char_data *to);
 
 #define COMMAND_ARGS	char_data* ch, const char* argument, int cmd
 #define ADD_COMMAND(name)	\
@@ -305,60 +304,12 @@ ADD_COMMAND(write);
 ADD_COMMAND(zreset);
 
 
-int clearpath(char_data* ch, int room, int direc);
-void Dismount(char_data* rider, int pos);
-void ThrowRider(char_data* horse, int pos);
-
-void DisplayOneMove(char_data* ch, int dir, int was_in);
-void DisplayGroupMove(char_data* ch, int dir, int was_in, int total);
-void DisplayMove(char_data* ch, int dir, int was_in, int total);
-
-int MoveOne(char_data* ch, int dir);
-
-int AddToCharHeap(char_data* heap[], int *top,
-		  int total[], char_data* k);
-
-char_data* get_char_linear(char_data* ch, const char* arg,
-				  int* rf, int* df);
-obj_data* get_object_in_equip_vis(char_data* ch, const char* arg,
-					 OBJECT equipment[], int *j);
-int can_see_linear(char_data* ch, char_data* targ,
-		   int* rng, int* dir);
-
-void do_start(char_data *ch);
 void boot_social_messages(void);
 void kill_social_messages(void);
 void boot_pose_messages(void);
 void kill_pose_messages(void);
-const char* find_container(char_data* ch, 
-			   const char* argument,
-			   obj_data** obj,
-			   int* dir);
-void open_door(char_data* ch, int dir);
-
-void name_from_drinkcon(obj_data* obj);
-void name_to_drinkcon(obj_data* obj);
-void weight_change_object(obj_data* obj, int weight);
-
-int ValidMove( char_data *ch, int cmd);
-int RawMove(char_data *ch, int dir);
-void throw_weapon(obj_data *o, int dir, char_data *targ, 
-                  char_data *ch, int att_type);
-void list_char_in_room(CHARLIST& list, char_data *ch);
-void roll_abilities(char_data *ch);
-
-void give_reimb_items(char_data* ch, int level);
-
-bool use_breath(char_data* ch, const char* argument, int cmd);
 
 social_messg* find_action(int cmd);
 social_messg* find_action(const char* name);
-
-bool get_object(char_data* ch, obj_data* obj,
-	        obj_data* cont, bool hide);
-bool drop_object(char_data* ch, obj_data* obj, bool hide);
-bool give_object(char_data* ch, obj_data* obj, char_data* vict, bool hide);
-bool put_object(char_data* ch, obj_data* obj, obj_data* cont, bool hide);
-void look_room(char_data* ch, room_data* rp);
 
 #endif

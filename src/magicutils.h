@@ -4,52 +4,14 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:58 $
+*  $Revision: 1.13 $
 */
 
 #include "structs.h"
 #include "utils.h"
 
-void SwitchStuff(char_data* giver, char_data* taker);
-void FailCharm(char_data* victim, char_data* ch);
-void FailSleep(char_data* victim, char_data* ch);
-void FailPara(char_data* victim, char_data* ch);
-void FailCalm(char_data* victim, char_data* ch);
-void RawSummon(char_data* v, char_data* ch);
-
-void MakeCharmed(char_data* caster, char_data* victim,
-		 int level, int spell_type, int bonus,
-		 int mana_cost, bool summoned);
-
-inline int  CHARM_COST(char_data* vict, char_data* cast) 
-{
-    return (GET_MAX_LEVEL(vict) + 9) / 10;
-};
-
-inline void MakeCharmed(char_data* caster, char_data* victim,
-			int level, int spell_type, int bonus,
-			bool summoned = TRUE)
-{
-    MakeCharmed(caster, victim, level, spell_type, 
-		bonus, CHARM_COST(victim, caster), summoned);
-}
-
-inline void MakeCharmed(char_data* caster, char_data* victim,
-			bool summoned = TRUE)
-{
-    MakeCharmed(caster, victim, GET_MAX_LEVEL(caster),
-		0, 0, 0, summoned);
-}
-
-affected_type* MakeAffect(char_data* caster,
-			  char_data* target,
-			  int spell_type, int aff_type,
-			  int duration, int mana_cost,
-			  ...);		// modifier, location, bitvector
-
-int summon_check(char_data* ch);
-void identify(char_data* ch, obj_data* obj);
+affected_type* MakeAffect(char_data* caster, char_data* target, int spell_type, int aff_type, int duraction, int mana_cost, ...);
 
 #endif

@@ -5,8 +5,8 @@
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:07 $
-*  $Revision: 1.61.2.1.2.1 $
+*  $Date: 2001/12/27 15:49:15 $
+*  $Revision: 1.61.2.1.2.2 $
  ************************************************************************* */
 
 #include "config.h"
@@ -296,7 +296,7 @@ void stop_follower(char_data *ch, bool expire)
 	    FALSE, ch, 0, master, TO_VICT);
 
 	if(!expire)
-	    bit_affect_from_char(ch, AFF_CHARM);
+	    ch->bit_affect_from_char(AFF_CHARM);
     }
     else if (!IS_SET(ch->flags, PLR_STEALTH) &&
 	     !IS_SET(ch->mob_act, ACT_TRAILING))
@@ -318,7 +318,7 @@ void stop_follower(char_data *ch, bool expire)
     REMOVE_BIT(ch->affected_by, AFF_CHARM | AFF_GROUP);
     REMOVE_BIT(ch->mob_act, ACT_TRAILING);
 
-    OccurToMob(ch, master, occurAbandon, 0, NULL);
+    ch->OccurToMob(master, occurAbandon, 0, NULL);
 }
 
 
@@ -537,12 +537,12 @@ void do_myspells(COMMAND_ARGS)
 
     if (!IS_GOD(ch)) 
     {
-	if (BestMagicClass(ch) == WARRIOR_LEVEL_IND) 
+	if (ch->BestMagicClass() == WARRIOR_LEVEL_IND) 
 	{
 	    ch->send_to_char("Think you had better stick to fighting...\n\r");
 	    return;
 	}
-	else if (BestMagicClass(ch) == THIEF_LEVEL_IND) 
+	else if (ch->BestMagicClass() == THIEF_LEVEL_IND) 
 	{
 	    ch->send_to_char("Think you should stick to robbing and killing...\n\r");
 	    return;
@@ -589,10 +589,10 @@ void do_cast(COMMAND_ARGS)
     }
 
     if (!IS_IMMORTAL(ch)) {
-	if (BestMagicClass(ch) == WARRIOR_LEVEL_IND) {
+	if (ch->BestMagicClass() == WARRIOR_LEVEL_IND) {
 	    ch->send_to_char("Think you had better stick to fighting...\n\r");
 	    return;
-	} else if (BestMagicClass(ch) == THIEF_LEVEL_IND) {
+	} else if (ch->BestMagicClass() == THIEF_LEVEL_IND) {
 	    ch->send_to_char("Think you should stick to robbing and killing...\n\r");
 	    return;
 	}
@@ -710,7 +710,7 @@ void do_cast(COMMAND_ARGS)
 	    room_data*	rp = real_roomp(ch->in_room);
 
 	    ch->send_to_char("You lost your concentration!\n\r");
-	    use_mana(ch, USE_MANA(ch, spell) / 2);
+	    ch->use_mana(USE_MANA(ch, spell) / 2);
 	    
 	    if(rp && !IS_SET(rp->room_flags, NO_MAGIC))
 		LearnFromMistake(ch, spell->skill, 0);
@@ -719,11 +719,11 @@ void do_cast(COMMAND_ARGS)
 	{
 	    ch->send_to_char("Ok.\n\r");
 
-	    spell->cast(GET_LEVEL(ch, BestMagicClass(ch)), ch,
+	    spell->cast(GET_LEVEL(ch, ch->BestMagicClass()), ch,
 			argument, SPELL_TYPE_SPELL,
 			tar_char, tar_obj);
 
-	    use_mana(ch, USE_MANA(ch, spell));
+	    ch->use_mana(USE_MANA(ch, spell));
 	}
     }
 }

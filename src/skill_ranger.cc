@@ -44,10 +44,10 @@ void do_thrust (COMMAND_ARGS)
     int dam,w_type;
     struct obj_data *wielded;
 
-    if (!can_do(ch, SKILL_THRUST, FALSE))
+    if (!ch->can_do(SKILL_THRUST, FALSE))
 	return;
 
-    if (!(target=set_target(ch, argument, SKILL_THRUST)))
+    if (!(target=ch->set_target(argument, SKILL_THRUST)))
 	return;
 
     if(ch->in_room != target->in_room)
@@ -58,7 +58,7 @@ void do_thrust (COMMAND_ARGS)
   
     WAIT_STATE(ch, 4);
 
-    if(NewSkillSave(ch, target, SKILL_THRUST, 0, 0))
+    if(ch->NewSkillSave(target, SKILL_THRUST, 0, 0))
     {
 	ch->send_to_char("You've botched the thrust, watch out!\n\r");
 	act ("$n takes a wild lunge at $N but falls on $s face!",TRUE,ch,0,target,TO_NOTVICT);
@@ -94,7 +94,7 @@ void do_ration(COMMAND_ARGS)
   struct obj_data *food;
   int i;
 
-  if (!can_do(ch, SKILL_RATION, FALSE))
+  if (!ch->can_do(SKILL_RATION, FALSE))
     return;
   
   half_chop(argument,arg1,arg2);
@@ -117,10 +117,10 @@ void do_ration(COMMAND_ARGS)
   
   if (ch->skills[SKILL_RATION].learned < dice(1,101)) {
     ch->send_to_char("You can't seem to locate the choicest parts of the corpse.\n\r");
-    charge_mana(ch, SKILL_RATION, FALSE);
+    ch->charge_mana(SKILL_RATION, FALSE);
     LearnFromMistake(ch, SKILL_RATION, 0);
   } else {
-    charge_mana(ch, SKILL_RATION, TRUE);
+    ch->charge_mana(SKILL_RATION, TRUE);
     act("$n carves up the $p and creates a healthy ration.",FALSE,ch,corpse,0,TO_ROOM);
     ch->send_to_char("You carve up a fat ration.\n\r");
     if(!(food=make_object(OBJ_RATION,1))) {
@@ -151,7 +151,7 @@ void do_fire(COMMAND_ARGS)
   int rng, dr;
   struct char_data *targ;
 
-  if (!can_do(ch, SKILL_ARCHERY, FALSE))
+  if (!ch->can_do(SKILL_ARCHERY, FALSE))
     return;
 
   only_argument(argument, arg);
@@ -171,7 +171,7 @@ void do_fire(COMMAND_ARGS)
     return;
   }
 
-  if(!(targ=get_char_linear(ch, arg, &rng, &dr))) {
+  if(!(targ=ch->get_char_linear(arg, &rng, &dr))) {
     ch->send_to_char("There's nobody around by that name.\n\r");
     return;
   }
@@ -197,7 +197,7 @@ void do_fire(COMMAND_ARGS)
   if (number(1,101) < ch->skills[SKILL_ARCHERY].learned) {
     act("You fire $p!",FALSE,ch,weapon,0,TO_CHAR);
     act("$n fires $p!",TRUE,ch,weapon,0,TO_ROOM);
-    throw_weapon(missile,dr,targ,ch, SKILL_ARCHERY);
+    ch->throw_weapon(missile, dr,targ,SKILL_ARCHERY);
   } else {
     act("You try to fire but clumsily drop $p.",FALSE,ch,missile,0,TO_CHAR);
     act("$n tries to fire but clumsily drops $p.",TRUE,ch,missile,0,TO_ROOM);
@@ -228,7 +228,7 @@ public:
     
 	if(!stuner || !stunee)
 	    expire();
-	else if(NewSkillSave(stuner, stunee, m_type,
+	else if(stuner->NewSkillSave(stunee, m_type,
 			     m_save_bonus, m_immunities))
 	    expire();
 	else
@@ -241,7 +241,7 @@ public:
     void weaken(int damage)
     {
 	m_save_bonus += damage * 100 / GET_MAX_HIT(holder());
-	if(NewSkillSave(caster(), holder(), m_type, 
+	if(caster()->NewSkillSave(holder(), m_type, 
 			m_save_bonus, m_immunities))
 	    expire();
     }
@@ -285,9 +285,8 @@ private:
     int m_immunities;
 };
 
-void weaken_stun(struct char_data* ch, int damage)
-{
-    for(affected_type* hjp = ch->affected ; hjp ; hjp = hjp->next())
+void char_data::weaken_stun(int damage) {
+    for(affected_type* hjp = affected ; hjp ; hjp = hjp->next())
     {
 	for(int i = 0 ; i < hjp->count() ; ++i)
 	{
@@ -301,28 +300,26 @@ void weaken_stun(struct char_data* ch, int damage)
     }
 }
 
-void stun_opponent(struct char_data* ch,
-		   struct char_data* victim,
+void char_data::stun_opponent(char_data* victim,
 		   int skill,
 		   int bonus,
-		   int immunities)
-{
+		   int immunities) {
     affected_type *af;
 
     // break up the fight
-    if(IS_PC(ch) && ch->fighting == victim->Ident())
-	ch->stop_fighting();
+    if(IS_PC(this) && fighting == victim->Ident())
+	stop_fighting();
     victim->stop_fighting();
 
     // victim isn't going to appreciate this in the least...
-    AddHated(ch, victim);
+    AddHated(victim);
 
     /* if already paralyzed, ignore all this */
     if(IS_SET(victim->affected_by, AFF_PARALYSIS))
 	return;
     
     /* create and initialize the affect */
-    af = new stun_event(ch, victim, skill, bonus, immunities);
+    af = new stun_event(this, victim, skill, bonus, immunities);
     af->requeue();
 }
 
@@ -333,11 +330,11 @@ void do_camouflage(COMMAND_ARGS)
   
   hmod = 0;
   gmod = 0;
-  if (!argument || affected_by_spell(ch, SKILL_CAMOUFLAGE)) {
+  if (!argument || ch->affected_by_spell(SKILL_CAMOUFLAGE)) {
     ch->send_to_char("You remove your camouflage and step into view.\n\r");
     act("Suddenly, a plant falls to the ground and $n appears!",
 	TRUE,ch,0,0,TO_ROOM);
-    affect_from_char(ch, SKILL_CAMOUFLAGE);
+    ch->affect_from_char(SKILL_CAMOUFLAGE);
     return;
   }
 
@@ -346,7 +343,7 @@ void do_camouflage(COMMAND_ARGS)
       return;
   }
   
-  if (!can_do(ch, SKILL_CAMOUFLAGE, FALSE))
+  if (!ch->can_do(SKILL_CAMOUFLAGE, FALSE))
     return;
 
   CountChBits(ch, ITEM_HUM, CAMO_NOISE_LIMIT, &hmod);
@@ -366,7 +363,7 @@ void do_camouflage(COMMAND_ARGS)
 
   act("$n suddenly disappears into the wilderness in an attempt to camouflage $mself.",TRUE,ch,0,0,TO_ROOM);
   ch->send_to_char("You step off the beaten path and attempt to camouflage yourself...\n\r");
-  charge_mana(ch, SKILL_CAMOUFLAGE, TRUE);
+  ch->charge_mana(SKILL_CAMOUFLAGE, TRUE);
   
   if (number(1,101) > (ch->skills[SKILL_CAMOUFLAGE].learned - gmod - hmod)) {
     LearnFromMistake(ch, SKILL_CAMOUFLAGE, 1); 
@@ -384,10 +381,10 @@ void do_stun(COMMAND_ARGS)
     struct char_data *target;
     int x;
 
-    if (!can_do(ch, SKILL_STUN, FALSE))
+    if (!ch->can_do(SKILL_STUN, FALSE))
 	return;
 
-    if (!(target=set_target(ch, argument, SKILL_STUN)))
+    if (!(target=ch->set_target(argument, SKILL_STUN)))
 	return;
 
     if(!ch->StartFight(target, 1, false))
@@ -400,10 +397,10 @@ void do_stun(COMMAND_ARGS)
 	return;
     }
 
-    use_move(ch, MOVE_STUN);
+    ch->use_move(MOVE_STUN);
     WAIT_STATE(ch, 4);
 
-    if(NewSkillSave(ch, target, SKILL_STUN, 0, IMM_HOLD))
+    if(ch->NewSkillSave(target, SKILL_STUN, 0, IMM_HOLD))
     {
 	act("You fail to stun $N.",
 	    TRUE,ch,0,target,TO_CHAR);
@@ -503,8 +500,7 @@ void do_stun(COMMAND_ARGS)
 		break;
 	    }
 	}
-
-	stun_opponent(ch, target, SKILL_STUN, -4, 0);
+	ch->stun_opponent(target, SKILL_STUN, -4, 0);
 	SET_POS(target, POSITION_STUNNED);
     }
 }  
@@ -513,10 +509,10 @@ void do_animal_friendship(COMMAND_ARGS)
 {
   struct char_data *target;
 
-  if (!can_do(ch, SKILL_ANIMAL_FRIENDSHIP, FALSE))
+  if (!ch->can_do(SKILL_ANIMAL_FRIENDSHIP, FALSE))
     return;
 
-  if (!(target=set_target(ch, argument, SKILL_ANIMAL_FRIENDSHIP)))
+  if (!(target=ch->set_target(argument, SKILL_ANIMAL_FRIENDSHIP)))
     return;
 
   if (circle_follow(target, ch)) {
@@ -557,16 +553,16 @@ void do_animal_friendship(COMMAND_ARGS)
     return;
   }
  
-  if(NewSkillSave(ch, target, SKILL_ANIMAL_FRIENDSHIP, 0, IMM_CHARM))
+  if(ch->NewSkillSave(target, SKILL_ANIMAL_FRIENDSHIP, 0, IMM_CHARM))
   {
-    charge_mana(ch, SKILL_ANIMAL_FRIENDSHIP, FALSE);
-    if(!NewSkillSave(target, ch, 0, 0, 0))
+    ch->charge_mana(SKILL_ANIMAL_FRIENDSHIP, FALSE);
+    if(!target->NewSkillSave(ch, 0, 0, 0))
     {
       act("You try to make friends with $N but get attacked for your efforts!",
 	   TRUE,ch,0,target,TO_CHAR);
       act("$n puts out $s hands to make friends with $N but gets attacked!",
 	  TRUE,ch,0,target,TO_ROOM);
-      AddHated(target, ch);
+      target->AddHated(ch);
       ch->StartFight(target, 0, true);
     } else {
       act ("You try to make friends with $N but are unsuccessful.",
@@ -579,11 +575,11 @@ void do_animal_friendship(COMMAND_ARGS)
     return;
   }  
 
-  charge_mana(ch, SKILL_ANIMAL_FRIENDSHIP, TRUE);
+  ch->charge_mana(SKILL_ANIMAL_FRIENDSHIP, TRUE);
   act ("You make friends with $N!",TRUE,ch,0,target,TO_CHAR);
   act ("$n puts out $s hands to make friends with $N and is successful!",TRUE,ch,0,target,TO_ROOM);
  
-  MakeCharmed(ch, target, GET_MAX_LEVEL(ch), SKILL_ANIMAL_FRIENDSHIP, 0, FALSE);
+  ch->MakeCharmed(target, GET_MAX_LEVEL(ch), SKILL_ANIMAL_FRIENDSHIP, 0, FALSE);
 
   WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
@@ -616,11 +612,11 @@ void do_track(COMMAND_ARGS)
     
     if (IS_IMMORTAL(ch))
 	dist = MAX_ROOMS;
-    else if (affected_by_spell(ch, SPELL_MAJOR_TRACK))
+    else if (ch->affected_by_spell(SPELL_MAJOR_TRACK))
 	dist = GET_MAX_LEVEL(ch) * 20;
-    else if (affected_by_spell(ch, SPELL_MINOR_TRACK))
+    else if (ch->affected_by_spell(SPELL_MINOR_TRACK))
 	dist = GET_MAX_LEVEL(ch) * 5;
-    else if(!can_do(ch, SKILL_HUNT, false))
+    else if(!ch->can_do(SKILL_HUNT, false))
 	return;
     else
     {
@@ -671,7 +667,7 @@ void do_track(COMMAND_ARGS)
 
     flags = HUNT_THRU_DOORS;
     if((GET_MAX_LEVEL(ch) >= MIN_GLOB_TRACK_LEV) ||
-       affected_by_spell(ch, SPELL_MAJOR_TRACK))
+       ch->affected_by_spell(SPELL_MAJOR_TRACK))
 	flags |= HUNT_GLOBAL;
     
     ClearHunt(ch);
@@ -688,7 +684,7 @@ void do_track(COMMAND_ARGS)
     }
     // Changed to True - already checked unless by spell/imm then we dont
     // need to tell the player they cant do it - Smith
-    else if(can_do(ch, SKILL_HUNT, TRUE) && 
+    else if(ch->can_do(SKILL_HUNT, TRUE) && 
 	    ch->skills &&
 	    number(1, 100) > ch->skills[SKILL_HUNT].learned)
     {
@@ -849,7 +845,7 @@ void craft_arrow(char_data *ch, const craft_types_t* details)
 {
     obj_data *obj;
 
-    if (!can_do(ch, SKILL_FLETCHERY, FALSE))
+    if (!ch->can_do(SKILL_FLETCHERY, FALSE))
 	return;
 
     if (real_roomp(ch->in_room)->sector_type != SECT_FOREST) 
@@ -971,7 +967,7 @@ craft_stage	bowyery::stages[] =
 
 void craft_bow(char_data *ch, const craft_types_t* details)
 {
-    if (!can_do(ch, SKILL_BOWYERY, FALSE))
+    if (!ch->can_do(SKILL_BOWYERY, FALSE))
 	return;
 
     if (real_roomp(ch->in_room)->sector_type != SECT_FOREST) 

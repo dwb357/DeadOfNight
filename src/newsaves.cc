@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/10/01 00:07:13 $
-*  $Revision: 1.24 $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.25 $
  */
 
 #include "config.h"
@@ -21,39 +21,38 @@
 /* positive extraMods makes the save easier, decreasing
    the chance of successful skill usage */
 
-int NewSkillSave(struct char_data* ch, struct char_data* vic,
-		 int skillNo, int extraMods, long immunes)
-{
+int char_data::NewSkillSave(char_data* vic,
+		 int skillNo, int extraMods, long immunes) {
     double skill = 100.;	// default to a scaling factor of 1.0
     double chance;		// chance of NOT saving, ie., chance
 				// of the spell or whatever succeeding
 
-    if(GET_TRUST(ch) < GET_TRUST(vic)) 
+    if(GET_TRUST(this) < GET_TRUST(vic)) 
       return TRUE;
-    if(GET_TRUST(ch) > GET_TRUST(vic)) 
+    if(GET_TRUST(this) > GET_TRUST(vic)) 
       return FALSE;
 
     if(IsImmune(vic, immunes))	/* if victim is immune don't bother */
       return TRUE;		/* with anything more... */	
     
     if(skillNo &&
-       (!ch->skills || !(skill = (double) ch->skills[skillNo].learned)))
+       (!skills || !(skill = (double) skills[skillNo].learned)))
       return TRUE;		/* if they don't have the skill yet */
 				/* they automatically fail */
 
     // positive extra mods reduce the chance of the spell succeeding
     chance = 50. - extraMods * 5.;
 
-    if(GET_MAX_LEVEL(ch) > GET_MAX_LEVEL(vic))
+    if(GET_MAX_LEVEL(this) > GET_MAX_LEVEL(vic))
 	// if the caster is higher level increase the chance of
 	// success 2.5 percent per level of advantage he has (note
 	// that the right side will always be positive or zero)
-	chance += 2.5 * (GET_MAX_LEVEL(ch) - GET_MAX_LEVEL(vic));
+	chance += 2.5 * (GET_MAX_LEVEL(this) - GET_MAX_LEVEL(vic));
     else
 	// if the caster is lower level decrease the chance of success
 	// by 5 percent per level of advantage the defender has (note
 	// that the right side will always be negative)
-	chance += 5. * (GET_MAX_LEVEL(ch) - GET_MAX_LEVEL(vic));
+	chance += 5. * (GET_MAX_LEVEL(this) - GET_MAX_LEVEL(vic));
 
     // if a skill is involved scale the chance of success by the
     // attackers level in the skill
@@ -89,10 +88,10 @@ int NewSkillSave(struct char_data* ch, struct char_data* vic,
 
 #if 0
     print_slog("NS: %20.20s(%2d) %20.20s(%2d) %10.10s(%2d) %2d %s",
-	       GET_NAME(ch), GET_MAX_LEVEL(ch),
+	       GET_NAME(this), GET_MAX_LEVEL(this),
 	       GET_NAME(vic), GET_MAX_LEVEL(vic),
 	       skillNo ? spell_name(skillNo) : "general",
-	       skillNo ? ch->skills[skillNo].learned : 0,
+	       skillNo ? skills[skillNo].learned : 0,
 	       (int) chance, succ ? "S" : "F");
 #endif
 

@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:07 $
-*  $Revision: 1.32.4.1 $
+*  $Date: 2001/12/27 15:49:15 $
+*  $Revision: 1.32.4.2 $
 */
 #include "config.h"
 
@@ -100,7 +100,7 @@ int womb(struct room_data* targ, char_data *ch,
 	    GET_HIT(ch) = GET_MAX_HIT(ch);
 	    GET_MANA(ch) = GET_MAX_MANA(ch);
 	    GET_MOVE(ch) = GET_MAX_MOVE(ch);
-	    update_regens(ch, updateAll);
+	    ch->update_regens(updateAll);
 
 	    /* show what they have yet to do (everything :) */
 	    womb_status(ch);
@@ -205,7 +205,7 @@ int womb_quit(char_data* ch)
     
     print_log("%s stillborn", GET_NAME(ch));
     
-    extract_char(ch);
+    ch->extract_char();
     
     return 1;
 }
@@ -386,7 +386,7 @@ void womb_done(char_data* ch, const char* cmd)
 	ch->char_from_room();
 	ch->char_from_world();
 
-	do_start(ch);
+	ch->do_start();
 
 	GET_EXP(ch) = total_exp(START_LEVEL) - EXP_TO_LEVEL(NULL, 1);
 	GET_GOLD(ch) = START_GOLD;
@@ -395,7 +395,7 @@ void womb_done(char_data* ch, const char* cmd)
 	    print_ch(ch,
 "You've been granted %d exp, go to your guild and gain\n\r", GET_EXP(ch));
 	
-	SaveChar(NULL, ch, AUTO_RENT, TRUE);
+	ch->SaveChar(NULL, AUTO_RENT, TRUE);
 
 	ch->char_to_world();
 	ch->char_to_room(ROOM_PORTAL);
@@ -406,7 +406,7 @@ void womb_done(char_data* ch, const char* cmd)
 
 	ch->desc->prompt_timer = 1;
 
-	start_eating(ch);
+	ch->start_eating();
 
 	print_ch(ch, "Enjoy the game.\n\r");
 

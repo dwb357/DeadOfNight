@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:25 $
-*  $Revision: 1.21 $
+*  $Date: 2001/12/26 09:55:04 $
+*  $Revision: 1.21.2.1 $
 */
 #include "config.h"
 
@@ -35,7 +35,7 @@
 #define MAX_HEROES	40
 #define SHOW_HEROES	20
 
-struct hero_info {
+class hero_info {
 public:
     hero_info(char_data* ch) {
 	char buf[MAX_STRING_LENGTH];
@@ -98,11 +98,10 @@ bool operator==(hero_info& info, char_data* ch)
     return info.name == ch->name;
 }
 
-void remove_char_from_hero_list(char_data* ch)
-{
+void char_data::remove_char_from_hero_list() {
     char_data* rch;
     
-    if(!ch || !(rch = real_character(ch)))
+    if(!(rch = real_character(this)))
     {
 	log("remove_char_from_hero:  illegal character");
 	return;
@@ -116,25 +115,24 @@ void remove_char_from_hero_list(char_data* ch)
     heroes_changed = 1;
 }
 
-void add_char_to_hero_list(char_data *ch)
-{
+void char_data::add_char_to_hero_list() {
     int max_level;
     long exp;
     char_data* rch = 0;
     
-    if(!ch || !(rch = real_character(ch)) || !rch->name)
+    if(!(rch = real_character(this)) || !rch->name)
     {
 	log("add_char_to_hero:  illegal character");
 	return;
     }
     // ch instead of rch - as latest poly has the real amount of xp
     // scored by the player - Smith.
-    exp = GET_EXP(ch);
+    exp = GET_EXP(this);
     max_level = GET_MAX_LEVEL(rch);
 
     if(IS_GOD(rch))
 	return;
-    if(is_legend(rch))
+    if(rch->is_legend())
         return;
     
     list<hero_info>::iterator	current = find(heroes.begin(),
@@ -200,15 +198,15 @@ void kill_hero_list(void)
     heroes.erase(heroes.begin(), heroes.end());
 }
 
-int is_top_hero(char_data *ch)
+int char_data::is_top_hero()
 {
     return (heroes.size() > 0 &&
-	    (*heroes.begin()).name == real_character(ch)->name);
+	    (*heroes.begin()).name == real_character(this)->name);
 }
 
-int is_hero(char_data *ch)
+int char_data::is_hero()
 {
-    ch = real_character(ch);
+    char_data* ch = real_character(this);
 
     return find(heroes.begin(), heroes.end(), ch) != heroes.end();
 }

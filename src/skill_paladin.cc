@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:06 $
-*  $Revision: 1.19.2.1.2.1 $
+*  $Date: 2001/12/27 15:49:13 $
+*  $Revision: 1.19.2.1.2.2 $
 */
 #include "config.h"
 
@@ -35,7 +35,7 @@ void do_heroic_rescue(COMMAND_ARGS)
     char_data *enemy;
     char_data* dude;
 
-    if (!can_do(ch, SKILL_HEROIC_RESCUE, FALSE))
+    if (!ch->can_do(SKILL_HEROIC_RESCUE, FALSE))
       return;
 
     enemy = 0;
@@ -61,11 +61,11 @@ void do_heroic_rescue(COMMAND_ARGS)
     WAIT_STATE(ch, 4);
 
     if (ch->skills[SKILL_HEROIC_RESCUE].learned<number(1,101)) {
-	use_move(ch, 5);
+	ch->use_move(5);
 	ch->send_to_char("You try to plow your way to the front of the battle but fall flat on your ass.\n\r");
         LearnFromMistake(ch, SKILL_HEROIC_RESCUE, 0);
     } else {
-	use_move(ch, 10);
+	ch->use_move(10);
 	act("$n leaps heroically to the front of the battle!",FALSE,ch,0,0,TO_ROOM);
 	ch->send_to_char("You heroically leap to the front of the battle!\n\r");
  
@@ -103,10 +103,10 @@ void do_blessing(COMMAND_ARGS)
     int rating,level,mana;
     char_data *dude;
 
-    if (!can_do(ch, SKILL_BLESSING, FALSE))
+    if (!ch->can_do(SKILL_BLESSING, FALSE))
       return;
 
-    if (!(dude=set_target(ch, argument, SKILL_BLESSING)))
+    if (!(dude=ch->set_target(argument, SKILL_BLESSING)))
       return;
 
     mana = min(50, GET_MAX_LEVEL(ch));
@@ -133,29 +133,29 @@ void do_blessing(COMMAND_ARGS)
     if (number(1,101)>ch->skills[SKILL_BLESSING].learned || rating == 0)
     {
         ch->send_to_char("You fail in the bestowal of your blessing\n\r");
-	use_mana(ch, mana / 2);
+	ch->use_mana(mana / 2);
         LearnFromMistake(ch, SKILL_BLESSING, 1);
     }
     else
     {
-	use_mana(ch, mana);
+	ch->use_mana(mana);
 
-	if (!(affected_by_spell(dude,SPELL_BLESS)))
+	if (!(dude->affected_by_spell(SPELL_BLESS)))
 	    spell_bless(level,ch,SPELL_TYPE_SPELL,dude,0);
 
 	if (rating>=10)
 	    spell_refresh(level,ch,SPELL_TYPE_SPELL, dude,0);
 
 	if (rating>=20)
-	    if (!(affected_by_spell(dude,SPELL_ARMOR)))
+	    if (!(dude->affected_by_spell(SPELL_ARMOR)))
 		spell_armor(level,ch,SPELL_TYPE_SPELL,dude,0);
 
 	if (rating>=30)
-	    if (!(affected_by_spell(dude,SPELL_STRENGTH)))
+	    if (!(dude->affected_by_spell(SPELL_STRENGTH)))
 		spell_strength(level,ch,SPELL_TYPE_SPELL,dude,0);
 
 	if (rating>=40) {
-	    if (!(affected_by_spell(dude,SPELL_SANCTUARY)))
+	    if (!(dude->affected_by_spell(SPELL_SANCTUARY)))
 		spell_sanctuary(level,ch,SPELL_TYPE_SPELL,dude,0);
 	    if (ch == dude && GET_HIT(ch) < GET_MAX_HIT(ch)/2)
 		spell_cure_critic(level,ch,SPELL_TYPE_SPELL,dude,0);
@@ -189,10 +189,10 @@ void do_lay_on_hands (COMMAND_ARGS)
     char_data *victim;
     int level = GET_MAX_LEVEL(ch);
 
-    if (!can_do(ch, SKILL_LAY_ON_HANDS, FALSE))
+    if (!ch->can_do(SKILL_LAY_ON_HANDS, FALSE))
 	return;
 
-    if (!(victim=set_target(ch, argument, SKILL_LAY_ON_HANDS)))
+    if (!(victim=ch->set_target(argument, SKILL_LAY_ON_HANDS)))
 	return;
 
     if (ch->alignment < 350) 
@@ -215,7 +215,7 @@ void do_lay_on_hands (COMMAND_ARGS)
 
     if (ch->skills[SKILL_LAY_ON_HANDS].learned<number(1,101)) 
     {
-	use_mana(ch, level / 2);
+	ch->use_mana(level / 2);
 
 	ch->send_to_char("You never did get First Aid Merit Badge did you?\n\r");
 
@@ -223,7 +223,7 @@ void do_lay_on_hands (COMMAND_ARGS)
     }
     else 
     {
-	use_mana(ch, level);
+	ch->use_mana(level);
 
 	if (ch == victim)
 	{
@@ -251,10 +251,10 @@ void do_lay_on_hands (COMMAND_ARGS)
 	if(IsUndead(victim))
 	    healing /= 2;
 
-	if(HowManyClasses(ch) > 1)
+	if(ch->HowManyClasses() > 1)
 	    healing = healing * 2 / 3;
 
-	use_hp(victim, -healing);
+	victim->use_hp(-healing);
 	victim->update_pos();
     }
 
@@ -266,10 +266,10 @@ void do_holy_warcry (COMMAND_ARGS)
     int dam;
     char_data *dude;
 
-    if (!can_do(ch, SKILL_HOLY_WARCRY, FALSE))
+    if (!ch->can_do(SKILL_HOLY_WARCRY, FALSE))
 	return;
 
-    if (!(dude=set_target(ch, argument, SKILL_HOLY_WARCRY)))
+    if (!(dude=ch->set_target(argument, SKILL_HOLY_WARCRY)))
 	return;
 
     if (apply_soundproof(ch)) 
@@ -280,9 +280,9 @@ void do_holy_warcry (COMMAND_ARGS)
 	return;
     }
 
-    if(NewSkillSave(ch, dude, SKILL_HOLY_WARCRY, 0, IMM_SONIC))
+    if(ch->NewSkillSave(dude, SKILL_HOLY_WARCRY, 0, IMM_SONIC))
     {
-	charge_mana(ch, SKILL_HOLY_WARCRY, FALSE);
+	ch->charge_mana(SKILL_HOLY_WARCRY, FALSE);
 	ch->send_to_char("Your mighty warcry emerges from your throat as a tiny squeak.\n\r");
 	act("$n squeaks like a little mouse...how cute!",TRUE,ch,0,0,TO_ROOM);
 	if(IS_PC(ch))
@@ -290,7 +290,7 @@ void do_holy_warcry (COMMAND_ARGS)
     }
     else
     {
-	charge_mana(ch, SKILL_HOLY_WARCRY, TRUE);
+	ch->charge_mana(SKILL_HOLY_WARCRY, TRUE);
 
 	/* dam has a range of 0 to 200 depending on level and aligns */
 	dam = GET_MAX_LEVEL(ch) * 2 * GET_ALIGNMENT(ch) / 1000;

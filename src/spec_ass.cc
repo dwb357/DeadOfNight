@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.80 $
+*  $Date: 2001/12/27 15:49:14 $
+*  $Revision: 1.80.4.1 $
 **************************************************************************/
 
 #include "config.h"
@@ -268,8 +268,7 @@ RoomOccurHandler	RoomProcByName(const char* name)
 }
 
 
-int AddMobProc(struct char_data* mob, const char* full)
-{
+int char_data::AddMobProc(const char* full) {
     proc_assoc*		assoc;
     char		proc[80];
     const char*		name;
@@ -282,18 +281,18 @@ int AddMobProc(struct char_data* mob, const char* full)
     
     SpecialProc* it = new SpecialProc(full, assoc->interest, 0, assoc->proc);
 
-    it->next = mob->specials;
-    mob->specials = it;
+    it->next = specials;
+    specials = it;
 
     if(it->interest & interestInit)
-	((MobOccurHandler) it->proc)(mob, NULL, occurInit, 0, name, it);
+	((MobOccurHandler) it->proc)(this, NULL, occurInit, 0, name, it);
 
     /* make sure the idle time bit is set correctly */
-    REMOVE_BIT(mob->mob_act, ACT_IDLE);
-    for(it = mob->specials ; it ; it = it->next)
+    REMOVE_BIT(mob_act, ACT_IDLE);
+    for(it = specials ; it ; it = it->next)
 	if(it->interest & interestIdle)
 	{
-	    SET_BIT(mob->mob_act, ACT_IDLE);
+	    SET_BIT(mob_act, ACT_IDLE);
 	    break;
 	}
 
@@ -349,11 +348,10 @@ int AddRoomProc(struct room_data* room, const char* full)
     return 1;
 }
 
-int MobHasProc(struct char_data* mob, MobOccurHandler proc)
-{
+int char_data::MobHasProc(MobOccurHandler proc) {
     SpecialProc*	spec;
     
-    for(spec = mob->specials ; spec ; spec = spec->next)
+    for(spec = specials ; spec ; spec = spec->next)
 	if(spec->proc == (void*) proc)
 	    return 1;
     return 0;
@@ -441,11 +439,11 @@ void do_proc(COMMAND_ARGS)
 	    ch->send_to_char("Can't find it\n\r");
 	else if(!hnd)
 	    ch->send_to_char("No such mob proc\n\r");
-	else if(MobHasProc(mob, hnd))
+	else if(mob->MobHasProc(hnd))
 	    ch->send_to_char("Mobile already has that proc\n\r");
 	else
 	{
-	    AddMobProc(mob, argument);
+	    mob->AddMobProc(argument);
 	    
 	    (hnd)(mob, NULL, occurCreate, 0, NULL,
 		  ProcInList(mob->specials, (void*) hnd));

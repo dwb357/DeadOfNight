@@ -6,26 +6,13 @@
 *  Usage: Various routines for moving about objects/players               *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:57 $
+*  $Revision: 1.24 $
 ************************************************************************* */
 
 #include "events.h"
 #include "db.h"
-
-/* handling the affected-structures */
-void AddAffects(char_data* ch, obj_data* o);
-
-void affect_modify(char_data *ch, byte loc, long mod, long bitv, bool add);
-void affect_from_char( char_data *ch, short skill);
-
-void bit_affect_from_char(char_data* ch, long bits);
-bool affected_by_spell( char_data *ch, short skill );
-void affect_remove_all(char_data* ch);
-void enable_affects(char_data* ch, bool enable);
-
-affected_type* find_affect(char_data* ch, short skill);
 
 class affected_type : public event_t
 {
@@ -114,19 +101,6 @@ protected:
     char_data* m_holder;	/* who the affect is on */
 };
 
-/* ******** objects *********** */
-
-void equip_char(char_data *ch, obj_data *obj, int pos);
-
-void extract_char(char_data *ch);
-
-int GiveMinStrToWield(obj_data* obj, char_data*ch);
 int apply_ac(obj_data* obj);
-void equip_align_update(char_data *ch);
-int equip_align_fail(char_data *ch, obj_data *obj);
-void update_speed(char_data* ch);
-
-void disable_equipment(char_data* ch, obj_data** objects);
-void enable_equipment(char_data* ch, obj_data** objects);
 
 #endif /* HANDLER_H */

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/25 14:03:42 $
-*  $Revision: 1.45.2.1 $
+*  $Date: 2001/12/27 15:49:11 $
+*  $Revision: 1.45.2.1.2.1 $
 */
 
 #include "config.h"
@@ -659,13 +659,13 @@ static int var_legend(struct char_data* ch,
 
     if(!strcmp(arg, "off")) {
 	*ptr &= ~var->extra;
-        remove_char_from_legend_list(vict);
-        add_char_to_hero_list(vict);
+        vict->remove_char_from_legend_list();
+        vict->add_char_to_hero_list();
     }
     else if(!strcmp(arg, "on")) {
 	*ptr |= var->extra;
-        add_char_to_legend_list(vict);
-        remove_char_from_hero_list(vict);
+        vict->add_char_to_legend_list();
+        vict->remove_char_from_hero_list();
     }
     else
 	ch->send_to_char("argument must be \"on\" or \"off\"\n\r");

@@ -7,9 +7,9 @@
 *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2001/11/27 04:17:06 $
-*  $Revision: 1.40 $
+*  $Author: smith $
+*  $Date: 2001/12/27 11:02:08 $
+*  $Revision: 1.40.6.1 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -175,17 +175,17 @@ inline int GET_ARMOR(char_data* ch)
 
 #define GET_HIT(ch)     ((ch)->hit)
 
-#define GET_MAX_HIT(ch) (hit_limit(ch))
+#define GET_MAX_HIT(ch) (ch->hit_limit())
 
 #define GET_FLEE(ch)	((ch)->flee ? (ch)->flee : (GET_MAX_HIT(ch) / 5))
 
 #define GET_MOVE(ch)    ((ch)->move)
 
-#define GET_MAX_MOVE(ch) (move_limit(ch))
+#define GET_MAX_MOVE(ch) (ch->move_limit())
 
 #define GET_MANA(ch)    ((ch)->mana)
 
-#define GET_MAX_MANA(ch) (mana_limit(ch))
+#define GET_MAX_MANA(ch) (ch->mana_limit())
 
 #define GET_GOLD(ch)    ((ch)->gold)
 
@@ -321,9 +321,9 @@ inline int GET_SKILL(char_data* ch, int skill_no)
 
     return ch->skills[skill_no].learned;
 }
+bool has_instrument(char_data* ch, int instrument);
 
 #endif
 
 
 
-bool has_instrument(char_data* ch, int instrument);

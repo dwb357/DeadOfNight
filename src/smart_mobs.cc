@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/11/27 04:17:06 $
-*  $Revision: 1.18 $
+*  $Author: smith $
+*  $Date: 2001/12/26 09:55:05 $
+*  $Revision: 1.18.4.1 $
 */
 
 #include "config.h"
@@ -413,7 +413,7 @@ int retarded_bard(struct char_data *targ, struct char_data *ch,
 	  }
 
 	if( make_drum ) {
-	  command_interpreter(targ, "craft drum", 1);
+	  targ->command_interpreter("craft drum", 1);
 	  return (0);
 	  }
 	else
@@ -423,7 +423,7 @@ int retarded_bard(struct char_data *targ, struct char_data *ch,
         if( (targ->equipment[WEAR_ONHAND]) == 0 &&
             (targ->equipment[WEAR_OFFHAND]) == 0 )
 	  if( (obj = get_obj_in_list_num(OBJ_DRUM, targ->carrying)))
-	    command_interpreter(targ, "hold drum", 1 );
+	    targ->command_interpreter("hold drum", 1 );
 	return TRUE;
 
     case occurFume:

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 16:21:12 $
-*  $Revision: 1.60.2.2 $
+*  $Date: 2001/12/27 11:02:04 $
+*  $Revision: 1.60.2.2.2.1 $
  */
 
 #include "config.h"
@@ -103,7 +103,7 @@ void completely_cleanout_room(room_data *rp)
 	ch = FindChar(rp->lurkers.back());
 	rp->people.pop_back();
 	if (ch) 
-	    extract_char(ch);
+	    ch->extract_char();
     }
 
     while(!rp->contents.empty())
@@ -729,7 +729,7 @@ void reset_zone(int zone, int init)
 	    }
 	    else
 	    {
-		AddHatred(mob, (*cmd).arg1, (*cmd).arg2);
+		mob->AddHatred((*cmd).arg1, (*cmd).arg2);
 		(*cmd).succ = 1;
 	    }
 	    break;
@@ -742,7 +742,7 @@ void reset_zone(int zone, int init)
 	    }
 	    else
 	    {
-		AddFears(mob, (*cmd).arg1, (*cmd).arg2);
+		mob->AddFears((*cmd).arg1, (*cmd).arg2);
 		(*cmd).succ = 1;
 	    }
 	    break;
@@ -773,7 +773,7 @@ void reset_zone(int zone, int init)
 		}
 		else
 		{
-		    equip_char(mob, obj, (*cmd).arg3);
+		    mob->equip_char(obj, (*cmd).arg3);
 		    (*cmd).succ = 1;
 		    
 		    SetObjectLevel(obj, GET_MAX_LEVEL(mob));
@@ -1038,7 +1038,7 @@ void purge_rooms(void)
 
 		BEGIN_ACTOR(ch)
 		{
-		    extract_char(ch);
+		    ch->extract_char();
 		}
 		END_ACTOR;
 	    }
@@ -1049,7 +1049,7 @@ void purge_rooms(void)
 
 		BEGIN_ACTOR(ch)
 		{
-		    extract_char(ch);
+		    ch->extract_char();
 		}
 		END_ACTOR;
 	    }
@@ -1146,7 +1146,7 @@ room_data::~room_data(void)
         char_data* temp=FindChar(people.back());
         people.pop_back();
         if (temp) 
-	    extract_char(temp);
+	    temp->extract_char();
     }
 
     /* and lurkers */
@@ -1155,7 +1155,7 @@ room_data::~room_data(void)
         char_data* temp=FindChar(lurkers.back());
 	lurkers.pop_back();
 	if (temp)
-	    extract_char(temp);
+	    temp->extract_char();
     }
 
     /* free up memory */

@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:03 $
-*  $Revision: 1.39.2.2.2.1 $
+*  $Date: 2001/12/27 15:49:10 $
+*  $Revision: 1.39.2.2.2.2 $
 ************************************************************************* */
 
 #include "config.h"
@@ -116,45 +116,43 @@ int get(char_data *ch,
     return 1;
 }
 
-bool get_object(char_data* ch,
-		obj_data* obj,
+bool char_data::get_object(obj_data* obj,
 		obj_data* sub_object,
-		bool hide_from_others)
-{
+		bool hide_from_others) {
     /*
       check for a trap (traps fire often)
     */
-    if(!IsLevelOk(ch, obj, false))
+    if(!IsLevelOk(this, obj, false))
 	return FALSE;
   
-    if (CheckForAnyTrap(ch, obj)) 
+    if (CheckForAnyTrap(this, obj)) 
 	return FALSE;
 
     // bypass normal carrying restrictions for money
-    if(obj->type_flag != ITEM_MONEY&&!IS_GOD(ch)) 
+    if(obj->type_flag != ITEM_MONEY&&!IS_GOD(this)) 
     {
-	if ((IS_CARRYING_N(ch) + 1) > CAN_CARRY_N(ch)) 
+	if ((IS_CARRYING_N(this) + 1) > CAN_CARRY_N(this)) 
 	{
-	    print_ch(ch, "%s : You can't carry that many items.\n\r", 
+	    print_ch(this, "%s : You can't carry that many items.\n\r", 
 		     OBJ_SHORT(obj));
 	    return FALSE;
 	}
 
-	if ((IS_CARRYING_W(ch) + GET_OBJ_WEIGHT(obj)) > CAN_CARRY_W(ch)) 
+	if ((IS_CARRYING_W(this) + GET_OBJ_WEIGHT(obj)) > CAN_CARRY_W(this)) 
 	{
-	    print_ch(ch,"%s : You can't carry that much weight.\n\r", 
+	    print_ch(this,"%s : You can't carry that much weight.\n\r", 
 		     OBJ_SHORT(obj));
 	    return FALSE;
 	}
     }
 
-    if (!CAN_WEAR(obj,ITEM_TAKE) && (GET_TRUST(ch)<=TRUST_SAINT)) 
+    if (!CAN_WEAR(obj,ITEM_TAKE) && (GET_TRUST(this)<=TRUST_SAINT)) 
     {
-	ch->send_to_char("You can't take that!\n\r");
+	send_to_char("You can't take that!\n\r");
 	return FALSE;
     }
 
-    return get(ch, obj, sub_object, hide_from_others);
+    return get(this, obj, sub_object, hide_from_others);
 }
 
 void do_get(COMMAND_ARGS)
@@ -254,7 +252,7 @@ void do_get(COMMAND_ARGS)
 	OBJ_IN_OBJLIST(obj, real_roomp(ch->in_room)->contents)
 	    if (CAN_SEE_OBJ(ch, obj)) {
 		found = TRUE;
-		fail = get_object(ch, obj, NULL, false);
+		fail = ch->get_object(obj, NULL, false);
 	    }
 	END
 
@@ -283,9 +281,10 @@ void do_get(COMMAND_ARGS)
 					     real_roomp(ch->in_room)->contents);
 	    if (obj){
 		found = TRUE;
-		if(get_object(ch, obj, NULL, false)){
+		if(ch->get_object(obj, NULL, false)) {
 		    if (num > 0) num--;
-		}else{
+		}
+		else {
 		    num = 0;
 		    fail = TRUE;
 		}
@@ -293,7 +292,7 @@ void do_get(COMMAND_ARGS)
 	    else
 		num = 0;
 	}
-	if(!found && !fail){
+	if(!found && !fail) {
 	    print_ch(ch, "You don't see %s\n\r", arg1);
 	}
     } break;
@@ -317,7 +316,7 @@ void do_get(COMMAND_ARGS)
 			/* check for trap (jdb - 11/9) */
 			if(CAN_SEE_OBJ(ch, obj)){
 			    found = TRUE;
-			    fail = !get_object(ch, obj, sub, false);
+			    fail = !ch->get_object(obj, sub, false);
 			}
 		    END;
 		}
@@ -326,12 +325,14 @@ void do_get(COMMAND_ARGS)
 			    OBJ_SHORT(sub));
 		    fail = TRUE;
 		}
-	    } else {
+	    } 
+	    else {
 		print_ch(ch, "%s is not a container.\n\r",
 			OBJ_SHORT(sub));
 		fail = TRUE;
 	    }
-	} else { 
+	} 
+	else { 
 	    print_ch(ch, "You do not see or have the %s.\n\r", arg2);
 	    fail = TRUE;
 	}
@@ -354,13 +355,16 @@ void do_get(COMMAND_ARGS)
 		    act("$P must be opened first.",1,ch,0,sub,TO_CHAR);
 		    fail = TRUE;
 		    num = 0;
-		} else if (getall(arg1,newarg)) {
+		} 
+		else if (getall(arg1,newarg)) {
 		    num = -1;
 		    strcpy(arg1,newarg);
-		} else if ((p = getabunch(arg1,newarg)) != 0) {
+		} 
+		else if ((p = getabunch(arg1,newarg)) != 0) {
 		    num = p;                     
 		    strcpy(arg1,newarg);
-		} else {
+		} 
+		else {
 		    num = 1;
 		}
 	
@@ -370,9 +374,10 @@ void do_get(COMMAND_ARGS)
 						     sub->contains);
 		    if (obj){
 			found = TRUE;
-			if(get_object(ch, obj, sub, false)){
+			if(ch->get_object(obj, sub, false)){
 			    if(num>0) num--;
-			}else{
+			}
+			else{
 			    fail = TRUE;
 			    num = 0;
 			}
@@ -385,12 +390,14 @@ void do_get(COMMAND_ARGS)
 		    print_ch(ch,"%s does not contain the %s.\n\r",
 			    OBJ_SHORT(sub), arg1);
 		}
-	    } else {
+	    } 
+	    else {
 		print_ch(ch, "%s is not a container.\n\r",
 			 OBJ_SHORT(sub));
 		fail = TRUE;
 	    }
-	} else {
+	} 
+	else {
 	    print_ch(ch, "You do not see or have the %s.\n\r", arg2);
 	    fail = TRUE;
 	}
@@ -439,33 +446,32 @@ void do_donate(COMMAND_ARGS)
     obj_to_room(object, DONATION_ROOM);
 }
 
-bool drop_object(char_data* ch, obj_data* obj, bool hide_from_others)
-{
-    if (IS_SET(obj->extra_flags, ITEM_NODROP) && !IS_IMMORTAL(ch))
+bool char_data::drop_object(obj_data* obj, bool hide_from_others) {
+    if (IS_SET(obj->extra_flags, ITEM_NODROP) && !IS_IMMORTAL(this))
     {
-	ch->send_to_char("You can't drop it, it must be CURSED!\n\r");
+	send_to_char("You can't drop it, it must be CURSED!\n\r");
 	return false;
     }
 
-    if(OccurToObj(obj, ch, occurDrop, 0, NULL))
+    if(OccurToObj(obj, this, occurDrop, 0, NULL))
 	return false;
 
-    act("You drop $p.", FALSE, ch, obj, 0, TO_CHAR);
+    act("You drop $p.", FALSE, this, obj, 0, TO_CHAR);
     if(!hide_from_others)
-	act("$n drops $p.", FALSE, ch, obj, 0, TO_ROOM);
+	act("$n drops $p.", FALSE, this, obj, 0, TO_ROOM);
 
     obj_from_char(obj);
 
     if(obj->type_flag == ITEM_TRASH) 
     {
 	act("$p disappears with a puff of greasy smoke",
-	    TRUE, ch, obj, 0, TO_CHAR);
+	    TRUE, this, obj, 0, TO_CHAR);
 	act("$p disappears with a puff of greasy smoke",
-	    TRUE, ch, obj, 0, TO_ROOM);
+	    TRUE, this, obj, 0, TO_ROOM);
 	extract_obj(obj);
     }
     else 
-	obj_to_room(obj,ch->in_room);
+	obj_to_room(obj,in_room);
 
     return true;
 }
@@ -509,7 +515,7 @@ void do_drop(COMMAND_ARGS)
 		ch->send_to_char("You do not seem to have anything.\n\r");
 	    } else {
 		OBJ_IN_OBJLIST(tmp, ch->carrying)
-		    drop_object(ch, tmp, false);
+		    ch->drop_object(tmp, false);
 		END;
 
 		if(NODUPLICATES)
@@ -530,7 +536,7 @@ void do_drop(COMMAND_ARGS)
 	    while (num != 0) {
 		tmp = get_obj_in_list_vis(ch, targ, ch->carrying);
 		if (tmp) {
-		    if(!drop_object(ch, tmp, false))
+		    if(!ch->drop_object(tmp, false))
 			num = 0;
 		} else {
 		    if (num > 0)
@@ -548,37 +554,36 @@ void do_drop(COMMAND_ARGS)
     }
 }
 
-bool put_object(char_data* ch, obj_data* obj, obj_data* cont, bool hide)
-{
-    if (IS_OBJ_STAT(obj, ITEM_NODROP) && !IS_IMMORTAL(ch)) 
+bool char_data::put_object(obj_data* obj, obj_data* cont, bool hide) {
+    if (IS_OBJ_STAT(obj, ITEM_NODROP) && !IS_IMMORTAL(this)) 
     {
-	ch->send_to_char("You can't let go of it, it must be CURSED!\n\r");
+	send_to_char("You can't let go of it, it must be CURSED!\n\r");
 	return false;
     }
     else if (GET_ITEM_TYPE(cont) != ITEM_CONTAINER) 
     {
-	print_ch(ch,"%s is not a container.\n\r",
+	print_ch(this,"%s is not a container.\n\r",
 		 OBJ_SHORT(cont));
 	return false;
     }
     else if (IS_SET(cont->value[1], CONT_CLOSED)) 
     {
-	ch->send_to_char("It seems to be closed.\n\r");
+	send_to_char("It seems to be closed.\n\r");
 	return false;
     }
     else if (obj == cont) 
     {
-	ch->send_to_char("You attempt to fold it into itself, but fail.\n\r");
+	send_to_char("You attempt to fold it into itself, but fail.\n\r");
 	return false;
     }
     else if ((cont->cont_weight + obj->weight) > cont->value[0]) 
     {
-	ch->send_to_char("It won't fit.\n\r");
+	send_to_char("It won't fit.\n\r");
 	return false;
     }
     else
     {
-	act("You put $p in $P",TRUE, ch, obj, cont, TO_CHAR);
+	act("You put $p in $P",TRUE, this, obj, cont, TO_CHAR);
 	if(obj->carried_by)
 	{
 	    obj_from_char(obj);
@@ -591,7 +596,7 @@ bool put_object(char_data* ch, obj_data* obj, obj_data* cont, bool hide)
 	}
 
 	if(!hide)
-	    act("$n puts $p in $P.",TRUE, ch, obj, cont, TO_ROOM);
+	    act("$n puts $p in $P.",TRUE, this, obj, cont, TO_ROOM);
     }
 
     return true;
@@ -656,7 +661,7 @@ void do_put(COMMAND_ARGS)
 		    print_ch(ch, "You don't have the %s.\n\r", arg2);
 		    break;
 		}
-		else if(!put_object(ch, obj, cont, false))
+		else if(!ch->put_object(obj, cont, false))
 		{
 		    break;
 		}
@@ -668,47 +673,46 @@ void do_put(COMMAND_ARGS)
     }
 }
 
-void throw_weapon(obj_data *o, int dir, char_data *targ, 
-                  char_data *ch, int att_type)
-{
+void char_data::throw_weapon(obj_data *o, int dir, char_data *targ, 
+                  int att_type) {
     int range, maxrange, found, room;
     obj_data* item;
     
     maxrange=1;
     if (att_type==SKILL_ARCHERY) /* fired missile from weapon */
-      if ((item=FindObject(ch->equipment[WEAR_ONHAND])))
+      if ((item=FindObject(equipment[WEAR_ONHAND])))
         maxrange=item->value[2];
 
     range=0;
     found=FALSE;
-    room=ch->in_room;
+    room=in_room;
 
     while (range<maxrange && !found) {
       range++;
       room=real_roomp(room)->dir_option[dir]->to_room;
       if (room!=targ->in_room) {
-	print_ch(ch,"%s from %s flies by!\n\r",OBJ_SHORT(o),dir_from[dir]);
+	print_ch(this,"%s from %s flies by!\n\r",OBJ_SHORT(o),dir_from[dir]);
       } else {
         found=TRUE;
       }
     }
 
     if (!found) {
-      ch->send_to_char("Your attempt falls short of your target.\n\r");
-      act("$n's attempt falls short of $s target.\n\r",TRUE,ch,0,0,TO_ROOM);
+      send_to_char("Your attempt falls short of your target.\n\r");
+      act("$n's attempt falls short of $s target.\n\r",TRUE,this,0,0,TO_ROOM);
       if (att_type==SKILL_ARCHERY && number(1, 100) < o->value[0]) {
-	print_ch(ch,"%s from %s hits the ground and snaps.\n\r",
+	print_ch(this,"%s from %s hits the ground and snaps.\n\r",
 		OBJ_SHORT(o),dir_from[dir]);
         extract_obj(o);
       } else {
-        print_ch(ch,"%s from %s hits the ground.\n\r",
+        print_ch(this,"%s from %s hits the ground.\n\r",
 		OBJ_SHORT(o),dir_from[dir]);
         obj_to_room(o, room);
       }
       return;
     }
 
-    ch->range_hit(targ, o, dir, range);
+    range_hit(targ, o, dir, range);
 }
 
 void do_load(COMMAND_ARGS)
@@ -757,14 +761,13 @@ void do_load(COMMAND_ARGS)
    }
 
    obj_from_char(ms);
-   equip_char(ch,ms,LOADED);
+   ch->equip_char(ms,LOADED);
    act("You load $p.",TRUE,ch,ms,0,TO_CHAR);
    act("$n loads $p.",FALSE,ch,ms,0,TO_ROOM);
    WAIT_STATE(ch, PULSE_VIOLENCE);
 }
 
-int clearpath(char_data *ch, int room, int direc)
-{
+int char_data::clearpath(int room, int direc) {
    room_data*		from;
    room_direction_data*	fromexit = 0;
    room_direction_data*	toexit = 0;
@@ -784,23 +787,21 @@ int clearpath(char_data *ch, int room, int direc)
    return to->number;
 }
 
-bool give_object(char_data* ch, obj_data* obj, char_data* vict, bool hide)
-{
-    if (IS_OBJ_STAT(obj, ITEM_NODROP) && !IS_IMMORTAL(ch)) 
-    {
-	ch->send_to_char("You can't let go of it, it must be CURSED!\n\r");
+bool char_data::give_object(obj_data* obj, char_data* vict, bool hide) {
+    if (IS_OBJ_STAT(obj, ITEM_NODROP) && !IS_IMMORTAL(this)) {
+	send_to_char("You can't let go of it, it must be CURSED!\n\r");
 	return false;
     }
       
     if ((1+IS_CARRYING_N(vict)) > CAN_CARRY_N(vict))	
     {
-	act("$N seems to have $S hands full.", 0, ch, 0, vict, TO_CHAR);
+	act("$N seems to have $S hands full.", 0, this, 0, vict, TO_CHAR);
 	return false;
     }
 
     if(!IsLevelOk(vict, obj, hide))
     {
-	act("$N is too much of a wimp.", 0, ch, 0, vict, TO_CHAR);
+	act("$N is too much of a wimp.", 0, this, 0, vict, TO_CHAR);
 	return false;
     }
 
@@ -808,7 +809,7 @@ bool give_object(char_data* ch, obj_data* obj, char_data* vict, bool hide)
 	CAN_CARRY_W(vict))   
     {
 	act("$E can't carry that much weight.",
-	    0, ch, 0, vict, TO_CHAR);
+	    0, this, 0, vict, TO_CHAR);
 	return false;
     }
     if(OccurToObj(obj, vict, occurGive, 0, NULL))
@@ -819,12 +820,12 @@ bool give_object(char_data* ch, obj_data* obj, char_data* vict, bool hide)
 
     if(!hide)
     {
-	act("$n gives $p to $N.", 1, ch, obj, vict, TO_NOTVICT);
-	act("$n gives you $p.", 0, ch, obj, vict, TO_VICT);
+	act("$n gives $p to $N.", 1, this, obj, vict, TO_NOTVICT);
+	act("$n gives you $p.", 0, this, obj, vict, TO_VICT);
     }
-    act("You give $p to $N", 0, ch, obj, vict, TO_CHAR);
+    act("You give $p to $N", 0, this, obj, vict, TO_CHAR);
             
-    OccurToMob(vict, ch, occurReceive, 0, (const char*) obj);
+    vict->OccurToMob(this, occurReceive, 0, (const char*) obj);
 	    
     if(ScanAffects(vict,obj))
 	vict->send_to_char("Your stealth is disrupted by your newfound item...\n\r");
@@ -898,9 +899,9 @@ void do_give(COMMAND_ARGS)
 		GET_GOLD(ch)-=amount;
 	    GET_GOLD(vict)+=amount;
 
-	    OccurToMob(vict, ch, occurPay, 0, (const char*) amount);
+	    vict->OccurToMob(ch, occurPay, 0, (const char*)amount);
 	    
-	    SaveChar(NULL, ch, AUTO_RENT, 0);
+	    ch->SaveChar(NULL, AUTO_RENT, 0);
 
 	    if ((GET_GOLD(vict) >= 500000) &&
 		(amount > 100000) &&
@@ -960,7 +961,7 @@ void do_give(COMMAND_ARGS)
 	    if (!(obj = get_obj_in_list_vis(ch, obj_name, ch->carrying)))
                 break;
 	    found += 1;
-            if (!give_object(ch, obj, vict, false))
+            if (!ch->give_object(obj, vict, false))
 		break;
 
 	    if (num > 0) num--;

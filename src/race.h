@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:17 $
-*  $Revision: 1.8 $
+*  $Author: smith $
+*  $Date: 2001/11/25 07:06:22 $
+*  $Revision: 1.9 $
 */
 
 #include "structs.h"
@@ -71,6 +71,5 @@
 #define MAX_RACE	52
 
 void StartVampire(room_data* rp);
-void StartVampire(char_data* ch);
 
 #endif

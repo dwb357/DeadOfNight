@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:05 $
-*  $Revision: 1.152.2.3.2.1 $
+*  $Date: 2001/12/27 15:49:12 $
+*  $Revision: 1.152.2.3.2.2 $
 ************************************************************************* */
 
 #include "config.h"
@@ -52,7 +52,6 @@
 /*** support routines ***/
 /************************/
 
-void fix_mob_bits(char_data *mob);
 int fire_affect(char_data *ch, char_data *target, int dam);
 
 affected_type* MakeAffect(char_data* caster,
@@ -60,8 +59,7 @@ affected_type* MakeAffect(char_data* caster,
 			  int spell_type, int aff_type, 
 			  int duration, int mana_cost,
 // int location, int modifier, int bitvector,
-			  ...)
-{
+			  ...) {
     affected_type*	aff;
     va_list		args;
 
@@ -110,7 +108,7 @@ public:
 	    // if the mob is immune charm we don't want to bother with
 	    // the saving throw, apparently we're not supposed to
 	    if(!IsImmune(h, IMM_CHARM) &&
-	       NewSkillSave(c, h, m_type, m_save_bonus, IMM_CHARM))
+	       c->NewSkillSave(h, m_type, m_save_bonus, IMM_CHARM))
 		m_duration = -1;
 	    else
 	    {
@@ -155,7 +153,7 @@ public:
 
 		remove();
 
-		extract_char(h);
+		h->extract_char();
 	    }
 	}
     }
@@ -165,13 +163,12 @@ protected:
     bool m_summoned;
 };
 
-void MakeCharmed(char_data* caster, char_data* victim,
-		 int level, int spell_type, int bonus,
-		 int mana_cost, bool summoned)
-{
-    if(IS_PC(caster) && IS_PC(victim))
+void char_data::MakeCharmed(char_data* victim,
+		 int level_in, int spell_type, int bonus,
+		 int mana_cost, bool summoned) {
+    if(IS_PC(this) && IS_PC(victim))
 	print_log("%s charming %s", 
-		  GET_REAL_NAME(caster), GET_REAL_NAME(victim));
+		  GET_REAL_NAME(this), GET_REAL_NAME(victim));
 
     /* make sure they're not following no more */
     stop_follower(victim, false);
@@ -179,7 +176,7 @@ void MakeCharmed(char_data* caster, char_data* victim,
     // set-up to charge mana or just flag as charmed...
     if(mana_cost)
     {
-	charm_affect* aff = new charm_affect(caster, victim, level,
+	charm_affect* aff = new charm_affect(this, victim, level_in,
 					     spell_type, bonus,
 					     mana_cost,
 					     summoned);
@@ -190,24 +187,24 @@ void MakeCharmed(char_data* caster, char_data* victim,
 
     /* make sure the charmee doesn't still hate the charmer */
     if(!IS_PC(victim))
-	RemHated(victim, caster);
+	victim->RemHated(this);
 
     // and they shouldn't be fighting them any more either
-    if(victim->fighting == caster->Ident())
+    if(victim->fighting == Ident())
 	victim->stop_fighting();
 
     /* make sure they're following */
-    add_follower(victim, caster, false);
+    add_follower(victim, this, false);
 
     // make sure they're not aggressive no more
-    fix_mob_bits(victim);
+    victim->fix_mob_bits();
 }
 
 /*** all successful poison spells have the extra capacity of stunning ***/
 /*** the target, besides just poisoning them.                         ***/
 void poison_effect(byte	level, char_data *ch, char_data *victim)
 {
-  if (NewSkillSave(ch, victim, SPELL_POISON, 0, IMM_POISON))
+  if (ch->NewSkillSave(victim, SPELL_POISON, 0, IMM_POISON))
     return;
 
   victim->send_to_char("Deadly poison runs through your body!\n\r");
@@ -220,7 +217,7 @@ void poison_effect(byte	level, char_data *ch, char_data *victim)
     if (!saves_spell(victim, SAVING_SPELL, IMM_HOLD | IMM_POISON)) { 
       victim->send_to_char("The poison overcomes you!\n\r");
       act("$n is paralyzed by the poison!",TRUE,victim,0,0,TO_ROOM);
-      stun_opponent(ch, victim, SPELL_POISON, 0, IMM_POISON);
+      ch->stun_opponent(victim, SPELL_POISON, 0, IMM_POISON);
     }
   }
 }
@@ -610,7 +607,7 @@ void spell_clone(byte level, char_data *ch, int type,
 
         GET_HIT(ch) = 1;
         GET_MANA(ch) = 1;
-	update_regens(ch, updateHP | updateMana);
+	ch->update_regens(updateHP | updateMana);
 	
         ch->abilities.con--;
 
@@ -844,7 +841,7 @@ void spell_identify(byte level, char_data *ch, int type,
 	return;
     }
  
-    identify(ch, obj);
+    ch->identify(obj);
 }
 
 void spell_mana(byte level, char_data *ch, int type,
@@ -852,7 +849,7 @@ void spell_mana(byte level, char_data *ch, int type,
 {
   assert(ch);
 
-  use_mana(ch, -100);
+  ch->use_mana(-100);
 }
 
 /*****************************/
@@ -865,7 +862,7 @@ void spell_armor(byte level, char_data *ch, int type,
   assert(victim);
   assert(level >= 0);
 
-  if (affected_by_spell(victim, SPELL_ARMOR))
+  if (victim->affected_by_spell(SPELL_ARMOR))
     return;
 
   MakeAffect(ch, victim, type, SPELL_ARMOR, (level + 4) / 5, 2,
@@ -914,7 +911,7 @@ void spell_stone_skin(byte level, char_data *ch, int type,
   assert(victim);
   assert(level >= 0);
 
-  if (affected_by_spell(victim, SPELL_STONE_SKIN))
+  if (victim->affected_by_spell(SPELL_STONE_SKIN))
     return;
 
   MakeAffect(ch, victim, type, SPELL_STONE_SKIN, 6, 4,
@@ -932,7 +929,7 @@ void spell_petrify(byte level, char_data *ch, int type,
   assert(ch);
   assert(level >= 0);
 
-  if (affected_by_spell(ch, SPELL_PETRIFY))
+  if (ch->affected_by_spell(SPELL_PETRIFY))
     return;
 
   MakeAffect(ch, victim, type, SPELL_PETRIFY, 6, 4,
@@ -950,7 +947,7 @@ void spell_shield(byte level, char_data *ch, int type,
   assert(victim && ch);
   assert(level >= 0);
 
-  if (affected_by_spell(victim, SPELL_SHIELD))
+  if (victim->affected_by_spell(SPELL_SHIELD))
     return;
 
   MakeAffect(ch, victim, type, SPELL_SHIELD, 10, 1,
@@ -1074,7 +1071,7 @@ void spell_bless(byte level, char_data *ch, int type,
 {
   assert(level >= 0);
  
-  if (victim->fighting ||  affected_by_spell(victim, SPELL_BLESS))
+  if (victim->fighting ||  victim->affected_by_spell(SPELL_BLESS))
     return;
 
   MakeAffect(ch, victim, type, SPELL_BLESS, level, 1,
@@ -1092,7 +1089,7 @@ void spell_strength(byte level, char_data *ch, int type,
     assert(victim);
     assert(level >= 0);
 
-    if (affected_by_spell(victim,SPELL_STRENGTH)) {
+    if (victim->affected_by_spell(SPELL_STRENGTH)) {
 	act("Nothing seems to happen.", FALSE, ch,0,0,TO_CHAR);
 	return;
     }
@@ -1117,10 +1114,10 @@ void spell_cure_blind(byte level, char_data *ch, int type,
     assert(victim);
     assert(level >= 0);
 
-    if (!affected_by_spell(victim, SPELL_BLINDNESS))
+    if (!victim->affected_by_spell(SPELL_BLINDNESS))
 	return;
 
-    affect_from_char(victim, SPELL_BLINDNESS);
+    victim->affect_from_char(SPELL_BLINDNESS);
 
     victim->send_to_char("Your clarity of vision returns.\n\r");
     act("$n's clarity of vision returns.", TRUE, victim, 0, 0, TO_ROOM);
@@ -1150,9 +1147,9 @@ void spell_remove_curse(byte level, char_data *ch, int type,
 	int cursed = 0;
 	obj_data* eq;
 
-	if(affected_by_spell(victim, SPELL_CURSE) ) 
+	if(victim->affected_by_spell(SPELL_CURSE) ) 
 	{
-	    affect_from_char(victim, SPELL_CURSE);
+	    victim->affect_from_char(SPELL_CURSE);
 	    victim->send_to_char("You feel better now.\n\r");
 	    act("$n is not cursed anymore.",TRUE, victim, 0, 0, TO_ROOM);
 	    cursed++;
@@ -1217,7 +1214,7 @@ void spell_remove_poison(byte level, char_data *ch, int type,
 
     if(IS_AFFECTED(victim,AFF_POISON))
     {
-	affect_from_char(victim,SPELL_POISON);
+	victim->affect_from_char(SPELL_POISON);
 
 	victim->send_to_char("A pleasant feeling runs through your body.\n\r");
 	act("$n looks much healthier.",TRUE, victim, 0, 0, TO_ROOM);
@@ -1239,7 +1236,7 @@ void spell_remove_paralysis(byte level, char_data *ch, int type,
     if (!IS_AFFECTED(victim, AFF_PARALYSIS))
 	return;
 
-    bit_affect_from_char(victim, AFF_PARALYSIS);
+    victim->bit_affect_from_char(AFF_PARALYSIS);
 
     victim->send_to_char("A warm feeling penetrates your body and you are able to move again.");
     act("$n is able to move again.",TRUE,victim,0,0,TO_ROOM);
@@ -1273,7 +1270,7 @@ void spell_resurrection(byte level, char_data *ch, int type,
 		if (GET_GOLD(ch) < cost)
 		{
 		    ch->send_to_char("The gods are not happy with your sacrifice.\n\r");
-		    extract_char(victim);
+		    victim->extract_char();
 		    return;
 		}
 
@@ -1284,7 +1281,7 @@ void spell_resurrection(byte level, char_data *ch, int type,
 	    GET_GOLD(victim)=0;
 	    GET_EXP(victim)=0;
 	    GET_HIT(victim)=1;
-	    update_regens(victim, updateHP);
+	    victim->update_regens(updateHP);
 	    SET_POS(victim, POSITION_STUNNED);
 
 	    act("With mystic power, $n resurrects a corpse.", TRUE, ch,
@@ -1297,16 +1294,16 @@ void spell_resurrection(byte level, char_data *ch, int type,
 	      should be charmed and follower ch
 	    */
 
-	    if(NewSkillSave(ch, victim, SPELL_RESURRECTION, -7, IMM_CHARM))
+	    if(ch->NewSkillSave(victim, SPELL_RESURRECTION, -7, IMM_CHARM))
 	    {
 		do_say(victim, "Thank you very much!", 0);
 		GET_HIT(victim) = GET_MAX_HIT(victim) / 2;
-		update_regens(victim, updateHP);
 		victim->update_pos();
+		victim->update_regens(updateHP);
 	    }
 	    else
 	    {
-		MakeCharmed(ch, victim, level, SPELL_RESURRECTION, -4,
+		ch->MakeCharmed(victim, level, SPELL_RESURRECTION, -4,
 			    FALSE);
 	    }
 
@@ -1339,12 +1336,14 @@ void spell_resurrection(byte level, char_data *ch, int type,
 	    /* find them already playing */
 	    if((tmp_ch = get_player(NULL, obj->char_name)) != 0)
 		in_game = 1;
-	    else if(!(tmp_ch = LoadChar(0, obj->char_name, READ_ALL)))
-	    {
-		print_log("Ressing non existent char: %s",
+            else {
+                tmp_ch = new char_data;
+	        if(!(tmp_ch = tmp_ch->LoadChar(obj->char_name, READ_ALL))) {
+		    print_log("Ressing non existent char: %s",
 			  obj->char_name.data());
-		ch->send_to_char("That's doesn't appear to be a real pc.\n\r");
-		return;
+		    ch->send_to_char("That's doesn't appear to be a real pc.\n\r");
+		    return;
+	        }
 	    }
 
 	    if(!tmp_ch->res_info.valid)
@@ -1367,7 +1366,7 @@ void spell_resurrection(byte level, char_data *ch, int type,
 	    GET_MANA(ch) = 1;
 	    GET_MOVE(ch) = 1;
 	    GET_HIT(ch) = 1;
-	    update_regens(ch, updateAll);
+	    ch->update_regens(updateAll);
 
 	    SET_POS(ch, POSITION_STUNNED);
 	    act("$n collapses from the effort!",TRUE, ch, 0, 0, TO_ROOM);
@@ -1383,12 +1382,12 @@ void spell_resurrection(byte level, char_data *ch, int type,
 	    GET_LEVEL(tmp_ch, (int) tmp_ch->res_info.clss) =
 		tmp_ch->res_info.level;
 	    tmp_ch->res_info.valid = 0;
-	    SET_MAX_LEVEL(tmp_ch);
-	    SET_MOB_LEVEL(tmp_ch);
-	    add_char_to_hero_list(tmp_ch);
+	    tmp_ch->SET_MAX_LEVEL();
+	    tmp_ch->SET_MOB_LEVEL();
+	    tmp_ch->add_char_to_hero_list();
       
 	    tmp_ch->abilities.con -= 1;
-	    SaveChar(NULL, tmp_ch, AUTO_RENT, 0);
+	    tmp_ch->SaveChar(NULL, AUTO_RENT, 0);
 
 	    act("A clear bell rings throughout the heavens",
 		TRUE, ch, 0, 0, TO_CHAR);
@@ -1418,7 +1417,7 @@ void spell_resurrection(byte level, char_data *ch, int type,
 
 	done:
 	    if(!in_game)
-		extract_char(tmp_ch);
+		tmp_ch->extract_char();
 	}
     } 
 }
@@ -1433,7 +1432,7 @@ void spell_refresh(byte level, char_data *ch, int type,
 
   dam = 50 * max(1, level/10);
 
-  use_move(victim, -dam);
+  victim->use_move(-dam);
 
   victim->send_to_char("You feel refreshed.\n\r");
   act("$n feels refreshed.",TRUE, victim, 0, 0, TO_ROOM);
@@ -1456,11 +1455,11 @@ class SPELL_CLASS(spell_track) : public SpellInfo
 	assert(level >= 0);
 
 	// can't improve on major track
-	if(affected_by_spell(victim, SPELL_MAJOR_TRACK))
+	if(victim->affected_by_spell(SPELL_MAJOR_TRACK))
 	    return;
 
 	// they're trying to overwrite minor track
-	if(affected_by_spell(victim, SPELL_MINOR_TRACK))
+	if(victim->affected_by_spell(SPELL_MINOR_TRACK))
 	{
 	    // overwrite minor with minor is a no-op
 	    if(skill == SPELL_MINOR_TRACK)
@@ -1468,7 +1467,7 @@ class SPELL_CLASS(spell_track) : public SpellInfo
 
 	    // if they're replacing minor track with major track, nuke
 	    // the minor tracking first
-	    affect_from_char(victim, SPELL_MINOR_TRACK);
+	    victim->affect_from_char(SPELL_MINOR_TRACK);
 	}
 
 	MakeAffect(ch, victim, type, skill,
@@ -1538,9 +1537,9 @@ void give_feast(byte level, char_data *ch, int type, char_data *victim)
 	return;
 
     if (GET_COND(victim, FULL) != -1)
-	gain_condition(victim,FULL,24);
+	victim->gain_condition(FULL,24);
     if (GET_COND(victim, THIRST) != -1)
-	gain_condition(victim,THIRST,24);
+	victim->gain_condition(THIRST,24);
 }
 
 void spell_heroes_feast(byte level, char_data *ch, int type,
@@ -1572,7 +1571,7 @@ void spell_mount(byte level, char_data *ch, int type,
     assert(ch);
     assert(level >= 0);
 
-    if(summon_check(ch))
+    if(ch->summon_check())
 	return;
 
     if (level < 12) 
@@ -1759,7 +1758,7 @@ void spell_blindness(byte level, char_data *ch, int type,
   assert(ch && victim);
     assert(level >= 0);
 
-  if (affected_by_spell(victim, SPELL_BLINDNESS))
+  if (victim->affected_by_spell(SPELL_BLINDNESS))
     return;
 
   if (saves_spell(victim,SAVING_SPELL,0))
@@ -1820,13 +1819,13 @@ void spell_paralyze(byte level, char_data *ch, int type,
   if (IsUndead(victim))
     return;
 
-  if (NewSkillSave(ch, victim, SPELL_PARALYSIS, 0, IMM_HOLD))
+  if (ch->NewSkillSave(victim, SPELL_PARALYSIS, 0, IMM_HOLD))
     return;
 
   act("Your limbs freeze in place!",FALSE,victim,0,0,TO_CHAR);
   act("$n is paralyzed!",TRUE,victim,0,0,TO_ROOM);
 
-  stun_opponent(ch, victim, SPELL_PARALYSIS, 0, 0);
+  ch->stun_opponent(victim, SPELL_PARALYSIS, 0, 0);
 }
 
 void spell_curse(byte level, char_data *ch, int type,
@@ -1842,7 +1841,7 @@ void spell_curse(byte level, char_data *ch, int type,
     return;
   }
 
-  if (affected_by_spell(victim, SPELL_CURSE))
+  if (victim->affected_by_spell(SPELL_CURSE))
     return;
 
   if (saves_spell(victim, SAVING_SPELL, 0))
@@ -1861,7 +1860,7 @@ void spell_faerie_fire (byte level, char_data *ch, int type,
   assert(ch && victim);
     assert(level >= 0);
 
-  if (affected_by_spell(victim, SPELL_FAERIE_FIRE))
+  if (victim->affected_by_spell(SPELL_FAERIE_FIRE))
     return;
 
   if (saves_spell(victim, SAVING_SPELL, 0))
@@ -1891,28 +1890,28 @@ void spell_faerie_fog (byte level, char_data *ch, int type,
   CHAR_IN_CHARLIST(tch, real_roomp(ch->in_room)->people)
     if (!in_group(tch, ch) && !IS_IMMORTAL(tch)) {
       found=FALSE;
-      if (affected_by_spell(tch,SPELL_INVISIBLE)) {
-        affect_from_char(tch,SPELL_INVISIBLE);
+      if (tch->affected_by_spell(SPELL_INVISIBLE)) {
+        tch->affect_from_char(SPELL_INVISIBLE);
         found=TRUE;
       }
       if (IS_AFFECTED(tch, AFF_INVISIBLE)) {
         REMOVE_BIT(tch->affected_by, AFF_INVISIBLE);
         found=TRUE;
       }
-      if (affected_by_spell(tch,SKILL_CHAMELEON)) {
-        affect_from_char(tch,SKILL_CHAMELEON);
+      if (tch->affected_by_spell(SKILL_CHAMELEON)) {
+        tch->affect_from_char(SKILL_CHAMELEON);
         found=TRUE;
       }
-      if (affected_by_spell(tch,SKILL_CAMOUFLAGE)) {
-        affect_from_char(tch,SKILL_CAMOUFLAGE);
+      if (tch->affected_by_spell(SKILL_CAMOUFLAGE)) {
+        tch->affect_from_char(SKILL_CAMOUFLAGE);
         found=TRUE;
       }
       if (IS_AFFECTED(tch, AFF_HIDE)) {
         REMOVE_BIT(tch->affected_by, AFF_HIDE);
         found=TRUE;
       }
-      if (affected_by_spell(tch,SKILL_SNEAK)) {
-        affect_from_char(tch,SKILL_SNEAK);
+      if (tch->affected_by_spell(SKILL_SNEAK)) {
+        tch->affect_from_char(SKILL_SNEAK);
         found=TRUE;
       }
       if (IS_AFFECTED(tch, AFF_SNEAK)) {
@@ -1932,7 +1931,7 @@ void spell_weakness(byte level, char_data *ch, int type,
   assert(ch && victim);
     assert(level >= 0);
 
-  if (affected_by_spell(victim,SPELL_WEAKNESS))
+  if (victim->affected_by_spell(SPELL_WEAKNESS))
     return;
 
   if (saves_spell(victim, SAVING_SPELL, 0))
@@ -1959,7 +1958,7 @@ void spell_web(byte level, char_data *ch, int type,
     if (saves_spell(victim, SAVING_SPELL, IMM_HOLD))
 	dam /= 2;
 
-    if(affected_by_spell(victim, SPELL_WEB))
+    if(victim->affected_by_spell(SPELL_WEB))
     {
 	dam /= 2;
 	for(aff = victim->affected; aff; aff = aff->next())
@@ -1973,7 +1972,7 @@ void spell_web(byte level, char_data *ch, int type,
 		   APPLY_SPEED, -1, 0,
 		   APPLY_LAST);
 
-    use_move(victim, dam);
+    victim->use_move(dam);
   
     victim->send_to_char("You are encased in a sticky webbing!\n\r");
     act("$n is encased in a sticky webbing!",TRUE,victim,0,0,TO_ROOM);
@@ -2058,7 +2057,7 @@ void spell_cure_light(byte level, char_data *ch, int type,
     if(IsUndead(victim))
 	healpoints /= 2;
 
-    use_hp(victim, -healpoints);
+    victim->use_hp(-healpoints);
 
     victim->update_pos();
 
@@ -2073,9 +2072,9 @@ void spell_cure_serious(byte level, char_data *ch, int type,
     assert(level >= 0);
 
     if(IsUndead(victim))
-	use_hp(victim, -13);
+	victim->use_hp(-13);
     else
-	use_hp(victim, -25);
+	victim->use_hp(-25);
 
     victim->update_pos();
 
@@ -2090,9 +2089,9 @@ void spell_cure_critic(byte level, char_data *ch, int type,
     assert(level >= 0);
 
     if(IsUndead(victim))
-	use_hp(victim, -25);
+	victim->use_hp(-25);
     else
-	use_hp(victim, -50);
+	victim->use_hp(-50);
 
     victim->update_pos();
 
@@ -2109,9 +2108,9 @@ void spell_heal(byte level, char_data *ch, int type,
     spell_remove_poison(level, ch, type, victim, obj);
 
     if(IsUndead(victim))
-	use_hp(victim, -50);
+	victim->use_hp(-50);
     else
-	use_hp(victim, -100);
+	victim->use_hp(-100);
 
     victim->update_pos();
 
@@ -2134,7 +2133,7 @@ void spell_regen(byte level, char_data *ch, int type,
     MakeAffect(ch, victim, type, SPELL_REGEN, 3, 15,
 	       APPLY_NONE, 0, AFF_REGENERATE, APPLY_LAST);
 
-    update_regens(victim, updateAll);
+    victim->update_regens(updateAll);
 }
 
 void spell_empathic_heal(byte level, char_data *ch, int type,
@@ -2169,9 +2168,9 @@ void spell_empathic_heal(byte level, char_data *ch, int type,
     act("You use empathic healing to aid $N.", FALSE, ch, 0, victim, TO_CHAR);
 
     if(IsUndead(victim))
-	use_hp(victim, -will_heal / 2);
+	victim->use_hp(-will_heal / 2);
     else
-	use_hp(victim, -will_heal);
+	victim->use_hp(-will_heal);
 
     spell_cure_blind(level, ch, type, victim, obj);
     spell_remove_poison(level, ch, type, victim, obj);
@@ -2179,7 +2178,7 @@ void spell_empathic_heal(byte level, char_data *ch, int type,
 
     if (!IS_IMMORTAL(ch))
     {
-	use_hp(ch, will_heal);
+	ch->use_hp(will_heal);
 	if (GET_HIT(ch)<200) {
 	    act("You collapse from the great physical and mental effort of healing.",FALSE, ch, 0, 0, TO_CHAR);
             act("$n collapses from the great physical and mental effort of healing.", TRUE, ch, 0, 0, TO_ROOM);
@@ -2390,33 +2389,33 @@ void spell_summon(byte level, char_data *ch, int type,
     }
 
     if (IS_PC(victim) && !IS_IMMORTAL(victim)) 
-	RawSummon(victim, ch);
+	ch->RawSummon(victim);
 }
 
-void RawSummon(char_data *victim, char_data *ch)
+void char_data::RawSummon(char_data *victim)
 {
     obj_data* obj;
     int j;
 
     if (IS_IMMORTAL(victim)) 
     {
-	ch->send_to_char("You failed.\n\r");
+	send_to_char("You failed.\n\r");
 	return;
     }
 
-    if(NewSkillSave(ch, victim, SPELL_SUMMON, 0, IMM_HOLD)) 
+    if(NewSkillSave(victim, SPELL_SUMMON, 0, IMM_HOLD)) 
     {
-	ch->send_to_char("You failed.\n\r");
+	send_to_char("You failed.\n\r");
 	return;
     }
 
     if(!IS_PC(victim)) 
     {
-	if(GET_MAX_LEVEL(victim) > (GET_MAX_LEVEL(ch) + 3)) 
+	if(GET_MAX_LEVEL(victim) > (GET_MAX_LEVEL(this) + 3)) 
 	{
 	    /*** destroy any items the mob has on them ***/
 	    act("$N struggles violently, and all of $S items are destroyed!",
-		TRUE,ch,0,victim,TO_CHAR);
+		TRUE,this,0,victim,TO_CHAR);
 
 	    for (j=1; j<MAX_WEAR; j++) 
 	    {
@@ -2432,33 +2431,33 @@ void RawSummon(char_data *victim, char_data *ch)
 	    END;
 
 	    /* our mob is not happy being summoned by such a lowly mortal */
-	    AddHated(victim, ch);
+	    victim->AddHated(this);
 	}
 
 	if(IS_SET(victim->mob_act, ACT_AGGRESSIVE) ||
 	   IS_SET(victim->mob_act, ACT_META_AGG)) 
 	{
 	    print_log("%s summoned aggressive : %s",
-		    GET_IDENT(ch), GET_NAME(victim));
+		    GET_IDENT(this), GET_NAME(victim));
 	}
     }
 
-    if(!IS_PC(ch) && !IS_IMMORTAL(ch))
+    if(!IS_PC(this) && !IS_IMMORTAL(this))
     {
-	ch->send_to_char("A wave of nausea overcomes you.  You collapse!\n\r");
-	WAIT_STATE(ch, PULSE_VIOLENCE*6);
-	use_hp(ch, number(1, 10) * 2);
-	if (GET_HIT(ch) < 0)
-	    GET_HIT(ch) = 0;
-	SET_POS(ch, POSITION_STUNNED);
+	send_to_char("A wave of nausea overcomes you.  You collapse!\n\r");
+	WAIT_STATE(this, PULSE_VIOLENCE*6);
+	use_hp(number(1, 10) * 2);
+	if (GET_HIT(this) < 0)
+	    GET_HIT(this) = 0;
+	SET_POS(this, POSITION_STUNNED);
     }
 
     act("$n disappears suddenly.",TRUE,victim,0,0,TO_ROOM);
     victim->char_from_room();
 
-    victim->char_to_room(ch->in_room);
+    victim->char_to_room(in_room);
     act("$n arrives suddenly.",TRUE,victim,0,0,TO_ROOM);
-    act("$n has summoned you!",FALSE,ch,0,victim,TO_VICT);
+    act("$n has summoned you!",FALSE,this,0,victim,TO_VICT);
     do_look(victim,"",15);
 }
 
@@ -2466,15 +2465,14 @@ void RawSummon(char_data *victim, char_data *ch)
 /*** follower spells ***/
 /***********************/
 
-void fix_mob_bits(char_data *mob)
-{
+void char_data::fix_mob_bits() {
     /* remove any nasty bits the pet may have set */
-    if (IS_SET(mob->mob_act, ACT_AGGRESSIVE))
-	REMOVE_BIT(mob->mob_act, ACT_AGGRESSIVE);
-    if (IS_SET(mob->mob_act, ACT_META_AGG))
-	REMOVE_BIT(mob->mob_act, ACT_META_AGG);
-    if (!IS_SET(mob->mob_act, ACT_SENTINEL))
-	SET_BIT(mob->mob_act, ACT_SENTINEL);
+    if (IS_SET(mob_act, ACT_AGGRESSIVE))
+	REMOVE_BIT(mob_act, ACT_AGGRESSIVE);
+    if (IS_SET(mob_act, ACT_META_AGG))
+	REMOVE_BIT(mob_act, ACT_META_AGG);
+    if (!IS_SET(mob_act, ACT_SENTINEL))
+	SET_BIT(mob_act, ACT_SENTINEL);
 }
 
 void spell_animate_dead(byte level, char_data *ch, int type,
@@ -2496,7 +2494,7 @@ void spell_animate_dead(byte level, char_data *ch, int type,
 
     // take an alignment hit
     ch->alignment = max(-1000, ch->alignment - 25);
-    equip_align_update(ch);
+    ch->equip_align_update();
 
     if((room = real_roomp(ch->in_room)) && 
        IS_SET(room->room_flags, SACRED))
@@ -2524,8 +2522,8 @@ void spell_animate_dead(byte level, char_data *ch, int type,
     mob->max_hit = dice((level+1),8);
     mob->hit = (int)(mob->max_hit/2);
     mob->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
-    SET_MAX_LEVEL(mob);
-    SET_MOB_LEVEL(mob);
+    mob->SET_MAX_LEVEL();
+    mob->SET_MOB_LEVEL();
     mob->exp = 0;
 
     GET_RACE(mob) = RACE_UNDEAD;
@@ -2534,7 +2532,7 @@ void spell_animate_dead(byte level, char_data *ch, int type,
     // Level Dependence so recheck.
     mob->SetRacialAttribs();
 
-    MakeCharmed(ch, mob, level, SPELL_ANIMATE_DEAD, -4, TRUE);
+    ch->MakeCharmed(mob, level, SPELL_ANIMATE_DEAD, -4, TRUE);
 
     /* transfer items from the corpse to the zombie */
     IS_CARRYING_W(mob) = 0;
@@ -2575,7 +2573,7 @@ void spell_possession(byte level, char_data *ch, int type,
 
     // take an alignment hit
     ch->alignment = max(-1000, ch->alignment - 50);
-    equip_align_update(ch);
+    ch->equip_align_update();
 
     if((room = real_roomp(ch->in_room)) && 
        IS_SET(room->room_flags, SACRED))
@@ -2618,7 +2616,7 @@ void spell_possession(byte level, char_data *ch, int type,
     GET_RACE(mob) = RACE_UNDEAD;
     mob->sex = 0;
     
-    MakeCharmed(ch, mob, level, SPELL_POSSESSION, -4, TRUE);
+    ch->MakeCharmed(mob, level, SPELL_POSSESSION, -4, TRUE);
 
     /* transfer items from the corpse to the possesser */
     IS_CARRYING_W(mob) = 0;
@@ -2728,8 +2726,8 @@ void spell_golem(byte level, char_data *ch, int type,
     gol->mult_att=max(1, GET_MAX_LEVEL(ch)/15);
     gol->level[WARRIOR_LEVEL_IND]=GET_MAX_LEVEL(ch);
     gol->exp = 0;
-    SET_MAX_LEVEL(gol);
-    SET_MOB_LEVEL(gol);
+    gol->SET_MAX_LEVEL();
+    gol->SET_MOB_LEVEL();
     gol->SetRacialAttribs();
   
     act("$n waves $s hands over a pile of armor on the ground...",TRUE,ch,0,0,TO_ROOM);
@@ -2737,12 +2735,12 @@ void spell_golem(byte level, char_data *ch, int type,
     act("The armor flys together to form a humanoid figure!",TRUE,ch,0,0,TO_ROOM);
     act("$N is quickly assembled from the pieces of armor!",TRUE,ch,0,gol,TO_CHAR);
 
-    AddAffects(gol,boots);
-    AddAffects(gol,gloves);
-    AddAffects(gol,jacket);
-    AddAffects(gol,sleeves);
-    AddAffects(gol,leggings);
-    AddAffects(gol,helm);
+    gol->AddAffects(boots);
+    gol->AddAffects(gloves);
+    gol->AddAffects(jacket);
+    gol->AddAffects(sleeves);
+    gol->AddAffects(leggings);
+    gol->AddAffects(helm);
     extract_obj(helm);
     extract_obj(boots);
     extract_obj(gloves);
@@ -2750,9 +2748,9 @@ void spell_golem(byte level, char_data *ch, int type,
     extract_obj(sleeves);
     extract_obj(jacket);
 
-    fix_mob_bits(gol);
+    gol->fix_mob_bits();
 
-    MakeCharmed(ch, gol, level, SPELL_GOLEM, -4, TRUE);
+    ch->MakeCharmed(gol, level, SPELL_GOLEM, -4, TRUE);
 }
 
 void spell_charm(byte level, char_data *ch, int type,
@@ -2786,13 +2784,13 @@ void spell_charm(byte level, char_data *ch, int type,
   if(ch->check_peaceful("It's way too serene here for that.\n\r"))
       return;
   
-  if(NewSkillSave(ch, victim, SPELL_CHARM, 0, IMM_CHARM))
+  if(ch->NewSkillSave(victim, SPELL_CHARM, 0, IMM_CHARM))
   {
-    if(!IS_PC(victim) && !NewSkillSave(victim, ch, 0, 0, 0)) {
+    if(!IS_PC(victim) && !victim->NewSkillSave(ch, 0, 0, 0)) {
       act("You fail to charm the now angry $N!",FALSE,ch,0,victim,TO_CHAR);
       act("You are angered by $n's attempt to charm you!",TRUE,ch,0,victim,TO_VICT);
       act("$n fails to charm the now angry $N!",TRUE,ch,0,victim,TO_ROOM);
-      AddHated(victim, ch);
+      victim->AddHated(ch);
       ch->StartFight(victim, 0, true);
     } else {
       act("You fail to charm $N.",FALSE,ch,0,victim,TO_CHAR);
@@ -2805,7 +2803,7 @@ void spell_charm(byte level, char_data *ch, int type,
   act("You are just overwhelmed by $n's charming personality.",FALSE,ch,0,victim,TO_VICT);
   act("$n is just charmed to pieces.", FALSE, victim, 0, 0, TO_ROOM);
 
-  MakeCharmed(ch, victim, level, SPELL_CHARM, 0, FALSE);
+  ch->MakeCharmed(victim, level, SPELL_CHARM, 0, FALSE);
 }
 
 /**************************/
@@ -2874,8 +2872,8 @@ void spell_chain_electrocution(byte level, char_data *ch, int type,
 
 int fire_affect(char_data *ch, char_data *target, int dam)
 {
-    if(affected_by_spell(target, SPELL_WEB)) {
-	affect_from_char(target, SPELL_WEB);
+    if(target->affected_by_spell(SPELL_WEB)) {
+	target->affect_from_char(SPELL_WEB);
 	act("$N howls in pain as their webbing is incinerated about them!",
 	    FALSE,ch,0,target,TO_NOTVICT);
 	act("Your flames incinerate the webbing surrounding $N!",
@@ -3146,8 +3144,8 @@ void spell_vampyric_touch(byte level, char_data *ch, int type,
 	return;
 
     GET_ALIGNMENT(ch) = max(-1000, GET_ALIGNMENT(ch)-20);
-    equip_align_update(ch);
-    use_hp(ch, -hp_gain);
+    ch->equip_align_update();
+    ch->use_hp(-hp_gain);
 }
 
 /*********************/
@@ -3324,7 +3322,7 @@ void spell_vine(byte level, char_data *ch, int type,
 
   dam = dice(level, 9);
 
-  use_move(victim, dam / 3);
+  victim->use_move(dam / 3);
   
   ch->damage(victim, dam, SPELL_VINE, NULL);
 }
@@ -3693,9 +3691,9 @@ static void ward(char_data* ch, char_data* victim,
 {
     int apply, leech;
 
-    if(affected_by_spell(victim, spell)) 
+    if(victim->affected_by_spell(spell)) 
     {
-	affect_from_char(victim, spell);
+	victim->affect_from_char(spell);
 	apply = APPLY_IMMUNE;
 	leech = 40;
     } 
@@ -3791,7 +3789,7 @@ void spell_stone_fist(byte level, char_data *ch, int type,
   assert(victim);
   assert(level >= 0);
 
-  if (affected_by_spell(victim, SPELL_STONE_FIST))
+  if (victim->affected_by_spell(SPELL_STONE_FIST))
     return;
 
   if (!HasHands(victim)) {
@@ -3816,7 +3814,7 @@ void spell_stone_fist(byte level, char_data *ch, int type,
 void spell_haste(byte level, char_data *ch, int type,
 		 char_data *victim, obj_data *obj)
 {
-    if(affected_by_spell(victim, SPELL_HASTE))
+    if(victim->affected_by_spell(SPELL_HASTE))
 	return;
 
     MakeAffect(ch, victim, type, SPELL_HASTE, 3, 10,
@@ -3831,7 +3829,7 @@ void spell_haste(byte level, char_data *ch, int type,
 void spell_slow(byte level, char_data *ch, int type,
 		 char_data *victim, obj_data *obj)
 {
-    if(affected_by_spell(victim, SPELL_SLOW))
+    if(victim->affected_by_spell(SPELL_SLOW))
 	return;
 
     MakeAffect(ch, victim, type, SPELL_SLOW, 3, 10,

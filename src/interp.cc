@@ -2,8 +2,8 @@
  * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:05 $
-*  $Revision: 1.96.2.3.2.1 $
+*  $Date: 2001/12/27 15:49:12 $
+*  $Revision: 1.96.2.3.2.2 $
 */
 
 #include "config.h"
@@ -142,8 +142,8 @@ void char_data::hide_test(int cmd)
 			0};  
   
 
-    if (!IS_AFFECTED(this, AFF_HIDE) || affected_by_spell(this, SKILL_CHAMELEON)
-	|| affected_by_spell(this, SKILL_CAMOUFLAGE))
+    if (!IS_AFFECTED(this, AFF_HIDE) || affected_by_spell(SKILL_CHAMELEON)
+	|| affected_by_spell(SKILL_CAMOUFLAGE))
 	return;
 
     for(const int* ptr = legal ; *ptr ; ++ptr)
@@ -153,7 +153,7 @@ void char_data::hide_test(int cmd)
     unhide(this);
 }
 
-void command_interpreter(char_data *ch, char *argument, int expand)
+void char_data::command_interpreter(char *argument, int expand)
 {
     command_info* cmd;
     char* input;
@@ -163,19 +163,19 @@ void command_interpreter(char_data *ch, char *argument, int expand)
     char died[MAX_INPUT_LENGTH + 60];
     int real_level;
     
-    if(ch->board)
-	ch->board->done();
+    if(board)
+	board->done();
 
-    if(ch->freeze) 
+    if(freeze) 
     {
-	ch->send_to_char("You can't do anything, you are frozen from head to toe!\n\r");
+	send_to_char("You can't do anything, you are frozen from head to toe!\n\r");
 	return;
     }
     char_data* mount;
-    if ((mount = FindChar(MOUNTED(ch)))) 
+    if ((mount = FindChar(MOUNTED(this)))) 
     {
-	if (ch->in_room != mount->in_room)
-	    Dismount(ch, POSITION_STANDING);
+	if (in_room != mount->in_room)
+	    Dismount(POSITION_STANDING);
     }
 
     /* Find first non blank */
@@ -185,8 +185,8 @@ void command_interpreter(char_data *ch, char *argument, int expand)
     if(*argument == 0)		// check null command
 	return;
     
-    if(expand && ch->aliases)
-	input = ch->aliases->Expand(argument, expanded, sizeof(expanded));
+    if(expand && aliases)
+	input = aliases->Expand(argument, expanded, sizeof(expanded));
     else
 	input = argument;
     
@@ -206,107 +206,107 @@ void command_interpreter(char_data *ch, char *argument, int expand)
 	*ptr = 0;
     }
     
-    ring_log(0, "%s: %s\n", GET_NAME(ch), argument);
+    ring_log(0, "%s: %s\n", GET_NAME(this), argument);
     
     snprintf(died, sizeof(died), "actor: %s: died in action: %s\n",
-	    GET_NAME(ch), input);
-    
-    BEGIN_ACTOR(ch)
+	    GET_NAME(this), input);
+    char_data* temp=this;
+    BEGIN_ACTOR(temp)
     {
 	if((cmd = lookup_command(command, 0)) == 0)
 	{
-	    do_huh(ch, input);
+	    do_huh(this, input);
 	    continue;
 	}
     
-	if(IS_AFK(ch))
+	if(IS_AFK(this))
 	{
-	    do_afk(ch, "", 420);
+	    do_afk(this, "", 420);
 	    if(cmd->index == 420)
 		continue;
 	}
 	
-	real_level = GetRealLevel(ch);
+	real_level = GetRealLevel(this);
 	
-	if((!IS_GOD(ch) && (real_level < cmd->minimum_level)) ||
-	   (cmd->godcmd && !IS_SET(ch->god_cmds, cmd->godcmd)))
+	if((!IS_GOD(this) && (real_level < cmd->minimum_level)) ||
+	   (cmd->godcmd && !IS_SET(god_cmds, cmd->godcmd)))
 	{
-	    ch->send_to_char("Arglebargle, glop-glyf!?!\n\r");
+	    send_to_char("Arglebargle, glop-glyf!?!\n\r");
 	}
-	else if(ch->timers[CRAFT_TIMER] &&
-		(IS_SET(ch->mob_act, ACT_CONCEN) ?
+	else if(timers[CRAFT_TIMER] &&
+		(IS_SET(mob_act, ACT_CONCEN) ?
 		 !IS_SET(cmd->minimum_position, whActing) :
 		 !IS_SET(cmd->minimum_position, whBusy)))
 	{
-	    ch->send_to_char("One thing at a time kimosabe.\n\r");
+	    send_to_char("One thing at a time kimosabe.\n\r");
 	}
-	else if(!IS_SET(cmd->minimum_position, 1 << GET_POS(ch)))
+	else if(!IS_SET(cmd->minimum_position, 1 << GET_POS(this)))
 	{
-	    switch(GET_POS(ch))
+	    switch(GET_POS(this))
 	    {
 	    case POSITION_DEAD:
-		ch->send_to_char("Lie still; you are DEAD!!! :-( \n\r");
+		send_to_char("Lie still; you are DEAD!!! :-( \n\r");
 		break;
 	    case POSITION_INCAP:
 	    case POSITION_MORTALLYW:
-		ch->send_to_char("You are in a pretty bad shape, unable to do anything!\n\r");
+		send_to_char("You are in a pretty bad shape, unable to do anything!\n\r");
 		break;
 		
 	    case POSITION_STUNNED:
-		if (IS_AFFECTED(ch, AFF_PARALYSIS))
-		    ch->send_to_char("You are paralyzed, you can't do much of anything!\n\r");
+		if (IS_AFFECTED(this, AFF_PARALYSIS))
+		    send_to_char("You are paralyzed, you can't do much of anything!\n\r");
 		else
-		    ch->send_to_char("All you can do right now, is think about the stars!\n\r");
+		    send_to_char("All you can do right now, is think about the stars!\n\r");
 		break;
 	    case POSITION_SLEEPING:
-		ch->send_to_char("In your dreams, or what?\n\r");
+		send_to_char("In your dreams, or what?\n\r");
 		break;
 	    case POSITION_RESTING:
-		ch->send_to_char("Nah... You feel too relaxed to do that..\n\r");
+		send_to_char("Nah... You feel too relaxed to do that..\n\r");
 		break;
 	    case POSITION_SITTING:
-		ch->send_to_char("Maybe you should get on your feet first?\n\r");
+		send_to_char("Maybe you should get on your feet first?\n\r");
 		break;
 	    case POSITION_STANDING:
-		ch->send_to_char("You can't do that right now.\n\r");
+		send_to_char("You can't do that right now.\n\r");
 		break;
 	    }
 	}
-	else if(MOUNTED(ch) && !IS_SET(cmd->minimum_position, whMounted))
+	else if(MOUNTED(this) && !IS_SET(cmd->minimum_position, whMounted))
 	{
-	    ch->send_to_char("You can't do that aboard this beast.\n\r");
+	    send_to_char("You can't do that aboard this beast.\n\r");
 	}
-	else if(FIGHTING(ch) && !IS_SET(cmd->minimum_position, whFighting))
+	else if(FIGHTING(this) && !IS_SET(cmd->minimum_position, whFighting))
 	{
-	    ch->send_to_char("You're a little busy right now.\n\r");
+	    send_to_char("You're a little busy right now.\n\r");
 	}
 	else if(cmd->command_pointer == 0)
 	{
-	    ch->send_to_char("Sorry, but that command has yet to be implemented...\n\r");
+	    send_to_char("Sorry, but that command has yet to be implemented...\n\r");
 	}
-	else if(cmd->index <= 6 || no_specials || !special(ch, cmd->index, arg))
+	else if(cmd->index <= 6 || no_specials || !special(cmd->index, arg))
 	{
 	    /* never log directions or chpwd command */
 	    if(cmd->index > 6 && cmd->index != 247)
 	    {
-		if (IS_SET(ch->flags, PLR_LOGALL))
+		if (IS_SET(flags, PLR_LOGALL))
 		{
 		    print_slog("%s:%s %s (logall)",
-			       GET_REAL_NAME(ch), command, arg);
+			       GET_REAL_NAME(this), command, arg);
 		}
-		else if(IS_GOD(ch) && (GET_TRUST(ch)>=LOW_LOG_ALL)&&
-			(GET_TRUST(ch)<=HIGH_LOG_ALL))
+		else if(IS_GOD(this) && (GET_TRUST(this)>=LOW_LOG_ALL)&&
+			(GET_TRUST(this)<=HIGH_LOG_ALL))
 		{
 		    print_slog("%s:%s %s (std log)",
-			       GET_REAL_NAME(ch), command, arg);
+			       GET_REAL_NAME(this), command, arg);
 		}
 	    }
 	    
-	    ch->hide_test(cmd->index);
+	    hide_test(cmd->index);
 	    
-	    WAIT_STATE(ch, 1);		// default wait for 1 tick...
+	    WAIT_STATE(this, 1);	// default wait for 1 tick...
 	    
-	    (*cmd->command_pointer)(ch, arg, cmd->index);
+	    (*cmd->command_pointer)(this, arg, cmd->index);
 	}
     }
     ACTOR_FAILED
@@ -352,14 +352,14 @@ void argument_interpreter(const char *argument,char *first_arg,char *second_arg 
 }
 
 
-int special(char_data *ch, int cmd, char *arg)
+int char_data::special(int cmd, char *arg)
 {
-    return OccurToPresent(ch, occurCommand, cmd, arg);
+    return OccurToPresent(occurCommand, cmd, arg);
 }
 
 int do_huh(char_data* ch, char* command)
 {
-    if(!OccurToPresent(ch, occurHuh, 0, command))
+    if(!ch->OccurToPresent(occurHuh, 0, command))
     {
 	ch->send_to_char("Pardon? \n\r");
 	return 0;
@@ -532,7 +532,7 @@ void nanny_name(descriptor_data* d, const char* arg)
 	    d->character = new char_data;
 	    set_descriptor(d->character, d);
 	}
-	if(LoadChar(d->character, name, READ_FIRST))
+	if(d->character->LoadChar(name, READ_FIRST))
 	    d->character->desc = d;
 	else
 	{
@@ -701,7 +701,7 @@ void reconnect(descriptor_data* d, char_data* ch)
     WriteToImmort(buf, ch->invis_level);
     
     if(IS_IMMORTAL(ch))
-	list_pages(ch, 0);
+	ch->list_pages(0);
 
     connected++;
 
@@ -721,11 +721,11 @@ void reconnect(descriptor_data* d, char_data* ch)
 		FALSE, target, NULL, NULL, TO_ROOM);
 	    act("You say, 'I've been looking for you!'",
 		FALSE, target, NULL, NULL, TO_CHAR);
-	    do_attack(target, ch);
+	    target->do_attack(ch);
 	}
 	else
 	{			// mob's elsewhere, track him down
-	    AddHated(target, ch);
+	    target->AddHated(ch);
 	    SetHunting(target, ch);
 	}
     }
@@ -818,12 +818,12 @@ void enter_game(descriptor_data* d, int to_room)
 	print_see_log(ch, "%s has illegal guild: %d", 
 		      GET_IDENT(ch), ch->guild);
 
-    if(ChargeRent(ch))
+    if(ch->ChargeRent())
 	/* if they run out of rent, just load the aliases */
-	LoadChar(ch, GET_IDENT(ch), READ_ALIASES);
+	ch->LoadChar(GET_IDENT(ch), READ_ALIASES);
     else
 	/* otherwise we load everything else in the file */
-	LoadChar(ch, GET_IDENT(ch), READ_SECOND);
+	ch->LoadChar(GET_IDENT(ch), READ_SECOND);
     
     /* if we crashed or shutdown while they were link dead, the invis
        level will have been saved as WizInvis, fix it here */
@@ -835,7 +835,7 @@ void enter_game(descriptor_data* d, int to_room)
     /* if been gone more than 24 hours kill all the affects */
     time_off = time(0) - ch->logon;
     if(time_off >= (24 *60 * 60))
-	affect_remove_all(ch);
+	ch->affect_remove_all();
     
     /* if they rented out heal them for the time they've been gone */
     time_off /= SECS_PER_MUD_HOUR;
@@ -847,24 +847,24 @@ void enter_game(descriptor_data* d, int to_room)
 	
 	SET_POS(ch, POSITION_SLEEPING);
 	
-	gain = mana_gain(ch) * time_off + GET_MANA(ch);
-	limit = mana_limit(ch);
+	gain = ch->mana_gain() * time_off + GET_MANA(ch);
+	limit = ch->mana_limit();
 	if(GET_MANA(ch) != limit)
 	{
 	    GET_MANA(ch) = min(limit, gain);
 	    gained = 1;
 	}
 	
-	gain = hit_gain(ch) * time_off + GET_HIT(ch);
-	limit = hit_limit(ch);
+	gain = ch->hit_gain() * time_off + GET_HIT(ch);
+	limit = ch->hit_limit();
 	if(GET_HIT(ch) != limit)
 	{
 	    GET_HIT(ch) = min(limit, gain);
 	    gained = 1;
 	}
 	
-	gain = move_gain(ch) * time_off + GET_MOVE(ch);
-	limit = move_limit(ch);
+	gain = ch->move_gain() * time_off + GET_MOVE(ch);
+	limit = ch->move_limit();
 	if(GET_MOVE(ch) != limit)
 	{
 	    GET_MOVE(ch) = min(limit, gain);
@@ -880,7 +880,7 @@ void enter_game(descriptor_data* d, int to_room)
     }
     
     /* save to make sure everything's still consistent */
-    SaveChar(NULL, ch, AUTO_RENT, TRUE);
+    ch->SaveChar(NULL, AUTO_RENT, TRUE);
     
     ch->char_to_world();
     
@@ -908,9 +908,9 @@ void enter_game(descriptor_data* d, int to_room)
 	TRUE, ch, 0, 0, TO_ROOM);
     do_look(ch, "",15);
     if(IS_GOD(ch))
-	list_pages(ch, 0);
+	ch->list_pages(0);
     d->prompt_timer = 1;
     
     // start up periodic actions
-    start_eating(ch);
+    ch->start_eating();
 }

@@ -2,8 +2,8 @@
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:26 $
-*  $Revision: 1.20 $
+*  $Date: 2001/12/27 15:49:13 $
+*  $Revision: 1.20.4.1 $
  */
 
 #include <cstdio>
@@ -40,7 +40,6 @@ pagelist_t				gPageList;
 
 /* user interface prototypes */
 void help_page(char_data* to);
-void list_pages(char_data* to, int byCommand);
 void cancel_page(char_data* from, const char* to);
 void answer_page(char_data* to, const char* from);
 void add_page(char_data* from, const char* to, const char* message);
@@ -89,7 +88,7 @@ void do_page(COMMAND_ARGS)
     if(!*who || !str_cmp(who, "help"))	/* no argument, tell them what's up */
 	help_page(ch);
     else if(!str_cmp(who, "list"))	/* find out who's paging you */
-	list_pages(ch, 1);
+	ch->list_pages(1);
     else if(!str_cmp(who, "cancel"))	/* cancel a page you made */
 	cancel_page(ch, argument);
     else if(!str_cmp(who, "answer"))	/* answer a page to you, really */
@@ -149,26 +148,21 @@ static int show_a_page(char_data* ch, page_t* page, sstring_t& name, int found)
     return 0;
 }
 
-void list_pages(char_data* to, int byCommand)
-{
+void char_data::list_pages(int byCommand) {
     int found;
     pagelist_t::iterator it;
-    sstring_t	name;
 
-    if(to)
-	name = to->name;
-
-    if(!IS_GOD(to))
+    if(!IS_GOD(this))
     {
-	to->send_to_char("No messages for mortals...\n\r");
+	send_to_char("No messages for mortals...\n\r");
 	return;
     }
 
     for(found = 0, it = gPageList.begin() ; it != gPageList.end() ; ++it)
-	found += show_a_page(to, *it, name, found);
+	found += show_a_page(this, *it, name, found);
     
     if(!found && byCommand)
-	to->send_to_char("Nobody loves you!\n\r");
+	send_to_char("Nobody loves you!\n\r");
 }
 
 void answer_page(char_data* to, const char* from)
@@ -243,22 +237,22 @@ void add_page(char_data* from, const char* to, const char* message)
 			sender.data(), tok.data(), message);
 	    }
 	}
-	else if((tmp_ch = LoadChar(0, to, READ_PLAYER)) != 0)
-	{
-	    found = IS_GOD(tmp_ch);
-	    delete tmp_ch;
-	    if(!found)
-	    {
-		from->send_to_char("No pages for mortals\n\r");
-		return;
+	else {
+	    tmp_ch = new char_data; 
+	    if((tmp_ch = tmp_ch->LoadChar(to, READ_PLAYER)) != 0) {
+	        found = IS_GOD(tmp_ch);
+	        delete tmp_ch;
+	        if(!found) {
+		    from->send_to_char("No pages for mortals\n\r");
+		    return;
+	        }
 	    }
-	}
-	else
-	{
-	    /* didn't find an active player, make sure they exist
-	       at all... */
-	    from->send_to_char("No such player\n\r");
-	    return;
+	    else {
+	        /* didn't find an active player, make sure they exist
+	           at all... */
+	        from->send_to_char("No such player\n\r");
+	        return;
+	    }
 	}
     }
 

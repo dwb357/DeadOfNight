@@ -2,8 +2,8 @@
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:02 $
-*  $Revision: 1.33.2.1 $
+*  $Date: 2001/12/27 15:49:11 $
+*  $Revision: 1.33.2.1.2.1 $
 */
 
 #include "config.h"
@@ -183,7 +183,7 @@ void Channel::Use(char_data *ch, const char *argument, int cmd)
 	}
 	else
 	{
-	    use_mana(ch, mMana);
+	    ch->use_mana(mMana);
 
 	    if(IS_SET(ch->channels, mFlag))
 		Toggle(ch);

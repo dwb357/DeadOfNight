@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:06 $
-*  $Revision: 1.49.2.3.2.1 $
+*  $Date: 2001/12/27 15:49:14 $
+*  $Revision: 1.49.2.3.2.2 $
 */
 #include "config.h"
 
@@ -40,10 +40,10 @@ void do_bash(COMMAND_ARGS)
     const char* verb = cmd == 157 ? "bash" : "trip";
     int skill = cmd == 157 ? SKILL_BASH : SKILL_TRIP;
 
-    if (!can_do(ch, skill, FALSE))
+    if (!ch->can_do(skill, FALSE))
       return;
 
-    if (!(victim=set_target(ch, argument, skill)))
+    if (!(victim=ch->set_target(argument, skill)))
       return;
 
     if (ch->attackers > 3) {
@@ -78,8 +78,8 @@ void do_bash(COMMAND_ARGS)
     
     mods = dex_app[GET_DEX(victim)].reaction - dex_app[GET_DEX(ch)].reaction;
     mods += (GET_STR(victim) - GET_STR(ch));
-    if (IS_IMMORTAL(victim) || NewSkillSave(ch, victim, skill, mods, 0)) {
-	use_move(ch, 5);
+    if (IS_IMMORTAL(victim) || ch->NewSkillSave(victim, skill, mods, 0)) {
+	ch->use_move(5);
         if (GET_POS(victim) > POSITION_DEAD) {
             DamageMessages(ch, victim, 0, skill);
             ch->position=POSITION_SITTING;
@@ -87,7 +87,7 @@ void do_bash(COMMAND_ARGS)
             LearnFromMistake(ch, skill, 0);
         }
     } else {
-	use_move(ch, 10);
+	ch->use_move(10);
         if (GET_POS(victim) > POSITION_DEAD) {
             DamageMessages(ch, victim, 1, skill);
             victim->position=POSITION_SITTING;
@@ -106,7 +106,7 @@ void do_retreat(COMMAND_ARGS)
     int dir;
     int did, was_room;
   
-    if (!can_do(ch, SKILL_RETREAT, FALSE))
+    if (!ch->can_do(SKILL_RETREAT, FALSE))
 	return;
 
     if (!(fighting = FindChar(ch->fighting)))
@@ -120,7 +120,7 @@ void do_retreat(COMMAND_ARGS)
 	return;
     }
 
-    if (ch->binded_by || affected_by_spell(ch, SPELL_WEB)) {
+    if (ch->binded_by || ch->affected_by_spell(SPELL_WEB)) {
 	ch->send_to_char("You can't retreat, you're all tied up!\n\r");
 	return;
     }
@@ -147,7 +147,7 @@ void do_retreat(COMMAND_ARGS)
 	return;
     }
 
-    if (!ValidMove(ch, dir))
+    if (!ch->ValidMove(dir))
 	return;
 
     act("You make a strategic retreat...",FALSE,ch,0,0,TO_CHAR);
@@ -156,9 +156,9 @@ void do_retreat(COMMAND_ARGS)
     was_room = ch->in_room;
     char_data* rider;
     if ((rider = FindChar(RIDDEN(ch))))
-	did = MoveOne(rider, dir);
+	did = rider->MoveOne(dir);
     else
-	did = MoveOne(ch, dir);
+	did = ch->MoveOne(dir);
 
     if(did)
     {
@@ -177,10 +177,10 @@ void do_backstab(COMMAND_ARGS)
     int w_type;
     int skill = (cmd == 154) ? SKILL_BACKSTAB : SKILL_CIRCLE;
 
-    if (!can_do(ch, skill, FALSE))
+    if (!ch->can_do(skill, FALSE))
 	return;
 
-    if (NULL == (victim = set_target(ch, argument, skill)))
+    if (NULL == (victim = ch->set_target(argument, skill)))
 	return;
 
     if (cmd != 376) {
@@ -275,7 +275,7 @@ void do_backstab(COMMAND_ARGS)
 	act("$n viciously places their weapon in the back of $N, with little effect.",TRUE,ch,0,victim,TO_ROOM);
 	act("$n tried to pierce your non-existent vital organs...",
 	    TRUE,ch,0,victim,TO_VICT);
-	use_move(ch, 10);
+	ch->use_move(10);
 	ch->hit_mob(victim, TYPE_UNDEFINED);
 	return;
     }
@@ -308,14 +308,14 @@ void do_backstab(COMMAND_ARGS)
         mods -= 4;
 
     if ((cmd != 376) ||
-	!NewSkillSave(ch, victim, SKILL_CIRCLE,2 - victim->attackers, 0))
+	!ch->NewSkillSave(victim, SKILL_CIRCLE,2 - victim->attackers, 0))
     {
 	if (ch->skills && ch->skills[SKILL_BACKSTAB].learned &&
-	    (!AWAKE(victim) || !NewSkillSave(ch,victim,SKILL_BACKSTAB,mods,0))) {
-	    use_move(ch, 10);
+	    (!AWAKE(victim) || !ch->NewSkillSave(victim,SKILL_BACKSTAB,mods,0))) {
+	    ch->use_move(10);
             ch->hit_mob(victim,SKILL_BACKSTAB);
 	} else {
-	    use_move(ch, 5);
+	    ch->use_move(5);
             if(IS_PC(ch))
 		LearnFromMistake(ch, SKILL_BACKSTAB, 0);
             if(number(1,2) == 1)
@@ -341,7 +341,7 @@ void do_backstab(COMMAND_ARGS)
 		FALSE, victim, 0, ch, TO_CHAR);
 	    victim->switch_fighting(ch);
 	}
-	AddHated(victim, ch);
+	victim->AddHated(ch);
     }
     
     WAIT_STATE(ch, PULSE_VIOLENCE);
@@ -354,7 +354,7 @@ void do_throw(COMMAND_ARGS)
   int rng, dr;
   char_data *targ;
 
-  if (!can_do(ch, SKILL_THROW, FALSE))
+  if (!ch->can_do(SKILL_THROW, FALSE))
     return;
 
   half_chop(argument, arg1, arg2);
@@ -368,7 +368,7 @@ void do_throw(COMMAND_ARGS)
     return;
   }
 
-  if(!(targ=get_char_linear(ch, arg2, &rng, &dr))) {
+  if(!(targ=ch->get_char_linear(arg2, &rng, &dr))) {
     ch->send_to_char("There's nobody around by that name.\n\r");
     return;
   }
@@ -392,7 +392,7 @@ void do_throw(COMMAND_ARGS)
   if (number(1,101) < ch->skills[SKILL_THROW].learned) {
     act("You throw $p!",FALSE,ch,obj,0,TO_CHAR);
     act("$n throws $p!",TRUE,ch,obj,0,TO_ROOM);
-    throw_weapon(obj,dr,targ,ch, SKILL_THROW);
+    ch->throw_weapon(obj,dr,targ,SKILL_THROW);
   } else {
     act("You try to throw $p but clumsily drop it.",FALSE,ch,obj,0,TO_CHAR);
     act("$n tries to throw $p but clumsily drops it.",TRUE,ch,obj,0,TO_ROOM);
@@ -413,12 +413,12 @@ void do_pick(COMMAND_ARGS)
     room_data      *rp = real_roomp(ch->in_room);
     const char* error;
     
-    if (!can_do(ch, SKILL_PICK_LOCK, FALSE))
+    if (!ch->can_do(SKILL_PICK_LOCK, FALSE))
 	return;
 
     percent=number(1,101);	/* 101% is a complete failure */
 
-    if((error = find_container(ch, argument, &obj, &door)) != NULL)
+    if((error = ch->find_container(argument, &obj, &door)) != NULL)
     {
 	ch->send_to_char(error);
     }
@@ -439,11 +439,11 @@ void do_pick(COMMAND_ARGS)
 	{
 	    ch->send_to_char("You fail.\n\r");
 	    LearnFromMistake(ch, SKILL_PICK_LOCK, false);
-	    charge_mana(ch, SKILL_PICK_LOCK, false);
+	    ch->charge_mana(SKILL_PICK_LOCK, false);
 	}
 	else
 	{
-	    charge_mana(ch, SKILL_PICK_LOCK, true);
+	    ch->charge_mana(SKILL_PICK_LOCK, true);
 	    REMOVE_BIT(obj->value[1], CONT_LOCKED);
 	    ch->send_to_char("*Click*\n\r");
 	    act("$n fiddles with $p.", FALSE, ch, obj, 0, TO_ROOM);
@@ -466,7 +466,7 @@ void do_pick(COMMAND_ARGS)
 	{
 	    ch->send_to_char("You fail.\n\r");
 	    LearnFromMistake(ch, SKILL_PICK_LOCK, false);
-	    charge_mana(ch, SKILL_PICK_LOCK, false);
+	    ch->charge_mana(SKILL_PICK_LOCK, false);
 	}
 	else 
 	{
@@ -476,7 +476,7 @@ void do_pick(COMMAND_ARGS)
 		    exitp->keyword, TO_ROOM);
 	    else
 		act("$n picks the lock.",TRUE,ch,0,0,TO_ROOM);
-	    charge_mana(ch, SKILL_PICK_LOCK, TRUE);
+	    ch->charge_mana(SKILL_PICK_LOCK, TRUE);
 	    ch->send_to_char("The lock quickly yields to your skills.\n\r");
 	    /* now for unlocking the other side, too */
 	    rp = real_roomp(exitp->to_room);
@@ -518,13 +518,13 @@ void FailSteal(char_data* ch, char_data* victim, int percent,
 	return;
 
     default:			// victims alert, see if they caught us
-	if(!NewSkillSave(ch, victim, SKILL_STEAL, percent, 0))
+	if(!ch->NewSkillSave(victim, SKILL_STEAL, percent, 0))
 	    return;		// didn't notice
 	break;
 
     case POSITION_STUNNED:	// victim's stunned, it's a bit
 				// tougher for them to notice
-	if(!NewSkillSave(ch, victim, SKILL_STEAL, percent - 4, 0))
+	if(!ch->NewSkillSave(victim, SKILL_STEAL, percent - 4, 0))
 	    return;		// didn't notice
 	victim->update_pos();
 	if(GET_POS(victim) > POSITION_STUNNED)
@@ -534,10 +534,10 @@ void FailSteal(char_data* ch, char_data* victim, int percent,
 
     case POSITION_SLEEPING:	// if they're sleeping they're real
 				// unlikely to notice
-	if(!NewSkillSave(ch, victim, SKILL_STEAL, percent - 8, 0))
+	if(!ch->NewSkillSave(victim, SKILL_STEAL, percent - 8, 0))
 	    return;		// didn't notice
 	if(IS_AFFECTED(victim, SPELL_SLEEP))
-	    affect_from_char(victim, SPELL_SLEEP);
+	    victim->affect_from_char(SPELL_SLEEP);
 	SET_POS(victim, POSITION_SITTING);
 	act("In your clumsiness, you awaken $N!",
 	    TRUE, ch, 0, victim, TO_CHAR);
@@ -586,7 +586,7 @@ void do_steal(COMMAND_ARGS)
     int gold, eq_pos = -1;
     room_data* rp;
 
-    if (!can_do(ch, SKILL_STEAL, FALSE))
+    if (!ch->can_do(SKILL_STEAL, FALSE))
 	return;
 
     if((rp = real_roomp(ch->in_room)) && IS_SET(rp->room_flags, NOSTEAL))
@@ -597,7 +597,7 @@ void do_steal(COMMAND_ARGS)
 
     argument = one_argument(argument, obj_name);
 
-    if (!(victim=set_target(ch, argument, SKILL_STEAL)))
+    if (!(victim=ch->set_target(argument, SKILL_STEAL)))
 	return;
 
     if (GET_MOVE(ch)<10) {
@@ -657,7 +657,7 @@ void do_steal(COMMAND_ARGS)
  
     percent /= 5;
 
-    if(NewSkillSave(ch, victim, SKILL_STEAL, percent, 0))
+    if(ch->NewSkillSave(victim, SKILL_STEAL, percent, 0))
     {
 	unhide(ch);
 	if(obj)
@@ -717,7 +717,7 @@ void do_hide(COMMAND_ARGS)
   int mod;
 
   mod = 0;
-  if (!can_do(ch, SKILL_HIDE, FALSE))
+  if (!ch->can_do(SKILL_HIDE, FALSE))
     return;
 
   CountChBits(ch, ITEM_HUM, HIDE_NOISE_LIMIT, &mod);
@@ -747,7 +747,7 @@ void do_sneak(COMMAND_ARGS)
   int mod;
  
   mod = 0;
-  if (!can_do(ch, SKILL_SNEAK, FALSE))
+  if (!ch->can_do(SKILL_SNEAK, FALSE))
     return;
 
   CountChBits(ch, ITEM_HUM, SNEAK_NOISE_LIMIT, &mod);
@@ -785,7 +785,7 @@ void do_search(COMMAND_ARGS)
     int                 chance;
     int                 dir;
 
-    if (!can_do(ch, SKILL_SEARCH, FALSE))
+    if (!ch->can_do(SKILL_SEARCH, FALSE))
       return;
 
     only_argument(argument, item);
@@ -819,7 +819,7 @@ void do_search(COMMAND_ARGS)
         ch->send_to_char("It appears to be safe!\n\r");
     }
     
-    charge_mana(ch, SKILL_SEARCH, TRUE);
+    ch->charge_mana(SKILL_SEARCH, TRUE);
 
     WAIT_STATE(ch, 2 * PULSE_VIOLENCE);
 }
@@ -931,7 +931,7 @@ void do_appraise(COMMAND_ARGS)
     obj_data* it;
     int diff;
 
-    if(!can_do(ch, SKILL_APPRAISE, false))
+    if(!ch->can_do(SKILL_APPRAISE, false))
 	return;
 
     argument = get_quoted(argument, item);
@@ -963,7 +963,7 @@ void do_climb(COMMAND_ARGS)
     room_direction_data* exit;
     room_data* dest;
 
-    if(!can_do(ch, SKILL_CLIMB, false))
+    if(!ch->can_do(SKILL_CLIMB, false))
 	return;
 
     argument = get_quoted(argument, name);
@@ -1068,13 +1068,13 @@ void do_dirt_throw(COMMAND_ARGS)
 {
     char_data* opp = 0;
 
-    if(!can_do(ch, SKILL_DIRT_THROW, false))
+    if(!ch->can_do(SKILL_DIRT_THROW, false))
 	return;
 
-    if(NULL == (opp = set_target(ch, argument, SKILL_DIRT_THROW)))
+    if(NULL == (opp = ch->set_target(argument, SKILL_DIRT_THROW)))
 	return;
 
-    if(NewSkillSave(ch, opp, SKILL_DIRT_THROW, 0, 0))
+    if(ch->NewSkillSave(opp, SKILL_DIRT_THROW, 0, 0))
     {
 	ch->send_to_char("You ineffectually toss dirt around.\n\r");
 	act("$n tosses some dirt at $N.", 
@@ -1096,7 +1096,7 @@ void do_dirt_throw(COMMAND_ARGS)
 	act("$n tosses dirt in your eyes.",
 	    FALSE, ch, NULL, opp, TO_VICT);
 
-	affected_type*	affect = find_affect(opp, SKILL_DIRT_THROW);
+	affected_type*	affect = opp->find_affect(SKILL_DIRT_THROW);
 	
 	if(0 == affect)
 	    affect = new blinded_by_dirt(ch, opp);
@@ -1117,7 +1117,7 @@ void do_palm(COMMAND_ARGS)
     obj_data*	cont = NULL;
     bool	succ;
 
-    if(!can_do(ch, SKILL_SLEIGHT, false))
+    if(!ch->can_do(SKILL_SLEIGHT, false))
 	return;
 
     argument_interpreter(argument, arg1, arg2);
@@ -1155,7 +1155,7 @@ void do_palm(COMMAND_ARGS)
 	unhide(ch);
 	}
 
-    get_object(ch, targ, cont, succ);
+    ch->get_object(targ, cont, succ);
 
     WAIT_STATE(ch, PULSE_VIOLENCE);
 }
@@ -1169,7 +1169,7 @@ void do_place(COMMAND_ARGS)
     char_data*	vict = NULL;
     bool	succ;
 
-    if(!can_do(ch, SKILL_SLEIGHT, false))
+    if(!ch->can_do(SKILL_SLEIGHT, false))
 	return;
 
     argument_interpreter(argument, arg1, arg2);
@@ -1206,7 +1206,7 @@ void do_place(COMMAND_ARGS)
 	}
 	else if(vict)		// place <object> <person>
 	{
-	    give_object(ch, targ, vict, succ);
+	    ch->give_object(targ, vict, succ);
 	}
 	else if(cont == targ)
 	{
@@ -1215,12 +1215,12 @@ void do_place(COMMAND_ARGS)
 	}
 	else			// place <object> <container>
 	{
-	    put_object(ch, targ, cont, succ);
+	    ch->put_object(targ, cont, succ);
 	}
     }
     else			// place <object>
     {
-	drop_object(ch, targ, succ);
+	ch->drop_object(targ, succ);
     }
 
     if(!succ) {

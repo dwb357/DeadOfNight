@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:03 $
-*  $Revision: 1.180.2.2.2.1 $
+*  $Date: 2001/12/27 15:49:11 $
+*  $Revision: 1.180.2.2.2.2 $
 ************************************************************************* */
 
 #include "config.h"
@@ -91,16 +91,16 @@ void char_data::stop_all_followers()
   END;
 }
 
-void trans_affects(char_data *from, char_data *to)
+void char_data::trans_affects(char_data *to)
 {
     affected_type *af;
 
-    while((af = from->affected) != NULL) {
+    while((af = affected) != NULL) {
 // form and stone fist should not persist across poly/tree/shift etc.
 //	if( af->type() == SKILL_FORM || af->type() == SPELL_STONE_FIST )
 //	  af->expire();
 //	else
- 	  af->transfer(to, from);
+ 	  af->transfer(to, this);
     }
 }
 
@@ -306,37 +306,37 @@ void do_auth(COMMAND_ARGS)
 
 void do_passwd(COMMAND_ARGS)
 {
-   char name[MAX_INPUT_LENGTH], npasswd[MAX_INPUT_LENGTH];
-   char_data* player;
-   char* ptr;
+    char name[MAX_INPUT_LENGTH], npasswd[MAX_INPUT_LENGTH];
+    char_data* player;
+    char* ptr;
 
-   /*
-    *  sets the specified user's password.
-    */
-   if(IS_NPC(ch))
-       return;
+    /*
+     *  sets the specified user's password.
+     */
+    if(IS_NPC(ch))
+        return;
    
-   /*
-    *  get user's name:
-    */
-   half_chop(argument, name, npasswd);
+    /*
+     *  get user's name:
+     */
+    half_chop(argument, name, npasswd);
 
-   if(!*name && !*npasswd)
-   {
-     ch->send_to_char("usage: chpwd [<name>] <passwd>\n\r");
-     return;
-   }
+    if(!*name && !*npasswd)
+    {
+      ch->send_to_char("usage: chpwd [<name>] <passwd>\n\r");
+      return;
+    }
 
-   if(*npasswd)
-   {
-       if(GET_TRUST(ch) < TRUST_IMP)
-       {
+    if(*npasswd)
+    {
+        if(GET_TRUST(ch) < TRUST_IMP)
+        {
 	   ch->send_to_char("try \"chpwd <passwd>\"\n\r");
 	   return;
-       }
+        }
 
-       /*
-	* see if they're in the game
+        /*
+        * see if they're in the game
 	*/
        if((player = get_player(NULL, name)) != 0)
        {
@@ -344,62 +344,65 @@ void do_passwd(COMMAND_ARGS)
 	   return;
        }
    
-       /*
-	*   Look up character
-	*/
-       if(!(player = LoadChar(0, name, READ_ALL)))
-       {
-	   ch->send_to_char("No such player\n\r");
-	   return;
-       }
+        /*
+	 *   Look up character
+	 */
+	
+	player = new char_data;
+	//deleted by LoadChar if LoadChar fails;
+        if(!(player = player->LoadChar(name, READ_ALL)))
+        {
+	    ch->send_to_char("No such player\n\r");
+	    return;
+        }
 
-       /*
-	* Check if the guy should be doing this
-	*/
-       if(GET_TRUST(ch) <= GET_TRUST(player))
-       {
-	   ch->send_to_char("You can't do that!\n\r");
-	   return;
-       }
-   }
-   else if(IS_AFFECTED(ch, AFF_CHARM))
-   {
-       ch->send_to_char("You should wait till your in your right mind.\n\r");
-       return;
-   }
-   else
-   {
-       strcpy(npasswd, name);
-       player = ch;
-   }
+        /*
+	 * Check if the guy should be doing this
+	 */
+        if(GET_TRUST(ch) <= GET_TRUST(player))
+        {
+	    ch->send_to_char("You can't do that!\n\r");
+	    return;
+        }
+    }
+    else if(IS_AFFECTED(ch, AFF_CHARM))
+    {
+        ch->send_to_char("You should wait till your in your right mind.\n\r");
+        return;
+    }
+    else
+    {
+        strcpy(npasswd, name);
+        player = ch;
+    }
    
-   /*
-    *  encrypt new password.
-    */
-   if((ptr = index(npasswd, ' ')) != NULL)
-       *ptr = '\0';
-   if (!*npasswd || strlen(npasswd) > 10)
-   {
-       ch->send_to_char("Illegal password\n\r");
-       return;
-   }
+    /*
+     *  encrypt new password.
+     */
+    if((ptr = index(npasswd, ' ')) != NULL)
+        *ptr = '\0';
+    if (!*npasswd || strlen(npasswd) > 10)
+    {
+        ch->send_to_char("Illegal password\n\r");
+        return;
+    }
 
-   player->password = crypt(npasswd, GET_NAME(ch));
+    player->password = crypt(npasswd, GET_NAME(ch));
 
-   if(player != ch)
-   {
-       /*
-	*   save char to file
-	*/
-       SaveChar(NULL, player, player->in_room, 0);
+    if(player != ch)
+    {
+        /*
+	 *   save char to file
+	 */
+        player->SaveChar(NULL, player->in_room, 0);
 
-       /*
-	* and delete them from memory
-	*/
-       delete player;
-   }
+        /*
+	 * and delete them from memory
+	 */
+        delete player;
+    }
 
-   ch->send_to_char("Changed\n\r");
+    ch->send_to_char("Changed\n\r");
 }
 
 void do_instazone(COMMAND_ARGS)
@@ -813,7 +816,7 @@ void do_at(COMMAND_ARGS)
     ch->char_from_room();
     ch->char_to_room(location);
 
-    command_interpreter(ch, command, 0);
+    ch->command_interpreter(command, 0);
   
     /* check if the guy's still there */
     CHAR_IN_CHARLIST(target_mob, real_roomp(location)->people)
@@ -953,10 +956,10 @@ void do_goto(COMMAND_ARGS)
 	ch->stop_fighting();
 
     if(MOUNTED(ch))
-	Dismount(ch, POSITION_STANDING);
+	ch->Dismount(POSITION_STANDING);
 
     if(RIDDEN(ch))
-	ThrowRider(ch, POSITION_STANDING);
+	ch->ThrowRider(POSITION_STANDING);
     
     ch->char_from_room();
     ch->char_to_room(location);
@@ -1268,9 +1271,9 @@ void do_stat(COMMAND_ARGS)
 		  GET_CON(k) );
       
 	sb.printf("Mana: %d/%d+%d  Hit: %d/%d+%d  Move: %d/%d+%d\n\r",
-		  GET_MANA(k),mana_limit(k),mana_gain(k),
-		  GET_HIT(k),hit_limit(k),hit_gain(k),
-		  GET_MOVE(k),move_limit(k),move_gain(k) );
+		  GET_MANA(k),k->mana_limit(),k->mana_gain(),
+		  GET_HIT(k),k->hit_limit(),k->hit_gain(),
+		  GET_MOVE(k),k->move_limit(),k->move_gain() );
       
 	sb.printf("AC:[%d(%d)]  Coins: [%ld]  Exp: [%ld]",
 		  GET_AC(k), GET_RAW_AC(k),
@@ -1888,9 +1891,9 @@ void do_set(COMMAND_ARGS)
 	else
 	    GET_LEVEL(mob, parm2) = parm;
 
-	SET_MAX_LEVEL(mob);
-	SET_MOB_LEVEL(mob);
-	update_speed(mob);
+	mob->SET_MAX_LEVEL();
+	mob->SET_MOB_LEVEL();
+	mob->update_speed();
     } else if (is_abbrev(field, "sex")) {
 	if (is_number(parmstr)) {
 	    GET_SEX(mob) = atoi(parmstr);
@@ -1916,11 +1919,11 @@ void do_set(COMMAND_ARGS)
     } else if (is_abbrev(field, "hitpts")) {
 	GET_HIT(mob) = atoi(parmstr);
 	mob->update_pos();
-	update_regens(mob, updateHP);
+	mob->update_regens(updateHP);
     } else if (is_abbrev(field, "mhitpts")) {
 	mob->max_hit = atoi(parmstr);
 	mob->update_pos();
-	update_regens(mob, updateHP);
+	mob->update_regens(updateHP);
     } else if (is_abbrev(field, "tohit")) {
 	mob->damroll=atoi(parmstr);
     } else if (is_abbrev(field, "todam")) {
@@ -1950,16 +1953,16 @@ void do_set(COMMAND_ARGS)
 
     } else if (is_abbrev(field, "mana")) {
 	mob->mana     = atoi(parmstr);
-	update_regens(mob, updateMana);
+	mob->update_regens(updateMana);
     } else if (is_abbrev(field, "mmana")) {  
 	mob->max_mana = atoi(parmstr);
-	update_regens(mob, updateMana);
+	mob->update_regens(updateMana);
     } else if (is_abbrev(field, "move"))   {
 	mob->move = atoi(parmstr);
-	update_regens(mob, updateMove);
+	mob->update_regens(updateMove);
     } else if (is_abbrev(field, "mmove"))  {
 	mob->max_move = atoi(parmstr);
-	update_regens(mob, updateMove);
+	mob->update_regens(updateMove);
     } else if (is_abbrev(field, "thirst")) {
 	mob->conditions[THIRST] = atoi(parmstr);
     } else if (is_abbrev(field, "hunger")) {
@@ -2065,7 +2068,7 @@ void do_set(COMMAND_ARGS)
 	return;
     }
     if(!IS_NPC(mob))
-	add_char_to_hero_list(mob);
+	mob->add_char_to_hero_list();
 }
 
 
@@ -2384,9 +2387,9 @@ void do_return(COMMAND_ARGS)
   }
 
   if (cmd>=0) {
-      if(MobHasProc(per, liquid_proc))
+      if(per->MobHasProc(liquid_proc))
       per->send_to_char("You solidify and return to your original form.\n\r");
-    else if(MobHasProc(per, cocoon_proc))
+    else if(per->MobHasProc(cocoon_proc))
       per->send_to_char("You come out of your regenerative cocoon.\n\r");
     else
       per->send_to_char("You return to your original form.\n\r");
@@ -2394,20 +2397,20 @@ void do_return(COMMAND_ARGS)
 
   if (IS_SET(ch->mob_act, ACT_POLYSELF)) {
 
-    if (affected_by_spell (ch, SKILL_SHIFT))
-      affect_from_char (ch, SKILL_SHIFT);
+    if (ch->affected_by_spell (SKILL_SHIFT))
+      ch->affect_from_char (SKILL_SHIFT);
 
     per->char_from_room();
     per->char_to_room(ch->in_room);
 
     per->flags = ch->flags;
 
-    SwitchStuff(ch, per);
+    ch->SwitchStuff(per);
 
     if (cmd>=0) {
-	if(MobHasProc(per, liquid_proc))
+	if(per->MobHasProc(liquid_proc))
         act("$n begins to stir and solidify, reforming as $N.",TRUE,ch,0,per,TO_ROOM);
-      else if(MobHasProc(per, cocoon_proc))
+      else if(per->MobHasProc(cocoon_proc))
         act("$n liquifies and shifts, reforming as $N.",TRUE,ch,0,per,TO_ROOM);
       else
         act("$n turns liquid, and reforms as $N",TRUE,ch,0,per,TO_ROOM);
@@ -2415,7 +2418,7 @@ void do_return(COMMAND_ARGS)
 
     trans_fights(ch, per);
 
-    extract_char(ch);
+    ch->extract_char();
     do_save(per, "", 0);
   }
 
@@ -2450,7 +2453,7 @@ void do_force(COMMAND_ARGS)
 		if ((GET_TRUST(ch) > GET_TRUST(vict)))
 		{
 		    act(buf, FALSE, ch, 0, vict, TO_VICT);
-		    command_interpreter(vict, to_force, 1);
+		    vict->command_interpreter(to_force, 1);
 		}
 	    }
 	}
@@ -2471,7 +2474,7 @@ void do_force(COMMAND_ARGS)
 	    if(IS_PC(vict) && GET_TRUST(ch) > GET_TRUST(vict))
 	    {
 		act(buf, FALSE, ch, 0, vict, TO_VICT);
-		command_interpreter(vict, to_force, 1);
+		vict->command_interpreter(to_force, 1);
 	    }
 	END;
 	ch->send_to_char("Ok.\n\r");
@@ -2486,7 +2489,7 @@ void do_force(COMMAND_ARGS)
 	else
 	{
 	    act(buf, FALSE, ch, 0, vict, TO_VICT);
-	    command_interpreter(vict, to_force, 1);
+	    vict->command_interpreter(to_force, 1);
 	    ch->send_to_char("Ok.\n\r");
 	}
     }
@@ -2820,8 +2823,10 @@ void do_make(COMMAND_ARGS)
 	    victim->send_to_char("You feel a cold chill up your spine.\n\r");
 	    return;
 	}
-
-	if(!(victim = LoadChar(0, num, READ_ALL)))
+	
+	victim = new char_data;
+	//LoadChar will delete self and return NULL if failed.
+	if(!(victim = victim->LoadChar(num, READ_ALL)))
 	{
 	    ch->send_to_char("No player by that name.\n\r");
 	    return;
@@ -3024,7 +3029,7 @@ void purge_char(char_data* vict)
 	if(vict->orig)
 	    do_return(vict, "", 0);
     
-	extract_char(vict);
+	vict->extract_char();
     }
     END_ACTOR;
 }
@@ -3054,8 +3059,7 @@ const class_info class_info[] =
     {	0,			{   1,	2,  3,  4,  5	}}
 };
 
-void roll_abilities(char_data *ch)
-{
+void char_data::roll_abilities() {
     int			i, j;
     ubyte		rolls[5];
     const struct class_info*		ci;
@@ -3073,28 +3077,28 @@ void roll_abilities(char_data *ch)
 		rolls[i] ^= rolls[j];
 	    }
    
-    for(ci = class_info ; ci->clss && ci->clss != ch->clss ; ci++)
+    for(ci = class_info ; ci->clss && ci->clss != clss ; ci++)
 	;
     
-    ch->abilities.str = rolls[ci->prio.str - 1];
-    ch->abilities.con = rolls[ci->prio.con - 1];
-    ch->abilities.wis = rolls[ci->prio.wis - 1];
-    ch->abilities.dex = rolls[ci->prio.dex - 1];
-    ch->abilities.intel = rolls[ci->prio.intel - 1];
+    abilities.str = rolls[ci->prio.str - 1];
+    abilities.con = rolls[ci->prio.con - 1];
+    abilities.wis = rolls[ci->prio.wis - 1];
+    abilities.dex = rolls[ci->prio.dex - 1];
+    abilities.intel = rolls[ci->prio.intel - 1];
     
-    ri = &race_info[GET_RACE(ch)];
+    ri = &race_info[GET_RACE(this)];
     
-    ch->abilities.str += ri->stat_adjust.str;
-    ch->abilities.con += ri->stat_adjust.con;
-    ch->abilities.wis += ri->stat_adjust.wis;
-    ch->abilities.dex += ri->stat_adjust.dex;
-    ch->abilities.intel += ri->stat_adjust.intel;
+    abilities.str += ri->stat_adjust.str;
+    abilities.con += ri->stat_adjust.con;
+    abilities.wis += ri->stat_adjust.wis;
+    abilities.dex += ri->stat_adjust.dex;
+    abilities.intel += ri->stat_adjust.intel;
 
-    ch->abilities.str = GET_STR(ch);
-    ch->abilities.con = GET_CON(ch);
-    ch->abilities.wis = GET_WIS(ch);
-    ch->abilities.dex = GET_DEX(ch);
-    ch->abilities.intel = GET_INT(ch);
+    abilities.str = GET_STR(this);
+    abilities.con = GET_CON(this);
+    abilities.wis = GET_WIS(this);
+    abilities.dex = GET_DEX(this);
+    abilities.intel = GET_INT(this);
 }
 
 #define MAX_CLASS_OBJ		4
@@ -3135,92 +3139,91 @@ void equip_newbie(char_data* ch)
     }
 }
     
-void do_start(char_data *ch)
-{
+void char_data::do_start() {
     int i;
     const size_info *si;
     
-    ch->send_to_char("Welcome to the MUD.  Enjoy the game...\n\r");
+    send_to_char("Welcome to the MUD.  Enjoy the game...\n\r");
     
-    ch->birth = time(0);
-    ch->played = 0;
-    ch->logon = time(0);
+    birth = time(0);
+    played = 0;
+    logon = time(0);
     
-    ch->set_title();
+    set_title();
     
-    GET_EXP(ch) = 0;
+    GET_EXP(this) = 0;
     
-    roll_abilities(ch);
+    roll_abilities();
     
-    ch->hometown = ROOM_RECALL;
+    hometown = ROOM_RECALL;
     
     for (i = 0; i < MAX_TONGUE; i++)
-	ch->talks[i] = 0;
+	talks[i] = 0;
     
     /* make favors for sex */
-    si = &race_info[GET_RACE(ch)].size_info[GET_SEX(ch)];
+    si = &race_info[GET_RACE(this)].size_info[GET_SEX(this)];
     
-    ch->weight = number(si->min_wt, si->max_wt);
-    ch->height = number(si->min_ht, si->max_ht);
+    weight = number(si->min_wt, si->max_wt);
+    height = number(si->min_ht, si->max_ht);
     
-    ch->max_hit  = 25; /* These are BASE numbers   */
-    ch->max_mana = 0;
-    ch->max_move = GET_CON(ch) + number(1,20) - 9;
+    max_hit  = 25; /* These are BASE numbers   */
+    max_mana = 0;
+    max_move = GET_CON(this) + number(1,20) - 9;
     
     if(!no_pscan && player_count++ < 1)
     {
 	for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)
-	    GET_LEVEL(ch,i) = 1;
-	ch->trust = MAX_TRUST;
-	ch->god_cmds = ~0;
+	    GET_LEVEL(this,i) = 1;
+	trust = MAX_TRUST;
+	god_cmds = ~0;
     }
     else
-	StartLevels(ch);
+	StartLevels();
     
-    SET_MAX_LEVEL(ch);
-    SET_MOB_LEVEL(ch, GET_MAX_LEVEL(ch));
+    SET_MAX_LEVEL();
+    SET_MOB_LEVEL(GET_MAX_LEVEL(this));
 
-    if (!ch->skills)
-	ch->SpaceForSkills();
+    if (!skills)
+	SpaceForSkills();
     
     for (i = 0; i <= MAX_SKILLS - 1; i++)	{
-	if (GET_TRUST(ch) < TRUST_IMP) {
-	    ch->skills[i].learned = 0;
-	    ch->skills[i].recognize = FALSE;
+	if (GET_TRUST(this) < TRUST_IMP) {
+	    skills[i].learned = 0;
+	    skills[i].recognize = FALSE;
 	} else {
-	    ch->skills[i].learned = 100;
-	    ch->skills[i].recognize = FALSE;
+	    skills[i].learned = 100;
+	    skills[i].recognize = FALSE;
 	}
     }
     
-    ch->affected_by = 0;
+    affected_by = 0;
 
-    ch->SetRacialAttribs();
+    SetRacialAttribs();
 
-    ch->spells_to_learn = 2;
+    spells_to_learn = 2;
     
-    ch->flags = PLR_ECHO | PLR_WIMPY | PLR_AUTOEXIT;
+    flags = PLR_ECHO | PLR_WIMPY | PLR_AUTOEXIT;
     
     for (i = 0; i < 5; i++)
-	ch->apply_saving_throw[i] = 0;
+	apply_saving_throw[i] = 0;
     
-    GET_COND(ch, DRUNK) = 0;
-    GET_COND(ch, FULL) = (GET_TRUST(ch) > TRUST_GOD ? -1 : 24);
-    GET_COND(ch, THIRST) = (GET_TRUST(ch) > TRUST_GOD ? -1 : 24);
+    GET_COND(this, DRUNK) = 0;
+    GET_COND(this, FULL) = (GET_TRUST(this) > TRUST_GOD ? -1 : 24);
+    GET_COND(this, THIRST) = (GET_TRUST(this) > TRUST_GOD ? -1 : 24);
     
     /*
        outfit char with valueless items
        */
-    equip_newbie(ch);
+    equip_newbie(this);
     
-    if(IS_SET(ch->clss,CLASS_PALADIN))
-	GET_ALIGNMENT(ch)=700;
+    if(IS_SET(clss,CLASS_PALADIN))
+	GET_ALIGNMENT(this)=700;
     
-    GET_HIT(ch) = GET_MAX_HIT(ch);
-    GET_MANA(ch) = GET_MAX_MANA(ch);
-    GET_MOVE(ch) = GET_MAX_MOVE(ch);
+    GET_HIT(this) = GET_MAX_HIT(this);
+    GET_MANA(this) = GET_MAX_MANA(this);
+    GET_MOVE(this) = GET_MAX_MOVE(this);
 
-    ch->armor = ch->default_ac();
+    armor = default_ac();
 }
 
 
@@ -3327,7 +3330,7 @@ void do_reroll(COMMAND_ARGS)
 	else 
 	{
 	    ch->send_to_char("Rerolled...\n\r");
-	    roll_abilities(victim);
+	    victim->roll_abilities();
 	}
 }
 
@@ -3340,7 +3343,7 @@ void restore_one(char_data* victim, char_data* ch)
     GET_HIT(victim) = GET_MAX_HIT(victim);
     GET_MOVE(victim) = GET_MAX_MOVE(victim);
 
-    update_regens(victim, updateAll);
+    victim->update_regens(updateAll);
 	
     if (IS_PC(victim))
     {
@@ -3737,7 +3740,7 @@ void do_show(COMMAND_ARGS)
     }
     else if(is_abbrev(buf, "shoperr"))
     {
-	check_shops(ch);
+	ch->check_shops();
     }
     else
     {
@@ -3746,6 +3749,7 @@ void do_show(COMMAND_ARGS)
 		  "  show (objects|mobiles) (zone#|name)\n\r"
 		  "  show rooms (zone#|death|nomagic)\n\r"
                   "  show errors\n\r"
+                  "  show shoperr\n\r"
 		  "  show exits <room number>\n\r"
 		  "  show key <key number>\n\r");
     }
@@ -4081,10 +4085,10 @@ void do_judge(COMMAND_ARGS)
 		 IS_SET(victim->flags, PLR_THIEF) ) ) {
 
 	    EACH_CHARACTER(i) {
-		if( i->specials )
-		  for(SpecialProc* sp = i->specials ; sp ; sp = sp->next)
-		    if( sp->name == "bounty_hunter" )
-			RemHated(i, ch );
+		if(i->specials)
+		  for(SpecialProc* sp = i->specials; sp; sp = sp->next)
+		    if(sp->name == "bounty_hunter")
+			i->RemHated(ch);
 	    } END;
 	}//end bigass iff
     }//end long else

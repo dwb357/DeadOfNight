@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 16:21:12 $
-*  $Revision: 1.80.2.3 $
+*  $Date: 2001/12/27 11:02:04 $
+*  $Revision: 1.80.2.3.2.1 $
  */
 
 #include "config.h"
@@ -555,8 +555,8 @@ char_data* parse_mobile(FILE* mob_f, int nr)
     }
 
     /* make sure max level is recorded correctly */
-    SET_MAX_LEVEL(mob);
-    SET_MOB_LEVEL(mob);
+    mob->SET_MAX_LEVEL();
+    mob->SET_MOB_LEVEL();
     // Level Dependence so moved here;
     mob->SetRacialAttribs();
 #if BYTE_COUNT
@@ -586,7 +586,7 @@ char_data* parse_mobile(FILE* mob_f, int nr)
 	    fgets(buf, sizeof(buf), mob_f);
 	    if((ptr = strrchr(buf, '\n')) != 0)
 		*ptr = 0;
-	    if(!AddMobProc(mob, buf))
+	    if(!mob->AddMobProc(buf))
 		print_log("mob %d has unknown proc: %s", virt, buf);
 	    break;
 
@@ -877,7 +877,7 @@ char_data::char_data(CTaggedFile* iFile, bool stack)
     {
 	CopyFields(proto);
 	
-	extract_char(proto);
+	proto->extract_char();
     }
 }
 
@@ -888,8 +888,8 @@ void char_data::CopyFields(char_data* ch)
     obj_data* char_eq[MAX_WEAR];
 
     // undo the affects of any spells the holder has
-    enable_affects(ch, false);
-    disable_equipment(ch, char_eq);
+    ch->enable_affects(false);
+    ch->disable_equipment(char_eq);
 
     resist = ch->resist;
     immune = ch->immune;
@@ -921,8 +921,8 @@ void char_data::CopyFields(char_data* ch)
 	level[i] = ch->level[i];
     for(i = 0; i < MAX_CLASS; i++)
 	high_level[i] = ch->high_level[i];
-    SET_MAX_LEVEL(this);
-    SET_MOB_LEVEL(this);
+    SET_MAX_LEVEL();
+    SET_MOB_LEVEL();
 
     trust = ch->trust;
 
@@ -1023,8 +1023,8 @@ void char_data::CopyFields(char_data* ch)
     }
     *dest = 0;
 
-    enable_equipment(ch, char_eq);
-    enable_affects(ch, true);
+    ch->enable_equipment(char_eq);
+    ch->enable_affects(true);
 }
 
 
@@ -1038,8 +1038,8 @@ char_data::~char_data(void)
 	   !MOUNTED(this) &&
 	   !master);
     
-    FreeHates(this);
-    FreeFears(this);
+    FreeHates();
+    FreeFears();
 
     if(aliases)
     {
@@ -1080,7 +1080,7 @@ char_data::~char_data(void)
     
     /* free up memory */
     if(specials)
-	OccurToMob(this, NULL, occurFree, 0, NULL);
+	OccurToMob(NULL, occurFree, 0, NULL);
 
     /* free the special proc structures */
     while(SpecialProc* proc = specials)
@@ -1106,7 +1106,7 @@ void char_data::WriteFields(CTaggedFile& oFile)
 
 void char_data::SetAttributes()
 {
-    int lev = GetMaxLevel(this);
+    int lev = GetMaxLevel();
 
     /* lets give these guys some random stats to make things interesting */
     if(lev<10) 

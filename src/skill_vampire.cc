@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:06 $
-*  $Revision: 1.29.2.3.2.1 $
+*  $Date: 2001/12/27 15:49:14 $
+*  $Revision: 1.29.2.3.2.2 $
 */
 #include "config.h"
 
@@ -66,7 +66,7 @@ void do_bleed(COMMAND_ARGS)
     }
 
     // see if we can this here
-    if(!can_do(ch, SKILL_BLEED, FALSE))
+    if(!ch->can_do(SKILL_BLEED, FALSE))
 	return;
 
     // gotta be hungry and thirsty
@@ -104,13 +104,13 @@ void do_bleed(COMMAND_ARGS)
 	corpse->value[3]++;
 
 	// feed us up some
-	gain_condition(ch, THIRST, 1);
-	gain_condition(ch, FULL, 1);
+	ch->gain_condition(THIRST, 1);
+	ch->gain_condition(FULL, 1);
 
 	// give us a little bit of healing
 	int heal = dice(GET_MAX_LEVEL(ch), 2);
-	use_hp(ch, -heal);
-	use_move(ch, -heal);
+	ch->use_hp(-heal);
+	ch->use_move(-heal);
 
 	return;
     }
@@ -132,7 +132,7 @@ void do_bleed(COMMAND_ARGS)
     bool aggr = !IS_AFFECTED(vict, AFF_CHARM) || (vict->master != ch->Ident());
 
     // check saving throw
-    if(NewSkillSave(ch, vict, SKILL_BLEED, aggr ? 0 : -4, 0))
+    if(ch->NewSkillSave(vict, SKILL_BLEED, aggr ? 0 : -4, 0))
     {
 	act("You fail to bleed $M.", FALSE, ch, NULL, vict, TO_CHAR);
 	act("$n fails to bleed $N.", FALSE, ch, NULL, vict, TO_ROOM);
@@ -164,15 +164,15 @@ void do_bleed(COMMAND_ARGS)
 	act("$n drains blood from $N.", FALSE, ch, NULL, vict, TO_ROOM);
 	act("$n drains your blood.", FALSE, ch, NULL, vict, TO_VICT);
 
-	use_hp(ch, -bleed / 2);	// heal us
-	use_move(ch, -bleed / 2);
+	ch->use_hp(-bleed / 2);	// heal us
+	ch->use_move(-bleed / 2);
 
-	use_hp(vict, bleed);	// drain them
+	vict->use_hp(bleed);	// drain them
 	vict->update_pos();
 	if(DamageEpilog(ch, vict, DEATH_NORMAL))
 	    vict = 0;
 
-	gain_condition(ch, THIRST, 1);
+	ch->gain_condition(THIRST, 1);
     }
 
     // if they're still here and it was an aggressive act start a fight
@@ -194,7 +194,7 @@ void do_shapeshift(COMMAND_ARGS)
     int vnum;
     bool dropped_stuff = FALSE;
 
-    if(!can_do(ch, SKILL_SHAPESHIFT, FALSE))
+    if(!ch->can_do(SKILL_SHAPESHIFT, FALSE))
 	return;
 
     if(GET_MANA(ch) < 30)
@@ -235,7 +235,7 @@ void do_shapeshift(COMMAND_ARGS)
 	ch->send_to_char("You fail to change your form.\n\r");
 	LearnFromMistake(ch, SKILL_SHAPESHIFT, FALSE);
 
-	use_mana(ch, 15);
+	ch->use_mana(15);
 	WAIT_STATE(ch, PULSE_VIOLENCE);
 
 	return;
@@ -244,9 +244,9 @@ void do_shapeshift(COMMAND_ARGS)
     char_data*		mob = make_mobile(vnum, REAL);
     int			room = ch->in_room;
 
-    SwitchStuff(ch, mob);
+    ch->SwitchStuff(mob);
 
-    start_eating(mob);
+    mob->start_eating();
 
     {
 	char buf[256];
@@ -301,7 +301,7 @@ void do_shapeshift(COMMAND_ARGS)
     ch->char_from_room();
     ch->char_to_room(ROOM_STORAGE);
 
-    use_mana(mob, 30);
+    mob->use_mana(30);
     WAIT_STATE(mob, PULSE_VIOLENCE * 2);
 }
 
@@ -396,7 +396,7 @@ public:
 		TRUE, ch, NULL, NULL, TO_CHAR);
 	    act("The flesh seems to melt from $n's body.",
 		TRUE, ch, NULL, NULL, TO_ROOM);
-	    use_hp(ch, dice(GET_MAX_LEVEL(ch), 3));
+	    ch->use_hp(dice(GET_MAX_LEVEL(ch), 3));
 	    ch->update_pos();
 	    what = "a SACRED room";
 	    snprintf(buf, sizeof(buf),
@@ -414,7 +414,7 @@ public:
 		    TRUE, ch, NULL, NULL, TO_CHAR);
 		act("The sun burns the flesh from $n's body.",
 		    TRUE, ch, NULL, NULL, TO_ROOM);
-		use_hp(ch, dice(GET_MAX_LEVEL(ch), 3));
+		ch->use_hp(dice(GET_MAX_LEVEL(ch), 3));
 		ch->update_pos();
 		what = "the sun";
 		snprintf(buf, sizeof(buf),
@@ -473,28 +473,27 @@ void StartVampire(room_data* rp)
 	return;
 
     CHAR_IN_CHARLIST(ch, rp->people) {
-	StartVampire(ch);
+	ch->StartVampire();
     } END;
 }
 
-void StartVampire(char_data* ch)
-{
+void char_data::StartVampire() {
     // they aren't a vampire don't worry about it
-    if(!IsVampire(ch))
+    if(!IsVampire(this))
 	return;
 
-    room_data*	rp = real_roomp(ch->in_room);
+    room_data*	rp = real_roomp(in_room);
 	
     // if they're indoors and it's not a SACRED room kill the timer
-    if(!rp || (indoors(ch) && !IS_SET(rp->room_flags, SACRED)))
+    if(!rp || (indoors(this) && !IS_SET(rp->room_flags, SACRED)))
     {
-	if(ch->timers[VAMPIRE_TIMER])
-	    delete ch->timers[VAMPIRE_TIMER];
+	if(timers[VAMPIRE_TIMER])
+	    delete timers[VAMPIRE_TIMER];
     }
 
     // otherwise, start the timer up
-    else if(!ch->timers[VAMPIRE_TIMER])
+    else if(!timers[VAMPIRE_TIMER])
     {
-	new vampire_timer(ch);
+	new vampire_timer(this);
     }
 }

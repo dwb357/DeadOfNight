@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:06 $
-*  $Revision: 1.53.2.2.2.1 $
+*  $Date: 2001/12/27 15:49:14 $
+*  $Revision: 1.53.2.2.2.2 $
 */
 #include "config.h"
 
@@ -52,10 +52,10 @@ void do_rescue(COMMAND_ARGS)
 {
     struct char_data *victim, *tmp_ch;
  
-    if (!can_do(ch, SKILL_RESCUE, FALSE))
+    if (!ch->can_do(SKILL_RESCUE, FALSE))
 	return;
 
-    if (!(victim=set_target(ch, argument, SKILL_RESCUE)))
+    if (!(victim=ch->set_target(argument, SKILL_RESCUE)))
 	return;
 
     if (ch->fighting == victim->Ident()) {
@@ -96,7 +96,7 @@ void do_rescue(COMMAND_ARGS)
     WAIT_STATE(victim, 6);
 
     if (number(1, 101) > ch->skills[SKILL_RESCUE].learned) {
-	use_move(ch, 5);
+	ch->use_move(5);
 	act("You try to rescue $N but fail utterly.",FALSE,ch,0,victim,TO_CHAR);
 	act("$n tries to rescue you but fails utterly.",TRUE,ch,0,victim,TO_VICT);
 	act("$n tries to rescue $N but fails utterly.",TRUE,ch,0,victim,TO_ROOM);
@@ -105,7 +105,7 @@ void do_rescue(COMMAND_ARGS)
 	return;
     }
 
-    use_move(ch, 10);
+    ch->use_move(10);
     ch->send_to_char("Banzai! To the rescue...\n\r");
     act("You are rescued by $N, you are confused!", FALSE, victim, 0, ch, TO_CHAR);
     act("$n heroically rescues $N.", FALSE, ch, 0, victim, TO_NOTVICT);
@@ -126,10 +126,10 @@ void do_kick(COMMAND_ARGS)
   struct char_data *victim;
   int percent;
 
-  if (!can_do(ch, SKILL_KICK, FALSE))
+  if (!ch->can_do(SKILL_KICK, FALSE))
     return;
 
-  if (!(victim=set_target(ch, argument, SKILL_KICK)))
+  if (!(victim=ch->set_target(argument, SKILL_KICK)))
     return;
 
   if (ch->attackers > 3) 
@@ -159,12 +159,13 @@ void do_kick(COMMAND_ARGS)
   WAIT_STATE(ch, 4);
 
   if (percent > ch->skills[SKILL_KICK].learned) {
-      use_move(ch, 5);
+      ch->use_move(5);
     ch->damage(victim, 0, SKILL_KICK, NULL);
     if(IS_PC(ch))
       LearnFromMistake(ch, SKILL_KICK, 0);
-  } else {
-      use_move(ch, 10);
+  } 
+  else {
+    ch->use_move(10);
     ch->damage(victim, dice(GET_MAX_LEVEL(ch),3), SKILL_KICK, NULL);
   }
 }
@@ -199,12 +200,12 @@ void do_push(COMMAND_ARGS)
   int dr, ch_str, ch_wt, vi_wt;
   struct room_data* rp;
   
-  if (!can_do(ch, SKILL_PUSH, FALSE))
+  if (!ch->can_do(SKILL_PUSH, FALSE))
     return;
 
   half_chop(argument, name, dir);
 
-  if (!(victim=set_target(ch, name, SKILL_PUSH)))
+  if (!(victim=ch->set_target(name, SKILL_PUSH)))
     return;
 
   if (ch->fighting) {
@@ -256,7 +257,7 @@ void do_push(COMMAND_ARGS)
     return;
   }
 
-  use_move(ch, 10);
+  ch->use_move(10);
 
   WAIT_STATE(ch, PULSE_VIOLENCE * 2);
 
@@ -267,7 +268,7 @@ void do_push(COMMAND_ARGS)
       ch->send_to_char("You try to push, but just manage to annoy your victim!\n\r");
       act("You become very angry as $n tries to push you around!",TRUE,ch,0,victim,TO_VICT);
       act("$n tries to push $N but only manages to anger $M!", TRUE,ch,0,victim,TO_ROOM);
-      AddHated(victim, ch);
+      victim->AddHated(ch);
       ch->StartFight(victim, 0, false);
       return;
     }
@@ -283,13 +284,13 @@ void do_push(COMMAND_ARGS)
     if (number(1,9)<4 && !IS_PC(victim)) {
       act("$n is tired of being pushed around and attacks!",TRUE,victim,0,0,TO_ROOM);
       victim->send_to_char("You're tired of being pushed around and attack!\n\r");
-      AddHated(victim, ch);
+      victim->AddHated(ch);
       ch->StartFight(victim, 0, true);
       return;
     }
     push_message(ch,victim,dr,TRUE);
-    MoveOne(victim,dr);
-    AddHated(victim, ch);
+    victim->MoveOne(dr);
+    victim->AddHated(ch);
     return;
   }
 
@@ -300,7 +301,7 @@ void do_berserk(COMMAND_ARGS)
 {
     struct char_data*	victim = FindChar(ch->fighting);
     
-    if (!can_do(ch, SKILL_BERSERK, FALSE))
+    if (!ch->can_do(SKILL_BERSERK, FALSE))
 	return;
 
     if(IS_AFFECTED(ch, AFF_BERSERK)) 
@@ -334,13 +335,13 @@ void do_berserk(COMMAND_ARGS)
     if (number(1, 101) > ch->skills[SKILL_BERSERK].learned) {
 	act("$n tries to go berserk but only succeeds in tiring $mself.",TRUE,ch,0,0,TO_ROOM);
 	ch->send_to_char("You try to go berserk but only succeed in tiring yourself.\n\r");
-	charge_mana(ch, SKILL_BERSERK, FALSE);
-	use_move(ch, 5);
+	ch->charge_mana(SKILL_BERSERK, FALSE);
+	ch->use_move(5);
 	if(IS_PC(ch))
 	    LearnFromMistake(ch, SKILL_BERSERK, 0);
     } else {
-	charge_mana(ch, SKILL_BERSERK, TRUE);
-	use_move(ch, 10);
+	ch->charge_mana(SKILL_BERSERK, TRUE);
+	ch->use_move(10);
 	SET_BIT(ch->affected_by, AFF_BERSERK);
 	ch->send_to_char("You go BERSERK!\n\r");
 	act("$n's eyes glow madly, as $e starts foaming at the mouth!",
@@ -419,7 +420,7 @@ void slam_into_wall( struct char_data *ch, struct room_direction_data *exitp)
   ch->send_to_char("OUCH!  That REALLY Hurt!\n\r");
   snprintf(buf, sizeof(buf),  "$n crashes against the %s with no effect\n\r", doorname);
   act(buf, FALSE, ch, 0, 0, TO_ROOM);
-  use_hp(ch, number(1, 10) * 2);
+  ch->use_hp(number(1, 10) * 2);
   if (GET_HIT(ch) < 0)
       GET_HIT(ch) = 0;
   SET_POS(ch, POSITION_STUNNED);
@@ -433,7 +434,7 @@ void do_doorbash(COMMAND_ARGS)
     int roll;
     struct room_data* rp = real_roomp(ch->in_room);
   
-    if (!can_do(ch, SKILL_DOORBASH, FALSE))
+    if (!ch->can_do(SKILL_DOORBASH, FALSE))
 	return;
 
     if (GET_MOVE(ch) < 10) {
@@ -441,7 +442,7 @@ void do_doorbash(COMMAND_ARGS)
 	return;
     }
 
-    if(find_container(ch, argument, NULL, &dir))
+    if(ch->find_container(argument, NULL, &dir))
     {
 	act("$n looks around, bewildered.", FALSE, ch, 0, 0, TO_ROOM);
 	return;
@@ -467,12 +468,12 @@ void do_doorbash(COMMAND_ARGS)
     WAIT_STATE(ch, PULSE_VIOLENCE*3);
 
     if (!IS_SET(exitp->exit_info, EX_CLOSED)) {
-	if(RawMove(ch, dir))
-	    use_move(ch, 10);
+	if(ch->RawMove(dir))
+	    ch->use_move(10);
 	return;
     }
 
-    use_move(ch, 10);
+    ch->use_move(10);
 
     if (IS_SET(exitp->exit_info, EX_LOCKED) &&
 	IS_SET(exitp->exit_info, EX_PICKPROOF)) {
@@ -509,14 +510,14 @@ void do_doorbash(COMMAND_ARGS)
 		 exitp->keyword ? fname(exitp->keyword) : "door");
 	raw_unlock_door(ch, exitp, dir);
 	raw_open_door(ch, dir);
-	use_hp(ch, number(1, 5));
+	ch->use_hp(number(1, 5));
 
 	/*
 	  Now a dex check to keep from flying into the next room
 	*/
 	roll = number(1, MAX_STAT);
-	if (roll > GET_DEX(ch) && RawMove(ch, dir))
-	    use_move(ch, 10);
+	if (roll > GET_DEX(ch) && ch->RawMove(dir))
+	    ch->use_move(10);
     }
 }
 
@@ -526,10 +527,10 @@ void do_disarm(COMMAND_ARGS)
     struct char_data *victim;
     struct obj_data *w;
 
-    if (!can_do(ch, SKILL_DISARM, FALSE))
+    if (!ch->can_do(SKILL_DISARM, FALSE))
 	return;
 
-    if (!(victim=set_target(ch, argument, SKILL_DISARM)))
+    if (!(victim=ch->set_target(argument, SKILL_DISARM)))
 	return;
 
     if (GET_MOVE(ch) < 10) {
@@ -556,10 +557,10 @@ void do_disarm(COMMAND_ARGS)
 	return;
     }
 
-    if(NewSkillSave(ch, victim, SKILL_DISARM, mods, 0) ||
+    if(ch->NewSkillSave(victim, SKILL_DISARM, mods, 0) ||
        IS_SET(w->extra_flags, ITEM_NODROP))
     {
-	use_move(ch, 5);
+	ch->use_move(5);
 	act("You try to disarm $N, but fail miserably.",
 	    TRUE, ch, 0, victim, TO_CHAR);
 	act("$n does a nifty fighting move, but doesn't accomplish anything.",
@@ -569,7 +570,7 @@ void do_disarm(COMMAND_ARGS)
     }
     else
     {
-	use_move(ch, 10);
+	ch->use_move(10);
 	w = victim->unequip_char(WEAR_ONHAND);
 	act("$n makes an impressive fighting move.", 
 	    TRUE, ch, 0, 0, TO_ROOM);
@@ -597,7 +598,7 @@ void do_charge(COMMAND_ARGS)
     obj_data* wielded;
     int w_type;
 
-    if(!can_do(ch, SKILL_CHARGE, false))
+    if(!ch->can_do(SKILL_CHARGE, false))
 	return;
 
     if(!MOUNTED(ch))
@@ -614,7 +615,7 @@ void do_charge(COMMAND_ARGS)
 	return;
     }
 
-    if(!(targ = get_char_linear(ch, argument, &range, &dir)))
+    if(!(targ = ch->get_char_linear(argument, &range, &dir)))
     {
 	ch->send_to_char("There's nobody around by that name.\n\r");
 	return;
@@ -644,7 +645,7 @@ void do_charge(COMMAND_ARGS)
     {
 	int was_in = ch->in_room;
 
-	if(!RawMove(ch, dir))
+	if(!ch->RawMove(dir))
 	    return;
 
 	if(GET_MOVE(ch) < 25 )
@@ -653,7 +654,7 @@ void do_charge(COMMAND_ARGS)
 	    return;
 	}
 	else // charge em some movement
-	    use_move( ch, 20 );
+	    ch->use_move(20);
 
 	int now_in = ch->in_room;
 
@@ -688,7 +689,7 @@ void do_charge(COMMAND_ARGS)
 		TRUE, ch, NULL, NULL, TO_ROOM);
 	    ch->send_to_char("You are dismounted in your charge.\n\r");
 
-	    Dismount(ch, POSITION_SITTING);
+	    ch->Dismount(POSITION_SITTING);
 	    WAIT_STATE(ch, PULSE_VIOLENCE * 2);
 	    return;
 	}
@@ -718,14 +719,12 @@ void do_charge(COMMAND_ARGS)
     }
 
     // deal with a miss
-    if(!hit)
-    {
+    if(!hit) {
 	int was_in = ch->in_room;
 
 	MissVictim(ch, targ, SKILL_CHARGE, w_type, wielded);
 
-	if(RawMove(ch, dir))	// move to next room if possible
-	{
+	if(ch->RawMove(dir)) {	// move to next room if possible
 	    int now_in = ch->in_room;
 
 	    ch->char_from_room();
@@ -901,7 +900,7 @@ void forge_weapon(struct char_data *ch, char* args)
     const forge_info_t* info;
     char buf[MAX_INPUT_LENGTH];
 
-    if(!can_do(ch, SKILL_FORGE, false)) // can they even use the forge skill?
+    if(!ch->can_do(SKILL_FORGE, false)) // can they even use the forge skill?
 	return;
 
     args = one_argument(args, buf); // find out what they want to make
@@ -959,7 +958,7 @@ void forge_weapon(struct char_data *ch, char* args)
 
 void christen_weapon(struct char_data *ch, const char* args)
 {
-    if(!can_do(ch, SKILL_FORGE, false))
+    if(!ch->can_do(SKILL_FORGE, false))
 	return;
 
     // find out what they want to christen

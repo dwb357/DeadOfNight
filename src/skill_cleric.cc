@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:06 $
-*  $Revision: 1.38.2.1.2.1 $
+*  $Date: 2001/12/27 15:49:13 $
+*  $Revision: 1.38.2.1.2.2 $
 */
 #include "config.h"
 
@@ -58,7 +58,7 @@ public:
 
 void do_prayer (COMMAND_ARGS)
 {
-    if (!can_do(ch, SKILL_PRAYER, FALSE))
+    if (!ch->can_do(SKILL_PRAYER, FALSE))
 	return;
 
     if (HasClass(ch, CLASS_PALADIN) && GET_ALIGNMENT(ch) < 350)
@@ -204,7 +204,7 @@ public:
 			FALSE, ch, NULL, NULL, TO_ROOM);
 		    act("A lightning bolt strikes you from above.",
 			FALSE, ch, NULL, NULL, TO_CHAR);
-		    use_hp(ch, dice(GET_MAX_LEVEL(ch), 24));
+		    ch->use_hp(dice(GET_MAX_LEVEL(ch), 24));
 		    ch->update_pos();
 		    DamageEpilog(NULL, ch, DEATH_GOD_PROT);
 		}
@@ -222,7 +222,7 @@ public:
 
 		StartVampire(rp);
 	    }
-	    equip_align_update(ch);
+	    ch->equip_align_update();
 	}
 	else if(!m_reverse)
 	    LearnFromMistake(ch, SKILL_CONSECRATE, 1);
@@ -246,7 +246,7 @@ void do_consecrate(COMMAND_ARGS)
     {
 	ch->send_to_char("This is already holy ground.\n\r");
     }
-    else if(!can_do(ch, SKILL_CONSECRATE, false))
+    else if(!ch->can_do(SKILL_CONSECRATE, false))
 	;
     else
     {
@@ -346,7 +346,7 @@ void do_last_rite(COMMAND_ARGS)
 	print_log("last rite used by %s in unknown room %d",
 		  GET_NAME(ch), ch->in_room);
     }
-    else if(!can_do(ch, SKILL_LAST_RITE, false))
+    else if(!ch->can_do(SKILL_LAST_RITE, false))
 	;
     else if((corpse = get_obj_in_list_vis(ch, argument, rp->contents)) == NULL)
 	ch->send_to_char("You can't seem to find it.\n\r");

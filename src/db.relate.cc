@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:04 $
-*  $Revision: 1.49.2.3.2.1 $
+*  $Date: 2001/12/27 15:49:11 $
+*  $Revision: 1.49.2.3.2.2 $
  */
 
 #include "config.h"
@@ -129,7 +129,7 @@ void obj_to_room(obj_data *object, int room)
     // notify the room occupants
     // start up any mobs in the room
     CHAR_IN_CHARLIST(mob, roomp->people)
-	OccurToMob(mob, NULL, occurDropped, 0, (char*) object);
+	mob->OccurToMob(NULL, occurDropped, 0, (char*) object);
     END;
 
     // notify any objects in the room
@@ -173,7 +173,7 @@ void obj_from_room(obj_data *object)
     // notify the room occupants
     // start up any mobs in the room
     CHAR_IN_CHARLIST(mob, rp->people)
-	OccurToMob(mob, NULL, occurPicked, 0, (char*) object);
+	mob->OccurToMob(NULL, occurPicked, 0, (char*) object);
     END;
 
     // notify any objects in the room
@@ -196,7 +196,7 @@ void char_data::raw_equip(obj_data* obj, int pos)
     armor -= apply_ac(obj);
   
     for(j=0; j<MAX_OBJ_AFFECT; j++)
-	affect_modify(this, obj->affected[j].location,
+	affect_modify(obj->affected[j].location,
 		      obj->affected[j].modifier, 0, TRUE);
 
     if (GET_ITEM_TYPE(obj) == ITEM_WEAPON) {
@@ -207,7 +207,7 @@ void char_data::raw_equip(obj_data* obj, int pos)
         }   
 	/* some nifty manuevering for strength */
 	if (IS_NPC(this) && !IS_SET(mob_act, ACT_POLYSELF))
-	    GiveMinStrToWield(obj, this);
+	    GiveMinStrToWield(obj);
     }
 	
     if((rp = real_roomp(in_room)))
@@ -250,7 +250,7 @@ obj_data* char_data::unequip_char(int pos)
     obj->eq_pos = -1;
   
     for(j=0; j<MAX_OBJ_AFFECT; j++)
-	affect_modify(this, obj->affected[j].location,
+	affect_modify(obj->affected[j].location,
 		      obj->affected[j].modifier, 0, FALSE);
 
 	
@@ -317,7 +317,7 @@ void char_data::char_from_room()
 	
 	CHAR_IN_CHARLIST(tch, rp->people)
 	    if(tch != this)
-		OccurToMob(tch, this, occurLeft, 0, NULL);
+		tch->OccurToMob(this, occurLeft, 0, NULL);
 	END;
 
 	OBJ_IN_OBJLIST(obj, rp->contents)
@@ -339,7 +339,7 @@ void char_data::char_from_room()
 	    }
 	}
 
-	OccurToMob(this, NULL, occurLeft, 0, NULL);
+	OccurToMob(NULL, occurLeft, 0, NULL);
     }
     
     /* remove from the list */
@@ -351,14 +351,14 @@ void char_data::char_from_room()
 	
 	CHAR_IN_CHARLIST(tch, rp->people)
 	    if(tch != this)
-		OccurToMob(tch, this, occurHaveLeft, 0, NULL);
+		tch->OccurToMob(this, occurHaveLeft, 0, NULL);
 	END;
 
 	OBJ_IN_OBJLIST(obj, rp->contents)
 	    OccurToObj(obj, this, occurHaveLeft, 0, NULL);
 	END;
 
-	OccurToMob(this, NULL, occurHaveLeft, 0, NULL);
+	OccurToMob(NULL, occurHaveLeft, 0, NULL);
     }
     else
 	REMOVE_BIT(mob_act, ACT_LURKER);
@@ -390,7 +390,7 @@ void char_data::char_lurk_room(int room)
 
     SET_BIT(mob_act, ACT_LURKER);
     
-    update_regens(this, updateAll);
+    update_regens(updateAll);
 }
 
 void char_data::char_to_room(int room)
@@ -431,7 +431,7 @@ void char_data::char_to_room(int room)
     // start up any mobs in the room
     CHAR_IN_CHARLIST(mob, rp->people)
 	if(mob != this)
-	    OccurToMob(mob, this, occurEnter, 0, NULL);
+	    mob->OccurToMob(this, occurEnter, 0, NULL);
 
 	if(!mob->timers[ACTIVITY_TIMER])
 	    mob->queue_mobile_activity();
@@ -455,18 +455,18 @@ void char_data::char_to_room(int room)
 	}
     }
 
-    OccurToMob(this, NULL, occurEnter, 0, NULL);
+    OccurToMob(NULL, occurEnter, 0, NULL);
     
     queue_teleports(rp, this);
 
-    update_regens(this, updateAll);
+    update_regens(updateAll);
 
-    StartVampire(this);
+    StartVampire();
 
     //moved from rawmove so that camo is lost properly - Smith 
-    if(affected_by_spell(this, SKILL_CAMOUFLAGE) && !wilderness(this)) {
+    if(affected_by_spell(SKILL_CAMOUFLAGE) && !wilderness(this)) {
         send_to_char("As you leave the wilds, your camouflage is lost.\n\r");
-        affect_from_char(this, SKILL_CAMOUFLAGE);
+        affect_from_char(SKILL_CAMOUFLAGE);
     }
 
 }
@@ -520,21 +520,21 @@ void obj_from_char(obj_data *object)
     object->in_obj = 0;
 }
 
-int GiveMinStrToWield(obj_data *obj, char_data *ch)
+int char_data::GiveMinStrToWield(obj_data *obj)
 {
     int str=0;
 
-    ch->abilities.str = 16;	/* nice, semi-reasonable start */
+    abilities.str = 16;	/* nice, semi-reasonable start */
 
     /* 
       will have a problem with except. str, that i do not care to solve
       */
 
-    while ((ch->abilities.str <= 25) &&
-	   (GET_OBJ_WEIGHT(obj) > str_app[GET_STR(ch)].wield_w))
-	ch->abilities.str++;
+    while ((abilities.str <= 25) &&
+	   (GET_OBJ_WEIGHT(obj) > str_app[GET_STR(this)].wield_w))
+	abilities.str++;
 
-    return(str);
+    return str;
 }
 
 int room_of_object(obj_data *obj)

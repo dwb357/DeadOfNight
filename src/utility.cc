@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2001/12/27 12:11:35 $						  *
-*  $Revision: 1.164.2.3.2.2 $							  *
+*  $Date: 2001/12/27 15:49:15 $						  *
+*  $Revision: 1.164.2.3.2.3 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -127,8 +127,8 @@ void ShifterTargetReaction (char_data *ch, char_data *targ)
 		 "You vile lycanthropic freaks must be purged from the earth!",
 		 0);
 	targ->StartFight(ch, false, true);
-	AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
-	AddHated(targ, ch);
+	ch->AddHatred(OP_CLASS, CLASS_SHIFTER);
+	targ->AddHated(ch);
     }
     else if (shifted) 
     {
@@ -137,7 +137,7 @@ void ShifterTargetReaction (char_data *ch, char_data *targ)
 	    act("$N's eyes suddenly widen in terror, and they panic for their lives!",TRUE,ch,0,targ,TO_CHAR);
 	    act("$N's eyes suddenly widen in terror, and they panic for their lives!",TRUE,ch,0,targ,TO_ROOM);
 	    do_flee(targ,"",-1);
-	    AddFeared(targ, ch);
+	    targ->AddFeared(ch);
 	}
 	else if (GET_INT(targ) < 13)
 	{
@@ -150,8 +150,8 @@ void ShifterTargetReaction (char_data *ch, char_data *targ)
 	    act("$N roars in rage and attacks $n!",TRUE,ch,0,targ,TO_ROOM);
 	    act("$N roars in rage at your act and attacks you!",TRUE,ch,0,targ,TO_CHAR);
 	    targ->StartFight(ch, false, true);
-	    AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
-	    AddHated(targ, ch);
+	    ch->AddHatred(OP_CLASS, CLASS_SHIFTER);
+	    targ->AddHated(ch);
 	}
     }
     else
@@ -164,7 +164,7 @@ void ShifterTargetReaction (char_data *ch, char_data *targ)
 	else if (GET_INT(targ) < 13) 
 	{
 	    act("$N says 'Hey chief, hands off!', and slaps $n!",TRUE,ch,0,targ,TO_NOTVICT);
-	    use_hp(ch, number(1, 3));
+	    ch->use_hp(number(1, 3));
 	}
 	else
 	{
@@ -172,8 +172,8 @@ void ShifterTargetReaction (char_data *ch, char_data *targ)
 	    {
 		act("$N says 'You jackass! What the hell are you trying to do?'",TRUE,ch,0,targ,TO_NOTVICT);
 		targ->StartFight(ch, false, true);
-		AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
-		AddHated(targ, ch);
+		ch->AddHatred(OP_CLASS, CLASS_SHIFTER);
+		targ->AddHated(ch);
 	    } 
 	    else
 		act("$N says '$n, get your hands off me or you are a dead man.'",TRUE,ch,0,targ,TO_NOTVICT);
@@ -262,7 +262,7 @@ void DoesDisruptAffect(char_data *ch, obj_data *obj, int *count)
 
   /* Special check has to be made for skills that set the hide bit, else we
      will end up removing hide before we should. */
-    if((!affected_by_spell(ch, SKILL_CAMOUFLAGE) && !affected_by_spell(ch,SKILL_CHAMELEON)) && IS_AFFECTED(ch, AFF_HIDE) && (IS_OBJ_STAT(obj, ITEM_HUM))) {
+    if((!ch->affected_by_spell(SKILL_CAMOUFLAGE) && !ch->affected_by_spell(SKILL_CHAMELEON)) && IS_AFFECTED(ch, AFF_HIDE) && (IS_OBJ_STAT(obj, ITEM_HUM))) {
       CountChBits(ch, ITEM_HUM, HIDE_NOISE_LIMIT, &num);
       if(num +1 > HIDE_NOISE_LIMIT)
       {
@@ -276,11 +276,11 @@ void DoesDisruptSpellAff(char_data *ch, obj_data *obj, int flag, int skillnum, i
 {
     int num =0;
 
-    if(affected_by_spell(ch, skillnum) && (IS_OBJ_STAT(obj, flag))) {
+    if(ch->affected_by_spell(skillnum) && (IS_OBJ_STAT(obj, flag))) {
       CountChBits(ch, flag, limit, &num);
       if(num+1 > limit)
       {
-        affect_from_char(ch, skillnum);
+        ch->affect_from_char(skillnum);
         *count +=1;
       }
     }
@@ -295,7 +295,7 @@ int CountFollowers(char_data *ch, char_data* victim)
 	count++;
 
 	if (IS_AFFECTED(k, AFF_CHARM) &&
-	    affected_by_spell(k, SPELL_CHARM))
+	    k->affected_by_spell(SPELL_CHARM))
 	{
 	    levels += GET_MAX_LEVEL(k);
 	}
@@ -1436,7 +1436,7 @@ void SetHunting(char_data *ch, char_data *tch)
     return;
    
   dist = GET_ALIGNMENT(tch) - GET_ALIGNMENT(ch);
-  if (Hates(ch, tch))
+  if (ch->Hates(tch))
     dist *=2;
   if(dist < 0)
     dist = -dist;
@@ -1584,7 +1584,7 @@ void DevelopHatred(char_data *ch, char_data *v)
 {
    int diff, patience, var;
 
-   if (Hates(ch, v))
+   if (ch->Hates(v))
      return;
 
   if (ch == v)
@@ -1606,7 +1606,7 @@ void DevelopHatred(char_data *ch, char_data *v)
   var = number(1,40) - 20;
 
   if (patience+var < diff)
-     AddHated(ch, v);
+     ch->AddHated(v);
 
 }
 
@@ -1675,7 +1675,7 @@ void RestoreChar(char_data *ch)
   GET_MANA(ch) = GET_MAX_MANA(ch);
   GET_HIT(ch) = GET_MAX_HIT(ch);
   GET_MOVE(ch) = GET_MAX_MOVE(ch); 
-  update_regens(ch, updateAll);
+  ch->update_regens(updateAll);
   if (!IS_GOD(ch)) {
     if (GET_COND(ch,THIRST) != -1)
       GET_COND(ch,THIRST) = 24;
@@ -1798,11 +1798,11 @@ void NailThisSucker(char_data *ch)
 
     pers->char_from_room();
     pers->char_to_room(ch->in_room);
-    SwitchStuff(ch, pers);
-    extract_char(ch);
+    ch->SwitchStuff(pers);
+    ch->extract_char();
     ch = pers;
   }
-  extract_char(ch);
+  ch->extract_char();
 }
 
 
@@ -2104,12 +2104,12 @@ void gain_exp(char_data *ch, int gain, bool quiet)
 
     if(IS_PC(ch)) 
     {
-	add_char_to_hero_list(ch);
-	equip_align_update(ch);
+	ch->add_char_to_hero_list();
+	ch->equip_align_update();
     }
 
     if(IS_AFFECTED(ch, AFF_MASQUERADE) && !IS_NEUTRAL(ch))
-	bit_affect_from_char(ch, AFF_MASQUERADE);
+	ch->bit_affect_from_char(AFF_MASQUERADE);
 }
 
 int check_convict(char_data* ch, char_data* keeper)
@@ -2221,7 +2221,7 @@ int char_data::LearnModifier(int skillno)
     }
     
     /* multi's don't do anything as well as singles :) */
-    mod += 10 * (HowManyClasses(this) - 1);
+    mod += 10 * (HowManyClasses() - 1);
     
     return mod;
 }
@@ -2563,10 +2563,10 @@ void boot_players(const char* dir)
 		}
 	    }
 	    else {
-		add_char_to_hero_list(ch);
-		add_char_to_legend_list(ch);
+		ch->add_char_to_hero_list();
+		ch->add_char_to_legend_list();
 	    }
-	    extract_char(ch);
+	    ch->extract_char();
 	    purge_deleted();
 	}
 	END_ACTOR;
@@ -2719,7 +2719,7 @@ void appear(char_data *ch)
 {
     if(IS_AFFECTED(ch, AFF_INVISIBLE))
     {
-	bit_affect_from_char(ch, AFF_INVISIBLE);
+	ch->bit_affect_from_char(AFF_INVISIBLE);
 	ch->send_to_char("You fade into sight.\n\r");
 	act("$n fades into sight.", TRUE, ch, NULL, 0, TO_ROOM);
     }
@@ -2729,7 +2729,7 @@ void unmeditate(char_data* ch)
 {
     if(IS_AFFECTED(ch, AFF_MEDITATE))
     {
-	bit_affect_from_char(ch, AFF_MEDITATE);
+	ch->bit_affect_from_char(AFF_MEDITATE);
 	ch->send_to_char("You enter a more conscious state.\n\r");
     }
 }
@@ -2738,7 +2738,7 @@ void unsneak(char_data* ch)
 {
     if(IS_AFFECTED(ch, AFF_SNEAK))
     {
-	bit_affect_from_char(ch, AFF_SNEAK);
+	ch->bit_affect_from_char(AFF_SNEAK);
 	ch->send_to_char("You stop sneaking around.\n\r");
     }
 }
@@ -2747,7 +2747,7 @@ void unhide(char_data* ch)
 {
     if(IS_AFFECTED(ch, AFF_HIDE))
     {
-	bit_affect_from_char(ch, AFF_HIDE);
+	ch->bit_affect_from_char(AFF_HIDE);
 
 	act("Your actions reveal you from hiding.",
 	    TRUE,ch,0,0,TO_CHAR);
@@ -3030,14 +3030,14 @@ int get_raw_con(char_data* ch)
     
     /* in order to get their RAW con we remove all equipment
        and then disable any spells on them */
-    disable_equipment(ch, char_eq);
-    enable_affects(ch, false);
+    ch->disable_equipment(char_eq);
+    ch->enable_affects(false);
 
     int con = GET_CON(ch);
 
     /* reenable affects and equipment */
-    enable_affects(ch, true);
-    enable_equipment(ch, char_eq);
+    ch->enable_affects(true);
+    ch->enable_equipment(char_eq);
 
     return con;
 }
@@ -3108,7 +3108,7 @@ void char_data::advance_level(int clss)
 	    break;
 	}
 
-	int cnt = HowManyClasses(this);
+	int cnt = HowManyClasses();
 	add_hp = (add_hp + cnt / 2) / cnt;
 
 	if(get_raw_con(this) >= 3)
@@ -3143,22 +3143,21 @@ void char_data::advance_level(int clss)
   
     }
 
-    SET_MAX_LEVEL(this);
-    SET_MOB_LEVEL(this);
+    SET_MAX_LEVEL();
+    SET_MOB_LEVEL();
     SetClassAttribs();
 
-    add_char_to_hero_list(this);
+    add_char_to_hero_list();
     
-    update_speed(this);
+    update_speed();
 }
 
-void StartLevels(struct char_data *ch)
-{
+void char_data::StartLevels() {
     int i;
     
     for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)
-	if(IS_SET(ch->clss, 1 << i))
-	    ch->advance_level(i);
+	if(IS_SET(clss, 1 << i))
+	    advance_level(i);
 }
 
 
@@ -3219,7 +3218,7 @@ void	CreateUndead(int room, int vnum)
     if(!zombie)
     {
 	print_log("Can't make zombies!");
-	extract_char(mob);
+	mob->extract_char();
 	return;
     }
     
@@ -3245,8 +3244,8 @@ void	CreateUndead(int room, int vnum)
 	if(l > zombie->level[i])
 	    zombie->level[i] = l;
     }
-    SET_MAX_LEVEL(zombie);
-    SET_MOB_LEVEL(zombie);
+    zombie->SET_MAX_LEVEL();
+    zombie->SET_MOB_LEVEL();
 
     // level based racial stats.
     zombie->SetRacialAttribs();
@@ -3268,7 +3267,7 @@ void	CreateUndead(int room, int vnum)
 
     zombie->char_lurk_room(room);
 
-    extract_char(mob);
+    mob->extract_char();
 }
 
 void	RaiseUndead(void)

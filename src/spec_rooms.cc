@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:07 $
-*  $Revision: 1.65.2.2.2.1 $
+*  $Date: 2001/12/27 15:49:15 $
+*  $Revision: 1.65.2.2.2.2 $
 */
 #include "config.h"
 
@@ -139,7 +139,7 @@ int pet_shops(room_data* targ, char_data *ch,
 	    pet->description = buf;
 	}
     
-	MakeCharmed(ch, pet, FALSE);
+	ch->MakeCharmed(pet, FALSE);
 
 	IS_CARRYING_W(pet) = 0;
 	IS_CARRYING_N(pet) = 0;
@@ -274,7 +274,7 @@ int feed_lock(room_data* rp, char_data *ch,
     if ((type != occurCommand) || (cmd != 102))
 	return FALSE;
 
-    if(find_container(ch, (char *) arg, NULL, &door)) return FALSE;
+    if(ch->find_container((char *) arg, NULL, &door)) return FALSE;
     exit = EXIT(real_roomp(ch->in_room), door);
     if (!(obj=find_key(ch, exit->key))) return FALSE;
     if (IS_SET(exit->exit_info, EX_LOCKED))
@@ -423,7 +423,7 @@ int bank (room_data* rp, char_data *ch,
 	    GET_GOLD(ch) = GET_GOLD(ch) - money;
 	    GET_BANK(ch) = GET_BANK(ch) + money;
 	    print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
-	    SaveChar(NULL, ch, ch->in_room, FALSE);
+	    ch->SaveChar(NULL, ch->in_room, FALSE);
 	    return(TRUE);
 	}
 	/*withdraw*/

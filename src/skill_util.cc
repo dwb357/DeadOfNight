@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:06 $
-*  $Revision: 1.9.4.1 $
+*  $Date: 2001/12/27 15:49:14 $
+*  $Revision: 1.9.4.2 $
 */
 #include "config.h"
 
@@ -26,118 +26,84 @@
 #include "util_str.h"
 #include "timers.h"
 
-bool SkillSave (int clss,struct char_data *ch,struct char_data *target)
-{
-  int rand,border;
-
-  if (ch->level[clss]>GET_MAX_LEVEL(target))
-     border = 70;
-  else
-    if (ch->level[clss]<GET_MAX_LEVEL(target))
-      border = 40;
-    else
-      border = 60;
-
-  if (GET_INT(ch)>GET_WIS(target))
-     border += 5;
-  else
-    if (GET_INT(ch)<GET_WIS(target))
-      border -= 10;
-
-  rand = dice (1,MAX_STAT);
-  if (rand>GET_DEX(target))
-    border += 5;
-  else
-    if (rand<GET_DEX(target))
-      border -=5;
-
-
-  if (dice(1,101)<border)
-    return (TRUE);
-  else
-    return (FALSE);
-}
-
-int can_do(struct char_data *ch, int skill, bool quiet, bool concentration)
-{
-    struct spell_info *ability;
+int char_data::can_do(int skill, bool quiet, bool concentration) {
+    spell_info *ability;
     int x, flag=FALSE;
  
-    if(concentration && ch->timers[CRAFT_TIMER])
+    if(concentration && timers[CRAFT_TIMER])
     {
 	if(!quiet)
-	    ch->send_to_char("You're way too busy right now.\n\r");
+	    send_to_char("You're way too busy right now.\n\r");
 	return false;
     }
 
-    if (IS_AFFECTED(ch, AFF_CHARM) && (skill != SKILL_DUAL_WIELD))
+    if (IS_AFFECTED(this, AFF_CHARM) && (skill != SKILL_DUAL_WIELD))
     {
 	if(!quiet)
-	    ch->send_to_char("You are too indecisive to do it.\n\r");
-	return(FALSE);
+	    send_to_char("You are too indecisive to do it.\n\r");
+	return FALSE;
     }
 
-    if (!ch->skills || !ch->skills[skill].learned) {
+    if (!skills || !skills[skill].learned) {
 	if(!quiet)
-	    ch->send_to_char("You lack the training to do it.\n\r");
-	return(FALSE);
+	    send_to_char("You lack the training to do it.\n\r");
+	return FALSE;
     }
 
     ability=spell_by_number(skill);
     for (x=0; x<=MAX_LEVEL_IND && !flag; x++) {
 	if (ability->min_level[x] &&
-	    (GET_LEVEL(ch, x)>=ability->min_level[x]))
+	    (GET_LEVEL(this, x)>=ability->min_level[x]))
 	    flag=TRUE;
     }
 
     if (!flag) {
 	if(!quiet)
-	    ch->send_to_char("You've lost the ability to do this skill.\n\r");
-	return (FALSE);
+	    send_to_char("You've lost the ability to do this skill.\n\r");
+	return FALSE;
     }
 
-    if (IS_SET(ability->targets,TAR_VIOLENT) && ch->check_peaceful("")) {
+    if (IS_SET(ability->targets,TAR_VIOLENT) && check_peaceful("")) {
 	if(!quiet)
-	    ch->send_to_char("It is too peaceful here for such an action.\n\r");
-	return (FALSE);
+	    send_to_char("It is too peaceful here for such an action.\n\r");
+	return FALSE;
     }
 
-    if (GET_MANA(ch) < ability->min_usesmana) {
+    if (GET_MANA(this) < ability->min_usesmana) {
 	if(!quiet)
-	    ch->send_to_char("You don't have the mental strength to do it.\n\r");
-	return (FALSE);
+	    send_to_char("You don't have the mental strength to do it.\n\r");
+	return FALSE;
     }
 
     return(TRUE);
 }
 
-struct char_data *set_target(struct char_data *ch, const char *arg, int skill)
+char_data* char_data::set_target(const char *arg, int skill)
 {
-  struct char_data *victim;
-  struct obj_data *obj;
-  struct spell_info *ability;
+  char_data *victim;
+  obj_data *obj;
+  spell_info *ability;
   char name[MAX_INPUT_LENGTH];
 
   only_argument(arg,name);
 
   ability=spell_by_number(skill);
-  if (!spell_target(ch, ability->targets, name, &victim, &obj))
-    return (NULL);
+  if (!spell_target(this, ability->targets, name, &victim, &obj))
+    return NULL;
 
-  if (victim->in_room != ch->in_room) {
-    ch->send_to_char("Your victim is no longer here.\n\r");
-    return (NULL);
+  if (victim->in_room != in_room) {
+    send_to_char("Your victim is no longer here.\n\r");
+    return NULL;
   }
 
-  return (victim);
+  return victim;
 }
 
-void charge_mana(struct char_data *ch, int skill, int success)
-{
-  struct spell_info *ability;
+void char_data::charge_mana(int skill, int success) {
+  spell_info *ability;
 
   ability=spell_by_number(skill);
 
-  use_mana(ch, success ? ability->min_usesmana : (ability->min_usesmana / 2));
+  use_mana(success ? ability->min_usesmana : (ability->min_usesmana / 2));
 }
 

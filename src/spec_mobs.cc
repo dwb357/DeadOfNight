@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:07 $
-*  $Revision: 1.125.2.3.2.1 $
+*  $Date: 2001/12/27 15:49:14 $
+*  $Revision: 1.125.2.3.2.2 $
 */
 
 #include "config.h"
@@ -542,13 +542,13 @@ int replicant(char_data* targ,  char_data *ch,
 	act("Two undamaged opponents face you now.", 
 	    TRUE, targ, 0, 0, TO_ROOM);
 	GET_HIT(targ) = GET_MAX_HIT(targ);
-	update_regens(targ, updateHP);
+	targ->update_regens(updateHP);
 	SET_POS(targ, POSITION_STANDING);
 	SET_POS(mob, POSITION_STANDING);
 	if((ch = FindChar(targ->fighting)) != NULL)
 	{
-	    AddHated(targ, ch);
-	    AddHated(mob, ch);
+	    targ->AddHated(ch);
+	    mob->AddHated(ch);
 	    mob->StartFight(ch, false, true);
 	}
 	return TRUE;
@@ -1248,7 +1248,7 @@ int Keftab(char_data* targ, char_data *ch,
 		{
 		    if ((HasObject(i, targ_item))&&(GET_MAX_LEVEL(i) < 30))
 		    {
-			AddHated(targ, i);
+			targ->AddHated(i);
 			SetHunting(targ, i);
 			found = TRUE;
 		    }
@@ -1667,7 +1667,7 @@ int StatTeller(char_data* targ, char_data *ch,
 	    ch->max_hit -= 10;
 	    if(ch->max_hit < 0)
 		ch->max_hit = 0;
-	    use_hp(ch, 10);
+	    ch->use_hp(10);
 	    ch->update_pos();
 	    if(GET_POS(ch) == POSITION_DEAD)
 	    {
@@ -2240,7 +2240,7 @@ int trogcook(char_data* targ, char_data *ch,
 	do_get(targ, "corpse", -1	/* irrelevant */);
 	act("$n cackles 'Into the soup with it!'", FALSE, targ, 0, 0, TO_ROOM);
 	snprintf(buf, sizeof(buf),  "put corpse pot");
-	command_interpreter(targ, buf, 1);
+	targ->command_interpreter(buf, 1);
 	return(TRUE);
     }
 
@@ -2556,7 +2556,7 @@ int tyrsis_magician (char_data* targ, char_data *ch,
        AWAKE(targ) &&
        number(0,1) &&
        targ->fighting) {
-	command_interpreter (targ, "use ball", 1);
+	targ->command_interpreter("use ball", 1);
 	return (TRUE);
     }
 
@@ -2619,7 +2619,7 @@ int constrictor_snake(char_data* targ, char_data *ch, OccurType type,
 
 // if we're not bound to the victim, try to bind around the victim
 	  if( !targ->binding && !vict->binded_by && ( number( 1, 5 ) >= 4 ) ) {
-	    if (NewSkillSave(targ, vict, SKILL_BIND, 0, IMM_HOLD)) {
+	    if (targ->NewSkillSave(vict, SKILL_BIND, 0, IMM_HOLD)) {
 	      act("You try to wrap yourself around $N but $E throws you off!",FALSE,targ,0,vict,TO_CHAR);
 	      act("$n tries to wrap around you but you throw $m off!",FALSE,targ,0,vict,TO_VICT);
 	      act("$n tries to wrap around $N but gets thrown off!",TRUE,targ,0,vict,TO_ROOM);
@@ -3263,9 +3263,9 @@ int bounty_hunter(char_data* targ, char_data* ch,
 
 		// if they can astral walk or nature walk just add the
 		// hated, the smart mob proc will take care of the rest
-		if(can_do(targ, SPELL_ASTRAL_WALK, true) ||
-		   can_do(targ, SPELL_NATURE_WALK, true))
-		    AddHated(targ, ch);
+		if(targ->can_do(SPELL_ASTRAL_WALK, true) ||
+		   targ->can_do(SPELL_NATURE_WALK, true))
+		    targ->AddHated(ch);
 	    }
 	}
 	END;
@@ -3399,11 +3399,11 @@ int cocoon_proc(char_data* targ, char_data *ch,
 
     if(type == occurIdle)
     {
-	use_hp(targ, -hit_gain(targ));
-	use_mana(targ, -mana_gain(targ));
-	use_move(targ, -move_gain(targ));
+	targ->use_hp(-targ->hit_gain());
+	targ->use_mana(-targ->mana_gain());
+	targ->use_move(-targ->move_gain());
 	targ->send_to_char("You regenerate...\n\r");
-	return (TRUE);
+	return TRUE;
     }	    
     if(type != occurCommand)
 	return FALSE;
@@ -3456,7 +3456,7 @@ int mob_hero_ring(char_data* targ, char_data *ch,
     if(IS_NPC(ch))
 	return(FALSE);
 	
-    if (is_top_hero(ch))
+    if (ch->is_top_hero())
     {
 	action=2;
 	for(i=1;i<=obj_index[rl].number;i++)
@@ -3541,7 +3541,7 @@ int sugar_plum(char_data* targ, char_data *ch,
 	    act("$n feels lost and alone and goes home.",
 		TRUE, targ, NULL, NULL, TO_ROOM);
 	    targ->send_to_char("Abandoned, you go home.\n\r");
-	    extract_char(targ);
+	    targ->extract_char();
 	    return true;
 	}
 	else
@@ -4110,7 +4110,7 @@ public:
     }
 
     virtual bool	CanHoldObject(char_data* ch, obj_data* obj) {
-	return (0 != ch) && is_top_hero(ch);
+	return (0 != ch) && ch->is_top_hero();
     }
 
     bool Go(char_data* mob, int rnum) {
@@ -4163,7 +4163,7 @@ public:
 	    trackedId = 0;
 	    return FALSE;
 	}
-	go_direction(mob, path_dir(mob->in_room, mob->hunt_info), 0);
+	mob->go_direction(path_dir(mob->in_room, mob->hunt_info), 0);
 	return TRUE;
     }
 

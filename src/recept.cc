@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:06 $
-*  $Revision: 1.68.2.1.2.1 $
+*  $Date: 2001/12/27 15:49:13 $
+*  $Revision: 1.68.2.1.2.2 $
 */
 
 #include "config.h"
@@ -64,51 +64,48 @@ rent_info_t crash_rent_info =	{ 0, 0 };	// no rent for crash saves
 
 rent_info_t default_rent_info = { DEFAULT_RENT_NORMAL, DEFAULT_RENT_LIMITED };
 
-static void drop_unrented_obj(char_data* ch, obj_data* obj);
-static void drop_unrented_obj(char_data* ch, OBJLIST& list);
 
-int SaveChar(char_data* recep, char_data* ch,
-	     int in_room, int get_offer)
-{
+int char_data::SaveChar(char_data* recep,
+	     int in_room_l, int get_offer) {
     int status = 0;
     char_data*	rch;
     obj_data* was_equip[MAX_WEAR];
     int	i;
     char file[256], new_file[256], bak_file[256];
-    char *name;
+    char *name_l;
     FILE* fp;
-    int hit, mana, move, old_room;
+    int hit_l, mana_l, move_l, old_room_l;
     
-    if(!IS_PC(ch))
+    if(!IS_PC(this))
 	return 1;
     
-    rch = real_character(ch);
-    hit = GET_HIT(ch);
-    mana = GET_MANA(ch);
-    move = GET_MOVE(ch);
-    old_room = ch->in_room;
+    rch = real_character(this);
+    hit_l = GET_HIT(this);
+    mana_l = GET_MANA(this);
+    move_l = GET_MOVE(this);
+    old_room_l = in_room;
     
     if(get_offer)
     {
 	obj_cost cost;
 	
-	OfferChar(recep, ch, &cost, in_room, FALSE);
+	OfferChar(recep, &cost, in_room, FALSE);
     }
     
-    if(rch != ch)
+    if(rch != this)
     {
 	for(i = 1 ; i < MAX_WEAR ; ++i)
-	    was_equip[i] = FindObject(ch->equipment[i]);
+	    was_equip[i] = FindObject(equipment[i]);
 	
-	SwitchStuff(ch, rch);
+	SwitchStuff(rch);
 	
-	rch->desc = ch->desc;
+	rch->desc = desc;
     }
     
-    name = lower(GET_IDENT(rch));
-    snprintf(file, sizeof(file), "players.d/%c/%s", *name, name);
-    snprintf(new_file, sizeof(new_file), "players.d/%c/%s.tmp", *name, name);
-    snprintf(bak_file, sizeof(bak_file), "players.d/%c/%s.bak", *name, name);
+    name_l = lower(GET_IDENT(rch));
+    snprintf(file, sizeof(file), "players.d/%c/%s", *name_l, name_l);
+    snprintf(new_file, sizeof(new_file), "players.d/%c/%s.tmp", *name_l, name_l);
+    snprintf(bak_file, sizeof(bak_file), "players.d/%c/%s.bak", *name_l, name_l);
     
     errno = 0;
     
@@ -121,11 +118,11 @@ int SaveChar(char_data* recep, char_data* ch,
     
     setvbuf(fp, 0, _IOFBF, 8192);
 	
-    ch->in_room = in_room;
+    in_room = in_room_l;
     
     if(rch->write_player(fp) || (fflush(fp), ferror(fp)))
     {
-	print_log("%s: Error saving %s", strerror(errno), GET_NAME(ch));
+	print_log("%s: Error saving %s", strerror(errno), GET_NAME(this));
 	status = -1;
     }
     
@@ -133,11 +130,11 @@ int SaveChar(char_data* recep, char_data* ch,
     
  cleanup:
 
-    ch->in_room = old_room;
+    in_room = old_room_l;
     
-    if(rch != ch)
+    if(rch != this)
     {
-	SwitchStuff(rch, ch);
+	rch->SwitchStuff(this);
 	rch->desc = 0;
 	
 	for(i = 1 ; i < MAX_WEAR ; ++i)
@@ -145,14 +142,14 @@ int SaveChar(char_data* recep, char_data* ch,
 	    if(was_equip[i])
 	    {
 		obj_from_char(was_equip[i]);
-		ch->raw_equip(was_equip[i], i);
+		raw_equip(was_equip[i], i);
 	    }
 	}
     }
     
-    GET_HIT(ch) = hit;
-    GET_MOVE(ch) = move;
-    GET_MANA(ch) = mana;
+    GET_HIT(this) = hit_l;
+    GET_MOVE(this) = move_l;
+    GET_MANA(this) = mana_l;
     
     if(status)
 	return status;
@@ -183,13 +180,13 @@ int SaveChar(char_data* recep, char_data* ch,
     return 0;
 }
 
-char_data* LoadChar(char_data* ch, const char* name, int parts)
+char_data* char_data::LoadChar(const char* name_l, int parts)
 {
     FILE*	fp;
     char	file[256];
     char*	ln;
     
-    ln = lower(name);
+    ln = lower(name_l);
     snprintf(file, sizeof(file), "players.d/%c/%s", *ln, ln);
     
     if(!(fp = fopen(file, "r")))
@@ -197,25 +194,23 @@ char_data* LoadChar(char_data* ch, const char* name, int parts)
     
     setvbuf(fp, 0, _IOFBF, 8192);
 	
-    if(!ch)
-	ch = new char_data;
+    if(!skills)
+	SpaceForSkills();
     
-    if(!ch->skills)
-	ch->SpaceForSkills();
-    
-    if(ch->read_player(fp, parts))
+    if(read_player(fp, parts))
     {
-	print_log("%s: Error reading char %s", strerror(errno), name);
-	delete ch;
-	ch = NULL;
+	print_log("%s: Error reading char %s", strerror(errno), name_l);
+	delete this;
+        fclose(fp);
+        return NULL;
     }
-
+    
     fclose(fp);
 
-    if(ch && !IS_NPC(ch))
-	add_char_to_hero_list(ch);
+    if(!IS_NPC(this))
+	add_char_to_hero_list();
 
-    return ch;
+    return this;
 }
 
 void add_obj_cost(char_data *ch, char_data *re,
@@ -281,10 +276,9 @@ void add_obj_cost(char_data *ch, char_data *re,
     }
 }
 
-int OfferChar(char_data* recep, char_data* ch,
+int char_data::OfferChar(char_data* recep,
 	      obj_cost* cost, int room, int noisy,
-	      rent_info_t* ri)
-{
+	      rent_info_t* ri) {
     char buf[256];
     int i;
     obj_data* item;
@@ -305,30 +299,30 @@ int OfferChar(char_data* recep, char_data* ch,
 
     for(i = 1 ; i < MAX_WEAR ; ++i)
     {
-	if((item=FindObject(ch->equipment[i])))
-	    add_obj_cost(ch, recep, item, cost, 
+	if((item=FindObject(equipment[i])))
+	    add_obj_cost(this, recep, item, cost, 
 			 ri->normal, ri->limited);
     }
     
-    if(!ch->carrying.empty())
-	add_obj_cost(ch, recep, ch->carrying, cost, ri->normal, ri->limited);
+    if(!carrying.empty())
+	add_obj_cost(this, recep, carrying, cost, ri->normal, ri->limited);
     
     if(recep)
     {
 	snprintf(buf, sizeof(buf),
 		 "$n tells you 'Rent is now at %d%% for regular items, %d%% for limited items!'", ri->normal, ri->limited);
-	act(buf, FALSE, recep, 0, ch, TO_VICT);
+	act(buf, FALSE, recep, 0, this, TO_VICT);
 	snprintf(buf, sizeof(buf), 
 		"$n tells you 'It will cost you %d coins per day'\n\r"
 		"$n tells you 'or %d to checkin for long-term storage'",
 		cost->total_cost, cost->total_cost * LONG_TERM_MULT);
-	act(buf,FALSE,recep,0,ch,TO_VICT);
+	act(buf,FALSE,recep,0,this,TO_VICT);
 
 	if(ri->limited > 0)
-	    ch->send_to_char("");
+	    send_to_char("");
     }
     
-    ch->rent_cost = cost->total_cost;
+    rent_cost = cost->total_cost;
     
     return 0;
 }
@@ -411,7 +405,7 @@ public:
 
 	// figure out how much it'll be
 	rent_info_t	mRate = { mNormal, mLimited };
-	OfferChar(NULL, ch, &cost, targ->number, 0, &mRate);
+	ch->OfferChar(NULL, &cost, targ->number, 0, &mRate);
     
 	if (cost.no_carried > mLimit)
 	{
@@ -451,12 +445,12 @@ public:
 	if(!IS_GOD(ch))
 	    ch->hometown = ch->in_room;
     
-	if(SaveChar(NULL, ch, ch->in_room, FALSE))
+	if(ch->SaveChar(NULL, ch->in_room, FALSE))
 	    return TRUE;
 
 	connected--;
 
-	drop_unrented(ch);
+	ch->drop_unrented();
     
 	print_see_log(ch,
 		      "rent: %s: house: offer: %d  gold: %ld  room: %d",
@@ -464,7 +458,7 @@ public:
 		      GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
 		      ch->in_room);
 
-	extract_char(ch);
+	ch->extract_char();
     
 	return TRUE;
     }
@@ -514,7 +508,7 @@ public:
 
 	{
 	    CHAR_IN_CHARLIST(mob, rp->people) {
-		if(mob != ch && !IS_PC(mob) && !MobHasProc(mob, bounty_hunter))
+		if(mob != ch && !IS_PC(mob) && !mob->MobHasProc(bounty_hunter))
 		{
 		    act("You shoo $N from the inn.", 
 			TRUE, ch, NULL, mob, TO_CHAR);
@@ -523,7 +517,7 @@ public:
 		    act("$n shoos $N from the inn.",
 			TRUE, ch, NULL, mob, TO_ROOM);
 
-		    extract_char(mob);
+		    mob->extract_char();
 		}
 	    } END;
 	}
@@ -662,7 +656,7 @@ public:
 	    // figure out how much it'll be
 	    {
 	    rent_info_t	mRate = { mNormal, mLimited };
-	    if(OfferChar(targ, ch, &cost, ch->in_room, TRUE, &mRate))
+	    if(ch->OfferChar(targ, &cost, ch->in_room, TRUE, &mRate))
 		return TRUE;
 	    }
 
@@ -701,12 +695,12 @@ public:
 	    if(!IS_GOD(ch))
 		ch->hometown = ch->in_room;
 		
-	    if(SaveChar(targ, ch, ch->in_room, FALSE))
+	    if(ch->SaveChar(targ, ch->in_room, FALSE))
 		return TRUE;
 
 	    connected--;
 	    
-	    drop_unrented(ch);
+	    ch->drop_unrented();
     
 	    print_see_log(ch,
 			  "rent: %s: receptionist: offer: %d  gold: %ld  room: %d",
@@ -714,7 +708,7 @@ public:
 			  GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
 			  ch->in_room);
 
-	    extract_char(ch);
+	    ch->extract_char();
 	    break;
 
 	case 177:
@@ -726,7 +720,7 @@ public:
 
 	    {
 	    rent_info_t	mRate = { mNormal, mLimited };
-	    if(OfferChar(targ, ch, &cost, ch->in_room, TRUE, &mRate))
+	    if(ch->OfferChar(targ, &cost, ch->in_room, TRUE, &mRate))
 		return TRUE;
 	    }
 
@@ -765,12 +759,12 @@ public:
 	    if(!IS_GOD(ch))
 		ch->hometown = ch->in_room;
 		
-	    if(SaveChar(targ, ch, ch->in_room, FALSE))
+	    if(ch->SaveChar(targ, ch->in_room, FALSE))
 		return TRUE;
 
 	    connected--;
 
-	    drop_unrented(ch);
+	    ch->drop_unrented();
     
 	    print_see_log(ch,
 			  "rent: %s: checkout: offer: %d  gold: %ld  room: %d",
@@ -778,13 +772,13 @@ public:
 			  GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
 			  ch->in_room);
 
-	    extract_char(ch);
+	    ch->extract_char();
 	    break;
 
 	case 93:
 	    {
 	    rent_info_t	mRate = { mNormal, mLimited };
-	    OfferChar(targ, ch, &cost, ch->in_room, TRUE, &mRate);
+	    ch->OfferChar(targ, &cost, ch->in_room, TRUE, &mRate);
 	    }
 	    act("$N gives $n an offer.", FALSE, ch, 0, targ, TO_ROOM);
 	    break;
@@ -842,27 +836,26 @@ int receptionist(char_data *targ, char_data *ch,
 			(receptionist_object*) 0);
 }
 
-void drop_unrented(char_data* ch)
-{
+void char_data::drop_unrented() {
     int i;
     obj_data* item;
-    drop_unrented_obj(ch, ch->carrying);
+    drop_unrented_obj(carrying);
 
     for(i = 1 ; i < MAX_WEAR ; ++i)
     {
-	if((item=FindObject(ch->equipment[i])))
-	    drop_unrented_obj(ch, item);
+	if((item=FindObject(equipment[i])))
+	    drop_unrented_obj(item);
     }
 }
 
-static void drop_unrented_obj(char_data* ch, OBJLIST& list)
+void char_data::drop_unrented_obj(OBJLIST& list)
 {
     OBJ_IN_OBJLIST(obj, list)
-	drop_unrented_obj(ch, obj);
+	drop_unrented_obj(obj);
     END;
 }
 
-static void drop_unrented_obj(char_data* ch, obj_data* obj)
+void char_data::drop_unrented_obj(obj_data* obj)
 {
 
     if(obj->cost_per_day < 0)
@@ -874,74 +867,73 @@ static void drop_unrented_obj(char_data* ch, obj_data* obj)
 	    obj_from_char(obj);
 	else if((carrier=FindChar(obj->equipped_by)))
 	    carrier->unequip_char(obj->eq_pos);
-	obj_to_room(obj, ch->in_room);
+	obj_to_room(obj, in_room);
     }
     else
-	drop_unrented_obj(ch, obj->contains);
+	drop_unrented_obj(obj->contains);
 }    
 
-int ChargeRent(char_data* ch)
-{
+int char_data::ChargeRent() {
     dword		total_rent;
     char		buf[256];
     int			gold;
     
-    if(IS_SET(ch->delete_flag, HOUSED))
+    if(IS_SET(delete_flag, HOUSED))
     {
 	total_rent = 0;
 	strcpy(buf, "Char reconnected from check-in");
     }
-    else if(ch->in_room == CRASH_RENT)
+    else if(in_room == CRASH_RENT)
     {
 	total_rent = 0;
 	strcpy(buf, "Char reconnecting after crash-rent");
     }
     else
     {
-	long time_off = time(0) - ch->logon;
+	long time_off = time(0) - logon;
 	double hours_off = ((double) time_off) / (60. * 60.);
 	double days_off = hours_off / 24.;
-	total_rent = (long) ((double) ch->rent_cost * days_off);
+	total_rent = (long) ((double) rent_cost * days_off);
 	snprintf(buf, sizeof(buf),  "%sRent %ld for %.1f hours",
-		ch->in_room == AUTO_RENT ? "Auto-" : "", 
+		in_room == AUTO_RENT ? "Auto-" : "", 
 		total_rent, hours_off);
     }
    
     slog(buf);
-    WriteToImmort(buf, ch->invis_level);
+    WriteToImmort(buf, invis_level);
     strcat(buf, "\n\r");
-    ch->send_to_char(buf);
+    send_to_char(buf);
 
-    gold = GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0);
+    gold = GET_GOLD(this) + (PLUNDER_BANK ? GET_BANK(this) : 0);
 
-    if((GET_GOLD(ch) + GET_BANK(ch)) > 10000000)
+    if((GET_GOLD(this) + GET_BANK(this)) > 10000000)
     {
 	snprintf(buf, sizeof(buf),  "Char has more than 10 mil coins (%ld)",
-		GET_GOLD(ch) + GET_BANK(ch));
+		GET_GOLD(this) + GET_BANK(this));
         slog(buf);
-	WriteToImmort(buf, ch->invis_level);
+	WriteToImmort(buf, invis_level);
     }
     
     if(total_rent > gold)
     {
-	ch->send_to_char("\007\007You dead beat!  You stiffed me on my rent!\n\r");
+	send_to_char("\007\007You dead beat!  You stiffed me on my rent!\n\r");
 	slog("Char ran out of money in rent");
-	WriteToImmort("Char ran out of money in rent", ch->invis_level);
+	WriteToImmort("Char ran out of money in rent", invis_level);
 
-	GET_GOLD(ch) = 0;
+	GET_GOLD(this) = 0;
 	if(PLUNDER_BANK)
-	    GET_BANK(ch) = 0;
+	    GET_BANK(this) = 0;
 	return TRUE;
     }
 
-    if(PLUNDER_BANK && total_rent > GET_GOLD(ch))
+    if(PLUNDER_BANK && total_rent > GET_GOLD(this))
     {
-	GET_GOLD(ch) += GET_BANK(ch);
-	GET_BANK(ch) = 0;
-	ch->send_to_char("Your bank account has been emptied to pay your rent\n\r");
+	GET_GOLD(this) += GET_BANK(this);
+	GET_BANK(this) = 0;
+	send_to_char("Your bank account has been emptied to pay your rent\n\r");
     }
 
-    GET_GOLD(ch) -= total_rent;
+    GET_GOLD(this) -= total_rent;
 
     return FALSE;
 }

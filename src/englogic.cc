@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:03 $
-*  $Revision: 1.32.2.1 $
+*  $Date: 2001/12/27 11:02:04 $
+*  $Revision: 1.32.2.1.2.1 $
 */
 
 #include "config.h"
@@ -194,7 +194,7 @@ int logic_teleport(char_data *ch, char_data *vict)
 
 int logic_blindness(char_data *ch, char_data *vict)
 {
-   if(!affected_by_spell(vict, SPELL_BLINDNESS))
+   if(!vict->affected_by_spell(SPELL_BLINDNESS))
       return (logic_saves(vict,SAVING_SPELL,0));
    return (0);
 }
@@ -202,7 +202,7 @@ int logic_blindness(char_data *ch, char_data *vict)
 int logic_cure_blind(char_data *ch, char_data *vict)
 {
    if(GET_POS(ch)>=POSITION_STANDING &&
-       affected_by_spell(ch, SPELL_BLINDNESS))
+       ch->affected_by_spell(SPELL_BLINDNESS))
       return (2);
    return (0);
 }
@@ -223,7 +223,7 @@ int logic_cure_light(char_data *ch, char_data *vict)
 
 int logic_curse(char_data *ch, char_data *vict)
 {
-   if(affected_by_spell(vict, SPELL_CURSE))
+   if(vict->affected_by_spell(SPELL_CURSE))
       return (0);
    return (logic_saves(vict,SAVING_SPELL,0));
 }
@@ -248,7 +248,7 @@ int logic_heal(char_data *ch, char_data *vict)
 int logic_invisibility(char_data *ch, char_data *vict)
 {
    if(GET_POS(ch)<POSITION_STANDING ||
-       affected_by_spell(ch,SPELL_INVISIBLE) ||
+       ch->affected_by_spell(SPELL_INVISIBLE) ||
        IS_AFFECTED(ch, AFF_INVISIBLE))
       return (0);
    return (2);
@@ -269,7 +269,7 @@ int logic_poison_gas(char_data *ch, char_data *vict)
 int logic_remove_curse(char_data *ch, char_data *vict)
 {
     if((GET_POS(ch) >= POSITION_STANDING) &&
-	affected_by_spell(ch, SPELL_CURSE))
+	ch->affected_by_spell(SPELL_CURSE))
 	return (2);
     return (0);
 }
@@ -277,7 +277,7 @@ int logic_remove_curse(char_data *ch, char_data *vict)
 int logic_sanctuary(char_data *ch, char_data *vict)
 {
    if(GET_POS(ch)>=POSITION_STANDING &&
-       !affected_by_spell(ch, SPELL_SANCTUARY) &&
+       !ch->affected_by_spell(SPELL_SANCTUARY) &&
        !IS_AFFECTED(ch,AFF_SANCTUARY))
       return (3);
    return (0);
@@ -286,7 +286,7 @@ int logic_sanctuary(char_data *ch, char_data *vict)
 int logic_stone_fist(char_data *ch, char_data *vict)
 {
    if(GET_POS(ch)>=POSITION_STANDING &&
-       !affected_by_spell(ch, SPELL_STONE_FIST))
+       !ch->affected_by_spell(SPELL_STONE_FIST))
      return (3);
     return (0);
  }
@@ -299,7 +299,7 @@ int logic_electrocute(char_data *ch, char_data *vict)
 int logic_remove_poison(char_data *ch, char_data *vict)
 {
    if((GET_POS(ch)>=POSITION_STANDING) && 
-       affected_by_spell(ch, SPELL_POISON))
+       ch->affected_by_spell(SPELL_POISON))
       return (2);
    return (0);
 }
@@ -316,7 +316,7 @@ int logic_electric_fire(char_data *ch, char_data *vict)
 
 int logic_weakness(char_data *ch, char_data *vict)
 {
-   if(!affected_by_spell(vict, SPELL_WEAKNESS))
+   if(!vict->affected_by_spell(SPELL_WEAKNESS))
       return (logic_saves(vict, SAVING_SPELL, IMM_DRAIN));
    return (0);
 }
@@ -326,13 +326,13 @@ int logic_dispel_magic(char_data *ch, char_data *vict)
    if(GET_MAX_LEVEL(ch)>=GET_MAX_LEVEL(vict))
       if(IS_AFFECTED(vict, AFF_SANCTUARY) ||
           IS_AFFECTED(vict, AFF_FIRESHIELD) ||
-	  affected_by_spell(vict, SPELL_WARD_FIRE) ||
-	  affected_by_spell(vict, SPELL_WARD_COLD) ||
-	  affected_by_spell(vict, SPELL_WARD_ELEC) ||
-	  affected_by_spell(vict, SPELL_WARD_ENERGY) ||
-	  affected_by_spell(vict, SPELL_WARD_ACID) ||
-          affected_by_spell(vict, SPELL_STONE_FIST) ||
-	  affected_by_spell(vict, SPELL_HASTE))
+	  vict->affected_by_spell(SPELL_WARD_FIRE) ||
+	  vict->affected_by_spell(SPELL_WARD_COLD) ||
+	  vict->affected_by_spell(SPELL_WARD_ELEC) ||
+	  vict->affected_by_spell(SPELL_WARD_ENERGY) ||
+	  vict->affected_by_spell(SPELL_WARD_ACID) ||
+          vict->affected_by_spell(SPELL_STONE_FIST) ||
+	  vict->affected_by_spell(SPELL_HASTE))
       return (3);
    return (0);
 }
@@ -393,7 +393,7 @@ int logic_monsum(char_data *ch, char_data *vict)
 int logic_fireshield(char_data *ch, char_data *vict)
 {
    if(!IS_AFFECTED(ch, AFF_FIRESHIELD) &&
-       !affected_by_spell(ch, SPELL_FIRESHIELD))
+       !ch->affected_by_spell(SPELL_FIRESHIELD))
       return (3);
    return (0);
 }
@@ -407,7 +407,7 @@ int logic_cure_serious(char_data *ch, char_data *vict)
 
 int logic_refresh(char_data *ch, char_data *vict)
 {
-   if(GET_MOVE(ch)<move_limit(ch))
+   if(GET_MOVE(ch)<ch->move_limit())
       return (2);
    return (0);
 }
@@ -421,7 +421,7 @@ int logic_turn(char_data *ch, char_data *vict)
 
 int logic_faerie_fire(char_data *ch, char_data *vict)
 {
-   if(affected_by_spell(vict, SPELL_FAERIE_FIRE))
+   if(vict->affected_by_spell(SPELL_FAERIE_FIRE))
       return (0);
    return (logic_saves(vict, SAVING_SPELL, 0));
 }
@@ -493,7 +493,7 @@ int logic_lesser_gate(char_data* ch, char_data* vict)
 
 int logic_web(char_data *ch, char_data *vict)
 {
-   if(GET_MOVE(vict)>move_limit(vict)/4)
+   if(GET_MOVE(vict)>vict->move_limit()/4)
       return (logic_saves(vict, SAVING_PARA, IMM_HOLD));
    return (0);
 }
@@ -513,7 +513,7 @@ int logic_lava_storm(char_data *ch, char_data *vict)
 int logic_true_sight(char_data *ch, char_data *vict)
 {
    if(GET_POS(ch)>=POSITION_STANDING &&
-       !affected_by_spell(ch, SPELL_TRUE_SIGHT) &&
+       !ch->affected_by_spell(SPELL_TRUE_SIGHT) &&
        !IS_AFFECTED(ch,AFF_TRUE_SIGHT))
        return (3);
    return (0);
@@ -625,7 +625,7 @@ int logic_taunt( char_data *ch, char_data *vict )
 	MOUNTED( vict ) )
 	return (0);
 
-   if( affected_by_spell(vict, SKILL_TAUNT))
+   if(vict->affected_by_spell(SKILL_TAUNT))
 	return (0);
 
    return( logic_new_skill_saves(ch, vict, SKILL_TAUNT, 0, IMM_SONIC ) );
@@ -683,7 +683,7 @@ int logic_sunray(char_data *ch, char_data *vict)
 {
    if(!OUTSIDE(ch) ||
       weather_info.sunlight==SUN_DARK ||
-      affected_by_spell(vict,SPELL_BLINDNESS)) 
+      vict->affected_by_spell(SPELL_BLINDNESS)) 
       return (0);
 
    return (logic_saves(vict, SAVING_SPELL, 0));   
@@ -782,7 +782,7 @@ int logic_drain_mana(char_data* ch, char_data* vict)
 int logic_vanish(char_data *ch, char_data *vict)
 {
    if(GET_POS(ch)<POSITION_STANDING ||
-       affected_by_spell(ch,SPELL_INVISIBLE) ||
+       ch->affected_by_spell(SPELL_INVISIBLE) ||
        IS_AFFECTED(ch, AFF_INVISIBLE))
       return (0);
 
@@ -791,7 +791,7 @@ int logic_vanish(char_data *ch, char_data *vict)
 
 int logic_illusionary_shroud(char_data *ch, char_data *vict)
 {
-   if(affected_by_spell(ch, SKILL_ILLUSIONARY_SHROUD))
+   if(ch->affected_by_spell(SKILL_ILLUSIONARY_SHROUD))
       return (0);
 
    return (3);
@@ -809,7 +809,7 @@ int logic_phantasmal(char_data *ch, char_data *vict)
 
 int logic_spell_shield(char_data *ch, char_data *vict)
 {
-  if(affected_by_spell(ch,SKILL_SPELL_SHIELD) ||
+  if(ch->affected_by_spell(SKILL_SPELL_SHIELD) ||
       !IS_SET(ch->mob_act, ACT_SENTINEL))
       return (0);
    return (3);

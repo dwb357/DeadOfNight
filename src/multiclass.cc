@@ -2,17 +2,17 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-8 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:17 $
-*  $Revision: 1.13 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.14 $
 ************************************************************************* */
 
 /*
 **  Levels:  int levels[8]
 *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:17 $
-*  $Revision: 1.13 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.14 $
 */
 
 /*
@@ -42,21 +42,24 @@
 #include "db.h"
 #include "utils.h"
 
-/* forward declarations */
-int GetALevel(struct char_data *ch, int which);
-
-
-int GetClassLevel(struct char_data *ch, int clss)
-{
-
-  if (IS_SET(ch->clss, clss)) {
-    return(GET_LEVEL(ch, ClassIndex(clss)));
-  }
-  return(0);
+void char_data::SET_MAX_LEVEL(int l) {
+    if(l <= 0) l = GetMaxLevel();
+    max_level = l;
 }
 
-int ClassIndex(int clss)
-{
+void char_data::SET_MOB_LEVEL(int l) {
+    if(l <= 0) l = max_level;
+    mob_level = l;
+}
+
+int char_data::GetClassLevel(int clss_in) {
+  if (IS_SET(clss, clss_in)) {
+    return GET_LEVEL(this, ClassIndex(clss_in));
+  }
+  return 0;
+}
+
+int ClassIndex(int clss) {
     int		i;
     
     for(i = 0 ; i < MAX_LEVEL_IND ; ++i)
@@ -67,95 +70,88 @@ int ClassIndex(int clss)
     return -1;
 }
 
-int OnlyClass( struct char_data *ch, int clss)
-{
-  return (ch->clss ^ clss) == 0;
+int char_data::OnlyClass(int clss_in) {
+  return (clss ^ clss_in) == 0;
 }
 
-int HowManyClasses(struct char_data *ch)
-{
+int char_data::HowManyClasses() {
     short i, tot=0;
-    uword clss;
+    uword clss_tmp;
     
-    for(clss = ch->clss, i = MAX_LEVEL_IND ; i >= 0 ; --i, clss >>= 1)
-	if(clss & 1)
+    for(clss_tmp = clss, i = MAX_LEVEL_IND ; i >= 0 ; --i, clss_tmp >>= 1)
+	if(clss_tmp & 1)
 	    tot++;
 
     return tot;
 }
 
 
-int BestFightingClass(struct char_data *ch)
-{
-    if (GET_LEVEL(ch, WARRIOR_LEVEL_IND))     
-	return(WARRIOR_LEVEL_IND);
-    if (GET_LEVEL(ch, PALADIN_LEVEL_IND))
-	return(PALADIN_LEVEL_IND);
-    if (GET_LEVEL(ch, BARD_LEVEL_IND))
+int char_data::BestFightingClass() {
+    if (GET_LEVEL(this, WARRIOR_LEVEL_IND))     
+	return WARRIOR_LEVEL_IND;
+    if (GET_LEVEL(this, PALADIN_LEVEL_IND))
+	return PALADIN_LEVEL_IND;
+    if (GET_LEVEL(this, BARD_LEVEL_IND))
 	return BARD_LEVEL_IND;
-    if (GET_LEVEL(ch, CLERIC_LEVEL_IND)) 
-	return(CLERIC_LEVEL_IND);
-    if (GET_LEVEL(ch, RANGER_LEVEL_IND))
-	return(RANGER_LEVEL_IND);
-    if (GET_LEVEL(ch, THIEF_LEVEL_IND)) 
-	return(THIEF_LEVEL_IND);
-    if (GET_LEVEL(ch, MAGE_LEVEL_IND)) 
-	return(MAGE_LEVEL_IND);
-    if (GET_LEVEL(ch, SHIFTER_LEVEL_IND))
-	return (SHIFTER_LEVEL_IND);
-    if (GET_LEVEL(ch, PSI_LEVEL_IND))
-	return(PSI_LEVEL_IND);
-    if (GET_LEVEL(ch, DRUID_LEVEL_IND))
-	return(DRUID_LEVEL_IND);
+    if (GET_LEVEL(this, CLERIC_LEVEL_IND)) 
+	return CLERIC_LEVEL_IND;
+    if (GET_LEVEL(this, RANGER_LEVEL_IND))
+	return RANGER_LEVEL_IND;
+    if (GET_LEVEL(this, THIEF_LEVEL_IND)) 
+	return THIEF_LEVEL_IND;
+    if (GET_LEVEL(this, MAGE_LEVEL_IND)) 
+	return MAGE_LEVEL_IND;
+    if (GET_LEVEL(this, SHIFTER_LEVEL_IND))
+	return SHIFTER_LEVEL_IND;
+    if (GET_LEVEL(this, PSI_LEVEL_IND))
+	return PSI_LEVEL_IND;
+    if (GET_LEVEL(this, DRUID_LEVEL_IND))
+	return DRUID_LEVEL_IND;
 
     print_log("Massive error.. character has no recognized class: %s", 
-	      GET_NAME(ch));
+	      GET_NAME(this));
 
-    return(1);
+    return 1;
 }
 
-int BestMagicClass(struct char_data *ch)
-{
-
-    if (GET_LEVEL(ch, MAGE_LEVEL_IND)) 
-	return(MAGE_LEVEL_IND);
-    if (GET_LEVEL(ch, CLERIC_LEVEL_IND)) 
-	return(CLERIC_LEVEL_IND);
-    if (GET_LEVEL(ch, DRUID_LEVEL_IND))
-	return(DRUID_LEVEL_IND);
-    if (GET_LEVEL(ch, PSI_LEVEL_IND))
-	return(PSI_LEVEL_IND);
-    if (GET_LEVEL(ch, SHIFTER_LEVEL_IND))
-	return (SHIFTER_LEVEL_IND);
-    if (GET_LEVEL(ch, PALADIN_LEVEL_IND))
-	return(PALADIN_LEVEL_IND);
-    if (GET_LEVEL(ch, RANGER_LEVEL_IND))
-	return(RANGER_LEVEL_IND);
-    if (GET_LEVEL(ch, BARD_LEVEL_IND)) 
-	return(BARD_LEVEL_IND);
-    if (GET_LEVEL(ch, THIEF_LEVEL_IND)) 
-	return(THIEF_LEVEL_IND);
-    if (GET_LEVEL(ch, WARRIOR_LEVEL_IND)) 
-	return(WARRIOR_LEVEL_IND);
+int char_data::BestMagicClass() {
+    if (GET_LEVEL(this, MAGE_LEVEL_IND)) 
+	return MAGE_LEVEL_IND;
+    if (GET_LEVEL(this, CLERIC_LEVEL_IND)) 
+	return CLERIC_LEVEL_IND;
+    if (GET_LEVEL(this, DRUID_LEVEL_IND))
+	return DRUID_LEVEL_IND;
+    if (GET_LEVEL(this, PSI_LEVEL_IND))
+	return PSI_LEVEL_IND;
+    if (GET_LEVEL(this, SHIFTER_LEVEL_IND))
+	return SHIFTER_LEVEL_IND;
+    if (GET_LEVEL(this, PALADIN_LEVEL_IND))
+	return PALADIN_LEVEL_IND;
+    if (GET_LEVEL(this, RANGER_LEVEL_IND))
+	return RANGER_LEVEL_IND;
+    if (GET_LEVEL(this, BARD_LEVEL_IND)) 
+	return BARD_LEVEL_IND;
+    if (GET_LEVEL(this, THIEF_LEVEL_IND)) 
+	return THIEF_LEVEL_IND;
+    if (GET_LEVEL(this, WARRIOR_LEVEL_IND)) 
+	return WARRIOR_LEVEL_IND;
  
     print_log("Massive error.. character has no recognized class: %s", 
-	      GET_NAME(ch));
+	      GET_NAME(this));
 
-    return(1);
+    return 1;
 }
 
-int GetSecMaxLev(struct char_data *ch)
-{
-   return(GetALevel(ch, 2));
+int char_data::GetSecMaxLev() {
+   return GetALevel(2);
 }
 
-int GetALevel(struct char_data *ch, int which)
-{
-    byte ind[8];
+int char_data::GetALevel(int which) {
+    byte ind[MAX_LEVEL_IND];
     int i,j,k;
     
     for (i=0; i<= MAX_LEVEL_IND; i++) {
-	ind[i] = GET_LEVEL(ch,i);
+	ind[i] = GET_LEVEL(this,i);
     }
 
     /*
@@ -173,66 +169,62 @@ int GetALevel(struct char_data *ch, int which)
     }
 
     if (which > -1 && which <= MAX_LEVEL_IND) {
-	return(ind[which]);
+	return ind[which];
     }
 
     return 0;
 }
 
-int GetThirdMaxLev(struct char_data *ch)
-{
-   return(GetALevel(ch, 3));
+int char_data::GetThirdMaxLev() {
+   return GetALevel(3);
 }
 
-int GetMaxLevel(struct char_data *ch)
-{
+int char_data::GetMaxLevel() {
   register int max=0, i;
 
   for (i=0; i<= MAX_LEVEL_IND; i++) {
-    if (GET_LEVEL(ch, i) > max)
-      max = GET_LEVEL(ch,i);
+    if (GET_LEVEL(this, i) > max)
+      max = GET_LEVEL(this,i);
   }
 
-  return(max);
+  return max;
 }
 
-int GetTotLevel(struct char_data *ch)
-{
+int char_data::GetTotLevel() {
   int x, tot=0;
 
   for (x=0; x<=MAX_LEVEL_IND; x++)
-    tot+=GET_LEVEL(ch, x);
+    tot+=GET_LEVEL(this, x);
 
-  return (tot);
+  return tot;
 }
 
-int BestClass(struct char_data *ch)
-{
-
-  int max=0, clss=0, i;
+int char_data::BestClass() {
+  int max=0, clss_tmp=0, i;
 
   for (i=0; i<= MAX_LEVEL_IND; i++)
-    if (max < GET_LEVEL(ch,i)) {
-      max = GET_LEVEL(ch, i);
-      clss = i;
+    if (max < GET_LEVEL(this,i)) {
+      max = GET_LEVEL(this, i);
+      clss_tmp = i;
     }
 
-  if (max == 0) /* eek */
+  if (max == 0) {/* eek */
+    print_log("BestClass - bad stuff happening");
     abort();
-
-  return(clss);
+  }
+  
+  return clss_tmp;
 
 }
 
-int ParseSingleClass(struct char_data *ch)
-{
+int char_data::ParseSingleClass() {
     int	i;
     
     for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)
-	if(HasClass(ch, 1 << i))
+	if(HasClass(this, 1 << i))
 	    return i;
     
-    return(2); /* Default to warrior */   
+    return 2; /* Default to warrior */   
 }
 
 int WhichClass(char abbr)

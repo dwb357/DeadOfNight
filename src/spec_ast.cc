@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:06 $
-*  $Revision: 1.26.4.1 $
+*  $Date: 2001/12/27 15:49:14 $
+*  $Revision: 1.26.4.2 $
 */
 #include "config.h"
 
@@ -420,10 +420,10 @@ int mana_regen(char_data* targ, char_data *ch,
     if(type == occurIdle)
     {
 	if (GET_MANA(targ) < GET_MAX_MANA(targ)) {
-	    use_mana(targ, -50);
+	    targ->use_mana(-50);
 	    targ->send_to_char("You regain mana!!\n\r");
 	    act("$n rejuvenates!", TRUE, targ, 0, 0, TO_ROOM);
-	    return(TRUE);
+	    return TRUE;
 	}
     }
     
@@ -443,7 +443,7 @@ void destroy_gate(char_data *gate)
     act("The gateway flares suddenly and then collapses in on itself!",
 	FALSE,gate,0,0,TO_ROOM);
 
-    extract_char(gate);
+    gate->extract_char();
 }
 
 int gate_proc(char_data* targ, char_data *ch,
@@ -485,7 +485,7 @@ int gate_proc(char_data* targ, char_data *ch,
 	    act("$n shelters $s eyes and peers into the gateway.",
 		TRUE,ch,0,0,TO_ROOM);
 	    ch->send_to_char(real_roomp(tar_room)->description);
-	    list_char_in_room(real_roomp(tar_room)->people, ch);
+	    ch->list_char_in_room(real_roomp(tar_room)->people);
 	}
 	else if(ch->fighting)
 	{

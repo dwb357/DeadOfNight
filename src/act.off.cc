@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:03 $
-*  $Revision: 1.32.2.2.2.1 $
+*  $Date: 2001/12/27 15:49:11 $
+*  $Revision: 1.32.2.2.2.2 $
  ************************************************************************* */
 
 #include "config.h"
@@ -128,7 +128,7 @@ static void order_follower(struct char_data* ch,
 	snprintf(buf, sizeof(buf), "$N orders you to '%s'", command);
 	act(buf, FALSE, victim, 0, ch, TO_CHAR);
 	BEGIN_ACTOR(victim) {
-	    command_interpreter(victim, command, 1);
+	    victim->command_interpreter(command, 1);
 	}
 	END_ACTOR
     }
@@ -226,7 +226,7 @@ void do_flee(COMMAND_ARGS)
     return;
   }
 
-  if (affected_by_spell(ch, SPELL_WEB)) {
+  if (ch->affected_by_spell(SPELL_WEB)) {
     if (!saves_spell(ch, SAVING_SPELL, 0)) {
       WAIT_STATE(ch, PULSE_VIOLENCE);
       ch->send_to_char("You are ensnared in webs, you cannot move!\n\r");
@@ -256,9 +256,9 @@ void do_flee(COMMAND_ARGS)
       was_room = ch->in_room;
       char_data* rider;
       if ((rider = FindChar(RIDDEN(ch)))) {
-	die = MoveOne(rider, attempt);
+	die = rider->MoveOne(attempt);
       } else {
-	die = MoveOne(ch, attempt);
+	die = ch->MoveOne(attempt);
       }
       if (die == 1)
       {
@@ -274,14 +274,14 @@ void do_flee(COMMAND_ARGS)
 	  {
 	    if (!IS_SET(ch->mob_act, ACT_AGGRESSIVE))
 	    {
-	      AddFeared(ch, opp);
+	      ch->AddFeared(opp);
 	    }
 	    else
 	    {
 	      percent=(int)(100. * (double) GET_HIT(opp) /
 			    (double) GET_MAX_HIT(opp));
 	      if (number(1,101) < percent) {
-		if ((Hates(opp, ch)) ||
+		if ((opp->Hates(ch)) ||
 		    (IS_GOOD(ch) && (IS_EVIL(opp))) ||
 		    (IS_EVIL(ch) && (IS_GOOD(opp)))) {
 		  SetHunting(opp, ch);

@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:03 $
-*  $Revision: 1.56.2.2.2.1 $
+*  $Date: 2001/12/27 15:49:10 $
+*  $Revision: 1.56.2.2.2.2 $
 ************************************************************************* */
 
 #include "config.h"
@@ -43,58 +43,55 @@ int remove_equip(char_data* ch, int index, int verbose);
 int wear_object(char_data* ch, obj_data* obj, int pos);
 
 
-void weight_change_object(obj_data *obj, int weight)
-{
+void obj_data::weight_change_object(int weight_in) {
     obj_data *tmp_obj;
     char_data *tmp_ch;
 
-    if((obj->weight + weight) < 1) 
+    if((weight + weight_in) < 1) 
     {
-	weight = 1 - obj->weight;
+	weight_in = 1 - weight;
 	slog("Bad weight change on an object");
     }
 
-    obj->weight += weight;
+    weight += weight_in;
     
-    if((tmp_ch = FindChar(obj->carried_by)) != 0)
-	IS_CARRYING_W(tmp_ch) += weight;
+    if((tmp_ch = FindChar(carried_by)) != 0)
+	IS_CARRYING_W(tmp_ch) += weight_in;
 
-    for(tmp_obj = FindObject(obj->in_obj) ; tmp_obj ; tmp_obj = FindObject(tmp_obj->in_obj))
-	tmp_obj->cont_weight += weight;
+    for(tmp_obj = FindObject(in_obj) ; tmp_obj ; tmp_obj = FindObject(tmp_obj->in_obj))
+	tmp_obj->cont_weight += weight_in;
 }
 
 
 
-void name_from_drinkcon(obj_data *obj)
-{
-    const char*	name = OBJ_NAME(obj);
+void obj_data::name_from_drinkcon() {
+    const char*	name_l = OBJ_NAME(this);
     char*	ptr;
     
-    if((ptr = strstr(name, drinknames[obj->value[2]])) != NULL)
+    if((ptr = strstr(name_l, drinknames[value[2]])) != NULL)
     {
 	char		buf[256];
 	
-	strncpy(buf, name, ptr - name);
-	buf[ptr - name] = 0;
+	strncpy(buf, name_l, ptr - name_l);
+	buf[ptr - name_l] = 0;
 
-	ptr += strlen(drinknames[obj->value[2]]);
+	ptr += strlen(drinknames[value[2]]);
 	while(isspace(*ptr))
 	    ptr++;
 
 	strcat(buf, ptr);
 	
-	obj->name = buf;
+	name = buf;
     }
 }
 
 
 
-void name_to_drinkcon(obj_data *obj)
-{
+void obj_data::name_to_drinkcon() {
     char buf[256];
   
-    snprintf(buf, sizeof(buf), "%s %s", drinknames[obj->value[2]], OBJ_NAME(obj));
-    obj->name = buf;
+    snprintf(buf, sizeof(buf), "%s %s", drinknames[value[2]], OBJ_NAME(this));
+    name = buf;
 }
 
 
@@ -148,22 +145,20 @@ void do_drink(COMMAND_ARGS)
       /* Subtract weight if not a never-emptying container */
       if (!IS_SET(temp->value[3],DRINK_PERM))
       {
-	  weight_change_object(temp, -amount);
+	  temp->weight_change_object(-amount);
 	  temp->value[1]-= amount;
       }
       
-      gain_condition(ch,DRUNK,(int)((int)drink_aff
-				    [temp->value[2]][DRUNK]*amount)/4
-);
+      ch->gain_condition(DRUNK,(int)((int)drink_aff
+				    [temp->value[2]][DRUNK]*amount)/4);
       
       if(GET_COND(ch, FULL) != -1 && !IsVampire(ch))
-	gain_condition(ch,FULL,(int)((int)drink_aff
+	ch->gain_condition(FULL,(int)((int)drink_aff
 				     [temp->value[2]][FULL]*amount)/4);
       
       if(GET_COND(ch, THIRST) != -1 && !IsVampire(ch))
-	gain_condition(ch,THIRST,(int)((int)drink_aff
-				       [temp->value[2]][THIRST]*amount)
-/4);
+	ch->gain_condition(THIRST,(int)((int)drink_aff
+				       [temp->value[2]][THIRST]*amount)/4);
       
       if(GET_COND(ch,DRUNK)>10)
 	ch->send_to_char("You feel drunk.\n\r");
@@ -188,7 +183,7 @@ void do_drink(COMMAND_ARGS)
       
       /* empty the container, and no longer poison. */
       if(!temp->value[1]) {  /* The last bit */
-	name_from_drinkcon(temp);
+	temp->name_from_drinkcon();
 	temp->value[2]=0;
 	temp->value[3]=0;
       }
@@ -240,7 +235,7 @@ void do_eat(COMMAND_ARGS)
     act("You eat $p.",FALSE,ch,temp,0,TO_CHAR);
 
     if(GET_COND(ch, FULL) != -1 && !IsVampire(ch))
-	gain_condition(ch,FULL,temp->value[0]);
+	ch->gain_condition(FULL,temp->value[0]);
 
     if(GET_COND(ch,FULL)>20)
 	ch->send_to_char("You are full.\n\r");
@@ -316,7 +311,7 @@ void do_pour(COMMAND_ARGS)
 	act("$n empties $p", TRUE, ch,from_obj,0,TO_ROOM);
 	act("You empty $p.", FALSE, ch,from_obj,0,TO_CHAR);
     
-	weight_change_object(from_obj, -from_obj->value[1]);
+	from_obj->weight_change_object(-from_obj->value[1]);
     
 	from_obj->value[1]=0;
 	from_obj->value[2]=0;
@@ -358,9 +353,9 @@ void do_pour(COMMAND_ARGS)
     /* New alias */
     if (to_obj->value[1]==0) 
     {
-	name_from_drinkcon(to_obj);
+	to_obj->name_from_drinkcon();
 	to_obj->value[2] = from_obj->value[2];
-	name_to_drinkcon(to_obj);
+	to_obj->name_to_drinkcon();
     }
     
     /* First same type liq. */
@@ -422,18 +417,18 @@ void do_sip(COMMAND_ARGS)
   act("$n sips from the $o",TRUE,ch,temp,0,TO_ROOM);
   print_ch(ch,"It tastes like %s.\n\r",drinknames[temp->value[2]]);
   
-  gain_condition(ch,DRUNK,(int)(drink_aff[temp->value[2]][DRUNK]/4));
+  ch->gain_condition(DRUNK,(int)(drink_aff[temp->value[2]][DRUNK]/4));
   
   if (GET_COND(ch,FULL) != -1)
-    gain_condition(ch,FULL,(int)(drink_aff[temp->value[2]][FULL]/4));
+    ch->gain_condition(FULL,(int)(drink_aff[temp->value[2]][FULL]/4));
   
   if (GET_COND(ch,THIRST) != -1)
-    gain_condition(ch,THIRST,(int)(drink_aff[temp->value[2]][THIRST]/4)
+    ch->gain_condition(THIRST,(int)(drink_aff[temp->value[2]][THIRST]/4)
 );
   
   if(!IS_SET(temp->value[3],DRINK_PERM) ||
      (temp->value[0] > 19))
-    weight_change_object(temp, -1);  /* Subtract one unit, unless permanent */
+    temp->weight_change_object(-1);  /* Subtract one unit, unless permanent */
   
   if(GET_COND(ch,DRUNK)>10)
     act("You feel drunk.",FALSE,ch,0,0,TO_CHAR);
@@ -459,7 +454,7 @@ void do_sip(COMMAND_ARGS)
   
   if(!temp->value[1])  /* The last bit */
     {
-      name_from_drinkcon(temp);
+      temp->name_from_drinkcon();
       temp->value[2]=0;
       temp->value[3]=0;
     }
@@ -498,7 +493,7 @@ void do_taste(COMMAND_ARGS)
     act("You taste the $o", FALSE, ch, temp, 0, TO_CHAR);
   
     if (GET_COND(ch,FULL) != -1)
-	gain_condition(ch,FULL,1);
+	ch->gain_condition(FULL,1);
   
     if(GET_COND(ch,FULL)>20)
 	act("You are full.",FALSE,ch,0,0,TO_CHAR);
@@ -649,7 +644,7 @@ void wear(char_data *ch, obj_data *obj_object, int keyword)
     if((ObjVnum(obj_object) == 2278) && IS_AFFECTED(ch, AFF_CHARM))
     {
 	do_say(ch, "I've heard of these bedamned things", 0);
-	bit_affect_from_char(ch, AFF_CHARM);
+	ch->bit_affect_from_char(AFF_CHARM);
 	if(ch->master)
 	    ch->StartFight(FindChar(ch->master), false, true);
 	return;
@@ -709,12 +704,12 @@ void wear(char_data *ch, obj_data *obj_object, int keyword)
     if(!IsLevelOk(ch, obj_object, false))
 	return;
 
-    if (affected_by_spell(ch, SKILL_FORM) && shifter_form_test(keyword)) {
+    if (ch->affected_by_spell(SKILL_FORM) && shifter_form_test(keyword)) {
 	ch->send_to_char("You can't use that while your arms and hands are weapons.\n\r");
 	return;
     }
 
-    if (affected_by_spell(ch, SKILL_PLATE) && shifter_plate_test(keyword)) {
+    if (ch->affected_by_spell(SKILL_PLATE) && shifter_plate_test(keyword)) {
 	ch->send_to_char("You can't use that while your skin is armor plating.\n\r");
 	return;
     }
@@ -1139,7 +1134,7 @@ void do_remove(COMMAND_ARGS)
       T = P;
     }
   }
-  else if(!get_object_in_equip_vis(ch, arg1, ch->equipment, &j))
+  else if(!ch->get_object_in_equip_vis(arg1, ch->equipment, &j))
   {
     print_ch(ch, "You aren't wearing %s\n\r", arg1);
   }
@@ -1200,7 +1195,7 @@ int wear_object(char_data* ch, obj_data* obj, int pos)
     
     obj_from_char(obj);
     
-    equip_char(ch, obj, pos);
+    ch->equip_char(obj, pos);
 
     return 1;
 }
@@ -1221,7 +1216,7 @@ void do_empty(COMMAND_ARGS)
 	act("$n empties $p", TRUE, ch, container, 0, TO_ROOM);
 	act("You empty $p.", FALSE, ch, container, 0, TO_CHAR);
     
-	weight_change_object(container, -container->value[1]);
+	container->weight_change_object(-container->value[1]);
     
 	container->value[1] = 0;
 	container->value[2] = 0;

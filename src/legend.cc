@@ -1,8 +1,8 @@
 /*
 *  Legend.cc - based off hero.cc - Gareth Pearce
-*  $Author: dwb $
-*  $Date: 2001/10/22 17:08:41 $
-*  $Revision: 1.3 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:25 $
+*  $Revision: 1.4 $
 */
 #include "config.h"
 
@@ -30,11 +30,11 @@
 #include "sblock.h"
 #include "act.h"
 
-bool is_legend( char_data *ch) {
+bool char_data::is_legend() {
     
     char_data* rch;
 
-    if(!ch || !(rch = real_character(ch)))
+    if(!(rch = real_character(this)))
     {
 	log("is_legend:  illegal character");
 	return false;
@@ -42,7 +42,7 @@ bool is_legend( char_data *ch) {
     return IS_SET(rch->flags,PLR_LEGEND);
 }
 
-struct legend_info {
+class legend_info {
 public:
     legend_info(char_data* ch) {
 	char buf[MAX_STRING_LENGTH];
@@ -93,11 +93,10 @@ bool operator==(legend_info& info, char_data* ch)
     return info.name == ch->name;
 }
 
-void remove_char_from_legend_list(char_data* ch)
-{
+void char_data::remove_char_from_legend_list() {
     char_data* rch;
     
-    if(!ch || !(rch = real_character(ch)))
+    if(!(rch = real_character(this)))
     {
 	log("remove_char_from_legend:  illegal character");
 	return;
@@ -111,11 +110,11 @@ void remove_char_from_legend_list(char_data* ch)
     legends_changed = 1;
 }
 
-void add_char_to_legend_list(char_data *ch)
+void char_data::add_char_to_legend_list()
 {
     char_data* rch = 0;
     
-    if(!ch || !(rch = real_character(ch)) || !rch->name)
+    if(!(rch = real_character(this)) || !rch->name)
     {
 	log("add_char_to_legend:  illegal character");
 	return;
@@ -124,7 +123,7 @@ void add_char_to_legend_list(char_data *ch)
     if(IS_GOD(rch))
 	return;
 
-    if(!is_legend(rch))
+    if(!rch->is_legend())
         return;
     
     list<legend_info>::iterator	current = find(legends.begin(),

@@ -3,8 +3,8 @@
  *
 *
 *  $Author: smith $
-*  $Date: 2001/11/25 02:19:01 $
-*  $Revision: 1.24 $
+*  $Date: 2001/12/27 15:49:11 $
+*  $Revision: 1.24.6.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -42,7 +42,7 @@ craft_event::~craft_event(void)
 	REMOVE_BIT(ch->mob_act, ACT_INTER);
 	REMOVE_BIT(ch->mob_act, ACT_IMMOBILE);
 	REMOVE_BIT(ch->mob_act, ACT_CONCEN);
-        OccurToMob(ch, NULL, occurTimeOut, 0, NULL);
+        ch->OccurToMob(NULL, occurTimeOut, 0, NULL);
     }
 }
 
@@ -103,7 +103,7 @@ void craft_event::requeue(void)
 	    delete this;
 	    return;
 	}
-	use_mana(ch, m_stage->mana);
+	ch->use_mana(m_stage->mana);
     }
 
     if(m_stage->start_to_char)

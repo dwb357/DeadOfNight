@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:07 $
-*  $Revision: 1.34.2.1.2.1 $
+*  $Date: 2001/12/27 15:49:14 $
+*  $Revision: 1.34.2.1.2.2 $
 */
 #include "config.h"
 
@@ -57,8 +57,8 @@ int soap(obj_data* targ, char_data *ch,
   
     if (!(t = get_char_room_vis(ch, name))) return(FALSE);
 
-    if (affected_by_spell(t,SPELL_WEB)) {
-	affect_from_char(t,SPELL_WEB);
+    if (t->affected_by_spell(SPELL_WEB)) {
+	t->affect_from_char(SPELL_WEB);
 	act("$n washes some webbing off $N with $p.",TRUE,ch,obj,t,TO_ROOM);
 	act("You wash some webbing off $N with $p.",FALSE,ch,obj,t,TO_CHAR);
     }
@@ -421,13 +421,13 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
 	    GET_MANA(ch)=GET_MAX_MANA(ch);
 	    GET_HIT(ch)=GET_MAX_HIT(ch);
 	    GET_MOVE(ch)=GET_MAX_MOVE(ch);
-	    update_regens(ch, updateAll);
-	    add_char_to_hero_list(ch);
+	    ch->update_regens(updateAll);
+	    ch->add_char_to_hero_list();
 	    break;
 	}
-	return(TRUE);
+	return TRUE;
     default:
-	return(FALSE);
+	return FALSE;
     }
 }
 
@@ -449,62 +449,54 @@ int Fountain(obj_data* targ, char_data *ch,
 	bits = generic_find(buf, FIND_OBJ_INV | FIND_OBJ_ROOM |
 			    FIND_OBJ_EQUIP, ch, &tmp_char, &obj);
   
-	if (!bits) return(FALSE);
+	if (!bits) return FALSE;
 
-	if (ITEM_TYPE(obj) !=ITEM_DRINKCON) 
-	{
+	if (ITEM_TYPE(obj) !=ITEM_DRINKCON) {
 	    ch->send_to_char("Thats not a drink container!\n\r");
-	    return(TRUE);
+	    return TRUE;
 	}
   
 	/* Calculate water it can contain */
 	water = obj->value[0]-obj->value[1];
 
-	if (water > 0) 
-	{
-	    if ((obj->value[2] != LIQ_WATER) && (obj->value[1] != 0)) 
-	    {
-		name_from_drinkcon(obj);
+	if (water > 0) {
+	    if ((obj->value[2] != LIQ_WATER) && (obj->value[1] != 0)) {
+		obj->name_from_drinkcon();
 		obj->value[2] = LIQ_SLIME;
-		name_to_drinkcon(obj);
+		obj->name_to_drinkcon();
 	    }
 
-	    name_from_drinkcon(obj);
+	    obj->name_from_drinkcon();
 	    obj->value[2] = LIQ_WATER;
 	    obj->value[1] += water;
-	    weight_change_object(obj, water);
-	    name_to_drinkcon(obj);
+	    obj->weight_change_object(water);
+	    obj->name_to_drinkcon();
 	    act("$p is filled.", FALSE, ch,obj,0,TO_CHAR);
 	    act("$n fills $p with water.", FALSE, ch,obj,0,TO_ROOM);
 	}
     }
-    else if(cmd == 11)
-    {
+    else if(cmd == 11) {
 	only_argument((char*) arg,buf);
 
-	if (str_cmp(buf, "fountain") && str_cmp(buf, "water")) 
-	{
-	    return(FALSE);
+	if (str_cmp(buf, "fountain") && str_cmp(buf, "water")) {
+	    return FALSE;
 	}
 
-	if((GET_COND(ch,DRUNK)>15)&&(GET_COND(ch,THIRST)>0)) 
-	{
+	if((GET_COND(ch,DRUNK)>15)&&(GET_COND(ch,THIRST)>0)) {
 	    /* The pig is drunk */
 	    act("You're just sloshed.", FALSE, ch, 0, 0, TO_CHAR);
 	    act("$n looks really drunk.", TRUE, ch, 0, 0, TO_ROOM);
 	    return TRUE;
 	}
   
-	if((GET_COND(ch,FULL)>20)&&(GET_COND(ch,THIRST)>0)) /* Stomach full */
-	{
+	if((GET_COND(ch,FULL)>20)&&(GET_COND(ch,THIRST)>0)) { /* Stomach full */
 	    act("Your stomach can't contain anymore!",FALSE,ch,0,0,TO_CHAR);
 	    return TRUE;
 	}
     
 	ch->send_to_char("You drink from the fountain\n\r");
 
-	if(!IsVampire(ch))
-	{
+	if(!IsVampire(ch)) {
 	    if (GET_COND(ch,THIRST) != -1)
 		GET_COND(ch,THIRST) = 24;
 	    if (GET_COND(ch,FULL) != -1)
@@ -563,7 +555,7 @@ int atm_machine(obj_data* rp, char_data *ch,
 	    GET_GOLD(ch) = GET_GOLD(ch) - money;
 	    GET_BANK(ch) = GET_BANK(ch) + money;
 	    print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
-	    SaveChar(NULL, ch, ch->in_room, FALSE);
+	    ch->SaveChar(NULL, ch->in_room, FALSE);
 	}
 	break;
 

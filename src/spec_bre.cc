@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:06 $
-*  $Revision: 1.13.2.1.2.1 $
+*  $Date: 2001/12/27 15:49:14 $
+*  $Revision: 1.13.2.1.2.2 $
 */
 #include "config.h"
 
@@ -56,7 +56,7 @@ void breath_weapon(struct char_data *ch, int mana_cost, int numb)
         act("$n breathes...",TRUE,ch,0,0,TO_ROOM);
 
 	spell->spell(GET_MAX_LEVEL(ch), ch, SPELL_TYPE_SPELL, 0, 0);
-	use_mana(ch, mana_cost);
+	ch->use_mana(mana_cost);
     } else {
         act("You breathe... cough and sputter...", TRUE,ch,0,0,TO_CHAR);
         act("$n breathes... coughs and sputters...",TRUE,ch,0,0,TO_ROOM);
@@ -70,7 +70,7 @@ int BreathWeapon(struct char_data* targ, struct char_data *ch,
 	return FALSE;
     
     if (AWAKE(targ) && !cmd && targ->fighting)
-        return use_breath(targ, "", 0);
+        return targ->use_breath("", 0);
 
     return (FALSE);
 }
@@ -78,34 +78,33 @@ int BreathWeapon(struct char_data* targ, struct char_data *ch,
 
 void do_breath(COMMAND_ARGS)
 {
-    use_breath(ch, argument, cmd);
+    ch->use_breath(argument, cmd);
 
     WAIT_STATE(ch, PULSE_VIOLENCE);
 }
 
-bool use_breath(struct char_data* ch, const char* argument, int cmd)
-{
+bool char_data::use_breath(const char* argument, int cmd) {
     int index;
 
-    if (ch->check_peaceful("That wouldn't be nice at all.\n\r"))
+    if (check_peaceful("That wouldn't be nice at all.\n\r"))
 	return FALSE;
 
-    if (GET_RACE(ch) != RACE_DRAGON) {
-	ch->send_to_char("You aren't a dragon. Try not brushing for a while if you want killer breath.\n\r");
+    if (GET_RACE(this) != RACE_DRAGON) {
+	send_to_char("You aren't a dragon. Try not brushing for a while if you want killer breath.\n\r");
 	return FALSE;
     }
 
-    if (IS_AFFECTED(ch, AFF_CHARM)) {
-	ch->send_to_char("You are too indecisive to do it.\n\r");
+    if (IS_AFFECTED(this, AFF_CHARM)) {
+	send_to_char("You are too indecisive to do it.\n\r");
 	return FALSE;
     }
 
     /* choose best of the 5 breath weapons based on level */
     /* if we don't have the mana for it, then try next lower one */
-    for(index = bound(0, GET_MAX_LEVEL(ch) / 10, 4) ; index >= 0 ; --index)
+    for(index = bound(0, GET_MAX_LEVEL(this) / 10, 4) ; index >= 0 ; --index)
     {
-	if (GET_MANA(ch) >= bweapons[index].mana_cost) {
-	    breath_weapon(ch, bweapons[index].mana_cost,
+	if (GET_MANA(this) >= bweapons[index].mana_cost) {
+	    breath_weapon(this, bweapons[index].mana_cost,
 			  bweapons[index].number);
 	    return TRUE;
 	}

@@ -2,8 +2,8 @@
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
  *
  *  $Author: smith $
- *  $Date: 2001/12/27 11:02:07 $
- *  $Revision: 1.41.4.1 $
+ *  $Date: 2001/12/27 15:49:14 $
+ *  $Revision: 1.41.4.2 $
  */
 
 #include "config.h"
@@ -141,7 +141,7 @@ int GainLevel(struct char_data *ch, int clss, struct char_data* mast)
 	do_comm(mast, buf, 416);
     }
     
-    add_char_to_hero_list(ch);
+    ch->add_char_to_hero_list();
 
     do_save(ch, "", 0);
 

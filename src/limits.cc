@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:25 $
-*  $Revision: 1.17 $
+*  $Date: 2001/12/27 11:02:05 $
+*  $Revision: 1.17.4.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -59,50 +59,48 @@ int graf(int age, int p0, int p1, int p2, int p3, int p4, int p5, int p6)
 
 /* The three MAX functions define a characters Effective maximum */
 /* Which is NOT the same as the ch->max_xxxx !!!          */
-int mana_limit(struct char_data *ch)
-{
+int char_data::mana_limit() {
     int max;
   
     max = 100;
 
-    if (IS_PC(ch))
+    if (IS_PC(this))
     {
-      if (HasClass(ch, CLASS_MAGIC_USER)) {
-	max += GET_LEVEL(ch, MAGE_LEVEL_IND) * 10;
-      } else if (HasClass(ch, CLASS_PSI)) {
-	max += GET_LEVEL(ch, PSI_LEVEL_IND) * 10;
-      } else if (HasClass(ch, CLASS_CLERIC)) {
-	max += GET_LEVEL(ch, CLERIC_LEVEL_IND) * 8;
-      } else if (HasClass(ch, CLASS_BARD)) {
-	max += GET_LEVEL(ch, BARD_LEVEL_IND) * 8;
-      } else if (HasClass(ch, CLASS_DRUID)) {
-	max += GET_LEVEL(ch, DRUID_LEVEL_IND) * 8;
-      } else if (HasClass(ch, CLASS_PALADIN)) {
-	max += GET_LEVEL(ch, PALADIN_LEVEL_IND) * 6;
-      } else if (HasClass(ch, CLASS_RANGER)) {
-	max += GET_LEVEL(ch, RANGER_LEVEL_IND) * 6;
-      } else if (HasClass(ch, CLASS_SHIFTER)) {
-        max += GET_LEVEL(ch, SHIFTER_LEVEL_IND) * 5;
+      if (HasClass(this, CLASS_MAGIC_USER)) {
+	max += GET_LEVEL(this, MAGE_LEVEL_IND) * 10;
+      } else if (HasClass(this, CLASS_PSI)) {
+	max += GET_LEVEL(this, PSI_LEVEL_IND) * 10;
+      } else if (HasClass(this, CLASS_CLERIC)) {
+	max += GET_LEVEL(this, CLERIC_LEVEL_IND) * 8;
+      } else if (HasClass(this, CLASS_BARD)) {
+	max += GET_LEVEL(this, BARD_LEVEL_IND) * 8;
+      } else if (HasClass(this, CLASS_DRUID)) {
+	max += GET_LEVEL(this, DRUID_LEVEL_IND) * 8;
+      } else if (HasClass(this, CLASS_PALADIN)) {
+	max += GET_LEVEL(this, PALADIN_LEVEL_IND) * 6;
+      } else if (HasClass(this, CLASS_RANGER)) {
+	max += GET_LEVEL(this, RANGER_LEVEL_IND) * 6;
+      } else if (HasClass(this, CLASS_SHIFTER)) {
+        max += GET_LEVEL(this, SHIFTER_LEVEL_IND) * 5;
       }  else { 
 	max = 100;
       }
     }
 
-    max += ch->max_mana;	/* bonus mana */
+    max += max_mana;	/* bonus mana */
   
-    return(max);
+    return max;
 }
 
 
-int hit_limit(char_data *ch)
-{
+int char_data::hit_limit() {
     int max;
   
-    if (IS_PC(ch))
-	max = (ch->max_hit) +
-	    (graf(ch->age().year, 2,4,17,14,8,4,3));
+    if (IS_PC(this))
+	max = max_hit +
+	    graf(age().year, 2,4,17,14,8,4,3);
     else 
-	max = (ch->max_hit);
+	max = max_hit;
   
   
     /* Class/Level calculations */
@@ -113,26 +111,25 @@ int hit_limit(char_data *ch)
 }
 
 
-int move_limit(struct char_data *ch)
-{
+int char_data::move_limit() {
     int max;
   
-    if (IS_PC(ch))
-	max = 100 + ch->age().year + GET_MAX_LEVEL(ch);
+    if (IS_PC(this))
+	max = 100 + age().year + GET_MAX_LEVEL(this);
     else
-	max = 2 * GET_MAX_LEVEL(ch);
+	max = 2 * GET_MAX_LEVEL(this);
 
-    if (IsRideable(ch))
+    if (IsRideable(this))
 	max *= 2;
   
-    if (GET_RACE(ch) == RACE_DWARF)
+    if (GET_RACE(this) == RACE_DWARF)
 	max -= 30;
-    else if (GET_RACE(ch) == RACE_ELF)
+    else if (GET_RACE(this) == RACE_ELF)
 	max += 25;
 
-    max += ch->max_move;	/* move bonus */
+    max += max_move;	/* move bonus */
   
-    return (max);
+    return max;
 }
 
 int IsRideable( struct char_data *ch)
@@ -140,81 +137,78 @@ int IsRideable( struct char_data *ch)
     return IS_SET(ch->mob_act, ACT_STEED);
 }
 
-void use_mana(struct char_data* ch, int mana)
-{
-    if(mana > 0)
+void char_data::use_mana(int mana_in) {
+    if(mana_in > 0)
     {
-	int	lim = GET_MANA(ch);
+	int	lim = GET_MANA(this);
 	
-	if(mana > lim)
-	    mana = lim;
-	GET_MANA(ch) -= mana;
+	if(mana_in > lim)
+	    mana_in = lim;
+	GET_MANA(this) -= mana_in;
     }
-    else if(mana < 0)
+    else if(mana_in < 0)
     {
-	mana *= -1;
+	mana_in *= -1;
 	
-	int	lim = GET_MAX_MANA(ch) - GET_MANA(ch);
+	int	lim = GET_MAX_MANA(this) - GET_MANA(this);
 
-	if(mana > lim)
-	    mana = lim;
-	GET_MANA(ch) += mana;
+	if(mana_in > lim)
+	    mana_in = lim;
+	GET_MANA(this) += mana_in;
     }
 
-    OccurToMob(ch, NULL, occurDamage, updateMana, (const char*) mana);
+    OccurToMob(NULL, occurDamage, updateMana, (const char*) mana_in);
     
-    update_regens(ch, updateMana);
+    update_regens(updateMana);
 }
 
-void use_move(struct char_data* ch, int move)
-{
-    if(move > 0)
+void char_data::use_move(int mv) {
+    if(mv > 0)
     {
-	int	lim = GET_MOVE(ch);
+	int	lim = GET_MOVE(this);
 	
-	if(move > lim)
-	    move = lim;
-	GET_MOVE(ch) -= move;
+	if(mv > lim)
+	    mv = lim;
+	GET_MOVE(this) -= mv;
     }
-    else if(move < 0)
+    else if(mv < 0)
     {
-	move *= -1;
+	mv *= -1;
 	
-	int	lim = GET_MAX_MOVE(ch) - GET_MOVE(ch);
+	int	lim = GET_MAX_MOVE(this) - GET_MOVE(this);
 
-	if(move > lim)
-	    move = lim;
-	GET_MOVE(ch) += move;
+	if(mv > lim)
+	    mv = lim;
+	GET_MOVE(this) += mv;
     }
 
-    OccurToMob(ch, NULL, occurDamage, updateMove, (const char*) move);
+    OccurToMob(NULL, occurDamage, updateMove, (const char*) mv);
     
-    update_regens(ch, updateMove);
+    update_regens(updateMove);
 }
 
 
-void use_hp(struct char_data* ch, int hit)
-{
-    if(hit > 0)
+void char_data::use_hp(int hit_in) {
+    if(hit_in > 0)
     {
-	int	lim = GET_HIT(ch) + 10;
+	int	lim = GET_HIT(this) + 10;
 	
-	if(hit > lim)
-	    hit = lim;
-	GET_HIT(ch) -= hit;
+	if(hit_in > lim)
+	    hit_in = lim;
+	GET_HIT(this) -= hit_in;
     }
-    else if(hit < 0)
+    else if(hit_in < 0)
     {
-	hit *= -1;
+	hit_in *= -1;
 	
-	int	lim = GET_MAX_HIT(ch) - GET_HIT(ch);
+	int	lim = GET_MAX_HIT(this) - GET_HIT(this);
 
-	if(hit > lim)
-	    hit = lim;
-	GET_HIT(ch) += hit;
+	if(hit_in > lim)
+	    hit_in = lim;
+	GET_HIT(this) += hit_in;
     }
 
-    OccurToMob(ch, NULL, occurDamage, updateHP, (const char*) hit);
+    OccurToMob(NULL, occurDamage, updateHP, (const char*) hit_in);
     
-    update_regens(ch, updateHP);
+    update_regens(updateHP);
 }

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:04 $
-*  $Revision: 1.124.2.2.2.1 $
+*  $Date: 2001/12/27 12:11:35 $
+*  $Revision: 1.124.2.2.2.2 $
  */
 
 
@@ -858,11 +858,11 @@ int char_data::write_player(FILE* fp)
 
     /* unwear everything to avoid misleading saves.  Otherwise
        we could wind up with things doubling effect */
-    disable_equipment(this, char_eq);
+    disable_equipment(char_eq);
 
     /* likewise, remove all spell affects */
     /* subtract effect of the spell or the effect will be doubled */
-    enable_affects(this, false);
+    enable_affects(false);
 
     status = 0;
     
@@ -946,10 +946,10 @@ int char_data::write_player(FILE* fp)
 
  wrapup:
     /* restore the affects */
-    enable_affects(this, true);
+    enable_affects(true);
 
     /* and the equipment */
-    enable_equipment(this, char_eq);
+    enable_equipment(char_eq);
 
     if(status)
 	return status;
@@ -1118,8 +1118,8 @@ int char_data::read_player(FILE* fp, int flags_in)
 
     affected_by &= ~AFF_MEDITATE;
 
-    SET_MAX_LEVEL(this);
-    SET_MOB_LEVEL(this);
+    SET_MAX_LEVEL();
+    SET_MOB_LEVEL();
     SetRacialAttribs();
     SetClassAttribs();
 
@@ -1171,21 +1171,21 @@ int char_data::read_player(FILE* fp, int flags_in)
   // fix up old multi's hit points
   {
       int cnt;
-      if(file_version < 17 && (cnt = HowManyClasses(this)) > 1)
+      if(file_version < 17 && (cnt = HowManyClasses()) > 1)
       {
-	  cnt = (GetTotLevel(this) + cnt) / cnt;
+	  cnt = (GetTotLevel() + cnt) / cnt;
 	  print_log("%s: +%d hps", GET_NAME(this), cnt);
 	  max_hit += cnt;
       }
   }
 
-  SET_MAX_LEVEL(this);
-  SET_MOB_LEVEL(this);
+  SET_MAX_LEVEL();
+  SET_MOB_LEVEL();
 
   if(ferror(fp))
     status = 15;
 
-  update_speed(this);
+  update_speed();
   
   return status;
 }
@@ -1267,21 +1267,21 @@ char_data* ReadPlayer(PlayerDir* pd, int flags)
 	if((status == 8) || (status == 15))
 	{
 	    print_log("%s: is not a player file", buf);
-	    extract_char(ch);
+	    ch->extract_char();
 	    fclose(fp);
 	    continue;
 	}
 	else if(status)
 	{
 	    print_log("%s: error %d parsing player file", buf, status);
-	    extract_char(ch);
+	    ch->extract_char();
 	    continue;
 	}
 	else if(str_cmp(GET_IDENT(ch), dir->d_name))
 	{
 	    print_log("%s: file contains wrong player (%s)", buf,
 		      GET_IDENT(ch));
-	    extract_char(ch);
+	    ch->extract_char();
 	    continue;
 	}
 

@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:02 $
-*  $Revision: 1.159.2.3.2.1 $
+*  $Date: 2001/12/27 15:49:10 $
+*  $Revision: 1.159.2.3.2.2 $
  ***************************************************************************/
 
 #include "config.h"
@@ -136,11 +136,11 @@ void show_equiped(char_data *looker, char_data *lookee)
   found=FALSE;
   for (i=1; i<MAX_WEAR; i++) {
     obj_data* item;
-    if (i==WEAR_ONHAND && affected_by_spell(lookee, SKILL_FORM)) {
+    if (i==WEAR_ONHAND && lookee->affected_by_spell(SKILL_FORM)) {
       found=TRUE;
       show_form(looker, lookee);
     }
-    else if (shifter_plate_test(i) && affected_by_spell(lookee, SKILL_PLATE)) {
+    else if (shifter_plate_test(i) && lookee->affected_by_spell(SKILL_PLATE)) {
       found=TRUE;
       print_ch(looker, "[%2d] %sformed armor plating\n\r", i, where[i]);
     }
@@ -178,17 +178,15 @@ void show_equiped(char_data *looker, char_data *lookee)
     looker->send_to_char("Nothing\n\r");
 }
 
-obj_data *get_object_in_equip_vis(char_data *ch,
-       		 const char *arg, OBJECT equipment[], int *j)
-{
+obj_data *char_data::get_object_in_equip_vis(const char *arg, OBJECT equipment[], int *j) {
   obj_data* item;
   for ((*j) = 1; (*j) < MAX_WEAR ; (*j)++)
     if ((item=FindObject(equipment[(*j)])))
-      if (CAN_SEE_OBJ(ch,item))
+      if (CAN_SEE_OBJ(this,item))
 	if (isname(arg, OBJ_NAME(item)))
 	  return item;
   
-  return (0);
+  return 0;
 }
 
 sstring_t find_ex_description(char* word, const vector<extra_descr_data>& list)
@@ -610,13 +608,13 @@ void show_char_to_char(char_data *i,
 	if (IS_AFFECTED(i,AFF_SANCTUARY))
 	    act("     $n glows with a bright light.", 
 		FALSE, i, 0, ch, TO_VICT);
-	if (affected_by_spell(i, SPELL_FIRESHIELD) || 
+	if (i->affected_by_spell(SPELL_FIRESHIELD) || 
 	    IS_AFFECTED(i,AFF_FIRESHIELD)) 
 	    act("     $n is shrouded in flame.", FALSE, i, 0, ch, TO_VICT);
         if (IS_AFFECTED(i, AFF_ILLUSION))
             act("     $n flickers in and out of existence.",
 		FALSE,i,0,ch,TO_VICT);
-        if (affected_by_spell(i, SPELL_WEB))
+        if (i->affected_by_spell(SPELL_WEB))
             act("     $n is struggling in a mass of sticky webbing!",
 		FALSE,i,0,ch,TO_VICT);
 
@@ -687,7 +685,7 @@ void show_char_to_char(char_data *i,
 	    // Nicer inventory viewing for Imms - Smith
 	    list_obj_in_heap(i->carrying,ch);
 	}
-	else if (can_do(ch, SKILL_STEAL, true) && (ch != i))
+	else if (ch->can_do(SKILL_STEAL, true) && (ch != i))
 	{
 	    found = FALSE;
 	    ch->send_to_char
@@ -712,17 +710,16 @@ void show_char_to_char(char_data *i,
 }
 
 
-void list_char_in_room(CHARLIST& list, char_data *ch)
-{
+void char_data::list_char_in_room(CHARLIST& list) {
     char_data *cond_ptr[50];
     int k, cond_top, cond_tot[50], found=FALSE;  
   
     cond_top = 0; 
   
     CHAR_IN_CHARLIST(i, list)
-	if (ch!=i && !RIDDEN(i) &&
-	    (CAN_SEE(ch, i) ||
-	     (IS_AFFECTED(i, AFF_HIDE) && IS_AFFECTED(ch, AFF_SENSE_LIFE))))
+	if (this!=i && !RIDDEN(i) &&
+	    (CAN_SEE(this, i) ||
+	     (IS_AFFECTED(i, AFF_HIDE) && IS_AFFECTED(this, AFF_SENSE_LIFE))))
 	{
 	    if ((cond_top< 50) && !MOUNTED(i) && !IS_PC(i))
 	    {
@@ -744,7 +741,7 @@ void list_char_in_room(CHARLIST& list, char_data *ch)
 		    cond_top+=1;
 		}
 	    } else {
-		show_char_to_char(i,ch,0,1);
+		show_char_to_char(i,this,0,1);
 	    }
 	}
     END;
@@ -752,9 +749,9 @@ void list_char_in_room(CHARLIST& list, char_data *ch)
     if (cond_top) {
 	for (k=0; k<cond_top; k++) {
 	    if (cond_tot[k] > 1) {
-		show_char_to_char(cond_ptr[k],ch,0,cond_tot[k]);
+		show_char_to_char(cond_ptr[k],this,0,cond_tot[k]);
 	    } else {
-		show_char_to_char(cond_ptr[k],ch,0,1);
+		show_char_to_char(cond_ptr[k],this,0,1);
 	    }
 	}
     }
@@ -774,19 +771,18 @@ void list_char_to_char(char_list& list, char_data *ch, int)
 
 
 
-int can_see_linear(char_data *ch, char_data *targ, int *rng, int *dr) 
-{
+int char_data::can_see_linear(char_data *targ, int *rng, int *dr)  {
    int i, rm, max_range = 6, range = 0;
 
    for (i=0;i<6;i++) {
-      rm = ch->in_room;
+      rm = in_room;
       range = 0;
       while (range<max_range) {
          range++;
-         if (clearpath(ch, rm,i)) {
+         if (clearpath(rm,i)) {
             rm = real_roomp(rm)->dir_option[i]->to_room; 
 	    CHAR_IN_CHARLIST(spud, real_roomp(rm)->people)
-               if ((spud==targ)&&(CAN_SEE(ch,spud))) {
+               if ((spud==targ)&&(CAN_SEE(this,spud))) {
                   *rng = range;
                   *dr = i;
                   return i;
@@ -798,20 +794,19 @@ int can_see_linear(char_data *ch, char_data *targ, int *rng, int *dr)
    return -1;
 }
 
-char_data *get_char_linear(char_data *ch, const char *arg,
-				  int *rf, int *df)
 /* Returns direction if can see, -1 if not */
-{
+char_data* char_data::get_char_linear(const char *arg,
+				  int *rf, int *df) {
    int i, rm, max_range = 6, range = 0, n, n_sofar = 0;
 
    if (!(n = get_number(&arg))) return NULL;
 
    /* This routine counts folks in your room */
-   rm = ch->in_room;
+   rm = in_room;
    i = 0;
    range = 0;
    CHAR_IN_CHARLIST(spud, real_roomp(rm)->people)
-      if ((isname(arg, GET_IDENT(spud)))&&(CAN_SEE(ch,spud))) {
+      if ((isname(arg, GET_IDENT(spud)))&&(CAN_SEE(this,spud))) {
          n_sofar++;
          if (n_sofar==n) {
             *rf = range;
@@ -822,14 +817,14 @@ char_data *get_char_linear(char_data *ch, const char *arg,
    END;
   
    for (i=0;i<6;i++) {
-      rm = ch->in_room;
+      rm = in_room;
       range = 0;
       while (range<max_range) {
          range++;
-         if (clearpath(ch, rm,i)) {
+         if (clearpath(rm,i)) {
             rm = real_roomp(rm)->dir_option[i]->to_room; 
 	    CHAR_IN_CHARLIST(spud, real_roomp(rm)->people)
-               if ((isname(arg, GET_IDENT(spud)))&&(CAN_SEE(ch,spud))) {
+               if ((isname(arg, GET_IDENT(spud)))&&(CAN_SEE(this,spud))) {
                   n_sofar++;
                   if (n_sofar==n) {
                      *rf = range;
@@ -892,7 +887,7 @@ void do_scan(COMMAND_ARGS)
 	range = 0;
 	while (range<max_range) {
 	    range++;
-	    if (clearpath(ch, rm,i)) {
+	    if (ch->clearpath(rm,i)) {
 		rm = real_roomp(rm)->dir_option[i]->to_room;
 		CHAR_IN_CHARLIST(spud, real_roomp(rm)->people)
 		    if (spud!=ch && CAN_SEE(ch, spud)) {
@@ -931,7 +926,7 @@ void do_farlook(COMMAND_ARGS)
 	ch->send_to_char("Who is it you wish to look for?\n\r"); 
 	return;
    }
-   targ = get_char_linear(ch,arg1,&rng,&dr);
+   targ = ch->get_char_linear(arg1,&rng,&dr);
    if (!targ) 
        ch->send_to_char("You peer around, but can't find anyone of that description.\n\r");
    else if(rng == 0) 
@@ -971,7 +966,7 @@ void do_look(COMMAND_ARGS)
 	     && !IS_AFFECTED(ch, AFF_TRUE_SIGHT)) {
 	ch->send_to_char("It is very dark in here...\n\r");
 	if (IS_AFFECTED(ch, AFF_INFRAVISION)) {
-	    list_char_in_room(rp->people, ch);
+	    ch->list_char_in_room(rp->people);
 	}
     } else {
 	only_argument(argument, arg1);
@@ -1024,7 +1019,7 @@ void do_look(COMMAND_ARGS)
 			       ch->in_room);
 		}
 		else
-		    look_room(ch, rp);
+		    ch->look_room(rp);
 	    }
 	    else if (exitdata) 
 	    {
@@ -1113,7 +1108,7 @@ void do_look(COMMAND_ARGS)
 		    {
 			bool show = true;
 
-			if(cmd == 449 && can_do(ch, SKILL_SPY, true))
+			if(cmd == 449 && ch->can_do(SKILL_SPY, true))
 			{
 			    if(number(1, 100) < ch->skills[SKILL_SPY].learned)
 				show = false;
@@ -1203,7 +1198,7 @@ void do_look(COMMAND_ARGS)
 	/* look ''		*/ 
 	case 8 : 
 	{
-	    look_room(ch, rp);
+	    ch->look_room(rp);
 	}
 	break;
       
@@ -1226,7 +1221,7 @@ void do_look(COMMAND_ARGS)
 	    ch->send_to_char(rp->description);
 
 	    list_obj_in_room(rp->contents, ch);
-	    list_char_in_room(rp->people, ch);
+	    ch->list_char_in_room(rp->people);
       
 	}
 	break;
@@ -1234,25 +1229,24 @@ void do_look(COMMAND_ARGS)
     }
 }
 
-void look_room(char_data* ch, room_data* rp)
-{
+void char_data::look_room(room_data* rp) {
     char buf[256];
     int door, numberofexits = 0;
     room_direction_data	*exitdata;
 
-    ch->send_to_char(rp->name);
-    if (IS_IMMORTAL(ch)) {
-	print_ch(ch, " [%d]\n\r", rp->number); /* rm #'s */
-	print_ch(ch, "Sector: %s\n\r", sector_types[rp->sector_type]);
-	ch->send_to_char("Roomflags: ");
+    send_to_char(rp->name);
+    if (IS_IMMORTAL(this)) {
+	print_ch(this, " [%d]\n\r", rp->number); /* rm #'s */
+	print_ch(this, "Sector: %s\n\r", sector_types[rp->sector_type]);
+	send_to_char("Roomflags: ");
 	sprintbit((long) rp->room_flags, room_bits, buf);
-	ch->send_to_char(buf);
+	send_to_char(buf);
     }
-    ch->send_to_char("\n\r");
-    if (!IS_SET(ch->flags, PLR_BRIEF))
-	ch->send_to_char(rp->description);
+    send_to_char("\n\r");
+    if (!IS_SET(flags, PLR_BRIEF))
+	send_to_char(rp->description);
 
-    if(IS_SET(ch->flags, PLR_AUTOEXIT))
+    if(IS_SET(flags, PLR_AUTOEXIT))
     {
 	*buf = '\0';
 	for (door = 0; door <= 5; door++) {
@@ -1260,36 +1254,39 @@ void look_room(char_data* ch, room_data* rp)
 	    if (exitdata) {
 		if (exitdata->to_room != NOWHERE &&
 		    (!IS_SET(exitdata->exit_info, EX_SECRET) ||
-		     !IS_SET(exitdata->exit_info, EX_CLOSED)))
+		     !IS_SET(exitdata->exit_info, EX_CLOSED) ||
+		     !IS_IMMORTAL(this)))
 		{
 		    if(numberofexits++ == 0)
-			print_ch(ch, "%sExits:", UseColor(ch, ANSI_ORANGE));
+			print_ch(this, "%sExits:", UseColor(this, ANSI_ORANGE));
 		    
-		    print_ch(ch, "  %s%s", 
+		    print_ch(this, "  %s%s%s", 
 			     dirs[door],
 			     IS_SET(exitdata->exit_info, EX_CLOSED)
-			     ? " (closed)" : "");
+			     ? " (closed)" : "",
+			     IS_SET(exitdata->exit_info, EX_CLOSED)&&IS_SET(exitdata->exit_info, EX_SECRET)
+			     ? " (secret)" : "");
 		}
 	    }
 	}
-	ch->send_to_char("\n\r");
+	send_to_char("\n\r");
 	if (numberofexits>0) {
-	    if (CheckColor(ch))
-		ch->send_to_char(ANSI_NORMAL);
+	    if (CheckColor(this))
+		send_to_char(ANSI_NORMAL);
 	}
 	else {
-	    if (CheckColor(ch)) {
-		ch->send_to_char(ANSI_RED);
-		ch->send_to_char("Exits: none!\n\r");
-		ch->send_to_char(ANSI_NORMAL);
+	    if (CheckColor(this)) {
+		send_to_char(ANSI_RED);
+		send_to_char("Exits: none!\n\r");
+		send_to_char(ANSI_NORMAL);
 	    }
 	    else
-		ch->send_to_char("Exits: none!\n\r");
+		send_to_char("Exits: none!\n\r");
 	}
     }
       
-    list_obj_in_room(rp->contents, ch);
-    list_char_in_room(rp->people, ch);
+    list_obj_in_room(rp->contents, this);
+    list_char_in_room(rp->people);
 }
 
 
@@ -2771,7 +2768,9 @@ void do_last(COMMAND_ARGS)
 	
 	if(!(target = get_player(ch, name)))
 	{
-	    if(!(target = LoadChar(NULL, name, READ_PLAYER)))
+	    target = new char_data;
+	    // LoadChar deletes target it if not valid.
+	    if(!(target = target->LoadChar(name, READ_PLAYER)))
 	    {
 		print_ch(ch, "%s: No Such Player\n\r", name);
 		continue;
@@ -2930,9 +2929,9 @@ void delete_player(const char* name, char_data* ch)
 	    true, ch, NULL, NULL, TO_ROOM);
 	ch->send_to_char("You have been deleted.\n\r");
 
-	remove_char_from_legend_list(ch);
-	remove_char_from_hero_list(ch);
-	extract_char(ch);
+	ch->remove_char_from_legend_list();
+	ch->remove_char_from_hero_list();
+	ch->extract_char();
     }
 }
 

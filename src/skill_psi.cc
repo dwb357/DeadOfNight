@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:06 $
-*  $Revision: 1.53.2.1.2.1 $
+*  $Date: 2001/12/27 15:49:13 $
+*  $Revision: 1.53.2.1.2.2 $
 */
 #include "config.h"
 
@@ -66,10 +66,10 @@ void do_hypnosis (COMMAND_ARGS)
 {
     char_data *victim;
     
-    if (!can_do(ch, SKILL_HYPNOSIS, FALSE))
+    if (!ch->can_do(SKILL_HYPNOSIS, FALSE))
 	return;
 
-    if (!(victim=set_target(ch, argument, SKILL_HYPNOSIS)))
+    if (!(victim=ch->set_target(argument, SKILL_HYPNOSIS)))
 	return;
 
     if (circle_follow(victim, ch)) {
@@ -94,11 +94,11 @@ void do_hypnosis (COMMAND_ARGS)
     if(ch->check_peaceful("It's way to serene here for that.\n\r"))
 	return;
   
-    charge_mana(ch, SKILL_HYPNOSIS, TRUE);
+    ch->charge_mana(SKILL_HYPNOSIS, TRUE);
 
-    if(NewSkillSave(ch, victim, SKILL_HYPNOSIS, 0, IMM_CHARM | IMM_PSIONIC))
+    if(ch->NewSkillSave(victim, SKILL_HYPNOSIS, 0, IMM_CHARM | IMM_PSIONIC))
     {
-	if(!NewSkillSave(victim, ch, 0, 0, 0))
+	if(!victim->NewSkillSave(ch, 0, 0, 0))
 	{
 	    act ("$n fails to hypnotize a now angry $N!",
 		 TRUE,ch,0,victim,TO_ROOM);
@@ -106,7 +106,7 @@ void do_hypnosis (COMMAND_ARGS)
 		 TRUE,ch,0,victim,TO_VICT);
 	    act ("You fail to hypnotize a now angry $N!",
 		 TRUE,ch,0,victim,TO_CHAR);
-	    AddHated(victim, ch);
+	    victim->AddHated(ch);
 	    if (!victim->fighting)
 		ch->StartFight(victim, 0, true);
 	}
@@ -124,7 +124,7 @@ void do_hypnosis (COMMAND_ARGS)
 	act ("You are hypnotized by $n.",TRUE,ch,0,victim,TO_VICT);
 	act ("You hypnotize $N.",TRUE,ch,0,victim,TO_CHAR);
 
-	MakeCharmed(ch, victim, GET_MAX_LEVEL(ch), SKILL_HYPNOSIS, 0, FALSE);
+	ch->MakeCharmed(victim, GET_MAX_LEVEL(ch), SKILL_HYPNOSIS, 0, FALSE);
     }
 
     WAIT_STATE(ch,PULSE_VIOLENCE);
@@ -133,7 +133,7 @@ void do_hypnosis (COMMAND_ARGS)
  
 void do_meditation (COMMAND_ARGS)
 {
-    if (!can_do(ch, SKILL_MEDITATE, FALSE))
+    if (!ch->can_do(SKILL_MEDITATE, FALSE))
 	return;
 
     if(GET_COND(ch, THIRST) == 0 ||
@@ -173,7 +173,7 @@ void do_scry (COMMAND_ARGS)
     int location,old_location;
     room_data *rp;
 
-    if (!can_do(ch, SKILL_SCRY, FALSE))
+    if (!ch->can_do(SKILL_SCRY, FALSE))
 	return;
 
     only_argument(argument,target_name);
@@ -199,13 +199,13 @@ void do_scry (COMMAND_ARGS)
  
     if (dice(1,101) > ch->skills[SKILL_SCRY].learned) {
 	ch->send_to_char("You cannot open a window at this time.\n\r");
-	charge_mana(ch, SKILL_SCRY, FALSE);
+	ch->charge_mana(SKILL_SCRY, FALSE);
 	if(IS_PC(ch))
 	    LearnFromMistake(ch, SKILL_SCRY, 0);
     } else {
-	charge_mana(ch, SKILL_SCRY, TRUE);
+	ch->charge_mana(SKILL_SCRY, TRUE);
 	ch->send_to_char("You close your eyes and envision your target...\n\r");
-	look_room(ch, rp);
+	ch->look_room(rp);
     }
     WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
@@ -216,10 +216,10 @@ void do_thought_fortress (COMMAND_ARGS)
   long apply=APPLY_RESIST;
   char_data *target;
 
-  if (!can_do(ch, SKILL_THOUGHT_FORTRESS, FALSE))
+  if (!ch->can_do(SKILL_THOUGHT_FORTRESS, FALSE))
     return;
 
-  if (!(target=set_target(ch, argument, SKILL_THOUGHT_FORTRESS))) 
+  if (!(target=ch->set_target(argument, SKILL_THOUGHT_FORTRESS))) 
     return;
 
   if(IsImmune(target, IMM_PSIONIC)) {
@@ -233,9 +233,9 @@ void do_thought_fortress (COMMAND_ARGS)
   if(ch == target)
     leech = 5;
 
-  if(affected_by_spell(target, SKILL_THOUGHT_FORTRESS) && 
+  if(target->affected_by_spell(SKILL_THOUGHT_FORTRESS) && 
      IsResist(target, IMM_PSIONIC)) {
-      affect_from_char(target, SKILL_THOUGHT_FORTRESS);
+      target->affect_from_char(SKILL_THOUGHT_FORTRESS);
       if(ch == target)
         leech = 30;
       else
@@ -252,9 +252,9 @@ void do_thought_fortress (COMMAND_ARGS)
      act("Your psionic energy is lost and your defenses disipate",TRUE,ch,0,target,TO_CHAR);
      act("$n suddenly exhales and gets a look of frustration on $s face.",TRUE,ch,0,target,TO_ROOM);
      LearnFromMistake(ch, SKILL_THOUGHT_FORTRESS, 0);
-     charge_mana(ch, SKILL_THOUGHT_FORTRESS, FALSE);
+     ch->charge_mana(SKILL_THOUGHT_FORTRESS, FALSE);
    } else { 
-      charge_mana(ch, SKILL_THOUGHT_FORTRESS, TRUE);
+      ch->charge_mana(SKILL_THOUGHT_FORTRESS, TRUE);
       MakeAffect(ch, target, SPELL_TYPE_SPELL, SKILL_THOUGHT_FORTRESS, 
 		 3, leech, apply, IMM_PSIONIC, 0, APPLY_LAST);
 
@@ -286,13 +286,13 @@ void do_adrenalize (COMMAND_ARGS)
 {
   char_data *target;
 
-  if (!can_do(ch, SKILL_ADRENALIZE, FALSE))
+  if (!ch->can_do(SKILL_ADRENALIZE, FALSE))
     return;
 
-  if (!(target=set_target(ch, argument, SKILL_ADRENALIZE)))
+  if (!(target=ch->set_target(argument, SKILL_ADRENALIZE)))
     return;
 
-  if(affected_by_spell(target, SKILL_ADRENALIZE))
+  if(target->affected_by_spell(SKILL_ADRENALIZE))
   {
     if (ch==target)
       ch->send_to_char("You are already adrenalized.\n\r");
@@ -304,10 +304,10 @@ void do_adrenalize (COMMAND_ARGS)
   if (ch->skills[SKILL_ADRENALIZE].learned < dice (1,101)) {
     act("You try to adrenalize but fail.",FALSE,ch,0,0,TO_CHAR);
     act("$n gets an intense look on their face for a moment and then exhales in frustration.",TRUE,ch,0,0,TO_ROOM);
-    charge_mana(ch, SKILL_ADRENALIZE, FALSE);
+    ch->charge_mana(SKILL_ADRENALIZE, FALSE);
     LearnFromMistake(ch, SKILL_ADRENALIZE, 0);
   } else {
-    charge_mana(ch, SKILL_ADRENALIZE, TRUE);
+    ch->charge_mana(SKILL_ADRENALIZE, TRUE);
 
     MakeAffect(ch, target, SPELL_TYPE_SPELL, SKILL_ADRENALIZE, 0, 4,
 	       APPLY_HITNDAM, GET_MAX_LEVEL(ch)/10, 0, APPLY_LAST);
@@ -330,10 +330,10 @@ void do_levitate (COMMAND_ARGS)
 {
   char_data *target;
 
-  if (!can_do(ch, SKILL_LEVITATE, FALSE))
+  if (!ch->can_do(SKILL_LEVITATE, FALSE))
     return;
 
-  if (!(target=set_target(ch, argument, SKILL_LEVITATE)))
+  if (!(target=ch->set_target(argument, SKILL_LEVITATE)))
     return;
 
   if (IS_AFFECTED(target, AFF_FLYING)) {
@@ -347,9 +347,9 @@ void do_levitate (COMMAND_ARGS)
   if (ch->skills[SKILL_LEVITATE].learned<number(1,101)) {
     ch->send_to_char("You try to levitate but fail.\n\r");
     act("$n attempts to levitate but fails.",TRUE,ch,0,0,TO_ROOM);
-    charge_mana(ch, SKILL_LEVITATE, FALSE);
+    ch->charge_mana(SKILL_LEVITATE, FALSE);
   } else {
-    charge_mana(ch, SKILL_LEVITATE, TRUE);
+    ch->charge_mana(SKILL_LEVITATE, TRUE);
     ch->send_to_char("You concentrate intensely for a moment...\n\r");
     act("$n concentrates intensely for a moment...",TRUE,ch,0,0,TO_ROOM);
     target->send_to_char("You slowly levitate above the ground.\n\r");
@@ -363,7 +363,7 @@ void do_levitate (COMMAND_ARGS)
 
 void do_invisibility (COMMAND_ARGS)
 {
-  if (!can_do(ch, SKILL_INVIS, FALSE))
+  if (!ch->can_do(SKILL_INVIS, FALSE))
     return;
 
   if (IS_AFFECTED(ch, AFF_INVISIBLE)) {
@@ -374,9 +374,9 @@ void do_invisibility (COMMAND_ARGS)
   if (ch->skills[SKILL_INVIS].learned<number(1,101)) {
     ch->send_to_char("You try to vanish but only fade for a moment.\n\r");
     act("$n attempts to vanish, but only fades for a moment.",TRUE,ch,0,0,TO_ROOM);
-    charge_mana(ch, SKILL_INVIS, FALSE);
+    ch->charge_mana(SKILL_INVIS, FALSE);
   } else {
-    charge_mana(ch, SKILL_INVIS, TRUE);
+    ch->charge_mana(SKILL_INVIS, TRUE);
     act ("$n suddenly vanishes from sight!",TRUE,ch,0,0,TO_ROOM);
     ch->send_to_char("You fade from everyone's sight.\n\r");
     MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_INVIS, 0, 1,
@@ -391,7 +391,7 @@ void do_canibalize (COMMAND_ARGS)
     int hit_points,mana_points;
     const char* next = argument;
 
-    if (!can_do(ch, SKILL_CANIBALIZE, FALSE))
+    if (!ch->can_do(SKILL_CANIBALIZE, FALSE))
 	return;
 
     if((hit_points = strtol(argument, (char**) &next, 10)) <= 0)
@@ -410,7 +410,7 @@ void do_canibalize (COMMAND_ARGS)
     }
 
     mana_points = hit_points / 2;
-    if(HowManyClasses(ch) > 1)
+    if(ch->HowManyClasses() > 1)
 	mana_points = mana_points * 2 / 3;
 
     if((GET_MANA(ch)+mana_points) > (GET_MAX_MANA(ch)))
@@ -419,7 +419,7 @@ void do_canibalize (COMMAND_ARGS)
 	return;
     }
 
-    use_hp(ch, hit_points);
+    ch->use_hp(hit_points);
 
     if (ch->skills[SKILL_CANIBALIZE].learned < dice(1,101)) 
     {
@@ -429,7 +429,7 @@ void do_canibalize (COMMAND_ARGS)
     else
     {
 	ch->send_to_char("You successfully convert your stamina to Mental power.\n\r");
-	use_mana(ch, -mana_points);
+	ch->use_mana(-mana_points);
     }
 
     WAIT_STATE(ch,PULSE_VIOLENCE*2);
@@ -437,7 +437,7 @@ void do_canibalize (COMMAND_ARGS)
  
 void do_illusionary_shroud(COMMAND_ARGS)
 {
-    if (!can_do(ch, SKILL_ILLUSIONARY_SHROUD, FALSE))
+    if (!ch->can_do(SKILL_ILLUSIONARY_SHROUD, FALSE))
 	return; 
 
     if (IS_AFFECTED(ch, AFF_ILLUSION)) {
@@ -445,7 +445,7 @@ void do_illusionary_shroud(COMMAND_ARGS)
 	return;
     }
 
-    charge_mana(ch, SKILL_ILLUSIONARY_SHROUD, FALSE);
+    ch->charge_mana(SKILL_ILLUSIONARY_SHROUD, FALSE);
 
     if (ch->skills[SKILL_ILLUSIONARY_SHROUD].learned < number(1,101)) {
 	ch->send_to_char("You blink in and out of reality for a moment but it does not last.\n\r");
@@ -465,7 +465,7 @@ void do_phantasmal_killer (COMMAND_ARGS)
 {
   char_data *killer;
 
-  if(!can_do(ch,SKILL_PHANTASMAL, FALSE))
+  if(!ch->can_do(SKILL_PHANTASMAL, FALSE))
     return;
 
   if(!CountFollowers(ch, NULL))
@@ -473,11 +473,11 @@ void do_phantasmal_killer (COMMAND_ARGS)
 
   if (ch->skills[SKILL_PHANTASMAL].learned<dice(1,101)) {
     ch->send_to_char("You attempt to summon a ghost but you fail.\n\r");
-    charge_mana(ch, SKILL_PHANTASMAL, FALSE);
+    ch->charge_mana(SKILL_PHANTASMAL, FALSE);
     if(IS_PC(ch))
     LearnFromMistake(ch, SKILL_PHANTASMAL, 0);
   } else {
-    charge_mana(ch, SKILL_PHANTASMAL, TRUE);
+    ch->charge_mana(SKILL_PHANTASMAL, TRUE);
     if(!(killer=make_mobile(MOB_KILLER, VIRTUAL))) {
       log ("screwup in phantasmal killer.");
       ch->send_to_char("This skill is experiencing technical difficulty.\n\r");
@@ -489,7 +489,7 @@ void do_phantasmal_killer (COMMAND_ARGS)
     act ("You've summoned $N from the spirit world!\n\r",FALSE,ch,0,killer,TO_CHAR);
     act ("$n summons $N from the spirit world!",TRUE,ch,0,killer,TO_ROOM);
 
-    MakeCharmed(ch, killer, GET_MAX_LEVEL(ch), SKILL_PHANTASMAL, -4, TRUE);
+    ch->MakeCharmed(killer, GET_MAX_LEVEL(ch), SKILL_PHANTASMAL, -4, TRUE);
 
     killer->hitroll = 
 	killer->damroll = (GET_MAX_LEVEL(ch) + 4) / 5;
@@ -498,8 +498,8 @@ void do_phantasmal_killer (COMMAND_ARGS)
     killer->mult_att = min((GET_MAX_LEVEL(ch) + 9) / 10, 6);
     killer->exp = 0;
     killer->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
-    SET_MAX_LEVEL(killer);
-    SET_MOB_LEVEL(killer);
+    killer->SET_MAX_LEVEL();
+    killer->SET_MOB_LEVEL();
     killer->SetRacialAttribs();
     // they ain't got no mana so they can't be drained
     killer->max_mana -= GET_MAX_MANA(killer);
@@ -513,10 +513,10 @@ void do_drain_mana(COMMAND_ARGS)
   int dam, mana_before, mana_diff;
   char_data *target;
 
-  if (!can_do(ch, SKILL_DRAIN_MANA, FALSE))
+  if (!ch->can_do(SKILL_DRAIN_MANA, FALSE))
     return;
 
-  if (!(target=set_target(ch, argument, SKILL_DRAIN_MANA)))
+  if (!(target=ch->set_target(argument, SKILL_DRAIN_MANA)))
     return;
 
   if(!ch->StartFight(target, 1, false))
@@ -525,7 +525,7 @@ void do_drain_mana(COMMAND_ARGS)
   dam = PsiDamageSave(ch, target, dice(GET_MAX_LEVEL(ch), 2));
 
   mana_before=GET_MANA(target);
-  use_mana(target, dam);
+  target->use_mana(dam);
   mana_diff=mana_before-GET_MANA(target);
 
   act("$n suddenly stares at you with an insane look!",TRUE,ch,0,target,TO_VICT);
@@ -538,7 +538,7 @@ void do_drain_mana(COMMAND_ARGS)
     act("You drain precious mana from $N!",FALSE,ch,0,target,TO_CHAR);
     act("You scream in pain as $n drains raw mana from you!",TRUE,ch,0,target,TO_VICT);
     do_action(target,"",32);
-    use_mana(ch, -mana_diff / 2);
+    ch->use_mana(-mana_diff / 2);
   }
 
   WAIT_STATE(ch, 4);
@@ -546,7 +546,7 @@ void do_drain_mana(COMMAND_ARGS)
 
 void do_great_sight(COMMAND_ARGS)
 {
-  if (!can_do(ch, SKILL_GREAT_SIGHT, FALSE))
+  if (!ch->can_do(SKILL_GREAT_SIGHT, FALSE))
     return;
 
   if (IS_AFFECTED(ch, AFF_GREAT_SIGHT)) {
@@ -557,11 +557,11 @@ void do_great_sight(COMMAND_ARGS)
   if (ch->skills[SKILL_GREAT_SIGHT].learned < dice (1,101)) {
     act("You try to achieve great sight but fail.",FALSE,ch,0,0,TO_CHAR);
     act("$n's eyes flare brightly for a moment but then fade.",TRUE,ch,0,0,TO_ROOM);
-    charge_mana(ch, SKILL_GREAT_SIGHT, FALSE);
+    ch->charge_mana(SKILL_GREAT_SIGHT, FALSE);
     if(IS_PC(ch))
     LearnFromMistake(ch, SKILL_GREAT_SIGHT, 0);
   } else {
-    charge_mana(ch, SKILL_GREAT_SIGHT, TRUE);
+    ch->charge_mana(SKILL_GREAT_SIGHT, TRUE);
     act("Your eyes flare brightly as you achieve great sight.",FALSE,ch,0,0,TO_CHAR);
     act("$n's eyes flare brightly for a moment!",TRUE,ch,0,0,TO_ROOM);
     MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_GREAT_SIGHT, 
@@ -574,10 +574,10 @@ void do_great_sight(COMMAND_ARGS)
 
 void do_spell_shield (COMMAND_ARGS)
 {
-  if (!can_do(ch, SKILL_SPELL_SHIELD, FALSE))
+  if (!ch->can_do(SKILL_SPELL_SHIELD, FALSE))
     return;
  
-  if (affected_by_spell(ch,SKILL_SPELL_SHIELD)) {
+  if (ch->affected_by_spell(SKILL_SPELL_SHIELD)) {
     ch->send_to_char("You already have spell shield in operation.\n\r");
     return;
   }
@@ -586,9 +586,9 @@ void do_spell_shield (COMMAND_ARGS)
     ch->send_to_char("You failed to errect a spell barrier!\n\r");
     if(IS_PC(ch))
     LearnFromMistake(ch, SKILL_SPELL_SHIELD, 0);
-    charge_mana(ch, SKILL_SPELL_SHIELD, FALSE);
+    ch->charge_mana(SKILL_SPELL_SHIELD, FALSE);
   } else {
-    charge_mana(ch, SKILL_SPELL_SHIELD, TRUE);
+    ch->charge_mana(SKILL_SPELL_SHIELD, TRUE);
     ch->send_to_char("You erect a transparent anti-magic sphere about your person.\n\r");
     act("$n is suddenly surrounded by a transparent globe of mental force!",TRUE,ch,0,0,TO_ROOM);
 
@@ -643,7 +643,7 @@ void do_gateway(COMMAND_ARGS)
     else
 	skill=SKILL_GREATER_GATE;
 
-    if (!can_do(ch, skill, FALSE))
+    if (!ch->can_do(skill, FALSE))
 	return;
 
     only_argument(argument,tar_name);
@@ -660,7 +660,7 @@ void do_gateway(COMMAND_ARGS)
     if(!travel_check(ch, target))
     {
 	ch->send_to_char("An unseen force prevents you from opening a gateway.\n\r");
-	charge_mana(ch, skill, FALSE);
+	ch->charge_mana(skill, FALSE);
 	return;
     }
 
@@ -672,7 +672,7 @@ void do_gateway(COMMAND_ARGS)
 	act("$n throws their arms down in exasperation..",TRUE,ch,0,0,TO_ROOM);
 	if(IS_PC(ch))
 	    LearnFromMistake(ch, skill, 0);
-	charge_mana(ch, skill, FALSE);
+	ch->charge_mana(skill, FALSE);
 	return;
     }
 
@@ -682,7 +682,7 @@ void do_gateway(COMMAND_ARGS)
 	return;
     }
 
-    charge_mana(ch, skill, TRUE);
+    ch->charge_mana(skill, TRUE);
 
     ProcInList(gate1->specials, (void*) gate_proc)->extra = skill;
     ProcInList(gate2->specials, (void*) gate_proc)->extra = skill;
@@ -728,10 +728,10 @@ void do_psi_attack (COMMAND_ARGS)
               break;
   }
 
-  if (!can_do(ch, skill, FALSE))
+  if (!ch->can_do(skill, FALSE))
     return;
 
-  if (!(victim=set_target(ch, argument, skill)))
+  if (!(victim=ch->set_target(argument, skill)))
     return;
 
   if(!ch->StartFight(victim, 1, false))
@@ -741,7 +741,7 @@ void do_psi_attack (COMMAND_ARGS)
   act("$n stares at you intensely for a moment...",TRUE,ch,0,victim,TO_VICT);
   act("$n stares intensely at $N for a moment...",TRUE,ch,0,victim,TO_ROOM);
 
-  charge_mana(ch, skill, TRUE);
+  ch->charge_mana(skill, TRUE);
   if (number(1,101) > ch->skills[skill].learned) {
     LearnFromMistake(ch, skill, 0);
     dam=0;
@@ -776,7 +776,7 @@ void do_psi_attack (COMMAND_ARGS)
           act("$N suddenly grabs $S head in pain!",TRUE,ch,0,victim,TO_ROOM);
         else
           act("$N suddenly crumples to the ground, $S body convulsing",TRUE,ch,0,victim,TO_ROOM);
-        stun_opponent(ch, victim, SKILL_PSIONIC_BLAST, 0, IMM_PSIONIC);
+        ch->stun_opponent(victim, SKILL_PSIONIC_BLAST, 0, IMM_PSIONIC);
       } else if(IsResist(victim, IMM_PSIONIC)) {
         act("$N grunts as $S deflects your attack.",TRUE,ch,0,victim,TO_CHAR);
         if(IsHumanoid(victim))
@@ -785,10 +785,10 @@ void do_psi_attack (COMMAND_ARGS)
           act("$N shivers for a moment...",TRUE,ch,0,victim,TO_ROOM);
       } else if(IsSusc(victim, IMM_PSIONIC)) {
         do_action(victim,"",32);
-        stun_opponent(ch, victim, SKILL_PSIONIC_BLAST, 0, IMM_PSIONIC);
+        ch->stun_opponent(victim, SKILL_PSIONIC_BLAST, 0, IMM_PSIONIC);
       } else {
         do_action(victim,"",272);
-        stun_opponent(ch, victim, SKILL_PSIONIC_BLAST, 0, IMM_PSIONIC);
+        ch->stun_opponent(victim, SKILL_PSIONIC_BLAST, 0, IMM_PSIONIC);
       }
     }
   }      
@@ -800,10 +800,10 @@ void do_brainstorm (COMMAND_ARGS)
   
     int dam;
 
-    if (!can_do(ch, SKILL_BRAINSTORM, FALSE))
+    if (!ch->can_do(SKILL_BRAINSTORM, FALSE))
 	return;
 
-    charge_mana(ch, SKILL_BRAINSTORM, TRUE);
+    ch->charge_mana(SKILL_BRAINSTORM, TRUE);
 
     if (number(1,101)>ch->skills[SKILL_BRAINSTORM].learned) {
 	if(IS_PC(ch))

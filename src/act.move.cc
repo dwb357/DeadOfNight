@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:03 $
-*  $Revision: 1.69.2.2.2.1 $
+*  $Date: 2001/12/27 15:49:10 $
+*  $Revision: 1.69.2.2.2.2 $
  ************************************************************************* */
 
 #include "config.h"
@@ -50,51 +50,51 @@ void NotLegalMove(char_data *ch)
 }
 
 
-int ValidMove(char_data *ch, int cmd) 
-{
+int char_data::ValidMove(int cmd)  {
     room_direction_data	*exitp;
 
-    exitp = EXIT(real_roomp(ch->in_room), cmd);
+    exitp = EXIT(real_roomp(in_room), cmd);
 
-    if (affected_by_spell(ch, SPELL_WEB)) {
-	if (!saves_spell(ch, SAVING_PARA, 0)) {
-	    ch->send_to_char("You are entrapped in sticky webs!\n\r");
-	    WAIT_STATE(ch, PULSE_VIOLENCE);
-	    return(FALSE);
-	} else {
-	    affect_from_char(ch, SPELL_WEB);
-	    ch->send_to_char("You pull free from the sticky webbing!\n\r");
+    if (affected_by_spell(SPELL_WEB)) {
+	if (!saves_spell(this, SAVING_PARA, 0)) {
+	    send_to_char("You are entrapped in sticky webs!\n\r");
+	    WAIT_STATE(this, PULSE_VIOLENCE);
+	    return FALSE;
+	} 
+	else {
+	    affect_from_char(SPELL_WEB);
+	    send_to_char("You pull free from the sticky webbing!\n\r");
 	}
     }
     char_data* horse;
-    if ( (horse = FindChar(MOUNTED(ch)))) {
+    if ((horse = FindChar(MOUNTED(this)))) {
 	if (GET_POS(horse) < POSITION_STANDING) {
-	    ch->send_to_char("Your mount must be standing.\n\r");
-	    return(FALSE);
+	    send_to_char("Your mount must be standing.\n\r");
+	    return FALSE;
 	}
-	if (ch->in_room != horse->in_room) {
-	    Dismount(ch, POSITION_STANDING);
+	if (in_room != horse->in_room) {
+	    Dismount(POSITION_STANDING);
 	}
     }
 
     if (!exit_ok(exitp,NULL)) {
-	NotLegalMove(ch);
-	return(FALSE);
+	NotLegalMove(this);
+	return FALSE;
     }
 
     if (IS_SET(exitp->exit_info, EX_CLOSED) &&
-	(!IS_SET(ch->mob_act, ACT_LIQUID) || 
+	(!IS_SET(mob_act, ACT_LIQUID) || 
 	 IS_SET(exitp->exit_info, EX_SECRET)))
     {
 	if(IS_SET(exitp->exit_info, EX_SECRET))
-	    NotLegalMove(ch);
+	    NotLegalMove(this);
 	else if(exitp->keyword)
-	    print_ch(ch, "The %s seems to be closed.\n\r",
+	    print_ch(this, "The %s seems to be closed.\n\r",
 		     fname(exitp->keyword));
 	else
-	    ch->send_to_char("The door seems to be closed.\n\r");
+	    send_to_char("The door seems to be closed.\n\r");
       
-	return(FALSE);
+	return FALSE;
     }
 
     room_data *rp = real_roomp(exitp->to_room);
@@ -102,110 +102,109 @@ int ValidMove(char_data *ch, int cmd)
     if(!rp)
     {
 	print_log("bogus exit %s from %d to %d",
-		  dirs[cmd], ch->in_room, exitp->to_room);
+		  dirs[cmd], in_room, exitp->to_room);
 	return FALSE;
     }
   
-    if((IsUndead(ch) || IsVampire(ch)) && IS_SET(rp->room_flags, SACRED))
+    if((IsUndead(this) || IsVampire(this)) && IS_SET(rp->room_flags, SACRED))
     {
-	ch->send_to_char("You shrink away from the holy ground\n\r");
+	send_to_char("You shrink away from the holy ground\n\r");
 	return FALSE;
     }
   
-    if (IS_SET(rp->room_flags, IMMORT_RM) && !IS_GOD(ch))
+    if (IS_SET(rp->room_flags, IMMORT_RM) && !IS_GOD(this))
     {
-	ch->send_to_char("Who do you think you are, an Immortal?\n\r");
-	return(FALSE);
+	send_to_char("Who do you think you are, an Immortal?\n\r");
+	return FALSE;
     }
 
-    if (IS_SET(rp->room_flags, GOD_RM) && (GET_TRUST(ch) < TRUST_LORD)) 
+    if (IS_SET(rp->room_flags, GOD_RM) && (GET_TRUST(this) < TRUST_LORD)) 
     {
-	ch->send_to_char("Who do you think you are, a Lord?\n\r");
-	return(FALSE);
+	send_to_char("Who do you think you are, a Lord?\n\r");
+	return FALSE;
     }     
 
     if (IS_SET(rp->room_flags, TUNNEL) && 
 	MobCountInRoom(rp) > rp->moblim &&
-	!IS_IMMORTAL(ch))
+	!IS_IMMORTAL(this))
     {
-	ch->send_to_char("Sorry, there is no room to get in there.\n\r");
-	return(FALSE);
+	send_to_char("Sorry, there is no room to get in there.\n\r");
+	return FALSE;
     }
 
-    if(MOUNTED(ch) && (IS_SET(rp->room_flags, INDOORS) ||
+    if(MOUNTED(this) && (IS_SET(rp->room_flags, INDOORS) ||
 		       IS_SET(rp->room_flags, DEATH)))
     {
-	ch->send_to_char("Your mount refuses to go that way.\n\r");
-	return(FALSE);
+	send_to_char("Your mount refuses to go that way.\n\r");
+	return FALSE;
     }
     
-    if (IS_SET(ch->mob_act, ACT_HUGE) &&
+    if (IS_SET(mob_act, ACT_HUGE) &&
 	IS_SET(rp->room_flags, INDOORS) &&
 	!IS_SET(rp->room_flags, LARGE_RM)) {
-	ch->send_to_char("Sorry, but you are much too big to fit in there.\n\r");
-	return(FALSE);
+	send_to_char("Sorry, but you are much too big to fit in there.\n\r");
+	return FALSE;
     } 
 
-    return(TRUE);
+    return TRUE;
 }
 
-int RawMove(char_data *ch, int dir)
-{
+int char_data::RawMove(int dir) {
     int need_movement, new_r, x;
     bool has_boat;
     room_data *from_here, *to_here;
     char_data* mount;
 
-    if(IS_SET(ch->mob_act, ACT_IMMOBILE))
+    if(IS_SET(mob_act, ACT_IMMOBILE))
 	return false;
 
-    if (special(ch, dir+1, ""))	/* Check for special routines(North is 1)*/
-	return(FALSE);
+    if (special(dir+1, ""))	/* Check for special routines(North is 1)*/
+	return FALSE;
   
-    if (!ValidMove(ch, dir)) {
-	return(FALSE); 
+    if (!ValidMove(dir)) {
+	return FALSE; 
     }
   
-    char_data* master = FindChar(ch->master);
-    if (IS_AFFECTED(ch, AFF_CHARM) && (master) && 
-	(ch->in_room == master->in_room)) {
-	act("$n bursts into tears.", FALSE, ch, 0, 0, TO_ROOM);
+    char_data* master_l = FindChar(master);
+    if (IS_AFFECTED(this, AFF_CHARM) && (master_l) && 
+	(in_room == master_l->in_room)) {
+	act("$n bursts into tears.", FALSE, this, 0, 0, TO_ROOM);
 	act("You burst into tears at the thought of leaving $N",
-	    FALSE, ch, 0, master, TO_CHAR);
+	    FALSE, this, 0, master_l, TO_CHAR);
     
-	return(FALSE);
+	return FALSE;
     }
   
-    from_here = real_roomp(ch->in_room);
+    from_here = real_roomp(in_room);
     new_r = from_here->dir_option[dir]->to_room;
     to_here = real_roomp(new_r);
   
     /* Allow mounts to cross stay_zone and no_mob */
     /* Keep out charging monsters from no_mob and stay_zoned */
-    if (!IS_PC(ch) && !IS_AFFECTED(ch,AFF_CHARM))   {
-	if (IS_SET(ch->mob_act, ACT_STAY_ZONE) &&
+    if (!IS_PC(this) && !IS_AFFECTED(this,AFF_CHARM))   {
+	if (IS_SET(mob_act, ACT_STAY_ZONE) &&
 	    (to_here->zone != from_here->zone))
             return FALSE;
     }
 
-    if(affected_by_spell(ch, SKILL_SPELL_SHIELD))
+    if(affected_by_spell(SKILL_SPELL_SHIELD))
     {
-	affect_from_char(ch, SKILL_SPELL_SHIELD);
+	affect_from_char(SKILL_SPELL_SHIELD);
 	act("As $n moves, the globe around $m flares and dies.",
-	    TRUE, ch, NULL, NULL, TO_NOTVICT);
-	ch->send_to_char("As you move, the globe around you flares and dies!\n\r");
+	    TRUE, this, NULL, NULL, TO_NOTVICT);
+	send_to_char("As you move, the globe around you flares and dies!\n\r");
     }
 
     if (to_here==NULL) {
-	ch->char_from_room();
-	ch->char_to_room(ROOM_NULL);
-	ch->send_to_char("Uh-oh.  The ground melts beneath you as you fall into the swirling chaos.\n\r");
-	do_look(ch, "\0",15);
+	char_from_room();
+	char_to_room(ROOM_NULL);
+	send_to_char("Uh-oh.  The ground melts beneath you as you fall into the swirling chaos.\n\r");
+	do_look(this, "\0",15);
     
 	return TRUE;
     }
   
-    if (IS_AFFECTED(ch,AFF_FLYING)) {
+    if (IS_AFFECTED(this, AFF_FLYING)) {
 	need_movement = 1;
 	if (IS_SET(to_here->room_flags, INDOORS))
 	    need_movement += 2;
@@ -214,7 +213,7 @@ int RawMove(char_data *ch, int dir)
 			 movement_loss[to_here->sector_type]) / 2;
     }
   
-    if(!IS_IMMORTAL(ch))
+    if(!IS_IMMORTAL(this))
     {
 	/*  
 	 *  Movement in water_nowswim
@@ -222,35 +221,35 @@ int RawMove(char_data *ch, int dir)
 	if((from_here->sector_type == SECT_WATER_NOSWIM) || 
 	   (to_here->sector_type == SECT_WATER_NOSWIM))
 	{
-	    if((mount = FindChar(MOUNTED(ch))) != 0)
+	    if((mount = FindChar(MOUNTED(this))) != 0)
 	    {
 		if(!IS_AFFECTED(mount, AFF_FLYING))
 		{
 		    if(!IS_AFFECTED(mount, AFF_WATERBREATH))
 		    {
-			ch->send_to_char("Your mount would have to fly or swim to go there.\n\r");
+			send_to_char("Your mount would have to fly or swim to go there.\n\r");
 			return FALSE;
 		    }
-		    if(!IS_AFFECTED(ch, AFF_WATERBREATH))
+		    if(!IS_AFFECTED(this, AFF_WATERBREATH))
 		    {
-			ch->send_to_char("You would need to swim to go there.\n\r");
+			send_to_char("You would need to swim to go there.\n\r");
 			return FALSE;
 		    }
 		}
 	    }
-	    else if(!IS_AFFECTED(ch, AFF_FLYING))
+	    else if(!IS_AFFECTED(this, AFF_FLYING))
 	    {
 		has_boat = FALSE;
 		/* See if char is carrying a boat */
 		
-		OBJ_IN_OBJLIST(obj, ch->carrying)
+		OBJ_IN_OBJLIST(obj, carrying)
 		    if (obj->type_flag == ITEM_BOAT)
 			has_boat = TRUE;
 		END;
 
-		if (!has_boat && !IS_AFFECTED(ch, AFF_WATERBREATH))
+		if (!has_boat && !IS_AFFECTED(this, AFF_WATERBREATH))
 		{
-		    ch->send_to_char("You need a boat to go there.\n\r");
+		    send_to_char("You need a boat to go there.\n\r");
 		    return(FALSE);
 		}
 		if (has_boat)
@@ -263,18 +262,18 @@ int RawMove(char_data *ch, int dir)
 	*/
 	if ((from_here->sector_type == SECT_AIR) || 
 	    (to_here->sector_type == SECT_AIR)) {
-	    if((mount = FindChar(MOUNTED(ch))) != 0)
+	    if((mount = FindChar(MOUNTED(this))) != 0)
 	    {
 		if(!IS_AFFECTED(mount, AFF_FLYING))
 		{
-		    ch->send_to_char("Your mount would have to fly to go there!\n\r");
+		    send_to_char("Your mount would have to fly to go there!\n\r");
 		    return FALSE;
 		}
 	    }
-	    else if (!IS_AFFECTED(ch,AFF_FLYING))
+	    else if (!IS_AFFECTED(this, AFF_FLYING))
 	    {
-		ch->send_to_char("You would have to fly to go there!\n\r");
-		return(FALSE);
+		send_to_char("You would have to fly to go there!\n\r");
+		return FALSE;
 	    }
 	}
 	
@@ -285,60 +284,60 @@ int RawMove(char_data *ch, int dir)
 	if ((from_here->sector_type == SECT_UNDERWATER) || 
 	    (to_here->sector_type == SECT_UNDERWATER))
 	{
-	    if (!IS_AFFECTED(ch,AFF_WATERBREATH)) {
-		ch->send_to_char("You would need gills to go there!\n\r");
-		return(FALSE);
+	    if (!IS_AFFECTED(this, AFF_WATERBREATH)) {
+		send_to_char("You would need gills to go there!\n\r");
+		return FALSE;
 	    }
 
-	    if ((mount = FindChar(MOUNTED(ch))) &&
+	    if ((mount = FindChar(MOUNTED(this))) &&
 		!IS_AFFECTED(mount, AFF_WATERBREATH))
 	    {
-		ch->send_to_char("Your mount would need gills to go there!\n\r");
-		return(FALSE);
+		send_to_char("Your mount would need gills to go there!\n\r");
+		return FALSE;
 	    }
 	}
     }	
 
-    if(IsEncumbered(ch, &x)) 
+    if(IsEncumbered(this, &x)) 
     {
 	x += 1;
 	need_movement *= x;
 	if (number(1, 3) == 1)
-	    ch->send_to_char("You tire quickly from being so overburdened.\n\r");
+	    send_to_char("You tire quickly from being so overburdened.\n\r");
     }
-    else if(IS_AFFECTED(ch, AFF_FREEACTION))
+    else if(IS_AFFECTED(this, AFF_FREEACTION))
 	need_movement = 0;
 
-    if(IsRacialEnviro(ch,from_here,to_here,SECT_HILLS)    ||
-       IsRacialEnviro(ch,from_here,to_here,SECT_MOUNTAIN) ||
-       IsRacialEnviro(ch,from_here,to_here,SECT_FOREST))
+    if(IsRacialEnviro(this,from_here,to_here,SECT_HILLS)    ||
+       IsRacialEnviro(this,from_here,to_here,SECT_MOUNTAIN) ||
+       IsRacialEnviro(this,from_here,to_here,SECT_FOREST))
     {
         need_movement/=2; /* some races move better in their innate enviro */
         if (number(1, 10) > 7)
-	    ch->send_to_char("You take a deep breath and revel in your native surroundings.\n\r");
+	    send_to_char("You take a deep breath and revel in your native surroundings.\n\r");
     }        
 
-    if (IS_SET(ch->mob_act, ACT_LIQUID))
+    if (IS_SET(mob_act, ACT_LIQUID))
         need_movement*=15; /* very expensive to move in this form */
 
-    mount = FindChar(MOUNTED(ch));
+    mount = FindChar(MOUNTED(this));
     if (!mount) {
-	if (GET_MOVE(ch)<need_movement) {
-	    ch->send_to_char("You are too exhausted.\n\r");
-	    return(FALSE);
+	if (GET_MOVE(this)<need_movement) {
+	    send_to_char("You are too exhausted.\n\r");
+	    return FALSE;
 	}
     } else {
 	if (GET_MOVE(mount)<need_movement) {
-	    ch->send_to_char("Your mount is too exhausted.\n\r");
-	    return(FALSE);
+	    send_to_char("Your mount is too exhausted.\n\r");
+	    return FALSE;
 	}
     }
  
-    if (!IS_IMMORTAL(ch)) {
+    if (!IS_IMMORTAL(this)) {
 	if ((mount)) {
-	    use_move(mount, need_movement);
+	    mount->use_move(need_movement);
 	} else {
-	    use_move(ch, need_movement);
+	    use_move(need_movement);
 	}
     }  
 
@@ -346,63 +345,62 @@ int RawMove(char_data *ch, int dir)
      *  nail the unlucky with traps.
      */
     if (!mount) {
-	if (CheckForMoveTrap(ch, dir))
-	    return(FALSE);
+	if (CheckForMoveTrap(this, dir))
+	    return FALSE;
     } else {
 	if (CheckForMoveTrap(mount, dir))
-	    return(FALSE);
+	    return FALSE;
     }
 
-    if (IS_SET(real_roomp(ch->in_room)->dir_option[dir]->exit_info, EX_CLOSED)
-        && IS_SET(ch->mob_act, ACT_LIQUID)) {
-        ch->send_to_char("You seep through the cracks and crevices...\n\r");
+    if (IS_SET(real_roomp(in_room)->dir_option[dir]->exit_info, EX_CLOSED)
+        && IS_SET(mob_act, ACT_LIQUID)) {
+        send_to_char("You seep through the cracks and crevices...\n\r");
     }
 
-    ch->char_from_room();
-    ch->char_to_room(new_r);
+    char_from_room();
+    char_to_room(new_r);
     if ((mount)) {  
 	mount->char_from_room();
 	mount->char_to_room(new_r);
     }
 
-    do_look(ch, "\0",15);
+    do_look(this, "\0",15);
 
-    if(wilderness(ch) &&
-       (HasClass(ch, CLASS_DRUID) || HasClass(ch, CLASS_RANGER)))
-	ch->send_to_char("Your natural environment causes you to feel stronger.\n\r");
+    if(wilderness(this) &&
+       (HasClass(this, CLASS_DRUID) || HasClass(this, CLASS_RANGER)))
+	send_to_char("Your natural environment causes you to feel stronger.\n\r");
 	
-    if (IS_SET(to_here->room_flags, DEATH) && !IS_IMMORTAL(ch)) {
+    if (IS_SET(to_here->room_flags, DEATH) && !IS_IMMORTAL(this)) {
 
-	do_death_trap(ch);
+	do_death_trap(this);
 
-	return(FALSE);
+	return FALSE;
     }
 
     /*
     **  do something with track 
     */
 
-    if (ch->hunt_info && ch->desc)
+    if (hunt_info && desc)
     {
-	if(IS_PC(ch))
-	    ch->send_to_char("You search for a trail.\n\r");
-	track(ch);
-	WAIT_STATE(ch, PULSE_VIOLENCE);
+	if(IS_PC(this))
+	    send_to_char("You search for a trail.\n\r");
+	track(this);
+	WAIT_STATE(this, PULSE_VIOLENCE);
     }
 
-    return(TRUE);
+    return TRUE;
   
 }
 
 
 
-int MoveOne(char_data *ch, int dir)
-{
+int char_data::MoveOne(int dir) {
     int was_in;
   
-    was_in = ch->in_room;
-    if (RawMove(ch, dir)) {	/* no error */
-	DisplayOneMove(ch, dir, was_in);
+    was_in = in_room;
+    if (RawMove(dir)) {	/* no error */
+	DisplayOneMove(dir, was_in);
 	return TRUE;
     } else
 	return FALSE;
@@ -419,8 +417,8 @@ void MoveGroup(char_data *ch, int dir)
      */
   
     was_in = ch->in_room;
-    if (RawMove(ch, dir)) {	/* no error */
-	DisplayOneMove(ch, dir, was_in);
+    if (ch->RawMove(dir)) {	/* no error */
+	ch->DisplayOneMove(dir, was_in);
 	if (!ch->followers.empty()) {
 	    heap_top = 0;
 	    EACH_FOLLOWER(ch, dude)
@@ -437,12 +435,13 @@ void MoveGroup(char_data *ch, int dir)
       
 		    if (!dude->followers.empty()) {
 			MoveGroup(dude, dir);
-		    } else {
-			if (RawMove(dude, dir) &&
-			    !AddToCharHeap(heap_ptr, &heap_top,
-					   heap_tot, dude))
+		    } 
+		    else {
+			if (dude->RawMove(dir) &&
+			    !dude->AddToCharHeap(heap_ptr, &heap_top,
+					   heap_tot))
 			{
-			    DisplayOneMove(dude, dir, was_in);
+			    dude->DisplayOneMove(dir, was_in);
 			}
 		    }
 		}
@@ -453,9 +452,9 @@ void MoveGroup(char_data *ch, int dir)
 	     */
 	    for (i=0;i<heap_top;i++) {
 		if (heap_tot[i] > 1) {
-		    DisplayGroupMove(heap_ptr[i], dir, was_in, heap_tot[i]);
+		    heap_ptr[i]->DisplayGroupMove(dir, was_in, heap_tot[i]);
 		} else {
-		    DisplayOneMove(heap_ptr[i], dir, was_in);
+		    heap_ptr[i]->DisplayOneMove(dir, was_in);
 		}
 	    }
 
@@ -485,14 +484,12 @@ void MoveGroup(char_data *ch, int dir)
     }
 }
 
-void DisplayOneMove(char_data *ch, int dir, int was_in)
-{
-  DisplayMove(ch, dir, was_in, 1);
+void char_data::DisplayOneMove(int dir, int was_in) {
+  DisplayMove(dir, was_in, 1);
 }
 
-void DisplayGroupMove(char_data *ch, int dir, int was_in, int total)
-{
-  DisplayMove(ch, dir, was_in, total);
+void char_data::DisplayGroupMove(int dir, int was_in, int total) {
+  DisplayMove(dir, was_in, total);
 }
 
 
@@ -505,7 +502,7 @@ void do_move(COMMAND_ARGS)
       return;
     } else {
       FallOffMount(tmp, ch);
-      ThrowRider(ch, POSITION_SITTING);
+      ch->ThrowRider(POSITION_SITTING);
     }
   }
   
@@ -518,7 +515,7 @@ void do_move(COMMAND_ARGS)
   if(!ch->followers.empty())
       MoveGroup(ch, cmd);
   else
-      MoveOne(ch, cmd);
+      ch->MoveOne(cmd);
 }
 
 void liquid_move(char_data *ch, int was_in, int dir)
@@ -568,78 +565,77 @@ void liquid_move(char_data *ch, int was_in, int dir)
   MoveOne and MoveGroup print messages.  Raw move sends success or failure.
 */
 
-void DisplayMove(char_data *ch, int dir, int was_in, int total)
-{
+void char_data::DisplayMove(int dir, int was_in, int total) {
     char_data* mount;
     char buf[4][256];
   
-    if (IS_SET(ch->mob_act, ACT_LIQUID)) {
-	liquid_move(ch, was_in, dir);
+    if (IS_SET(mob_act, ACT_LIQUID)) {
+	liquid_move(this, was_in, dir);
 	return;
     }
 
-    if((mount = FindChar(MOUNTED(ch))) != NULL)
+    if((mount = FindChar(MOUNTED(this))) != NULL)
     {
 	snprintf(buf[0], sizeof(buf[0]), "Someone leaves %s, riding on someone.\n\r", 
 		dirs[dir]);
 	snprintf(buf[1], sizeof(buf[1]), "%s leaves %s, riding on someone.\n\r", 
-		capitalize(ch->short_descr.data()), dirs[dir]);
+		capitalize(short_descr.data()), dirs[dir]);
 	snprintf(buf[2], sizeof(buf[2]), "Someone leaves %s, riding on %s.\n\r",
 		dirs[dir], mount->short_descr.data());
 	snprintf(buf[3], sizeof(buf[3]), "%s leaves %s, riding on %s.\n\r",
-		capitalize(ch->short_descr.data()), dirs[dir], 
+		capitalize(short_descr.data()), dirs[dir], 
 		mount->short_descr.data());
     }
     else
     {
 	snprintf(buf[0], sizeof(buf[0]), "Someone leaves %s.\n\r", dirs[dir]);
 	snprintf(buf[1], sizeof(buf[1]), "%s leaves %s.\n\r", 
-		capitalize(ch->short_descr.data()), dirs[dir]);
+		capitalize(short_descr.data()), dirs[dir]);
     }
 	      
     CHAR_IN_CHARLIST(tmp_ch, real_roomp(was_in)->people)
-	if (ch!=tmp_ch && AWAKE(tmp_ch) &&
-	    (CAN_SEE(tmp_ch, ch) || (mount && CAN_SEE(tmp_ch, mount))) &&
-	    (!IS_AFFECTED(ch, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)) &&
-	    !is_stealthy(tmp_ch, ch))
+	if (this!=tmp_ch && AWAKE(tmp_ch) &&
+	    (CAN_SEE(tmp_ch, this) || (mount && CAN_SEE(tmp_ch, mount))) &&
+	    (!IS_AFFECTED(this, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)) &&
+	    !is_stealthy(tmp_ch, this))
 	{
 	    int	mesg;
 	    
-	    mesg = CAN_SEE(tmp_ch, ch) ? 1 : 0;
+	    mesg = CAN_SEE(tmp_ch, this) ? 1 : 0;
 	    mesg |= (mount && CAN_SEE(tmp_ch, mount)) ? 2 : 0;
 	    
 	    tmp_ch->send_to_char(buf[mesg]);
 	}
     END;
   
-    if((mount = FindChar(MOUNTED(ch))) != NULL)
+    if((mount = FindChar(MOUNTED(this))) != NULL)
     {
 	snprintf(buf[0], sizeof(buf[0]), "Someone arrives %s, riding on someone.\n\r", 
 		dir_from[dir]);
 	snprintf(buf[1], sizeof(buf[1]), "%s arrives %s, riding on someone.\n\r", 
-		capitalize(ch->short_descr.data()), dir_from[dir]);
+		capitalize(short_descr.data()), dir_from[dir]);
 	snprintf(buf[2], sizeof(buf[2]), "Someone arrives %s, riding on %s.\n\r",
 		dir_from[dir], mount->short_descr.data());
 	snprintf(buf[3], sizeof(buf[3]), "%s arrives %s, riding on %s.\n\r",
-		capitalize(ch->short_descr.data()), dir_from[dir], 
+		capitalize(short_descr.data()), dir_from[dir], 
 		mount->short_descr.data());
     }
     else
     {
 	snprintf(buf[0], sizeof(buf[0]), "Someone arrives %s.\n\r", dir_from[dir]);
 	snprintf(buf[1], sizeof(buf[1]), "%s arrives %s.\n\r", 
-		capitalize(ch->short_descr.data()), dir_from[dir]);
+		capitalize(short_descr.data()), dir_from[dir]);
     }
 	      
-    CHAR_IN_CHARLIST(tmp_ch, real_roomp(ch->in_room)->people)
-	if (ch!=tmp_ch && AWAKE(tmp_ch) &&
-	    (CAN_SEE(tmp_ch, ch) || (mount && CAN_SEE(tmp_ch, mount))) &&
-	    (!IS_AFFECTED(ch, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)) &&
-	    !is_stealthy(tmp_ch, ch))
+    CHAR_IN_CHARLIST(tmp_ch, real_roomp(in_room)->people)
+	if (this!=tmp_ch && AWAKE(tmp_ch) &&
+	    (CAN_SEE(tmp_ch, this) || (mount && CAN_SEE(tmp_ch, mount))) &&
+	    (!IS_AFFECTED(this, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)) &&
+	    !is_stealthy(tmp_ch, this))
 	{
 	    int	mesg;
 	    
-	    mesg = CAN_SEE(tmp_ch, ch) ? 1 : 0;
+	    mesg = CAN_SEE(tmp_ch, this) ? 1 : 0;
 	    mesg |= (mount && CAN_SEE(tmp_ch, mount)) ? 2 : 0;
 	    
 	    tmp_ch->send_to_char(buf[mesg]);
@@ -647,20 +643,18 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total)
     END;
 }
 
-int AddToCharHeap(char_data *heap[50], int *top, int total[50], 
-		  char_data *k) 
-{
+int char_data::AddToCharHeap(char_data *heap[50], int *top, int total[50]) {
     int found, i;
   
     if (*top > 50) {
-	return(FALSE);
+	return FALSE;
     } else {
 	found = FALSE;
 	for (i=0;(i<*top&& !found);i++) {
 	    if (*top>0) {
-		if ((IS_NPC(k)) &&
-		    (k->nr == heap[i]->nr) &&
-		    (!strcmp(GET_NAME(k), GET_NAME(heap[i]))))
+		if ((IS_NPC(this)) &&
+		    (nr == heap[i]->nr) &&
+		    (!strcmp(GET_NAME(this), GET_NAME(heap[i]))))
 		{
 		    total[i] += 1;
 		    found=TRUE;
@@ -668,7 +662,7 @@ int AddToCharHeap(char_data *heap[50], int *top, int total[50],
 	    }          
 	}
 	if (!found) {
-	    heap[*top] = k;
+	    heap[*top] = this;
 	    total[*top] = 1;
 	    *top+=1;
 	}
@@ -677,16 +671,16 @@ int AddToCharHeap(char_data *heap[50], int *top, int total[50],
 }
 
 
-void open_door(char_data *ch, int dir)
      /* remove all necessary bits and send messages */
-{
+void char_data::open_door(int dir) {
     room_direction_data *exitp, *back = 0;
     room_data	*rp;
     char	buf[MAX_INPUT_LENGTH];
   
-    rp = real_roomp(ch->in_room);
+    rp = real_roomp(in_room);
     if (rp==NULL) {
-	print_log("NULL rp in open_door() for %s.", PERS(ch,ch));
+	print_log("NULL rp in open_door() for %s.", PERS(this,this));
+	return; // not returning is suicide - why ever wernt we doing it before?
     }
   
     exitp = rp->dir_option[dir];
@@ -695,17 +689,17 @@ void open_door(char_data *ch, int dir)
     if (exitp->keyword) {
 	if (!IS_SET(exitp->exit_info, EX_SECRET)) {
 	    snprintf(buf, sizeof(buf), "$n opens the %s", fname(exitp->keyword));
-	    act(buf, FALSE, ch, 0, 0, TO_ROOM);
+	    act(buf, FALSE, this, 0, 0, TO_ROOM);
 	} else {
-	    act("$n reveals a hidden passage!", FALSE, ch, 0, 0, TO_ROOM);
+	    act("$n reveals a hidden passage!", FALSE, this, 0, 0, TO_ROOM);
 	}
     } else
-	act("$n opens the door.", FALSE, ch, 0, 0, TO_ROOM);
+	act("$n opens the door.", FALSE, this, 0, 0, TO_ROOM);
   
     /* now for opening the OTHER side of the door! */
     if (exit_ok(exitp, &rp) &&
 	(back = rp->dir_option[rev_dir[dir]]) &&
-	(back->to_room == ch->in_room))
+	(back->to_room == in_room))
     {
 	REMOVE_BIT(back->exit_info, EX_CLOSED);
 	if(!rp->people.empty())
@@ -764,7 +758,7 @@ void do_run(COMMAND_ARGS)
 	ch->send_to_char("Do you like to run into things doofus?  Please pick an open direction!");
 	return;
     }
-    if (!clearpath(ch,ch->in_room,keyno)) {
+    if (!ch->clearpath(ch->in_room,keyno)) {
 	ch->send_to_char("To run in that direction seems futile.\n\r");
 	return;
     }
@@ -777,10 +771,10 @@ void do_run(COMMAND_ARGS)
     ch->send_to_char("You take off, running as fast as you can!\n\r");
     act("$n suddenly takes off, running as fast as they can!",
 	TRUE,ch,0,0,TO_ROOM);
-    while (CAN_GO(rp, keyno) && (GET_MOVE(ch) > 20) && RawMove(ch, keyno)) 
+    while (CAN_GO(rp, keyno) && (GET_MOVE(ch) > 20) && ch->RawMove(keyno)) 
     {
-	DisplayOneMove(ch, keyno, rp->number);
-	use_move(ch, 1);
+	ch->DisplayOneMove(keyno, rp->number);
+	ch->use_move(1);
 	rp = real_roomp(ch->in_room);
     }
 
@@ -796,11 +790,9 @@ void do_run(COMMAND_ARGS)
 
 }
 
-const char* find_container(char_data* ch, 
-			   const char* argument,
+const char* char_data::find_container(const char* argument,
 			   obj_data** objP,
-			   int* dirP)
-{
+			   int* dirP) {
     char_data*		victim;
     room_direction_data* exit;
     room_data*		rp;
@@ -818,17 +810,17 @@ const char* find_container(char_data* ch,
     /* first, look for an object in the room */
     if(objP && generic_find(word, 
 			    FIND_OBJ_INV | FIND_OBJ_ROOM,
-			    ch, &victim, objP))
+			    this, &victim, objP))
 	return NULL;
 
     if(!dirP)
 	return "can't find it";
     
     /* are they really in a room? */
-    if((rp = real_roomp(ch->in_room)) == NULL)
+    if((rp = real_roomp(in_room)) == NULL)
 	return "can't find it";
     
-    if((dir = find_exit(ch, word)) >= 0 && EXIT(rp, dir))
+    if((dir = find_exit(this, word)) >= 0 && EXIT(rp, dir))
     {
 	*dirP = dir;
 	return NULL;
@@ -858,7 +850,7 @@ void do_open(COMMAND_ARGS)
     room_direction_data	*exitp;
     const char*	error;
     
-    if((error = find_container(ch, argument, &obj, &door)) != NULL)
+    if((error = ch->find_container(argument, &obj, &door)) != NULL)
     {
 	ch->send_to_char(error);
 	return;
@@ -894,7 +886,7 @@ void do_open(COMMAND_ARGS)
 	    ch->send_to_char("It seems to be locked.\n\r");
 	else
 	{
-	    open_door(ch, door);
+	    ch->open_door(door);
 	    ch->send_to_char("Ok.\n\r");
 	}
     }
@@ -914,7 +906,7 @@ void do_close(COMMAND_ARGS)
     room_data	*rp;
     const char* error = NULL;
     
-    if((error = find_container(ch, argument, &obj, &door)) != NULL)
+    if((error = ch->find_container(argument, &obj, &door)) != NULL)
     {
 	ch->send_to_char(error);
 	return;
@@ -1001,7 +993,7 @@ void do_lock(COMMAND_ARGS)
     room_data *rp;
     const char* error;
     
-    if((error = find_container(ch, argument, &obj, &door)) != NULL)
+    if((error = ch->find_container(argument, &obj, &door)) != NULL)
 	ch->send_to_char(error);
     else if(obj)
     {
@@ -1071,7 +1063,7 @@ void do_unlock(COMMAND_ARGS)
     room_data *rp;
     const char* error;
     
-    if((error = find_container(ch, argument, &obj, &door)) != NULL)
+    if((error = ch->find_container(argument, &obj, &door)) != NULL)
 	ch->send_to_char(error);
     else if(obj)
     {
@@ -1217,7 +1209,7 @@ void do_stand(COMMAND_ARGS)
 	    TRUE, ch, 0, 0, TO_ROOM);
     } break;
     }
-    update_regens(ch, updateAll);
+    ch->update_regens(updateAll);
 }
 
 
@@ -1246,7 +1238,7 @@ void do_sit(COMMAND_ARGS)
       SET_POS(ch, POSITION_SITTING);
     } break;
   }
-  update_regens(ch, updateAll);
+  ch->update_regens(updateAll);
 }
 
 
@@ -1276,7 +1268,7 @@ void do_rest(COMMAND_ARGS)
       SET_POS(ch, POSITION_SITTING);
     } break;
   }
-  update_regens(ch, updateAll);
+  ch->update_regens(updateAll);
 }
 
 
@@ -1302,7 +1294,7 @@ void do_sleep(COMMAND_ARGS)
       SET_POS(ch, POSITION_SLEEPING);
     } break;
   }
-  update_regens(ch, updateAll);
+  ch->update_regens(updateAll);
 }
 
 
@@ -1353,7 +1345,7 @@ void do_wake(COMMAND_ARGS)
       }
     }
   }
-  update_regens(ch, updateAll);
+  ch->update_regens(updateAll);
 }
 
 
@@ -1402,7 +1394,7 @@ void do_follow(COMMAND_ARGS)
 	if (ch->master)
 	    stop_follower(ch, false);
       
-	if(cmd == 450 && can_do(ch, SKILL_TRAIL, true))
+	if(cmd == 450 &&ch->can_do(SKILL_TRAIL, true))
 	{
 	    if(number(1, 100) < ch->skills[SKILL_TRAIL].learned)
 	    {
@@ -1438,8 +1430,7 @@ int CanFollow(char_data* ch, char_data* leader)
 	ch->send_to_char("You don't wanna follow that wimp.\n\r");
 	return 0;
     }
-    if(cl < (ll - MAX_GROUP_RANGE))
-    {
+    if(cl < (ll - MAX_GROUP_RANGE)) {
 	ch->send_to_char("They probably go to areas that would get you killed.\n\r");
 	return 0;
     }

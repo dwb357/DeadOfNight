@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:04 $
-*  $Revision: 1.55.2.1.2.1 $
+*  $Date: 2001/12/27 15:49:11 $
+*  $Revision: 1.55.2.1.2.2 $
 ************************************************************************* */
 
 #include "config.h"
@@ -633,7 +633,7 @@ void close_socket(descriptor_data *d)
 	    if(d->character->in_room == ROOM_WOMB)
 	    {
 		set_descriptor(d->character, 0);
-		extract_char(d->character);
+		d->character->extract_char();
 	    }
 	    else
 	    {
@@ -658,7 +658,7 @@ void close_socket(descriptor_data *d)
 	    slog(buf);
 	    WriteToImmort(buf, d->character->invis_level);
 	    set_descriptor(d->character, 0);
-	    extract_char(d->character);
+	    d->character->extract_char();
 	}
     }
 
@@ -707,7 +707,7 @@ void save_all(void)
     {
 	if ((i->character))
 	{
-	    SaveChar(NULL, i->character, AUTO_RENT, TRUE);
+	    i->character->SaveChar(NULL, AUTO_RENT, TRUE);
 	}
     }
     END;
@@ -1177,7 +1177,7 @@ void sub_write(char *arg, char_data *ch, byte find_invis, byte targets)
 		find_invis ? (obj = get_obj(name)) :
 		    ((obj = get_obj_in_list_vis(ch, name,
 			       real_roomp(ch->in_room)->contents)) ? obj :
-		     (obj = get_object_in_equip_vis(ch, name,
+		     (obj = ch->get_object_in_equip_vis(name,
 						    ch->equipment, &tmp)) ?
 		     obj :
 		     (obj = get_obj_in_list_vis(ch, name, ch->carrying)));
@@ -1346,9 +1346,9 @@ void char_data::check_idling()
 	if(in_room == ROOM_STORAGE)
 	    return;
 	
-	res = OfferChar(NULL, this, &cost, AUTO_RENT, FALSE);
+	res = OfferChar(NULL, &cost, AUTO_RENT, FALSE);
 	
-	if((res == -1) || SaveChar(NULL, this, AUTO_RENT, FALSE))
+	if((res == -1) || SaveChar(NULL, AUTO_RENT, FALSE))
 	{
 	    print_log("%s just failed an autosave, we'll try again",
 		      GET_REAL_NAME(this));
@@ -1361,11 +1361,11 @@ void char_data::check_idling()
 			  GET_GOLD(this) + (PLUNDER_BANK ? GET_BANK(this) : 0),
 			  was_in_room);
 
-	    drop_unrented(this);
+	    drop_unrented();
 
 	    d = desc;
 		
-	    extract_char(this);
+	    extract_char();
 
 	    if(d)
 		close_socket(d);			      
@@ -1377,7 +1377,7 @@ void char_data::check_idling()
 	    in_room != ROOM_COMBAT_STORAGE)
     {
 	if(in_room == ROOM_WOMB && !desc)
-	    extract_char(this);
+	    extract_char();
 	else
 	{
 	    was_in_room = in_room;

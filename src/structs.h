@@ -8,8 +8,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:07 $
-*  $Revision: 1.82.2.3.2.1 $
+*  $Date: 2001/12/27 15:49:15 $
+*  $Revision: 1.82.2.3.2.3 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -28,6 +28,8 @@ typedef long	OBJECT;
 #include "sstring.h"
 #include "values.h"
 #include "MTaggedObject.h"
+#include "occur.h"
+#include "recept.h"
 
 #include <vector>
 #include <algorithm>
@@ -44,18 +46,29 @@ class event_t;
 
 /* This structure is purely intended to be an easy way to transfer */
 /* and return information about time (real or mudwise).            */
-struct time_info_data
+class time_info_data
 {
+public:
     word hours, day, month;
     word year;
 };
 
+class obj_cost		/* used in act.other.c:do_save as
+			   well as in reception2.c */
+{
+public:
+    int total_cost;
+    int no_carried;
+    int lims;
+    bool ok;
+};
 
 /*
  * memory stuff 
  */
-typedef struct
+class Opinion
 {
+public:
     vector<CHARACTER, ptrfree>	clist;
     int    		sex;	/*number 1=male,2=female,3=both,
 				  4=neut,5=m&n,6=f&n,7=all*/
@@ -64,11 +77,11 @@ typedef struct
     dword    		vnum;	/* # */
     int    		evil;	/* align < evil = attack */
     int    		good;	/* align > good = attack */
-}  Opinion;
+};
 
-
-struct SpecialProc
+class SpecialProc
 {
+public:
     SpecialProc(const char* iName, dword iInterest,
 		dword iExtra, void* iProc) {
 	next = NULL;
@@ -284,6 +297,11 @@ public:
     int			SetField(const string& iField, CTaggedFile* iFile);
     void		CopyFields(obj_data* src);
     
+    //act.h
+    void name_from_drinkcon();
+    void name_to_drinkcon();
+    void weight_change_object(int weight_in);
+    
     dword item_number;		/* Where in data-base               */
     dword char_vnum;		/* for ressurection     */
     dword value[4];		/* Values of the item (see list)    */
@@ -445,6 +463,33 @@ public:
     // from act.h - i Think all the do_* can come accross - but not yet.
     void stop_all_followers();
     void hide_test(int cmd);
+    void trans_affects(char_data* to);
+    int clearpath(int room, int direc);
+    void Dismount(int pos);
+    void ThrowRider(int pos);
+    void DisplayOneMove(int dir, int was_in);
+    void DisplayGroupMove(int dir, int was_in, int total);
+    void DisplayMove(int dir, int was_in, int total);
+    int MoveOne(int dir);
+    int AddToCharHeap(char_data* heap[], int *top, int total[]);
+    char_data* get_char_linear(const char* arg, int *rf, int* df);
+    int can_see_linear(char_data* targ, int* rng, int* dir);
+    void do_start();
+    const char* find_container(const char* argument, obj_data** obj, int* dir);
+    obj_data* get_object_in_equip_vis(const char* arg, OBJECT equipment[], int* j);
+    void open_door(int dir);
+    int ValidMove(int cmd);
+    int RawMove(int dir);
+    void throw_weapon(obj_data *o, int dir, char_data* targ, int att_type);
+    void list_char_in_room(CHARLIST& list);
+    void roll_abilities();
+    void give_reimb_items(int level_in);
+    bool use_breath(const char* arguemnt, int cmd);
+    bool get_object(obj_data* obj, obj_data* cont, bool hide);
+    bool give_object(obj_data* obj, char_data* vict, bool hide);
+    bool drop_object(obj_data* obj, bool hide);
+    bool put_object(obj_data* obj, obj_data* cont, bool hide);
+    void look_room(room_data* rp);
     
     // from comm.h
     void check_idling();
@@ -516,6 +561,149 @@ public:
     void deal_binding();
     void deal_bound();
     
+    //handler.h
+    void AddAffects(obj_data* o);
+    void affect_modify(byte loc, long mod, long bitv, bool add);
+    void affect_from_char(short skill);
+    void bit_affect_from_char(long bits);
+    bool affected_by_spell(short skill);
+    void affect_remove_all();
+    void enable_affects(bool enable);
+    affected_type* find_affect(short skill);
+    
+    void equip_char(obj_data* obj, int pos);
+    void extract_char();
+    int GiveMinStrToWield(obj_data* obj);
+    void equip_align_update();
+    int equip_align_fail(obj_data* obj);
+    void update_speed();
+    void disable_equipment(obj_data** objects);
+    void enable_equipment(obj_data** objects);
+    
+    //hero.h
+    void add_char_to_hero_list();
+    void remove_char_from_hero_list();
+    int is_hero();
+    int is_top_hero();
+    
+    //legend.h
+    void add_char_to_legend_list();
+    void remove_char_from_legend_list();
+    bool is_legend();
+    
+    //interp.h
+    void command_interpreter(char* argument, int expand);
+    int special(int cmd, char* arg);
+    
+    //magicutils.h
+    void SwitchStuff(char_data* taker);
+    void FailCharm(char_data* victim);
+    void FailSleep(char_data* victim);
+    void FailPara(char_data* victim);
+    void FailCalm(char_data* victim);
+    void RawSummon(char_data* v);
+    void MakeCharmed(char_data* victim, int level_in, int spell_type, int bonus, int mana_cost, bool summoned);
+    void MakeCharmed(char_data* victim, int level_in, int spell_type, int bonus, bool summoned = true);
+    void MakeCharmed(char_data* victim, bool summoned = true);
+    int CHARM_COST(char_data* vict);
+    int summon_check();
+    void identify(obj_data* obj);
+    
+    //mobact.h
+    void mobile_activity();
+    int SameRace(char_data* ch2);
+    int mobile_wander();
+    void FindABetterWeapon();
+    obj_data* FindABetterWeapon(obj_data* best, obj_data* obj);
+    obj_data* FindABetterWeapon(obj_data* best, OBJLIST& list);
+    int MobHunt();
+    void do_attack(char_data* vict);
+    
+    //multiclass.h
+    int GetClassLevel(int clss_in);
+    int OnlyClass(int clss_in);
+    int HowManyClasses();
+    int BestClass();
+    int BestFightingClass();
+    int BestMagicClass();
+    int GetALevel(int which);
+    int GetMaxLevel();
+    int GetSecMaxLev();
+    int GetThirdMaxLev();
+    int GetTotLevel();
+    void StartLevels();
+    int ParseSingleClass();
+    void SET_MAX_LEVEL(int l = -1);
+    void SET_MOB_LEVEL(int l = -1);
+    
+    //newsaves.h
+    int NewSkillSave(char_data* vict, int skillNo, int extraMods, long immunes);
+    
+    //occur.h
+    bool OccurToPresent(OccurType type, int subType, const char* argument);
+    bool OccurToMob(char_data* sender, OccurType type, long subType, const char* argument);
+    int AddMobProc(const char* name);
+    int MobHasProc(MobOccurHandler proc);
+
+    //opinion.h
+    int RemHated(char_data* pud);
+    int AddHated(char_data* pud);
+    void AddHatred(int parm_type, int parm);
+    void RemHatred(unsigned short bitv);
+    void FreeHates();
+    int Hates(char_data* v);
+    char_data* FindAHatee();
+    int RemFeared(char_data* pud);
+    int AddFeared(char_data* pud);
+    void AddFears(int parm_type, int parm);
+    void RemFears(unsigned short bitv);
+    void FreeFears();
+    int Fears(char_data* v);
+    char_data* FindAFearee();
+    
+    //page.h
+    void list_pages(int byCommand);
+    
+    //periodic.h
+    int mana_gain();
+    int hit_gain();
+    int move_gain();
+    void gain_condition(int condition, int value);
+    void start_eating();
+    void update_regens(int which);
+    void update_one_regen(int index, int gain, word& cur, int max);
+    
+    //race.h
+    void StartVampire();
+    
+    //recept.h
+    char_data* LoadChar(const char* name_l, int parts); // deletes this and returns NULL if failed.
+    int SaveChar(char_data* recept, int in_room_l, int get_offer);
+    int OfferChar(char_data* recept, obj_cost* cost, int room, int noisy, rent_info_t* rate =0);
+    int ChargeRent();
+    void drop_unrented();
+    void drop_unrented_obj(obj_data* obj);
+    void drop_unrented_obj(OBJLIST& list);
+    
+    //regen.h
+    int mana_limit();
+    int hit_limit();
+    int move_limit();
+    void use_mana(int mana_in);
+    void use_hp(int hp);
+    void use_move(int mv);
+    
+    //shop.h
+    void check_shops(); // prints to character shops and if they are okay.
+    
+    //skills.h
+    int go_direction(int dir, int tracking);
+    int can_do(int skill, bool quiet, bool concentration = true);
+    char_data* set_target(const char* arg, int skill);
+    void fix_mob_bits();
+    void stun_opponent(char_data* victim, int skill, int bonus, int immunities);
+    void weaken_stun(int damage);
+    void charge_mana(int skill, int success);
     
     sstring_t	password;
     
@@ -696,15 +884,6 @@ struct weather_data
     int change;			/* How fast and what way does it change. */
     int sky;			/* How is the sky. */
     int sunlight;		/* And how much sun. */
-};
-
-struct obj_cost		/* used in act.other.c:do_save as
-			   well as in reception2.c */
-{
-    int total_cost;
-    int no_carried;
-    int lims;
-    bool ok;
 };
 
 /* ***********************************************************

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/27 15:49:13 $
-*  $Revision: 1.64.2.1.2.2 $
+*  $Date: 2001/12/28 04:32:57 $
+*  $Revision: 1.64.2.1.2.3 $
 */
 #include "config.h"
 
@@ -339,7 +339,7 @@ void SongInfo::sing(char_data* ch, const char* args)
     if(IS_SET(flags, SONG_INSTRUMENT) &&
        !has_instrument(ch, instrument))
     {
-	if(!can_do(ch, SKILL_ACAPPELLA, true))
+	if(!ch->can_do(SKILL_ACAPPELLA, true))
 	{
 	    ch->send_to_char("Hey Elvis, you don't have the right instrument!\n\r");
 	    return;
@@ -403,7 +403,7 @@ bool SongInfo::affect(char_data* ch)
 		  ch->skills[SKILL_PLAY].learned);
 	alt = SKILL_PLAY;
     }
-    else if(can_do(ch, SKILL_ACAPPELLA, true, false))
+    else if(ch->can_do(SKILL_ACAPPELLA, true, false))
     {
 	// they don't have the right instrument, but they've
 	// figured out how to sing acappella, success is song
@@ -523,7 +523,7 @@ bardic_event_t::~bardic_event_t(void)
 	REMOVE_BIT(ch->mob_act, ACT_INTER);
 	REMOVE_BIT(ch->mob_act, ACT_CONCEN);
 	ch->timers[SING_TIMER] = 0;
-        OccurToMob(ch, NULL, occurTimeOut, 0, NULL);
+        ch->OccurToMob(NULL, occurTimeOut, 0, NULL);
     }
 }
  
@@ -613,7 +613,7 @@ void bardic_event_t::process(int now)
 	    return;
 	}
  
-	use_mana(ch, needed);
+	ch->use_mana(needed);
     }
  
     // bards become visible when singing 3rd line
@@ -806,7 +806,7 @@ class SPELL_CLASS(sugar_plum) : public SongInfo
 	act("$N suddenly appears in the room.", FALSE, ch, 0, mob, TO_ROOM);
 	act("$N suddenly appears in the room.", FALSE, ch, 0, mob, TO_CHAR);
 
-	MakeCharmed(ch, mob, level, SONG_SUGAR_PLUM, -4, TRUE);
+	ch->MakeCharmed(mob, level, SONG_SUGAR_PLUM, -4, TRUE);
 
 	mob->exp = 0;
     }
@@ -881,13 +881,13 @@ class SPELL_CLASS(hiho) : public SongInfo
 	    act("$n feels refreshed.",TRUE, victim, 0, 0, TO_ROOM);
 #endif
 
-	    use_move(victim, -dam);
+	    victim->use_move(-dam);
 	}
         else if (!IS_PC(ch) && (victim == ch)) {
 //if mob is singing hi ho and is at full movement
 //wait a pulse, then stop singing
           WAIT_STATE(ch, 1 );
-          command_interpreter( ch, "abort", 1 );
+          ch->command_interpreter("abort", 1 );
         }
 
     }
@@ -903,7 +903,7 @@ class SPELL_CLASS(hiho) : public SongInfo
     if( has_instrument( ch, 0 ) )
         return (2);
 // if we have acapella, that'll do too.. but we don't like it!
-    if( can_do(ch, SKILL_ACAPPELLA, true) )
+    if(ch->can_do(SKILL_ACAPPELLA, true) )
         return (1);
 // no instrument, no acapella.. tough luck for us
     return (0);
@@ -934,7 +934,7 @@ class SPELL_CLASS(sandman) : public SongInfo
 	if (GET_POS(victim)<=POSITION_SLEEPING)
 	    return;
 
-	if(NewSkillSave(ch, victim, skill, 0, IMM_SLEEP))
+	if(ch->NewSkillSave(victim, skill, 0, IMM_SLEEP))
 	    return;
 
 	MakeAffect(ch, victim, type, SONG_SANDMAN, min(5, level), 0, 
@@ -970,7 +970,7 @@ class SPELL_CLASS(brain_damage) : public SongInfo
     virtual void spell(byte level, char_data *ch,
 		       int type, char_data *victim,
 		       obj_data *tar_obj) {
-	if(affected_by_spell(victim, SONG_BRAIN_DAMAGE))
+	if(victim->affected_by_spell(SONG_BRAIN_DAMAGE))
 	    return;
 
 	int hp = GET_HIT(victim);		// see if damaged
@@ -1079,7 +1079,7 @@ class SPELL_CLASS(erik_the_awful) : public SongInfo
 	    return;
 	}
 
-	use_move(victim, 10);
+	victim->use_move(10);
 	SET_BIT(victim->affected_by, AFF_BERSERK);
 
 	if(!FIGHTING(victim) && (opp = RandomOpponent(victim, ch)))
@@ -1118,7 +1118,7 @@ public:
 	else
 	{
 	    do_say(victim, "I'll kill that lying scum!", 0);
-	    AddHated(victim, bard);
+	    victim->AddHated(bard);
 	}
     }
 };
@@ -1138,11 +1138,11 @@ class SPELL_CLASS(judas) : public SongInfo
 	char_data* opp;
 
 	// give mob a saving throw
-	if(NewSkillSave(ch, victim, SONG_JUDAS, 0, IMM_SONIC))
+	if(ch->NewSkillSave(victim, SONG_JUDAS, 0, IMM_SONIC))
 	    return;
 
 	// remove any old judas affects
-	affect_from_char(victim, SONG_JUDAS);
+	victim->affect_from_char(SONG_JUDAS);
 
 	// give them a judas affect, net result is this thing could
 	// wear off and get the bard killed
@@ -1327,13 +1327,13 @@ class SPELL_CLASS(angel) : public SongInfo
 		act("The soothing tunes of $n heal your wounds.",
 		    FALSE, ch, 0, victim, TO_VICT);
 
-	    use_hp(victim, -hp);
+	    victim->use_hp(-hp);
 	}
 	else if(!IS_PC(ch) && (victim == ch)) {
 //if mob is singing angel and is fully healed
 //wait a pulse, then stop singing
 	  WAIT_STATE(ch, 1 );
-	  command_interpreter( ch, "abort", 1 );
+	  ch->command_interpreter("abort", 1 );
 	}
     }
 
@@ -1353,7 +1353,7 @@ class SPELL_CLASS(angel) : public SongInfo
     if( has_instrument( ch, 0 ) )
         return (2);
 // if we have acapella, that'll do too, but we don't like it!
-    if( can_do(ch, SKILL_ACAPPELLA, true) )
+    if(ch->can_do(SKILL_ACAPPELLA, true) )
         return (1);
 // no instrument, no acapella.. tough luck for us
     return (0);
@@ -1436,23 +1436,23 @@ class SPELL_CLASS(off_to_war) : public SongInfo
   int logic (char_data* ch, char_data *vict ) {
 // already singing, don't even try to sing more
     if( ch->timers[SING_TIMER] )
-	return (0);
+	return 0;
 // already have the affect, no point in spam
-    if( affected_by_spell( ch, SONG_WAR ) )
-	return (0);
+    if(ch->affected_by_spell(SONG_WAR))
+	return 0;
 // if we're using a percussion instrument, YAY
-    if( has_instrument( ch, INSTRUMENT_PERCUSSION ) )
-	return (3);
+    if( has_instrument(ch, INSTRUMENT_PERCUSSION))
+	return 3;
 // if we have acapella, that'll do too
-    if( can_do(ch, SKILL_ACAPPELLA, true) )
-        return (3);
+    if(ch->can_do(SKILL_ACAPPELLA, true))
+        return 3;
 // no instrument, no acapella.. tough luck for us
-    return (0);
+    return 0;
   }
 
   void pre_call (char_data* ch, char_data *vict ) {
 // this is our choice, sing it
-        sing( ch, NULL );
+        sing(ch, NULL);
   }
 
 };
@@ -1520,26 +1520,26 @@ class SPELL_CLASS(gift) : public SongInfo
 			APPLY_LAST);
     }
 
-  int logic (char_data* ch, char_data *vict ) {
+  int logic(char_data* ch, char_data *vict) {
 // already singing, don't even try to sing more
-    if( ch->timers[SING_TIMER] )
-        return (0);
+    if(ch->timers[SING_TIMER])
+        return 0;
 // already have the affect, no point in spam
-    if( affected_by_spell( ch, SONG_BLESS ) )
-        return (0);
+    if(ch->affected_by_spell(SONG_BLESS))
+        return 0;
 // if we're using a percussion instrument, YAY
-    if( has_instrument( ch, INSTRUMENT_STRING ) )
-        return (3);
+    if(has_instrument(ch, INSTRUMENT_STRING))
+        return 3;
 // if we have acapella, that'll do, but we'd probably rather
 // do something else
-    if( can_do(ch, SKILL_ACAPPELLA, true) )
-        return (1);
+    if(ch->can_do(SKILL_ACAPPELLA, true))
+        return 1;
 // no instrument, no acapella.. tough luck for us
-    return (0);
+    return 0;
   }
 
-  void pre_call (char_data* ch, char_data *vict ) {
-        sing( ch, NULL );
+  void pre_call(char_data* ch, char_data *vict) {
+        sing(ch, NULL);
   }
 
 };
@@ -1572,7 +1572,7 @@ public:
 	else
 	{
 	    do_say(victim, "I'll moiderize the bum!", 0);
-	    AddHated(victim, bard);
+	    victim->AddHated(bard);
 	}
     }
 };
@@ -1590,7 +1590,7 @@ class SPELL_CLASS(dancing) : public SongInfo
     virtual void spell(byte level, char_data* ch, int type,
 		      char_data* victim, obj_data* tar_obj) {
 	// give mob a saving throw
-	if(NewSkillSave(ch, victim, SONG_DANCING, 0, IMM_SONIC))
+	if(ch->NewSkillSave(victim, SONG_DANCING, 0, IMM_SONIC))
 	    return;
 
 	if(!IS_AFFECTED(victim, AFF_DANCING))
@@ -1609,7 +1609,7 @@ class SPELL_CLASS(dancing) : public SongInfo
 	if(FIGHTING(ch))
 	    ch->stop_fighting();
 
-	use_move(victim, GET_LEVEL(ch, BARD_LEVEL_IND));
+	victim->use_move(GET_LEVEL(ch, BARD_LEVEL_IND));
 
 	affected_type*	afp;
  
@@ -1695,8 +1695,8 @@ class SPELL_CLASS(witch) : public SongInfo
 	}
 	else
 	{
-	    use_mana(victim, -mana);
-	    use_move(victim, 5);
+	    victim->use_mana(-mana);
+	    victim->use_move(5);
 	}
     }
 };
@@ -1776,7 +1776,7 @@ craft_stage	instrument::stages[] =
 
 void craft_instrument(char_data *ch, const craft_types_t* details)
 {
-    if (!can_do(ch, SKILL_INSTRUMENT, FALSE))
+    if (!ch->can_do(SKILL_INSTRUMENT, FALSE))
 	return;
 
     if (real_roomp(ch->in_room)->sector_type != SECT_FOREST) 
@@ -1861,7 +1861,7 @@ void do_lore(COMMAND_ARGS)
 {
     obj_data*	obj;
 
-    if(!can_do(ch, SKILL_LORE, false))
+    if(!ch->can_do(SKILL_LORE, false))
 	return;
 
     if(NULL == (obj = get_obj_vis_accessible(ch, argument)))
@@ -1876,7 +1876,7 @@ void do_lore(COMMAND_ARGS)
     }
     else
     {
-	identify(ch, obj);
+	ch->identify(obj);
 	WAIT_STATE(ch, PULSE_VIOLENCE * 2);
     }
 }
@@ -1885,7 +1885,7 @@ void do_tune(COMMAND_ARGS)
 {
     obj_data*	obj;
 
-    if(!can_do(ch, SKILL_TUNE, false))
+    if(!ch->can_do(SKILL_TUNE, false))
 	return;
 
     if(NULL == (obj = get_obj_vis_accessible(ch, argument)))
@@ -1969,7 +1969,7 @@ void do_swindle(COMMAND_ARGS)
     char	name[MAX_STRING_LENGTH];
 
     // is the skill available?
-    if(!can_do(ch, SKILL_SWINDLE, false))
+    if(!ch->can_do(SKILL_SWINDLE, false))
 	return;
 
     // what to sell
@@ -2056,7 +2056,7 @@ void do_swindle(COMMAND_ARGS)
     }
 
     // transfer the object
-    if(give_object(ch, obj, victim, false))
+    if(ch->give_object(obj, victim, false))
     {
 	// transfer the gold
 	ch->gold += amount;
@@ -2072,7 +2072,7 @@ void do_taunt(COMMAND_ARGS)
     char_data*	victim;
     char	name[MAX_STRING_LENGTH];
 
-    if(!can_do(ch, SKILL_TAUNT, true))
+    if(!ch->can_do(SKILL_TAUNT, true))
     {
 	do_action(ch, argument, 296);
 	return;
@@ -2089,13 +2089,13 @@ void do_taunt(COMMAND_ARGS)
 	ch->send_to_char("You can't find them.\n\r");
     else if(victim == ch)
 	ch->send_to_char("You taunt yourself, how amusing.\n\r");
-    else if( affected_by_spell(victim, SKILL_TAUNT) )
+    else if(victim->affected_by_spell(SKILL_TAUNT))
 	ch ->send_to_char("They seem pretty angry already.\n\r");
     else if(victim->attackers >= 5)
 	ch->send_to_char("There isn't room there.\n\r");
     else if(GET_MANA(ch) < 15 || GET_MOVE(ch) < 5)
 	ch->send_to_char("You don't have the energy.\n\r");
-    else if(NewSkillSave(ch, victim, SKILL_TAUNT, 0, IMM_SONIC))
+    else if(ch->NewSkillSave(victim, SKILL_TAUNT, 0, IMM_SONIC))
     {
 	act("$E laughs at your efforts.",
 	    FALSE, ch, NULL, victim, TO_CHAR);
@@ -2106,8 +2106,8 @@ void do_taunt(COMMAND_ARGS)
 
 	LearnFromMistake(ch, SKILL_TAUNT, false);
 
-	use_mana(ch, 7);
-	use_move(ch, 2);
+	ch->use_mana(7);
+	ch->use_move(2);
     }
     else
     {
@@ -2123,7 +2123,7 @@ void do_taunt(COMMAND_ARGS)
 		   APPLY_AC, -GET_LEVEL(ch, BARD_LEVEL_IND), 0,
 		   APPLY_LAST);
 
-	AddHated(victim, ch);
+	victim->AddHated(ch);
 
 	if(victim->fighting)
 	    victim->stop_fighting();
@@ -2132,8 +2132,8 @@ void do_taunt(COMMAND_ARGS)
 
 	victim->StartFight(ch, TRUE, TRUE);
 
-	use_mana(ch, 15);
-	use_move(ch, 5);
+	ch->use_mana(15);
+	ch->use_move(5);
     }
 }
 
@@ -2143,7 +2143,7 @@ void do_riddle(COMMAND_ARGS)
     char_data*	victim;
     char	name[MAX_STRING_LENGTH];
 
-    if(!can_do(ch, SKILL_RIDDLE, false))
+    if(!ch->can_do(SKILL_RIDDLE, false))
 	return;
 
     argument = one_argument(argument, name);
@@ -2160,7 +2160,7 @@ void do_riddle(COMMAND_ARGS)
     else if(victim == ch)
 	ch->send_to_char("You ask yourself a riddle, how amusing.\n\r");
     else if(IsUndead(victim) ||
-	    NewSkillSave(ch, victim, SKILL_RIDDLE, 
+	    ch->NewSkillSave(victim, SKILL_RIDDLE, 
 			 GET_INT(victim) - GET_INT(ch), IMM_SONIC) )
     {
 	act("$E laughs at your feeble riddle.",

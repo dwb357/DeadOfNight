@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/27 11:02:06 $
-*  $Revision: 1.62.2.3.2.1 $
+*  $Date: 2001/12/27 15:49:13 $
+*  $Revision: 1.62.2.3.2.2 $
 */
 #include "config.h"
 
@@ -59,15 +59,15 @@ void do_form(COMMAND_ARGS)
 
   only_argument(argument,name);
 
-  if (!argument || (!*name && affected_by_spell(ch, SKILL_FORM))) {
+  if (!argument || (!*name && ch->affected_by_spell(SKILL_FORM))) {
     ch->send_to_char("Your arms and hands melt and shift, returning to normal.\n\r");
     act("$n's arms and hands melt and shift, returning to normal.",TRUE,ch,0,0,TO_ROOM);
-    affect_from_char(ch, SKILL_FORM);
+    ch->affect_from_char(SKILL_FORM);
     ch->attack_type=TYPE_HIT;
     return;
   }
 
-  if (!can_do(ch, SKILL_FORM, FALSE))
+  if (!ch->can_do(SKILL_FORM, FALSE))
     return;
 
   if(is_abbrev(name, "help")) {
@@ -97,15 +97,15 @@ void do_form(COMMAND_ARGS)
   if (number(1,101)>ch->skills[SKILL_FORM].learned) {
     ch->send_to_char("You try to form your arms and hands but lose your concentration.\n\r");
     act("$n tries to form $s arms and hands but loses $s concentration.",TRUE,ch,0,0,TO_ROOM);
-    charge_mana(ch, SKILL_FORM, FALSE);
+    ch->charge_mana(SKILL_FORM, FALSE);
     if(IS_PC(ch))
     LearnFromMistake(ch, SKILL_FORM, 0);
     return;
   } 
 
-  charge_mana(ch, SKILL_FORM, TRUE);
+  ch->charge_mana(SKILL_FORM, TRUE);
 
-  if (affected_by_spell(ch, SKILL_FORM)) {
+  if (ch->affected_by_spell(SKILL_FORM)) {
     do_form(ch, "", -1);
   }
 
@@ -131,15 +131,15 @@ void do_chameleon(COMMAND_ARGS)
 {
     int hmod, gmod;
 
-    if (!argument || affected_by_spell(ch, SKILL_CHAMELEON)) {
+    if (!argument || ch->affected_by_spell(SKILL_CHAMELEON)) {
 	ch->send_to_char("Your skin melds and stops assuming the look of your surroundings.\n\r");
 	act("Suddenly the wall comes alive, and $n appears in its place!",
 	    TRUE,ch,0,0,TO_ROOM);
-	affect_from_char(ch, SKILL_CHAMELEON);
+	ch->affect_from_char(SKILL_CHAMELEON);
 	return;
     }
 
-    if (!can_do(ch, SKILL_CHAMELEON, FALSE))
+    if (!ch->can_do(SKILL_CHAMELEON, FALSE))
 	return;
 
     CountChBits(ch, ITEM_HUM, CHAM_NOISE_LIMIT, &hmod);
@@ -156,7 +156,7 @@ void do_chameleon(COMMAND_ARGS)
     hmod *= CHAM_NOISE_PENALTY;
     gmod *= CHAM_GLOW_PENALTY;
 
-    charge_mana(ch, SKILL_CHAMELEON, TRUE);
+    ch->charge_mana(SKILL_CHAMELEON, TRUE);
 
     ch->send_to_char("You attempt to take on the properties of your surroundings...\n\r");
 
@@ -190,7 +190,7 @@ void do_melt(COMMAND_ARGS)
   if (!IS_PC(ch))
     return;
 
-  if (!can_do(ch, SKILL_MELT, FALSE))
+  if (!ch->can_do(SKILL_MELT, FALSE))
     return;
 
   if (IS_SET(ch->mob_act, ACT_LIQUID)) {
@@ -201,7 +201,7 @@ void do_melt(COMMAND_ARGS)
   if (number(1,101) > ch->skills[SKILL_MELT].learned) {
     ch->send_to_char("You attempt to liquify but lose your concentration.\n\r");
     act("$n tries to liquify but loses $s concentration.",TRUE,ch,0,0,TO_ROOM);
-    charge_mana(ch, SKILL_MELT, FALSE);
+    ch->charge_mana(SKILL_MELT, FALSE);
     if(IS_PC(ch))
     LearnFromMistake(ch, SKILL_MELT, 0);
     WAIT_STATE(ch, PULSE_VIOLENCE*2);
@@ -227,13 +227,13 @@ void do_melt(COMMAND_ARGS)
     ch=temp_ch;
   }
 
-  charge_mana(ch, SKILL_MELT, TRUE);
+  ch->charge_mana(SKILL_MELT, TRUE);
 
   if (ch->master)
     stop_follower(ch, false);
   ch->stop_all_followers();
 
-  SwitchStuff(ch, mob);
+  ch->SwitchStuff(mob);
 
   while(!mob->carrying.empty())
   {
@@ -277,7 +277,7 @@ void do_melt(COMMAND_ARGS)
   mob->max_move=ch->max_move;
   GET_HIT(mob)=GET_HIT(ch);
   mob->max_hit=GET_MAX_HIT(ch);
-  update_regens(mob, updateAll);
+  mob->update_regens(updateAll);
   
   GET_RACE(mob)=GET_RACE(ch);
   mob->sex=ch->sex;
@@ -311,7 +311,7 @@ void do_cocoon(COMMAND_ARGS)
   if (!IS_PC(ch))
     return;
 
-  if (!can_do(ch, SKILL_REGEN, FALSE))
+  if (!ch->can_do(SKILL_REGEN, FALSE))
     return;
 
   if (IS_SET(ch->mob_act, ACT_LIQUID)) {
@@ -324,7 +324,7 @@ void do_cocoon(COMMAND_ARGS)
     act("$n tries to cocoon but loses $s concentration.",TRUE,ch,0,0,TO_ROOM);
     if(IS_PC(ch))
     LearnFromMistake(ch, SKILL_REGEN, 0);
-    charge_mana(ch, SKILL_REGEN, FALSE);
+    ch->charge_mana(SKILL_REGEN, FALSE);
     WAIT_STATE(ch, PULSE_VIOLENCE);
     return;
   }
@@ -348,7 +348,7 @@ void do_cocoon(COMMAND_ARGS)
     ch=temp_ch;
   }
 
-  charge_mana(ch, SKILL_REGEN, TRUE);
+  ch->charge_mana(SKILL_REGEN, TRUE);
 
   if (ch->master)
     stop_follower(ch, false);
@@ -362,7 +362,7 @@ void do_cocoon(COMMAND_ARGS)
   mob->abilities.con=ch->abilities.con;
 
 
-  SwitchStuff(ch, mob);
+  ch->SwitchStuff(mob);
 
   /* put the char's original form in storage */
   ch->char_from_room();
@@ -387,7 +387,7 @@ void do_cocoon(COMMAND_ARGS)
   GET_HIT(mob)=GET_HIT(ch);
   mob->max_hit=GET_MAX_HIT(ch);
   GET_RACE(mob)=GET_RACE(ch);
-  update_regens(mob, updateAll);
+  mob->update_regens(updateAll);
   mob->sex=ch->sex;
   mob->birth = ch->birth;
   mob->logon = ch->logon;
@@ -455,7 +455,7 @@ char_data* shift_mob(char_data* ch, char_data* target)
 	    else if (IsSusc(ch, IMM_FIRE))
 		dam *= 2;
 
-	    use_hp(ch, dam);
+	    ch->use_hp(dam);
 	    ch->update_pos();
 	    if(GET_POS(ch) == POSITION_DEAD)
 	    {
@@ -467,7 +467,7 @@ char_data* shift_mob(char_data* ch, char_data* target)
 
     if(IS_SET(real_roomp(target->in_room)->room_flags, NO_DEATH) ||
        (GET_MAX_LEVEL(target) > GET_LEVEL(ch, SHIFTER_LEVEL_IND)) ||
-       NewSkillSave(ch, target, SKILL_SHIFT, 0, IMM_SHIFT))
+       ch->NewSkillSave(target, SKILL_SHIFT, 0, IMM_SHIFT))
     {
 	act("You attempt to assume $N's form and fail.",
 	    FALSE, ch, NULL, target, TO_CHAR);
@@ -477,7 +477,7 @@ char_data* shift_mob(char_data* ch, char_data* target)
 	    TRUE, ch, NULL, target, TO_ROOM);
 
 	LearnFromMistake(ch, SKILL_SHIFT, FALSE);
-	charge_mana(ch, SKILL_SHIFT, FALSE);
+	ch->charge_mana(SKILL_SHIFT, FALSE);
 
 	ShifterTargetReaction(ch, target);
 
@@ -518,8 +518,8 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse)
 	ch->send_to_char("Your skill is not yet great enough.\n\r");
 	act("$n attempts to shift but is not powerful enough.",
 	    TRUE,ch,0,0,TO_ROOM);
-	charge_mana(ch, SKILL_SHIFT, FALSE);
-	extract_char(mob);
+	ch->charge_mana(SKILL_SHIFT, FALSE);
+	mob->extract_char();
 	return NULL;
     }
 
@@ -532,7 +532,7 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse)
 	act("$n attempts to shift but loses $s concentration.",
 	    TRUE,ch,0,0,TO_ROOM);
 
-	charge_mana(ch, SKILL_SHIFT, FALSE);
+	ch->charge_mana(SKILL_SHIFT, FALSE);
 
 	LearnFromMistake(ch, SKILL_SHIFT, 0);
 
@@ -541,7 +541,7 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse)
 	else
 	    extract_obj(corpse);
 
-	extract_char(mob);
+	mob->extract_char();
 
 	return NULL;
     }
@@ -595,7 +595,7 @@ void do_shift(COMMAND_ARGS)
 	return;
     }
 
-    if (!can_do(ch, SKILL_SHIFT, FALSE))
+    if (!ch->can_do(SKILL_SHIFT, FALSE))
     {
 	ring_log(NULL, "do_shift: can't shift\n");
 	return;
@@ -660,7 +660,7 @@ void do_shift(COMMAND_ARGS)
 
     ring_log(NULL, "do_shift: %s becoming %s\n", GET_NAME(ch), GET_NAME(mob));
 
-    charge_mana(ch, SKILL_SHIFT, TRUE);
+    ch->charge_mana(SKILL_SHIFT, TRUE);
 
     if (ch->master)
     {
@@ -672,7 +672,7 @@ void do_shift(COMMAND_ARGS)
     // SwitchStuff copies immunities, so save mob's immunities away
     dword mob_immune = mob->immune;
 
-    SwitchStuff(ch, mob);
+    ch->SwitchStuff(mob);
 
     /* put the char's original form in storage */ 
     ch->char_from_room();
@@ -680,7 +680,7 @@ void do_shift(COMMAND_ARGS)
     push_character(ch, mob);
 
     /* make sure they eat */
-    start_eating(mob);
+    mob->start_eating();
 
     /* combine names, etc... */
     {
@@ -734,7 +734,7 @@ void do_bind (COMMAND_ARGS)
 {
   char_data *victim;
 
-  if (!can_do(ch, SKILL_BIND, FALSE))
+  if (!ch->can_do(SKILL_BIND, FALSE))
     return;
 
   if (ch->fighting && ch->binding) {
@@ -755,7 +755,7 @@ void do_bind (COMMAND_ARGS)
     return;
   }
 
-  if (!(victim=set_target(ch, argument, SKILL_BIND)))
+  if (!(victim=ch->set_target(argument, SKILL_BIND)))
     return;
 
   if (victim->binded_by) {
@@ -766,13 +766,13 @@ void do_bind (COMMAND_ARGS)
   if(!ch->StartFight(victim, 1, true))
       return;
 
-  charge_mana(ch, SKILL_BIND, TRUE);
+  ch->charge_mana(SKILL_BIND, TRUE);
   WAIT_STATE(ch, 4);
 
   if (number(1, 101) > ch->skills[SKILL_BIND].learned && IS_PC(ch))
       LearnFromMistake(ch, SKILL_BIND, 1);
 
-  if (NewSkillSave(ch, victim, SKILL_BIND, 0, IMM_HOLD)) {
+  if (ch->NewSkillSave(victim, SKILL_BIND, 0, IMM_HOLD)) {
     act("You try to bind $N but $E throws you off!",FALSE,ch,0,victim,TO_CHAR);
     act("$n tries to bind you but you throw $m off!",FALSE,ch,0,victim,TO_VICT);
     act("$n tries to bind $N but gets thrown off!",TRUE,ch,0,victim,TO_ROOM);
@@ -792,7 +792,7 @@ void do_contract (COMMAND_ARGS)
   char_data *victim;
   int dam;
 
-  if (!can_do(ch, SKILL_CONTRACT, FALSE))
+  if (!ch->can_do(SKILL_CONTRACT, FALSE))
     return;
 
   if (!ch->binding) {
@@ -806,7 +806,7 @@ void do_contract (COMMAND_ARGS)
     return;
   }
 
-  charge_mana(ch, SKILL_CONTRACT, TRUE);
+  ch->charge_mana(SKILL_CONTRACT, TRUE);
   WAIT_STATE(ch, 4);
 
   dam=dice(GET_MAX_LEVEL(ch), 10);
@@ -829,14 +829,14 @@ void do_plate(COMMAND_ARGS)
 {
   int i;
 
-  if (!argument || affected_by_spell(ch, SKILL_PLATE)) {
+  if (!argument || ch->affected_by_spell(SKILL_PLATE)) {
     ch->send_to_char("Your armor plating returns to normal skin.\n\r");
     act("$n's armor plating returns to normal skin.",TRUE,ch,0,0,TO_ROOM);
-    affect_from_char(ch, SKILL_PLATE);
+    ch->affect_from_char(SKILL_PLATE);
     return;
   }
 
-  if (!can_do(ch, SKILL_PLATE, FALSE))
+  if (!ch->can_do(SKILL_PLATE, FALSE))
     return;
 
   WAIT_STATE(ch, PULSE_VIOLENCE*2);
@@ -844,13 +844,13 @@ void do_plate(COMMAND_ARGS)
   if (number(1,101)>ch->skills[SKILL_PLATE].learned) {
     ch->send_to_char("You try to form your skin into armor plating but lose your concentration.\n\r");
     act("$n tries to form $s skin into armor plating but loses $s concentration.",TRUE,ch,0,0,TO_ROOM);
-    charge_mana(ch, SKILL_PLATE, FALSE);
+    ch->charge_mana(SKILL_PLATE, FALSE);
     if(IS_PC(ch))
     LearnFromMistake(ch, SKILL_PLATE, 0);
     return;
   }
 
-  charge_mana(ch, SKILL_PLATE, TRUE);
+  ch->charge_mana(SKILL_PLATE, TRUE);
 
   for (i=0; i<MAX_WEAR; i++) {
     if (shifter_plate_test(i) && ch->equipment[i])
@@ -868,15 +868,15 @@ void do_plate(COMMAND_ARGS)
 
 void do_wings(COMMAND_ARGS)
 {
-  if (!argument || affected_by_spell(ch, SKILL_WINGS)) {
+  if (!argument || ch->affected_by_spell(SKILL_WINGS)) {
     ch->send_to_char("You settle back to the ground as your wings melt away.\n\r");
     act("$n settles back to the ground as $s wings melt away.",
 	TRUE,ch,0,0,TO_ROOM);
-    affect_from_char(ch, SKILL_WINGS);
+    ch->affect_from_char(SKILL_WINGS);
     return;
   }
 
-  if (!can_do(ch, SKILL_WINGS, FALSE))
+  if (!ch->can_do(SKILL_WINGS, FALSE))
     return;
 
   WAIT_STATE(ch, PULSE_VIOLENCE*2);
@@ -884,13 +884,13 @@ void do_wings(COMMAND_ARGS)
   if (number(1,101)>ch->skills[SKILL_WINGS].learned) {
     ch->send_to_char("You try to form wings but fail.\n\r");
     act("$n concentrates intently for a moment and forms a single, useless feather.",TRUE,ch,0,0,TO_ROOM);
-    charge_mana(ch, SKILL_WINGS, FALSE);
+    ch->charge_mana(SKILL_WINGS, FALSE);
     if(IS_PC(ch))
     LearnFromMistake(ch, SKILL_WINGS, 0);
     return;
   }
 
-  charge_mana(ch, SKILL_WINGS, TRUE);
+  ch->charge_mana(SKILL_WINGS, TRUE);
 
   ch->send_to_char("You form a pair of great wings and take to the air.\n\r");
   act("$n forms a pair of great wings and takes to the air.",TRUE,ch,0,0,TO_ROOM);
@@ -902,27 +902,27 @@ void do_wings(COMMAND_ARGS)
 
 void do_gills(COMMAND_ARGS)
 {
-  if (!argument || affected_by_spell(ch, SKILL_GILLS)) {
+  if (!argument || ch->affected_by_spell(SKILL_GILLS)) {
     ch->send_to_char("Your gills melt and disappear.\n\r");
     act("$n's gills melt and disappear.",TRUE,ch,0,0,TO_ROOM);
-    affect_from_char(ch, SKILL_GILLS);
+    ch->affect_from_char(SKILL_GILLS);
     return;
   }
 
-  if (!can_do(ch, SKILL_GILLS, FALSE))
+  if (!ch->can_do(SKILL_GILLS, FALSE))
     return;
 
   WAIT_STATE(ch, PULSE_VIOLENCE*2);
 
   if (number(1,101)>ch->skills[SKILL_GILLS].learned) {
     ch->send_to_char("You try to form gills but the ability escapes you.\n\r");
-    charge_mana(ch, SKILL_GILLS, FALSE);
+    ch->charge_mana(SKILL_GILLS, FALSE);
     if(IS_PC(ch))
     LearnFromMistake(ch, SKILL_GILLS, 0);
     return;
   }
 
-  charge_mana(ch, SKILL_GILLS, TRUE);
+  ch->charge_mana(SKILL_GILLS, TRUE);
 
   ch->send_to_char("You concentrate for a moment and form gills.\n\r");
   act("$n concentrates for a moment and suddenly $e forms gills.",TRUE,ch,0,0,TO_ROOM);
