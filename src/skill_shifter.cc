@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/01/22 01:49:49 $
-*  $Revision: 1.54 $
+*  $Date: 2000/01/22 01:52:54 $
+*  $Revision: 1.55 $
 */
 #include "config.h"
 
@@ -552,20 +552,20 @@ void do_shift(COMMAND_ARGS)
     char_data *mob, *target;
     int room = ch->in_room;
 
-    ring_log(NULL, "do_shift: %s: \"%s\"", GET_NAME(ch), argument);
+    ring_log(NULL, "do_shift: %s: \"%s\"\n", GET_NAME(ch), argument);
 
     // save away characters immunities
     dword ch_immune = ch->immune;
 
     if (!IS_PC(ch))
     {
-	ring_log(NULL, "do_shift: not a pc");
+	ring_log(NULL, "do_shift: not a pc\n");
 	return;
     }
 
     if (!can_do(ch, SKILL_SHIFT, FALSE))
     {
-	ring_log(NULL, "do_shift: can't shift");
+	ring_log(NULL, "do_shift: can't shift\n");
 	return;
     }
 
@@ -574,7 +574,7 @@ void do_shift(COMMAND_ARGS)
 
     if (!*argument) 
     {
-	ring_log(NULL, "do_shift: no argument");
+	ring_log(NULL, "do_shift: no argument\n");
 	send_to_char("What do you wish to shift into?\n\r", ch);
 	return;
     }
@@ -582,16 +582,16 @@ void do_shift(COMMAND_ARGS)
     // give up any current shape change first
     if (IS_SET(ch->mob_act, ACT_POLYSELF)) 
     {
-	ring_log(NULL, "do_shift: shifted");
+	ring_log(NULL, "do_shift: shifted\n");
 	send_to_char("You should return to your own shape first.\n\r", ch);
 	return;
     }
 
     // force 'em back visible in case they're camouflaged or chameleoned
-    ring_log(NULL, "do_shift: unhide");
+    ring_log(NULL, "do_shift: unhide\n");
     unhide(ch);
 
-    ring_log(NULL, "do_shift: find");
+    ring_log(NULL, "do_shift: find\n");
     generic_find(argument, FIND_CHAR_ROOM | FIND_OBJ_INV | FIND_OBJ_ROOM,
 		 ch, &target, &corpse);
 
@@ -602,18 +602,21 @@ void do_shift(COMMAND_ARGS)
     }
     else if(!target) 
     {
-	ring_log(NULL, "do_shift: no target");
+	ring_log(NULL, "do_shift: no target\n");
 	send_to_char("Shift into what?\n\r",ch);
 	return;
     }
     else if(!CanHurt(ch, target))
     {
-	ring_log(NULL, "do_shift: can't hurt target");
+	ring_log(NULL, "do_shift: can't hurt target\n");
 	send_to_char("Leave the gods alone\n\r", ch);
 	return;
     }
     else
+    {
+	ring_log(NULL, "do_shift: mob %s", GET_NAME(target));
 	mob = shift_mob(ch, target);
+    }
 
     if(!mob)
     {
@@ -623,7 +626,7 @@ void do_shift(COMMAND_ARGS)
     else
 	WAIT_STATE(mob, PULSE_VIOLENCE * 2);
 
-    ring_log(NULL, "do_shift: %s becoming %s", GET_NAME(ch), GET_NAME(mob));
+    ring_log(NULL, "do_shift: %s becoming %s\n", GET_NAME(ch), GET_NAME(mob));
 
     charge_mana(ch, SKILL_SHIFT, TRUE);
 
