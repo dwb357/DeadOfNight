@@ -906,6 +906,12 @@ Bunglebutt rings his bell again and calls for more corpses.
 ~
 You hear a loud "clang" followed by a bellow of "Bring out your dead!"
 ~
+S
+Bunglebutt rings his bell again and calls for more corpses.
+~
+F
+You hear a loud "clang" followed by a bellow of "Bring out your dead!"
+~
 #1207
 laron~
 Laron~
@@ -1302,6 +1308,12 @@ The beggar looks like she is fed up with life.
 8 8 2
 The beggar says "Pardon me, could you spare a coin?".
 ~
+You hear someone talking nearby.
+~
+S
+The beggar says "Pardon me, could you spare a coin?".
+~
+F
 You hear someone talking nearby.
 ~
 #1234
@@ -2004,7 +2016,7 @@ S
 3010
 3011
 1.1
-1.0
+1
 0
 0
 0
@@ -2090,7 +2102,7 @@ S
 3044
 3076
 3081
-1.0
+1
 0.5
 9
 0
@@ -2114,8 +2126,8 @@ S
 0
 0
 #1213
-3060
-3061
+1235
+1236
 -1
 -1
 -1
@@ -2148,8 +2160,8 @@ S
 57
 58
 59
-1.00
-1.00
+1
+1
 55
 56
 57
@@ -2178,7 +2190,7 @@ S
 3000
 3001
 1.1
-1.0
+1
 0
 0
 0
@@ -2200,14 +2212,14 @@ S
 28
 0
 0
-#1223
+#1224
 -1
 -1
 -1
 3002
 3003
-1.0
-1.0
+1
+1
 0
 0
 0
@@ -2236,7 +2248,7 @@ S
 3002
 3004
 1.1
-1.0
+1
 0
 0
 0
@@ -2265,7 +2277,7 @@ S
 3003
 3004
 1.7
-1.0
+1
 0
 0
 0
@@ -2294,7 +2306,7 @@ S
 3003
 3002
 1.5
-1.0
+1
 0
 0
 0
@@ -2322,8 +2334,8 @@ S
 -1
 3004
 3003
-1.0
-1.0
+1
+1
 0
 0
 0
