@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1996/03/09 02:32:45 $
-#  $Revision: 1.26 $
+#  $Date: 1996/03/09 02:34:32 $
+#  $Revision: 1.27 $
 #
 
 C = cc
@@ -289,9 +289,13 @@ system.h :  $(SYS_HEADER)
 % : RCS/%,v
 	co $@
 
-
-Depends:
-	gcc -M $(CXXFLAGS) $(SRCS) > Depends
+depends: $(SRCS) $(HDRS) system.h
+	$(CC) -M $(CXXFLAGS) $(SRCS) > .TmpDepends
+	if ! cmp -s Depends .TmpDepends ; then \
+		mv .TmpDepends Depends ; \
+	else \
+		rm -f .TmpDepends ; \
+	fi
 
 TAGS:	$(SRCS) $(HDRS) system.h
 	etags $(SRCS) $(HDRS)
