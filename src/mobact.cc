@@ -4,8 +4,8 @@
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/23 08:36:25 $
-*  $Revision: 1.32 $
+*  $Date: 1998/11/05 01:33:34 $
+*  $Revision: 1.33 $
  ************************************************************************* */
 
 #include "config.h"
@@ -246,6 +246,14 @@ void mobile_activity(char_data *ch)
 {
     char_data *tmp_ch = 0;
  
+    // has the mob croaked already and it got missed?
+    if(ch->myIdent == -1)
+    {
+	print_log("mobile_activity: %s says, \"But I'm dead!\"",
+		  GET_NAME(ch));
+	return;
+    }
+
     /* polies don't do auto actions */
     if(IS_SET(ch->mob_act, ACT_POLYSELF))
 	return;
@@ -259,7 +267,8 @@ void mobile_activity(char_data *ch)
     /* some status checking for errors */
     if(!real_roomp(ch->in_room))
     {
-	log("Char not in correct room.  moving to RECALL ");
+	print_log("Room %d nonexistent: moving %s to RECALL", 
+		  ch->in_room, GET_NAME(ch));
 	char_from_room(ch);
 	char_to_room(ch, ROOM_RECALL);
     }
