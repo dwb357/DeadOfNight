@@ -5,8 +5,8 @@
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2003/03/04 09:35:39 $
-*  $Revision: 1.13 $
+*  $Date: 2003/03/04 12:02:49 $
+*  $Revision: 1.14 $
  */
 
 #include <vector>
@@ -37,6 +37,16 @@ public:
                 delete entries[i];
     }
     
+    void clear()
+    {
+        for (unsigned int i = 0; i < entries.size(); ++i)
+            if (entries[i])
+                delete entries[i];
+
+        content_node = false;
+        empty = true;
+    }
+
     bool is_empty() { return empty; }
 
     // returns true if it overwrote an existing element
