@@ -28,6 +28,12 @@ create CGuild
 	entry		15
 end
 create CGuild
+	number		6
+	name		"Crusaders"
+	master		"Sagedon"
+	entry		15
+end
+create CGuild
 	number		8
 	name		"BlOoDMaGeS"
 	master		"Venek"

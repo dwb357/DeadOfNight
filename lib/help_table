@@ -5532,4 +5532,34 @@ this is equivalent to (and list will show:)
 The net affect is to deny all old and new characters (trust -1 is
 equivalent to new characters) and then explicitly allow already
 existing characters (trust 0).
+
+#
+"Crusaders"
+ Formed to protect the good and evil alike,
+the Crusaders where the only group to allow equal treatment to all, 
+willing to give anyone the chance to prove oneself , the Crusaders 
+are dedicatied to protect and serve first the lord and lady , and then 
+secondly the people, known at first as secret bandits they grew fame as wars 
+and other acts of violence was  thrown back by the courage of the Crusaders... 
+
+We lead the Crusades to free most of the serfs and common people of today to 
+make it a more perfect world... To serve and protect we are the Crusaders...
+
+#
+"@set"
+Type:     immortal
+Syntax:   @set <field> <char> <value>
+
+  @set is used for setting field values.  Here is the list of fields you 
+can set:   
+  
+  startlev, startgold, chaos, disaster, casino, align,
+  c_align, class, exp, level, sex, race, hitpts, mhitpts, board,
+  tohit, todam, armorclass, bank, gold, practice, age, str, int,
+  wis, dex, con, peaceful, mana, mmana, thirst, hunger, drunk,
+  home, delete, damnodice, damsizedice, move, mmove, help, trust,
+  godcmd
+	
+
 #~
+
