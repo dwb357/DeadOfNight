@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/06 20:13:28 $
-*  $Revision: 1.189 $
+*  $Date: 1999/06/06 23:20:51 $
+*  $Revision: 1.190 $
 */
 
 #include "config.h"
@@ -2408,18 +2408,38 @@ int HitOrMiss(char_data *ch, char_data *victim, int calc_thaco)
     victim_ac /= 10;
     if(diceroll<30 && (diceroll==1 || (calc_thaco-diceroll)>victim_ac))
 	return(0); /* missed */
-    else {
-	if(!victim->skills && !IS_AFFECTED(victim, AFF_DODGE))
-	    return (2);
+    else 
+    {
+	double dodge = 0.;
 
-	if(!victim->skills || victim->binded_by || GET_POS(victim) <= POSITION_SLEEPING)
-	    dodge=1.0;
+	// if they're a PC and don't have dodge skill, they get hit
+	if(IS_PC(victim))
+	{
+	    if(victim->skills[SKILL_DODGE].learned == 0)
+		return 2;
+
+	    dodge = (double) victim->skills[SKILL_DODGE].learned / 100.;
+	}
+
+	// if they're a mob and don't have AFF_DODGE they get hit
 	else
-	    dodge= (double)(victim->skills[SKILL_DODGE].learned) / 100.0;
+	{
+	    if(victim->skills && !IS_AFFECTED(victim, AFF_DODGE))
+		return 2;
+
+	    dodge = 1.0;
+	}
+
+	// if they're bound or sleeping they can't dodge
+	if(victim->binded_by || GET_POS(victim) <= POSITION_SLEEPING)
+	    return 2;
+
 	dodge = (double)(GET_DEX(victim)-GET_DEX(ch)+15) * dodge;
 
-	if(number(1, 40) < (int)(dodge)) {
-	    if(GET_POS(victim)>POSITION_SITTING) {
+	if(number(1, 40) < (int)(dodge)) 
+	{
+	    if(GET_POS(victim)>POSITION_SITTING) 
+	    {
 		act("$n dodges $N's blow.", FALSE, victim, 0, ch, TO_NOTVICT);
 		act("You dodge $N's blow.", FALSE, victim, 0, ch, TO_CHAR);
 		act("$n dodges your blow.", FALSE, victim, 0, ch, TO_VICT);
@@ -2429,6 +2449,7 @@ int HitOrMiss(char_data *ch, char_data *victim, int calc_thaco)
 	else if(number(1,10) <= 3)
 	    LearnFromMistake(victim, SKILL_DODGE, 0);
     }
+
     return(2);
 }
 
