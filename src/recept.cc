@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/28 04:04:00 $
-*  $Revision: 1.16 $
+*  $Date: 1996/11/30 06:02:16 $
+*  $Revision: 1.17 $
 */
 
 #include "config.h"
@@ -408,7 +408,7 @@ int House(struct room_data *targ, struct char_data *ch,
     
     ch->hometown = ch->in_room;
     
-    if(SaveChar(NULL, ch, targ->number, FALSE))
+    if(SaveChar(NULL, ch, ch->in_room, FALSE))
 	return TRUE;
 
     connected--;
@@ -490,7 +490,7 @@ int receptionist(struct char_data *targ, struct char_data *ch,
 	case 177:
 	    if(IS_SET(ch->mob_act, ACT_IT))
 	    {
-		send_to_char("You can not check innow!  Tag someone first!\n\r",
+		send_to_char("You can not check in now!  Tag someone first!\n\r",
 			     ch);
 		return TRUE;
 	    }
