@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/18 03:03:47 $
-*  $Revision: 1.152 $
+*  $Date: 1998/08/18 03:04:29 $
+*  $Revision: 1.153 $
 */
 
 #include "config.h"
@@ -636,7 +636,7 @@ void set_fighting(struct char_data *ch, struct char_data *vict)
       act("$n stops sneaking...",TRUE,vict,0,0,TO_ROOM);
     }
 
-    if(IS_SET(ch->mob_act, ACT_INTERRUPTIBLE))
+    if(IS_SET(ch->mob_act, ACT_INTER))
     {
 	send_to_char("Your concentration is broken.\n\r", ch);
 	abort_craft(ch);
@@ -879,7 +879,7 @@ public:
 void make_corpse(struct char_data *ch)
 {
     struct obj_data *corpse, *o;
-    struct obj_data *money, *misc;
+    struct obj_data *money, *misc = NULL;
     object_event* event;
     char buf[MAX_INPUT_LENGTH];
     int i, ADeadBody=FALSE;
@@ -3389,6 +3389,10 @@ struct char_data *FindVictim(struct char_data *ch)
 	if (IS_SET(tmp_ch->mob_act, ACT_ANNOYING))
 	    return (tmp_ch);
 	    
+	// if they're masq'ed and we aren't undead ignore them
+	if(IS_AFFECTED(tmp_ch, AFF_MASQUERADE) && !IsUndead(ch))
+	    continue;
+
 	/* priority to those with agg set AND READY */
 	if (IS_SET(tmp_ch->flags, PLR_AGGR) &&
 	    GET_POS(tmp_ch) >= POSITION_STANDING)
@@ -3414,6 +3418,8 @@ struct char_data *FindVictim(struct char_data *ch)
 	if(HasClass(tmp_ch, CLASS_PALADIN))
 	    tmp_total += fjump;
 	if(HasClass(tmp_ch, CLASS_RANGER))
+	    tmp_total += fjump;
+	if(HasClass(tmp_ch, CLASS_BARD))
 	    tmp_total += fjump;
 	if(HasClass(tmp_ch, CLASS_CLERIC))
 	    tmp_total += cjump;
@@ -3442,80 +3448,85 @@ struct char_data *FindVictim(struct char_data *ch)
 struct char_data *FindMetaVictim(struct char_data *ch)
 {
     struct char_data *tmp_ch, *vict=NULL;
-    int ftot, ttot, ctot, mtot;
-    int total=0, tmp_total;
     int fjump, cjump, mjump, tjump;
+    int total=0, tmp_total;
   
     if (ch->in_room<0)
-      return (NULL);
+	return (NULL);
 
     /* if we're already fighting somebody use them */
     if ((vict = FindChar(ch->fighting)))
-      return vict;
+	return vict;
 
     if (IS_PC(ch) || !IS_SET(ch->mob_act, ACT_META_AGG) ||
         IS_AFFECTED(ch, AFF_CHARM))
-      return (NULL);
+	return (NULL);
 
     /* choose best target based on int and multipliers */
     if (ch->abilities.intel <= 3) {
-      fjump=6; cjump=1; tjump=4; mjump=1; }
-    else if (ch->abilities.intel <= 9) {
-      fjump=5; cjump=2; tjump=3; mjump=2; }
-    else if (ch->abilities.intel <= 12) {
-      fjump=3; cjump=3; tjump=3; mjump=3; }
-    else if (ch->abilities.intel <= 15) {
-      fjump=2; cjump=4; tjump=2; mjump=4; }
-    else {
-      fjump=1; cjump=5; tjump=1; mjump=5; }
+	fjump=6; cjump=1; tjump=4; mjump=1;
+    } else if (ch->abilities.intel <= 9) {
+	fjump=5; cjump=2; tjump=3; mjump=2;
+    } else if (ch->abilities.intel <= 12) {
+	fjump=3; cjump=3; tjump=3; mjump=3;
+    } else if (ch->abilities.intel <= 15) {
+	fjump=2; cjump=4; tjump=2; mjump=4;
+    } else {
+	fjump=1; cjump=5; tjump=1; mjump=5;
+    }
 
     for (tmp_ch=(real_roomp(ch->in_room))->people; tmp_ch;
 	 tmp_ch=tmp_ch->next_in_room) {
 
-      if (CAN_SEE(ch, tmp_ch) && !SameRace(ch, tmp_ch) &&
-         ch->master!=tmp_ch && !in_group(ch, tmp_ch) &&
-         !IS_SET(tmp_ch->flags, PLR_NOHASSLE) &&
-         !sneak_test(ch, tmp_ch) &&
-         !IS_SET(tmp_ch->mob_act, ACT_LIQUID)) {
+	if (CAN_SEE(ch, tmp_ch) && !SameRace(ch, tmp_ch) &&
+	    ch->master!=tmp_ch && !in_group(ch, tmp_ch) &&
+	    !IS_SET(tmp_ch->flags, PLR_NOHASSLE) &&
+	    !sneak_test(ch, tmp_ch) &&
+	    !IS_SET(tmp_ch->mob_act, ACT_LIQUID)) {
     
-        /* pick the easy fight */
-        if (IS_SET(ch->mob_act, ACT_WIMPY) && !AWAKE(tmp_ch))
-          return (tmp_ch);
+	    /* pick the easy fight */
+	    if (IS_SET(ch->mob_act, ACT_WIMPY) && !AWAKE(tmp_ch))
+		return (tmp_ch);
 
-        /* priority to those with aggressive set */
-        if (IS_SET(tmp_ch->flags, PLR_AGGR))
-          return(tmp_ch);
+	    /* priority to those with aggressive set */
+	    if (IS_SET(tmp_ch->flags, PLR_AGGR))
+		return(tmp_ch);
 
-        ftot=ttot=ctot=mtot=0;
+	    // if they're masq'ed and we aren't undead ignore them
+	    if(IS_AFFECTED(tmp_ch, AFF_MASQUERADE) && !IsUndead(ch))
+		continue;
 
-        /* set up vals for our victim to compare to others in the room */
-        if (HasClass(tmp_ch, CLASS_WARRIOR) ||
-	    HasClass(tmp_ch, CLASS_PALADIN))
-          ftot=2;
-        else if (HasClass(tmp_ch, CLASS_RANGER))
-	  ftot=1;
+	    /* set up vals for our victim to compare to
+	       others in the room */
+	    tmp_total = 0;
+	    if(HasClass(tmp_ch, CLASS_WARRIOR))
+		tmp_total += fjump;
+	    if(HasClass(tmp_ch, CLASS_PALADIN))
+		tmp_total += fjump;
+	    if(HasClass(tmp_ch, CLASS_RANGER))
+		tmp_total += fjump;
+	    if(HasClass(tmp_ch, CLASS_BARD))
+		tmp_total += fjump;
+	    if(HasClass(tmp_ch, CLASS_CLERIC))
+		tmp_total += cjump;
+	    if(HasClass(tmp_ch,CLASS_MAGIC_USER))
+		tmp_total += mjump;
+	    if(HasClass(tmp_ch,CLASS_PSI))
+		tmp_total += mjump;
+	    if(HasClass(tmp_ch,CLASS_SHIFTER))
+		tmp_total += mjump;
+	    if(HasClass(tmp_ch,CLASS_DRUID))
+		tmp_total += mjump;
+	    if (HasClass(tmp_ch, CLASS_THIEF))
+		tmp_total += tjump;
 
-	if (HasClass(tmp_ch, CLASS_CLERIC))
-	  ctot=1;
-
-        if (HasClass(tmp_ch,CLASS_MAGIC_USER) ||
-            HasClass(tmp_ch,CLASS_PSI))
-          mtot=2;
-        else if (HasClass(tmp_ch,CLASS_SHIFTER) ||
-	         HasClass(tmp_ch,CLASS_DRUID))
-	  mtot=1;
-
-	if (HasClass(tmp_ch, CLASS_THIEF))
-	  ttot=1;
-
-        tmp_total=(fjump*ftot)+(cjump*ctot)+(tjump*ttot)+(mjump*mtot);
-
-        /* do we have a better candidate? */
-        if (tmp_total>=total) {
-          total=tmp_total;
-          vict=tmp_ch;
-        }
-      }
+	    /* do we have a better candidate? */
+	    if (tmp_total>=total) 
+	    {
+		total=tmp_total;
+		vict=tmp_ch;
+	    }
+	}
     }
 
     return (vict);
