@@ -7,20 +7,32 @@ An old gardener carefully tends his trees.
 The gardener ignores you in his pursuit of the perfect orchard.
 ~
 64 0 100 S
-8 1 0 6d8+1 2d1+1
+8 13 13 8d8+19 1d8+4
 50 1201
-7 7 4 0 0 0
+7 7 1
+S
+
+~
+F
+
+~
 #7451
-picker apple Mike~
+picker apple mike~
 Mike the apple picker~
 Tired and dirty the apple picker seems to hate his job.
 ~
 The apple picker spends most of his time daydreaming.
 ~
 64 0 100 S
-5 1 0 3d12+1 1d1+1
+5 16 16 3d12+1 1d8+1
 15 806
-7 7 4 0 0 0
+7 7 1
+S
+
+~
+F
+
+~
 #7452
 buzz buzzing wasp~
 the buzzing wasp~
@@ -29,9 +41,15 @@ A buzzing wasp flies around your head.
 The wasp is much bigger than wasps from your homeland.
 ~
 64 0 -350 S
-5 1 0 4d8+1 1d1+1
+5 16 16 4d8+1 1d8+1
 15 1094
-7 7 3 0 0 0
+7 7 0
+S
+
+~
+F
+
+~
 #7453
 weeds green~
 the green weeds~
@@ -40,9 +58,15 @@ The orchard is overun with green weeds.
 Thick weeds cover the ground and if you look, they seem to move.
 ~
 64 0 -200 S
-2 1 0 2d2+3 1d1+1
+2 19 19 2d5 1d4
 15 87
-7 7 3 0 0 0
+7 7 0
+S
+
+~
+F
+
+~
 #7454
 beetle black large~
 the black beetle~
@@ -51,9 +75,15 @@ A large black beetle slowly walks across the path.
 If you bother it, the beetle warns you away with a hissss.
 ~
 64 0 -300 S
-5 1 0 3d6+5 1d1+1
+5 16 16 3d6+5 1d8+1
 15 378
-7 7 3 0 0 0
+7 7 0
+S
+
+~
+F
+
+~
 #7455
 snake garter~
 the gartersnake~
@@ -62,9 +92,15 @@ A cute little gartersnake slitheres by.
 The greenish gartersnake has a slight attitude.
 ~
 64 0 10 S
-4 1 0 4d2+11 1d1+1
+4 17 17 4d2+11 1d8+0
 15 92
-7 7 3 0 0 0
+7 7 0
+S
+
+~
+F
+
+~
 #7456
 fly black~
 the black fly~
@@ -73,9 +109,15 @@ A black fly buzzes you.
 A large, fat, black fly looks at you hungrily.
 ~
 192 0 -200 S
-4 1 0 3d5+1 1d1+1
+4 17 17 3d5+1 1d8+0
 15 85
-7 7 3 0 0 0
+7 7 0
+S
+
+~
+F
+
+~
 #7457
 caterpillar large~
 the large caterpillar~
@@ -84,9 +126,15 @@ A huge green caterpillar crawls away.
 The huge green caterpillar is plump from much eating.
 ~
 64 0 -150 S
-4 1 0 4d3+1 1d1+1
+4 17 17 4d3+1 1d8+0
 15 85
-7 7 3 0 0 0
+7 7 0
+S
+
+~
+F
+
+~
 #7458
 fireant ant fire~
 the fireant~
@@ -95,9 +143,15 @@ A red fireant wanders by.
 The fireant is thinking about attacking you.
 ~
 64 0 -350 S
-6 1 0 5d6+1 1d1+1
+6 15 15 6d8+2 1d8+2
 15 431
-7 7 3 0 0 0
+7 7 0
+S
+
+~
+F
+
+~
 #7459
 mouse tiny~
 the tiny mouse~
@@ -106,9 +160,15 @@ A tiny mouse peaks at you.
 The tiny mouse tries to hide from you.
 ~
 64 0 -150 S
-4 1 0 5d4+1 1d1+1
+4 17 17 5d4+1 1d8+0
 15 405
-7 7 3 0 0 0
+7 7 0
+S
+
+~
+F
+
+~
 #OBJECTS
 #7450
 apple red~
@@ -135,7 +195,7 @@ A rusty machette lays on the ground.
 ~
 ~
 5 0 1 0
-0 1 8 3
+0 2 4 3
 2 1 0
 #7454
 swingblade wicked~
@@ -224,9 +284,9 @@ a wasps sting~
 A wasps sting lies here ** Careful ** it's sharp.
 ~
 ~
-5 0 1 0
-0 1 8 2
-2 1 0
+5 33554432 8193 0
+0 3 3 2
+2 50000 50000
 A
 18 2
 A
@@ -613,46 +673,46 @@ S
 0rchard~
 7499 10 2
 *
-M 0 7450    1 7457    GARDENER
-E 1 7458    1   17
-E 2 7459    1    8
-E 3 7460    1    6
-E 4 7461    1   13
-E 5 7462    1    5
-E 6 7454    1   16
-M 0 7450   10 7456    PICKER
-E 1 7453    1   16
-M 0 7450   10 7467    PICKER
-M 0 7452   10 7455    WASP
-M 0 7452   10 7463    WASP
-E 1 7463    1   16
-M 0 7453   10 7454    WEEDS
-M 0 7453   10 7451    WEEDS
-M 0 7454   10 7464    BEETLES
-M 0 7454   10 7468    BEETLES
-M 0 7455   10 7456    GARTERSNAKES
-M 0 7456   10 7451    FLY
-M 0 7456   10 7450    FLY
-M 0 7457   10 7461    CATERPILLAR
-M 0 7457   10 7465    CATERPILLAR
-M 0 7458   10 7468    ANT
-M 0 7459   10 7453    MOUSE
-O 0 7450   10 7452    APPLE
-O 0 7450   10 7454    APPLE
-O 0 7450   10 7465    APPLE
-O 0 7450   10 7459    APPLE
-O 0 7455    1 7464    BENCH  
-O 0 7455    1 7459    BENCH
-O 0 7452    1 7460    WELL
-P 1 7452    1 7456    BUCKET IN WELL
-O 0 7457    4 7467    BASKETS
-M 0 7458   10 7466    the fireant to The North Path
-M 0 7459   10 7466    the tiny mouse to The North Path
-M 0 7454   10 7460    the black beetle to An Orchard Clearing
-M 0 7457   10 7467    the large caterpillar to The staging area
-M 0 7453   10 7469    the green weeds to The far tree
-M 0 7455   10 7462    the gartersnake to The Western Path
-M 0 7456   10 7456    the black fly to A busy tree.
-M 0 7456   10 7456    the black fly to A busy tree.
-M 0 7459   10 7453    the tiny mouse to Main Orchard Path
+M 0     7450     1     7457    GARDENER
+E 1     7458     1     17
+E 2     7459     1     8
+E 3     7460     1     6
+E 4     7461     1     13
+E 5     7462     1     5
+E 6     7454     1     16
+M 0     7450     10     7456    PICKER
+E 1     7453     1     16
+M 0     7450     10     7467    PICKER
+M 0     7452     10     7455    WASP
+M 0     7452     10     7463    WASP
+E 1     7463     1     16
+M 0     7453     10     7454    WEEDS
+M 0     7453     10     7451    WEEDS
+M 0     7454     10     7464    BEETLES
+M 0     7454     10     7468    BEETLES
+M 0     7455     10     7456    GARTERSNAKES
+M 0     7456     10     7451    FLY
+M 0     7456     10     7450    FLY
+M 0     7457     10     7461    CATERPILLAR
+M 0     7457     10     7465    CATERPILLAR
+M 0     7458     10     7468    ANT
+M 0     7459     10     7453    MOUSE
+O 0     7450     10     7452    APPLE
+O 0     7450     10     7454    APPLE
+O 0     7450     10     7465    APPLE
+O 0     7450     10     7459    APPLE
+O 0     7455     1     7464    BENCH  
+O 0     7455     1     7459    BENCH
+O 0     7452     1     7460    WELL
+P 1     7452     1     7456    BUCKET IN WELL
+O 0     7457     4     7467    BASKETS
+M 0     7458     10     7466    the fireant to The North Path
+M 0     7459     10     7466    the tiny mouse to The North Path
+M 0     7454     10     7460    the black beetle to An Orchard Clearing
+M 0     7457     10     7467    the large caterpillar to The staging area
+M 0     7453     10     7469    the green weeds to The far tree
+M 0     7455     10     7462    the gartersnake to The Western Path
+M 0     7456     10     7456    the black fly to A busy tree.
+M 0     7456     10     7456    the black fly to A busy tree.
+M 0     7459     10     7453    the tiny mouse to Main Orchard Path
 S

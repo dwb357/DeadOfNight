@@ -1,3 +1,880 @@
+#MOBILES
+#6750
+mercenary~
+a mercenary~
+A mercenary waiting for a job.
+~
+He looks pretty mean.
+~
+5 0 -200 A 0
+5 16 16 20 1d8+1
+1000 500
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6751
+beggar~
+a beggar~
+A beggar is here, asking for a few coins.
+~
+The beggar looks like she is fed up with life.
+~
+2 0 400 L 0
+3 18 18 3d6 1d6
+10 300
+-1 -1 2
+The beggar says "Pardon me, could you spare a coin?".
+~
+You hear someone talking nearby.
+~
+S
+The beggar says "Pardon me, could you spare a coin?".
+~
+F
+You hear someone talking nearby.
+~
+#6752
+merchant chinese malacca~
+a chinese merchant~
+A chinese merchant is here haggling over prices
+~
+Like most chinese merchants, this one is interested in nothing but
+profits. He seems to spend most of his time haggling over the smallest
+amounts.
+~
+68 0 0 A 0
+8 13 13 8d8+19 1d8+4
+1600 3000
+-1 -1 1
+S
+
+~
+F
+
+~
+#6753
+merchant arab malacca~
+an arab merchant~
+An arab merchant haggles heatedly over prices.
+~
+Strange how this merchant can get so easily worked up over small amounts
+in prices.  Then again, he is a merchant after all right?
+~
+68 0 0 A 0
+9 12 12 9d8+29 1d8+5
+1800 4000
+-1 -1 1
+S
+
+~
+F
+
+~
+#6754
+siamese rogue malacca~
+a siamese rogue~
+A siamese rogue is skulking around here.
+~
+This rather disreputable individual is a spy for the Siam kingdom.
+~
+105 1048576 -1000 A 0
+8 13 13 8d8+19 1d8+4
+1600 3000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#6755
+foreign trader malacca~
+a foreign trader~
+A foreign trader stands here, arguing over prices with other merchants.
+~
+This particular trader comes from a land you cannot identify.  Try as you 
+might, you cannot even begin to guess where he comes from.
+~
+68 0 0 A 0
+8 13 13 8d8+19 1d8+4
+1600 3000
+-1 -1 1
+S
+
+~
+F
+
+~
+#6756
+harbor guard malacca~
+a harbor guard~
+A harbor guard walks around idly, not paying much attention to the crowd.
+~
+These are the so called elite harbor guards.  However, from the relaxed
+and lazy way they move about, you begin to suspect that they are no
+longer as  good as their reputation says they are.  There is the reek of
+corruption.
+~
+64 0 0 A 0
+10 12 12 80 2d2+6
+2000 5000
+-1 -1 1
+S
+
+~
+F
+
+~
+#6757
+warehouse guards malacca~
+a warehouse guard~
+A warehouse guard stands here, guarding the warehouse
+~
+This guard has one of the greatest responsibilities, for if the warehouse
+gets robbed, the very image of Malacca as a great trading empire will be
+tainted.  Obviously he is one of the best guards alive.
+~
+3 0 400 A 1
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6758
+chinese bodyguard guard malacca~
+a chieftain's bodyguard~
+A powerful bodyguard stands here, protecting his chief.
+~
+This guy is huge!  One of the most powerful of the chinese guards alive, 
+his is the responsibility to keep the chieftain safe.  To even get to see
+the chieftain, you must get through them.
+~
+3 0 400 A 0
+15 8 8 180 2d2+9
+3000 30000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6759
+chinese chieftain malacca~
+the chinese chieftain~
+The mighty chieftain of the chinese traders stands here counting his money.
+~
+Few chieftains stay in their position long without some great quality. 
+In  this chieftain, you can see he has one major quality.  He is BIG! 
+His arms remind you of logs and you're pretty sure they hit as hard.
+~
+3 0 400 A 1
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6760
+arab chieftain malacca~
+the arab chieftain~
+The mighty arab chieftain stands here going through the accounts.
+~
+Coming from harsh land, this chief is obviously one used to hardship and
+toughened greatly by it.  You wonder just how quickly he would kill you
+if you attacked him.
+~
+7 0 400 A 1
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6761
+temenggung malacca~
+the Temenggung~
+The Temenggung is here conspiring to make more money.
+~
+The Temenggung is supposed to be the ultimate guard of Malacca.  His is
+the responsibility to keep the city safe and crime free.  However, from
+the looks of the activities you have interrupted, he is hardly living up
+to his duties. Realizing that his game is up, the Temenggung attacks!
+~
+39 0 -400 A 1
+25 0 0 500 3d3+15
+5000 80000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6762
+smuggler malacca~
+a smuggler~
+A smuggler is here, conspiring with the Temenggung.
+~
+These are the bane of every trading port.  Smugglers do their best to
+evade paying taxes on the items they import and in this case, this
+particular one seems to be getting a little help from the "government".
+~
+43 0 -600 A 0
+10 12 12 80 2d2+6
+2000 5000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#6763
+nazlan malacca~
+Nazlan~
+Nazlan, armorer extraordinaire, stands here ready to serve you.
+~
+Waiting to serve you as you browse through his goods, Nazlan is one of
+the largest men you have ever seen.  Obviously he body builds in addition
+to the hours spent over the hot forge.  It is worth it for him though,
+considering how many females go nuts over his bulging biceps.
+~
+11 0 0 A 1
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 1
+P
+shop_keeper
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6764
+muhammad malacca~
+Muhammad~
+Muhammad waits to sell you his weapons.
+~
+Muhammad is an expert in the weapons of death.  Although he rarely ever
+has to fight, he can easily identify exactly which weapon would be best
+for you. His fine service naturally attracts a lot of customers and
+revenue.
+~
+11 0 0 A 1
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 1
+P
+shop_keeper
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6765
+norhani malacca~
+Norhani~
+Norhani stands here ready to sell you her potions
+~
+Attractive and intelligent, Norhani represents a package that is often
+too much for any man to handle.  It might explain why she is still
+single.  All the same, most men wouldn't mind spending a LOT of time with
+her.  Her flourishing spice business helps too.
+~
+11 0 0 L 1
+15 8 8 180 2d2+9
+3000 30000
+-1 -1 2
+Norhani hums to herself softly.
+~
+You hear a beautiful female voice nearby.
+~
+P
+shop_keeper
+P
+citizen
+S
+Norhani hums to herself softly.
+~
+F
+You hear a beautiful female voice nearby.
+~
+#6766
+malacca elite guard~
+a palace guard~
+A palace guard glowers at you.
+~
+This is one of the elite guards whose duty is to ensure the Sultan lives 
+long and prospers.  He will obviously put up a tough fight.
+~
+3 0 0 A 1
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6767
+palace guard malacca~
+a palace guard~
+A palace guard is angered by your intrusion into the palace!
+~
+These are the elite defenders of the Sultan and will slay any fool who
+even remotely seems like a threat. Unfortunately for you, you look very
+much like a threat to them.
+~
+35 0 700 A 1
+25 0 0 500 3d3+15
+5000 80000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6768
+guard harem malacca~
+a harem guard~
+A harem guard is here to make sure you do not disturb the Sultan's property.
+~
+These guards are almost as powerful as the palace guards.
+~
+34 0 0 A 1
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 1
+S
+
+~
+F
+
+~
+#6769
+li po princess malacca~
+Princess Li Po~
+Princess Li Po is here, absolutely stunning in her beauty.
+~
+Like all princesses of her time, Li Po was married off to secure
+political alliances.  In this case, she was married to the Sultan to
+cement a friendship between the Chinese and Malaccan empire.  Looking at
+her astounding beauty, you become transfixed.
+~
+2 0 0 L 1
+10 12 12 80 2d2+6
+2000 5000
+6 6 2
+Princess Li Po strums a soft tune upon a strange instrument.
+~
+You hear some hauntingly familiar oriental music.
+~
+S
+Princess Li Po strums a soft tune upon a strange instrument.
+~
+F
+You hear some hauntingly familiar oriental music.
+~
+#6770
+hang tuah malacca~
+Hang Tuah~
+Hang Tuah, the supreme warrior of Malacca ponders whether he should slay you.
+~
+Hang Tuah is the Laksamana of Malacca, the equivalent of an admiral of
+the navy.  However, his prowess at hand to hand fighting coupled with his
+dashing good looks have won him great popularity.  Of all the nobles
+alive, only Hang Tuah may wear the royal color of yellow.  Fortunately,
+you can never mistake him for the sultan because he prefers livelier
+colors.
+~
+7 0 0 A 2
+30 -4 -4 720 4d4+18
+6000 110000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6771
+sultan mansur shah malacca~
+Sultan Mansur Shah~
+Sultan Mansur Shah sits here, governing over his subjects.
+~
+Sultan Mansur Shah is arguably the best Malaccan Sultan in history.  The
+empire is currently at its peak and it seems like no other force could 
+possibly match it.  The Sultan somehow seems to have knowledge and
+maturity beyond his presently young years.
+~
+2 0 1000 A 1
+25 0 0 500 3d3+15
+5000 80000
+6 6 1
+S
+
+~
+F
+
+~
+#6772
+bendahara tun perak malacca~
+Tun Perak~
+Tun Perak, the Bendahara of Malacca, stands here.
+~
+Tun Perak is the Bendahara, the equivalent of a Prime Minister.  His
+steady hand and counsel have guided the Sultans of Malacca for three
+generations. Obviously a man of great intelligence and wisdom.
+~
+2 0 0 A 1
+25 0 0 500 3d3+15
+5000 80000
+-1 -1 1
+S
+
+~
+F
+
+~
+#6773
+black crawler malacca~
+a black crawler~
+A black crawler rears back and attacks!
+~
+This is a gruesome creature who has survived here for many decades.  Many
+flailing tentacles make it a formidable foe, but considering the treasure
+it has collected over the years... it may well be worth it.
+~
+34 0 -1000 A 2
+30 -4 -4 720 4d4+18
+-1 24000 110000 9
+-1 -1 1
+P
+CarrionCrawler
+S
+
+~
+F
+
+~
+#6774
+portuguese sailor malacca~
+a portuguese sailor~
+A portuguese sailor attempts to drive you off the ship!
+~
+After more than eight thousand miles of sailing, these sailors tend to be
+in a very bad mood.  To them, you are an intruder and intruders should be 
+slain on sight!
+~
+38 0 0 A 0
+10 12 12 80 2d2+6
+2000 5000
+-1 -1 1
+S
+
+~
+F
+
+~
+#6775
+captain portuguese malacca~
+the portuguese captain~
+The portuguese captain stands here, furious at your boarding of his ship!
+~
+The portuguese at this time period tended to be very rigid in their
+beliefs and if you weren't a christian, you should either be converted or
+slain. Since you don't fit in either category, the captain has decided to
+slay you.
+~
+38 0 0 A 0
+15 8 8 180 2d2+9
+3000 30000
+-1 -1 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#6750
+potion white~
+a white potion~
+A small white potion rests here.
+~
+~
+10 64 16385 0
+12 43 -1 -1
+1 1800 950
+#6751
+rapier~
+a rapier~
+A rapier lies here.
+~
+~
+5 0 8193 0
+0 2 7 3
+10 1000 300
+#6752
+field plate~
+a suit of field plate~
+A suit of field plate lies here.
+~
+~
+9 0 9 73
+12 12 0 0
+28 8000 1000
+#6753
+halberd~
+the halberd~
+A mighty halberd lies against the wall.
+~
+slash~
+5 320 8193 0
+0 1 12 3
+15 9000 3000
+A
+40 3
+#6754
+treasure~
+a huge treasure~
+your eyes fall upon a large mound of coins
+~
+~
+-1 0 1 0
+30000 0 0 0
+1 30000 0
+#6755
+key warehouse~
+a warehouse key~
+A large, chunky looking key lies here.
+~
+~
+18 0 16385 0
+2 0 0 0
+1 1 -1
+#6756
+key chinese~
+a chinese quarters key~
+A key with Chinese inscriptions on it lies here.
+~
+~
+18 0 16385 0
+6224 0 0 0
+1 1 -1
+#6757
+key~
+a vault key~
+A complicated looking key is buried here in the dust.
+~
+~
+18 0 16385 0
+6225 0 0 0
+1 1 -1
+#6758
+kris iron~
+an iron kris~
+A wavy bladed weapon lies here, glinting in the sunlight.
+~
+~
+5 4 24577 0
+0 2 4 1
+5 300 50
+#6759
+potion strength bitter herb~
+a bitter herb potion~
+A bitter smelling vial lies here.
+~
+~
+10 64 16385 0
+10 39 -1 -1
+1 500 500
+#6760
+potion true site orange carrot~
+a carrot juice~
+A murky orange potion has been carelessly dropped here.
+~
+~
+10 64 16385 0
+15 94 -1 -1
+1 500 1000
+#6761
+potion fly bird nest soup~
+a birds nest soup~
+A bowl of soup made from swallow's nests lies here.
+~
+~
+10 64 16385 0
+10 69 -1 -1
+1 500 2000
+#6762
+steel longsword sword~
+a steel longsword~
+A steel longsword lies here glinting in the sunlight.
+~
+~
+5 256 8193 0
+0 1 10 3
+9 1000 100
+A
+40 1
+#6763
+steel plate breast~
+a steel breast plate~
+A glinting piece of steel lies here, slowly getting dirty
+~
+~
+9 65 9 73
+5 5 0 0
+10 10000 2000
+A
+40 1
+#6764
+sash yellow~
+a yellow sash~
+A strip of yellow cloth lies trampled into the dirt.
+~
+~
+9 66 1025 12
+15 15 0 0
+5 15000 5000
+A
+9 10
+#6765
+grey elven robe~
+a grey elven robe~
+A grey, intricately woven piece of cloth lies here.
+~
+~
+9 65 5 0
+1 1 0 0
+5 15000 5000
+A
+40 1
+#6766
+red sash~
+a red sash~
+A red strip of cloth lies here, slowly getting muddied.
+~
+~
+9 65 1025 0
+1 1 0 0
+5 10000 3000
+A
+3 2
+#6767
+blue sash~
+a blue sash~
+A glorious strip of blue cloth is slowly being dirtied here.
+~
+~
+9 65 1025 73
+1 1 0 0
+5 15000 2000
+A
+26 32
+#6768
+temang sari kris~
+the Temang Sari~
+The legendary Temang Sari lies here on the ground.
+~
+~
+5 33554499 24577 0
+0 5 4 1
+9 32000 32000
+A
+30 59
+A
+40 2
+#6769
+silver chain mail~
+some silver chain mail~
+Some finely interwoven silver links lie here tarnishing away.
+~
+~
+9 65 9 0
+8 8 0 0
+10 5000 1000
+A
+2 1
+#6770
+palace key~
+the Palace key~
+The key to the Soukn palace lies here.
+~
+~
+18 0 16385 0
+6239 0 0 0
+1 1 -1
+#6771
+boots levitation~
+some boots of levitation~
+Some strange boots are hovering above the ground here.
+~
+~
+9 65 65 0
+5 5 0 0
+5 3000 500
+A
+29 2048
+#6772
+fine longsword sword~
+a fine longsword~
+A longsword of incredibly high quality lies here abandoned.
+~
+~
+5 65 8193 0
+0 3 7 3
+9 10000 5000
+A
+40 3
+#6773
+helm sight~
+a helm of sight~
+A conspicuous helm lies here.
+~
+~
+9 65 17 0
+5 5 0 0
+5 3000 500
+A
+29 33554432
+#6774
+treasure coins~
+a fabulous treasure~
+A fabulous treasure lies on the floor!
+~
+~
+-1 0 1 0
+50000 0 0 0
+1 0 0
+#6775
+metal plate breast~
+a metal breast plate~
+A metal breast plate is lying on the ground.
+~
+~
+9 0 9 73
+7 7 0 0
+32 2000 250
+#6776
+gauntlets metal~
+a pair of metal gauntlets~
+A pair of metal gauntlets is lying on the ground.
+~
+~
+9 0 129 73
+7 7 0 0
+8 500 70
+#6777
+helm metal~
+a metal helm~
+A metal helm is lying here on the ground.
+~
+~
+9 0 17 73
+7 7 0 0
+8 500 70
+#6778
+leggings metal~
+a pair of metal leggings~
+A pair of metal leggings are lying here on the ground.
+~
+~
+9 0 33 73
+7 7 0 0
+8 500 70
+#6779
+metal sleeves~
+a pair of metal sleeves~
+a pair of metal sleeves is lying here.
+~
+~
+9 0 257 73
+7 7 0 0
+8 500 70
+#6780
+shield blue iron~
+a blue-tinted iron shield~
+A large, blue-tinted iron shield has been left here.
+~
+~
+9 0 513 73
+15 15 0 0
+10 100 8
+#6781
+boots strange~
+a pair of strange boots~
+A pair of strange boots sit on the floor rather correctly
+~
+~
+9 0 65 14
+7 7 0 0
+2 8500 6200
+A
+1 1
+A
+5 1
+#6782
+metallic shield~
+a metallic shield~
+A metallic shield has been dropped here.
+~
+~
+9 33554432 513 73
+5 5 0 0
+6 6000 6000
+A
+1 1
+A
+24 -2
+A
+17 -30
 #ROOMS
 #6750
 The Dock~
@@ -1842,906 +2719,6 @@ trading port!
 ~
 41 4 -1 60 6800 1 0
 S
-#MOBILES
-#6750
-mercenary~
-a mercenary~
-A mercenary waiting for a job.
-~
-He looks pretty mean.
-~
-5 0 -200 A 0
-5 16 16 20 1d1+3
-1000 500
-8 8 1
-P
-generic_warrior
-#6751
-beggar~
-a beggar~
-A beggar is here, asking for a few coins.
-~
-The beggar looks like she is fed up with life.
-~
-2 0 400 L 1
-3 17 18 8 1d1+2
-10 300
-8 8 2
-The beggar says "Pardon me, could you spare a coin?".
-~
-You hear someone talking nearby.
-~
-S
-The beggar says "Pardon me, could you spare a coin?".
-~
-F
-You hear someone talking nearby.
-~
-#6752
-merchant chinese malacca~
-a chinese merchant~
-A chinese merchant is here haggling over prices
-~
-Like most chinese merchants, this one is interested in nothing but profits.
-He seems to spend most of his time haggling over the smallest amounts.
-~
-68 0 0 A 0
-8 13 14 52 1d1+5
-1600 3000
-8 8 1
-#6753
-merchant arab malacca~
-an arab merchant~
-An arab merchant haggles heatedly over prices.
-~
-Strange how this merchant can get so easily worked up over small amounts in
-prices.  Then again, he is a merchant after all right?
-~
-68 0 0 A 0
-9 12 13 65 1d1+6
-1800 4000
-8 8 1
-#6754
-siamese rogue malacca~
-a siamese rogue~
-A siamese rogue is skulking around here.
-~
-This rather disreputable individual is a spy for the Siam kingdom.
-~
-105 1048576 -1000 A 0
-8 13 14 52 1d1+5
-1600 3000
-8 8 1
-P
-generic_thief
-#6755
-foreign trader malacca~
-a foreign trader~
-A foreign trader stands here, arguing over prices with other merchants.
-~
-This particular trader comes from a land you cannot identify.  Try as you 
-might, you cannot even begin to guess where he comes from.
-~
-68 0 0 A 0
-8 13 14 52 1d1+5
-1600 3000
-8 8 1
-#6756
-harbor guard malacca~
-a harbor guard~
-A harbor guard walks around idly, not paying much attention to the crowd.
-~
-These are the so called elite harbor guards.  However, from the relaxed and
-lazy way they move about, you begin to suspect that they are no longer as 
-good as their reputation says they are.  There is the reek of corruption.
-~
-64 0 0 A 0
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-#6757
-warehouse guards malacca~
-a warehouse guard~
-A warehouse guard stands here, guarding the warehouse
-~
-This guard has one of the greatest responsibilities, for if the warehouse
-gets robbed, the very image of Malacca as a great trading empire will be
-tainted.  Obviously he is one of the best guards alive.
-~
-3 0 400 A 1
-20 4 4 320 3d3+12
-4000 55000
-8 8 1
-P
-generic_warrior
-#6758
-chinese bodyguard guard malacca~
-a chieftain's bodyguard~
-A powerful bodyguard stands here, protecting his chief.
-~
-This guy is huge!  One of the most powerful of the chinese guards alive, 
-his is the responsibility to keep the chieftain safe.  To even get to see
-the chieftain, you must get through them.
-~
-3 0 400 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-P
-generic_warrior
-#6759
-chinese chieftain malacca~
-the chinese chieftain~
-The mighty chieftain of the chinese traders stands here counting his money.
-~
-Few chieftains stay in their position long without some great quality.  In 
-this chieftain, you can see he has one major quality.  He is BIG!  His arms
-remind you of logs and you're pretty sure they hit as hard.
-~
-3 0 400 A 1
-20 4 4 320 3d3+12
-4000 55000
-8 8 1
-P
-generic_warrior
-#6760
-arab chieftain malacca~
-the arab chieftain~
-The mighty arab chieftain stands here going through the accounts.
-~
-Coming from harsh land, this chief is obviously one used to hardship and
-toughened greatly by it.  You wonder just how quickly he would kill you if
-you attacked him.
-~
-7 0 400 A 1
-20 4 4 320 3d3+12
-4000 55000
-8 8 1
-P
-generic_warrior
-#6761
-temenggung malacca~
-the Temenggung~
-The Temenggung is here conspiring to make more money.
-~
-The Temenggung is supposed to be the ultimate guard of Malacca.  His is the
-responsibility to keep the city safe and crime free.  However, from the looks
-of the activities you have interrupted, he is hardly living up to his duties.
-Realizing that his game is up, the Temenggung attacks!
-~
-39 0 -400 A 1
-25 0 0 500 3d3+15
-5000 80000
-8 8 1
-P
-generic_warrior
-#6762
-smuggler malacca~
-a smuggler~
-A smuggler is here, conspiring with the Temenggung.
-~
-These are the bane of every trading port.  Smugglers do their best to evade
-paying taxes on the items they import and in this case, this particular one
-seems to be getting a little help from the "government".
-~
-43 0 -600 A 0
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-P
-generic_thief
-#6763
-nazlan malacca~
-Nazlan~
-Nazlan, armorer extraordinaire, stands here ready to serve you.
-~
-Waiting to serve you as you browse through his goods, Nazlan is one of the
-largest men you have ever seen.  Obviously he body builds in addition to the
-hours spent over the hot forge.  It is worth it for him though, considering
-how many females go nuts over his bulging biceps.
-~
-11 0 0 A 1
-20 4 4 320 3d3+12
-4000 55000
-8 8 1
-P
-shop_keeper
-P
-generic_warrior
-#6764
-muhammad malacca~
-Muhammad~
-Muhammad waits to sell you his weapons.
-~
-Muhammad is an expert in the weapons of death.  Although he rarely ever has
-to fight, he can easily identify exactly which weapon would be best for you.
-His fine service naturally attracts a lot of customers and revenue.
-~
-11 0 0 A 1
-20 4 4 320 3d3+12
-4000 55000
-8 8 1
-P
-shop_keeper
-P
-generic_warrior
-#6765
-norhani malacca~
-Norhani~
-Norhani stands here ready to sell you her potions
-~
-Attractive and intelligent, Norhani represents a package that is often too
-much for any man to handle.  It might explain why she is still single.  All
-the same, most men wouldn't mind spending a LOT of time with her.  Her
-flourishing spice business helps too.
-~
-11 0 0 L 1
-15 8 8 180 2d2+9
-3000 30000
-8 8 2
-Norhani hums to herself softly.
-~
-You hear a beautiful female voice nearby.
-~
-P
-shop_keeper
-P
-citizen
-S
-Norhani hums to herself softly.
-~
-F
-You hear a beautiful female voice nearby.
-~
-#6766
-malacca elite guard~
-a palace guard~
-A palace guard glowers at you.
-~
-This is one of the elite guards whose duty is to ensure the Sultan lives 
-long and prospers.  He will obviously put up a tough fight.
-~
-3 0 0 A 1
-20 4 4 320 3d3+12
-4000 55000
-8 8 1
-P
-generic_warrior
-#6767
-palace guard malacca~
-a palace guard~
-A palace guard is angered by your intrusion into the palace!
-~
-These are the elite defenders of the Sultan and will slay any fool who even
-remotely seems like a threat. Unfortunately for you, you look very much like
-a threat to them.
-~
-35 0 700 A 1
-25 0 0 500 3d3+15
-5000 80000
-8 8 1
-P
-generic_warrior
-#6768
-guard harem malacca~
-a harem guard~
-A harem guard is here to make sure you do not disturb the Sultan's property.
-~
-These guards are almost as powerful as the palace guards.
-~
-34 0 0 A 1
-20 4 4 320 3d3+12
-4000 55000
-8 8 1
-#6769
-li po princess malacca~
-Princess Li Po~
-Princess Li Po is here, absolutely stunning in her beauty.
-~
-Like all princesses of her time, Li Po was married off to secure political
-alliances.  In this case, she was married to the Sultan to cement a friendship
-between the Chinese and Malaccan empire.  Looking at her astounding beauty,
-you become transfixed.
-~
-2 0 0 L 1
-10 12 12 80 2d2+6
-2000 5000
-6 6 2
-Princess Li Po strums a soft tune upon a strange instrument.
-~
-You hear some hauntingly familiar oriental music.
-~
-S
-Princess Li Po strums a soft tune upon a strange instrument.
-~
-F
-You hear some hauntingly familiar oriental music.
-~
-#6770
-hang tuah malacca~
-Hang Tuah~
-Hang Tuah, the supreme warrior of Malacca ponders whether he should slay you.
-~
-Hang Tuah is the Laksamana of Malacca, the equivalent of an admiral of the
-navy.  However, his prowess at hand to hand fighting coupled with his dashing
-good looks have won him great popularity.  Of all the nobles alive, only Hang
-Tuah may wear the royal color of yellow.  Fortunately, you can never mistake
-him for the sultan because he prefers livelier colors.
-~
-7 0 0 A 2
-30 -4 -4 720 4d4+18
-6000 110000
-8 8 1
-P
-generic_warrior
-#6771
-sultan mansur shah malacca~
-Sultan Mansur Shah~
-Sultan Mansur Shah sits here, governing over his subjects.
-~
-Sultan Mansur Shah is arguably the best Malaccan Sultan in history.  The
-empire is currently at its peak and it seems like no other force could 
-possibly match it.  The Sultan somehow seems to have knowledge and maturity
-beyond his presently young years.
-~
-2 0 1000 A 1
-25 0 0 500 3d3+15
-5000 80000
-6 6 1
-#6772
-bendahara tun perak malacca~
-Tun Perak~
-Tun Perak, the Bendahara of Malacca, stands here.
-~
-Tun Perak is the Bendahara, the equivalent of a Prime Minister.  His steady
-hand and counsel have guided the Sultans of Malacca for three generations.
-Obviously a man of great intelligence and wisdom.
-~
-2 0 0 A 1
-25 0 0 500 3d3+15
-5000 80000
-8 8 1
-#6773
-black crawler malacca~
-a black crawler~
-A black crawler rears back and attacks!
-~
-This is a gruesome creature who has survived here for many decades.  Many
-flailing tentacles make it a formidable foe, but considering the treasure
-it has collected over the years... it may well be worth it.
-~
-34 0 -1000 A 2
-30 -4 -4 720 4d4+18
--1 24000 110000 9
-8 8 1
-P
-CarrionCrawler
-#6774
-portuguese sailor malacca~
-a portuguese sailor~
-A portuguese sailor attempts to drive you off the ship!
-~
-After more than eight thousand miles of sailing, these sailors tend to be
-in a very bad mood.  To them, you are an intruder and intruders should be 
-slain on sight!
-~
-38 0 0 A 0
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-#6775
-captain portuguese malacca~
-the portuguese captain~
-The portuguese captain stands here, furious at your boarding of his ship!
-~
-The portuguese at this time period tended to be very rigid in their beliefs
-and if you weren't a christian, you should either be converted or slain.
-Since you don't fit in either category, the captain has decided to slay you.
-~
-38 0 0 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-#OBJECTS
-#6750
-potion white~
-a white potion~
-A small white potion rests here.
-~
-~
-10 64 16385 0
-12 43 -1 -1
-1 1800 950
-#6751
-rapier~
-a rapier~
-A rapier lies here.
-~
-~
-5 0 8193 0
-0 2 7 3
-10 1000 300
-#6752
-field plate~
-a suit of field plate~
-A suit of field plate lies here.
-~
-~
-9 0 9 73
-12 12 0 0
-28 8000 1000
-#6753
-halberd~
-the halberd~
-A mighty halberd lies against the wall.
-~
-slash~
-5 320 8193 0
-0 1 12 3
-15 9000 3000
-A
-40 3
-#6754
-treasure~
-a huge treasure~
-your eyes fall upon a large mound of coins
-~
-~
-20 0 1 0
-30000 0 0 0
-1 30000 0
-#6755
-key warehouse~
-a warehouse key~
-A large, chunky looking key lies here.
-~
-~
-18 0 16385 0
-2 0 0 0
-1 1 -1
-#6756
-key chinese~
-a chinese quarters key~
-A key with Chinese inscriptions on it lies here.
-~
-~
-18 0 16385 0
-6224 0 0 0
-1 1 -1
-#6757
-key~
-a vault key~
-A complicated looking key is buried here in the dust.
-~
-~
-18 0 16385 0
-6225 0 0 0
-1 1 -1
-#6758
-kris iron~
-an iron kris~
-A wavy bladed weapon lies here, glinting in the sunlight.
-~
-~
-5 4 24577 0
-0 2 4 1
-5 300 50
-#6759
-potion strength bitter herb~
-a bitter herb potion~
-A bitter smelling vial lies here.
-~
-~
-10 64 16385 0
-10 39 -1 -1
-1 500 500
-#6760
-potion true site orange carrot~
-a carrot juice~
-A murky orange potion has been carelessly dropped here.
-~
-~
-10 64 16385 0
-15 94 -1 -1
-1 500 1000
-#6761
-potion fly bird nest soup~
-a birds nest soup~
-A bowl of soup made from swallow's nests lies here.
-~
-~
-10 64 16385 0
-10 69 -1 -1
-1 500 2000
-#6762
-steel longsword sword~
-a steel longsword~
-A steel longsword lies here glinting in the sunlight.
-~
-~
-5 256 8193 0
-0 1 10 3
-9 1000 100
-A
-40 1
-#6763
-steel plate breast~
-a steel breast plate~
-A glinting piece of steel lies here, slowly getting dirty
-~
-~
-9 65 9 73
-5 5 0 0
-10 10000 2000
-A
-40 1
-#6764
-sash yellow~
-a yellow sash~
-A strip of yellow cloth lies trampled into the dirt.
-~
-~
-9 66 1025 12
-15 15 0 0
-5 15000 5000
-A
-9 10
-#6765
-grey elven robe~
-a grey elven robe~
-A grey, intricately woven piece of cloth lies here.
-~
-~
-9 65 5 0
-1 1 0 0
-5 15000 5000
-A
-40 1
-#6766
-red sash~
-a red sash~
-A red strip of cloth lies here, slowly getting muddied.
-~
-~
-9 65 1025 0
-1 1 0 0
-5 10000 3000
-A
-3 2
-#6767
-blue sash~
-a blue sash~
-A glorious strip of blue cloth is slowly being dirtied here.
-~
-~
-9 65 1025 73
-1 1 0 0
-5 15000 2000
-A
-26 32
-#6768
-temang sari kris~
-the Temang Sari~
-The legendary Temang Sari lies here on the ground.
-~
-~
-5 33554499 24577 0
-0 5 4 1
-9 32000 32000
-A
-30 59
-A
-40 2
-#6769
-silver chain mail~
-some silver chain mail~
-Some finely interwoven silver links lie here tarnishing away.
-~
-~
-9 65 9 0
-8 8 0 0
-10 5000 1000
-A
-2 1
-#6770
-palace key~
-the Palace key~
-The key to the Soukn palace lies here.
-~
-~
-18 0 16385 0
-6239 0 0 0
-1 1 -1
-#6771
-boots levitation~
-some boots of levitation~
-Some strange boots are hovering above the ground here.
-~
-~
-9 65 65 0
-5 5 0 0
-5 3000 500
-A
-29 2048
-#6772
-fine longsword sword~
-a fine longsword~
-A longsword of incredibly high quality lies here abandoned.
-~
-~
-5 65 8193 0
-0 3 7 3
-9 10000 5000
-A
-40 3
-#6773
-helm sight~
-a helm of sight~
-A conspicuous helm lies here.
-~
-~
-9 65 17 0
-5 5 0 0
-5 3000 500
-A
-29 33554432
-#6774
-treasure coins~
-a fabulous treasure~
-A fabulous treasure lies on the floor!
-~
-~
-20 0 1 0
-50000 0 0 0
-1 0 0
-#6775
-metal plate breast~
-a metal breast plate~
-A metal breast plate is lying on the ground.
-~
-~
-9 0 9 73
-7 7 0 0
-32 2000 250
-#6776
-gauntlets metal~
-a pair of metal gauntlets~
-A pair of metal gauntlets is lying on the ground.
-~
-~
-9 0 129 73
-7 7 0 0
-8 500 70
-#6777
-helm metal~
-a metal helm~
-A metal helm is lying here on the ground.
-~
-~
-9 0 17 73
-7 7 0 0
-8 500 70
-#6778
-leggings metal~
-a pair of metal leggings~
-A pair of metal leggings are lying here on the ground.
-~
-~
-9 0 33 73
-7 7 0 0
-8 500 70
-#6779
-metal sleeves~
-a pair of metal sleeves~
-a pair of metal sleeves is lying here.
-~
-~
-9 0 257 73
-7 7 0 0
-8 500 70
-#6780
-shield blue iron~
-a blue-tinted iron shield~
-A large, blue-tinted iron shield has been left here.
-~
-~
-9 0 513 73
-15 15 0 0
-10 100 8
-#6781
-boots strange~
-a pair of strange boots~
-A pair of strange boots sit on the floor rather correctly
-~
-~
-9 0 65 14
-7 7 0 0
-2 8500 6200
-A
-1 1
-A
-5 1
-#6782
-metallic shield~
-a metallic shield~
-A metallic shield has been dropped here.
-~
-~
-9 0 513 73
-5 5 0 0
-6 6000 3000
-A
-1 1
-A
-24 -2
-A
-17 -30
-#ZONE
-#1150
-Souk~
-6899 45  2
-M 0 6757 1 6802   ; A warehouse guard
-E 1 6755 1 17		; warehouse key
-M 0 6750 10 6803   ; the Mercenary
-M 0 6755 5 6803   ; A foreign trader
-M 0 6753 19 6803   ; An arab merchant
-M 0 6755 5 6804   ; A foreign trader
-M 0 6753 19 6804   ; An arab merchant
-M 0 6753 19 6804   ; An arab merchant
-M 0 6752 18 6805   ; A chinese merchant
-M 0 6752 18 6805   ; A chinese merchant
-M 0 6753 19 6805   ; An arab merchant
-M 0 6753 19 6805   ; An arab merchant
-M 0 6756 5 6806   ; A harbor guard
-E 1 6780 0 11		; a large, blue-tinted iron shield
-E 2 6758 0 16		; iron kris
-M 0 6751 4 6806   ; the Beggar
-M 0 6755 5 6806   ; A foreign trader
-M 0 6752 18 6806   ; A chinese merchant
-M 0 6752 18 6806   ; A chinese merchant
-M 0 6752 18 6807   ; A chinese merchant
-M 0 6752 18 6807   ; A chinese merchant
-M 0 6753 19 6808   ; An arab merchant
-M 0 6758 2 6808   ; A chieftain's bodyguard
-M 0 6773 1 6809   ; A black crawler
-X 0 6774 6809
-O 0 6774 0 6809		; a fabulous treasure
-X 0 6771 6809
-O 0 6771 0 6809		; boots of levitation
-X 0 6773 6809
-O 0 6773 0 6809		; helm of sight
-M 0 6756 5 6810   ; A harbor guard
-E 1 6780 0 11		; a large, blue-tinted iron shield
-E 2 6758 0 16		; iron kris
-M 0 6752 18 6810   ; A chinese merchant
-M 0 6753 19 6810   ; An arab merchant
-M 0 6753 19 6810   ; An arab merchant
-M 0 6764 1 6811   ; Muhammad
-G 1 6753 999 		; the halberd
-G 2 6751 999 		; a rapier
-G 3 6758 999 		; iron kris
-M 0 6756 5 6812   ; A harbor guard
-E 1 6780 0 11		; a large, blue-tinted iron shield
-E 2 6758 0 16		; iron kris
-M 0 6755 5 6812   ; A foreign trader
-M 0 6752 18 6812   ; A chinese merchant
-M 0 6752 18 6812   ; A chinese merchant
-M 0 6753 19 6812   ; An arab merchant
-M 0 6753 19 6812   ; An arab merchant
-M 0 6763 1 6813   ; Nazlan
-G 1 6781 999 		; a pair of strange boots
-G 2 6782 999 		; a metallic shield
-G 3 6752 999 		; a suit of field plate
-M 0 6752 18 6814   ; A chinese merchant
-M 0 6752 18 6814   ; A chinese merchant
-M 0 6752 18 6815   ; A chinese merchant
-M 0 6752 18 6815   ; A chinese merchant
-M 0 6752 18 6815   ; A chinese merchant
-M 0 6758 2 6816   ; A chieftain's bodyguard
-E 1 6756 1 17		; chinese quarters key
-M 0 6759 1 6817   ; The chinese chieftain
-E 1 6757 1 17		; vault key
-M 0 6760 1 6818   ; The Arab chieftain
-E 1 6765 0 3		; grey elven robe
-M 0 6753 19 6819   ; An arab merchant
-M 0 6753 19 6819   ; An arab merchant
-M 0 6753 19 6819   ; An arab merchant
-M 0 6751 4 6821   ; the Beggar
-M 0 6755 5 6821   ; A foreign trader
-M 0 6753 19 6821   ; An arab merchant
-M 0 6753 19 6821   ; An arab merchant
-M 0 6754 3 6822   ; A Siamese rogue
-M 0 6753 19 6822   ; An arab merchant
-M 0 6753 19 6822   ; An arab merchant
-M 0 6753 19 6823   ; An arab merchant
-M 0 6752 18 6823   ; A chinese merchant
-M 0 6766 1 6823   ; A palace guard
-E 1 6770 1 17		; Palace key
-M 0 6752 18 6824   ; A chinese merchant
-M 0 6752 18 6824   ; A chinese merchant
-M 0 6753 19 6824   ; An arab merchant
-M 0 6754 3 6825   ; A Siamese rogue
-M 0 6756 5 6825   ; A harbor guard
-E 1 6780 0 11		; a large, blue-tinted iron shield
-E 2 6758 0 16		; iron kris
-M 0 6752 18 6825   ; A chinese merchant
-M 0 6756 5 6826   ; A harbor guard
-E 1 6780 0 11		; a large, blue-tinted iron shield
-E 2 6758 0 16		; iron kris
-M 0 6762 1 6827   ; A smuggler
-M 0 6761 1 6827   ; the Temenggung
-G 1 6754 0 		; a huge treasure
-M 0 6765 1 6828   ; Norhani
-G 1 6750 52 		; a white potion
-G 2 6761 999 		; bird's nest soup
-G 3 6760 999 		; carrot juice
-G 4 6759 999 		; bitter herb potion
-O 0 6772 0 6829		; a fine longsword
-M 0 6767 7 6830   ; A palace guard
-M 0 6754 3 6831   ; A Siamese rogue
-M 0 6767 7 6832   ; A palace guard
-M 0 6767 7 6834   ; A palace guard
-M 0 6768 2 6835   ; A harem guard
-E 1 6769 0 5		; silver chain mail
-M 0 6768 2 6835   ; A harem guard
-E 1 6769 0 5		; silver chain mail
-M 0 6770 1 6837   ; Hang Tuah
-E 1 6767 0 12		; blue sash
-E 2 6768 6 16		; Temang Sari
-M 0 6767 7 6838   ; A palace guard
-M 0 6767 7 6840   ; A palace guard
-X 0 6753 6841
-O 0 6753 0 6841		; the halberd
-X 0 6753 6841
-O 0 6753 0 6841		; the halberd
-X 0 6753 6841
-O 0 6753 0 6841		; the halberd
-X 0 6780 6841
-O 0 6780 0 6841		; a large, blue-tinted iron shield
-X 0 6758 6841
-O 0 6758 0 6841		; iron kris
-X 0 6752 6841
-O 0 6752 0 6841		; a suit of field plate
-M 0 6767 7 6843   ; A palace guard
-E 1 6753 0 16		; the halberd
-M 0 6769 1 6844   ; Princess Li Po
-M 0 6774 7 6847   ; A portuguese sailor
-M 0 6774 7 6847   ; A portuguese sailor
-M 0 6774 7 6849   ; A portuguese sailor
-M 0 6774 7 6849   ; A portuguese sailor
-M 0 6774 7 6850   ; A portuguese sailor
-E 1 6762 3 16		; steel longsword
-M 0 6774 7 6850   ; A portuguese sailor
-M 0 6775 1 6851   ; The Portuguese Captain
-E 1 6763 0 5		; steel breast plate
-E 2 6762 3 16		; steel longsword
-M 0 6774 7 6851   ; A portuguese sailor
-E 1 6762 3 16		; steel longsword
-M 0 6767 7 6852   ; A palace guard
-E 1 6775 32 5		; a metal breast plate
-E 2 6777 28 6		; a metal helm
-E 3 6778 30 7		; a pair of metal leggings
-E 4 6776 26 9		; a pair of metal gauntlets
-E 5 6779 33 10		; a pair of metal sleeves
-E 6 6780 48 11		; a large, blue-tinted iron shield
-E 7 6753 8 16		; the halberd
-M 0 6772 1 6853   ; Tun Perak
-E 1 6766 0 12		; red sash
-M 0 6771 1 6854   ; Sultan Mansur Shah
-E 1 6764 0 12		; yellow sash
-D 0 6801 1 2   ; The Warehouse
-D 0 6801 5 2   ; The Warehouse
-D 0 6802 3 2   ; Warehouse entrance
-D 0 6809 4 2   ; Secret Room!
-D 0 6816 1 2   ; Entrance to Chief's Quarters
-D 0 6817 1 2   ; Chief' Quarters
-D 0 6817 3 2   ; Chief' Quarters
-D 0 6823 0 2   ; Before the Palace Entryway
-D 0 6829 3 2   ; Vault
-D 0 6830 2 2   ; Palace Entryway
-D 0 6809 2 1	; just close secret door
-D 0 6791 2 1	; close the other side as well
-S
 #SHOPS
 #6763
 6781
@@ -2830,3 +2807,169 @@ S
 24
 0
 0
+#ZONE
+#1150
+Souk~
+6899 45 2
+M 0     6757     1     6802    ; A warehouse guard
+E 1     6755     1     17    ; warehouse key
+M 0     6750     10     6803    ; the Mercenary
+M 0     6755     5     6803    ; A foreign trader
+M 0     6753     19     6803    ; An arab merchant
+M 0     6755     5     6804    ; A foreign trader
+M 0     6753     19     6804    ; An arab merchant
+M 0     6753     19     6804    ; An arab merchant
+M 0     6752     18     6805    ; A chinese merchant
+M 0     6752     18     6805    ; A chinese merchant
+M 0     6753     19     6805    ; An arab merchant
+M 0     6753     19     6805    ; An arab merchant
+M 0     6756     5     6806    ; A harbor guard
+E 1     6780     0     11    ; a large, blue-tinted iron shield
+E 2     6758     0     16    ; iron kris
+M 0     6751     4     6806    ; the Beggar
+M 0     6755     5     6806    ; A foreign trader
+M 0     6752     18     6806    ; A chinese merchant
+M 0     6752     18     6806    ; A chinese merchant
+M 0     6752     18     6807    ; A chinese merchant
+M 0     6752     18     6807    ; A chinese merchant
+M 0     6753     19     6808    ; An arab merchant
+M 0     6758     2     6808    ; A chieftain's bodyguard
+M 0     6773     1     6809    ; A black crawler
+X 0     6774     6809
+O 0     6774     0     6809    ; a fabulous treasure
+X 0     6771     6809
+O 0     6771     0     6809    ; boots of levitation
+X 0     6773     6809
+O 0     6773     0     6809    ; helm of sight
+M 0     6756     5     6810    ; A harbor guard
+E 1     6780     0     11    ; a large, blue-tinted iron shield
+E 2     6758     0     16    ; iron kris
+M 0     6752     18     6810    ; A chinese merchant
+M 0     6753     19     6810    ; An arab merchant
+M 0     6753     19     6810    ; An arab merchant
+M 0     6764     1     6811    ; Muhammad
+G 1     6753     999          ; the halberd
+G 2     6751     999          ; a rapier
+G 3     6758     999          ; iron kris
+M 0     6756     5     6812    ; A harbor guard
+E 1     6780     0     11    ; a large, blue-tinted iron shield
+E 2     6758     0     16    ; iron kris
+M 0     6755     5     6812    ; A foreign trader
+M 0     6752     18     6812    ; A chinese merchant
+M 0     6752     18     6812    ; A chinese merchant
+M 0     6753     19     6812    ; An arab merchant
+M 0     6753     19     6812    ; An arab merchant
+M 0     6763     1     6813    ; Nazlan
+G 1     6781     999          ; a pair of strange boots
+G 2     6782     999          ; a metallic shield
+G 3     6752     999          ; a suit of field plate
+M 0     6752     18     6814    ; A chinese merchant
+M 0     6752     18     6814    ; A chinese merchant
+M 0     6752     18     6815    ; A chinese merchant
+M 0     6752     18     6815    ; A chinese merchant
+M 0     6752     18     6815    ; A chinese merchant
+M 0     6758     2     6816    ; A chieftain's bodyguard
+E 1     6756     1     17    ; chinese quarters key
+M 0     6759     1     6817    ; The chinese chieftain
+E 1     6757     1     17    ; vault key
+M 0     6760     1     6818    ; The Arab chieftain
+E 1     6765     0     3    ; grey elven robe
+M 0     6753     19     6819    ; An arab merchant
+M 0     6753     19     6819    ; An arab merchant
+M 0     6753     19     6819    ; An arab merchant
+M 0     6751     4     6821    ; the Beggar
+M 0     6755     5     6821    ; A foreign trader
+M 0     6753     19     6821    ; An arab merchant
+M 0     6753     19     6821    ; An arab merchant
+M 0     6754     3     6822    ; A Siamese rogue
+M 0     6753     19     6822    ; An arab merchant
+M 0     6753     19     6822    ; An arab merchant
+M 0     6753     19     6823    ; An arab merchant
+M 0     6752     18     6823    ; A chinese merchant
+M 0     6766     1     6823    ; A palace guard
+E 1     6770     1     17    ; Palace key
+M 0     6752     18     6824    ; A chinese merchant
+M 0     6752     18     6824    ; A chinese merchant
+M 0     6753     19     6824    ; An arab merchant
+M 0     6754     3     6825    ; A Siamese rogue
+M 0     6756     5     6825    ; A harbor guard
+E 1     6780     0     11    ; a large, blue-tinted iron shield
+E 2     6758     0     16    ; iron kris
+M 0     6752     18     6825    ; A chinese merchant
+M 0     6756     5     6826    ; A harbor guard
+E 1     6780     0     11    ; a large, blue-tinted iron shield
+E 2     6758     0     16    ; iron kris
+M 0     6762     1     6827    ; A smuggler
+M 0     6761     1     6827    ; the Temenggung
+G 1     6754     0          ; a huge treasure
+M 0     6765     1     6828    ; Norhani
+G 1     6750     52          ; a white potion
+G 2     6761     999          ; bird's nest soup
+G 3     6760     999          ; carrot juice
+G 4     6759     999          ; bitter herb potion
+O 0     6772     0     6829    ; a fine longsword
+M 0     6767     7     6830    ; A palace guard
+M 0     6754     3     6831    ; A Siamese rogue
+M 0     6767     7     6832    ; A palace guard
+M 0     6767     7     6834    ; A palace guard
+M 0     6768     2     6835    ; A harem guard
+E 1     6769     0     5    ; silver chain mail
+M 0     6768     2     6835    ; A harem guard
+E 1     6769     0     5    ; silver chain mail
+M 0     6770     1     6837    ; Hang Tuah
+E 1     6767     0     12    ; blue sash
+E 2     6768     6     16    ; Temang Sari
+M 0     6767     7     6838    ; A palace guard
+M 0     6767     7     6840    ; A palace guard
+X 0     6753     6841
+O 0     6753     0     6841    ; the halberd
+X 0     6753     6841
+O 0     6753     0     6841    ; the halberd
+X 0     6753     6841
+O 0     6753     0     6841    ; the halberd
+X 0     6780     6841
+O 0     6780     0     6841    ; a large, blue-tinted iron shield
+X 0     6758     6841
+O 0     6758     0     6841    ; iron kris
+X 0     6752     6841
+O 0     6752     0     6841    ; a suit of field plate
+M 0     6767     7     6843    ; A palace guard
+E 1     6753     0     16    ; the halberd
+M 0     6769     1     6844    ; Princess Li Po
+M 0     6774     7     6847    ; A portuguese sailor
+M 0     6774     7     6847    ; A portuguese sailor
+M 0     6774     7     6849    ; A portuguese sailor
+M 0     6774     7     6849    ; A portuguese sailor
+M 0     6774     7     6850    ; A portuguese sailor
+E 1     6762     3     16    ; steel longsword
+M 0     6774     7     6850    ; A portuguese sailor
+M 0     6775     1     6851    ; The Portuguese Captain
+E 1     6763     0     5    ; steel breast plate
+E 2     6762     3     16    ; steel longsword
+M 0     6774     7     6851    ; A portuguese sailor
+E 1     6762     3     16    ; steel longsword
+M 0     6767     7     6852    ; A palace guard
+E 1     6775     32     5    ; a metal breast plate
+E 2     6777     28     6    ; a metal helm
+E 3     6778     30     7    ; a pair of metal leggings
+E 4     6776     26     9    ; a pair of metal gauntlets
+E 5     6779     33     10    ; a pair of metal sleeves
+E 6     6780     48     11    ; a large, blue-tinted iron shield
+E 7     6753     8     16    ; the halberd
+M 0     6772     1     6853    ; Tun Perak
+E 1     6766     0     12    ; red sash
+M 0     6771     1     6854    ; Sultan Mansur Shah
+E 1     6764     0     12    ; yellow sash
+D 0     6801     1     2    ; The Warehouse
+D 0     6801     5     2    ; The Warehouse
+D 0     6802     3     2    ; Warehouse entrance
+D 0     6809     4     2    ; Secret Room!
+D 0     6816     1     2    ; Entrance to Chief's Quarters
+D 0     6817     1     2    ; Chief' Quarters
+D 0     6817     3     2    ; Chief' Quarters
+D 0     6823     0     2    ; Before the Palace Entryway
+D 0     6829     3     2    ; Vault
+D 0     6830     2     2    ; Palace Entryway
+D 0     6809     2     1    ; just close secret door
+D 0     6791     2     1    ; close the other side as well
+S

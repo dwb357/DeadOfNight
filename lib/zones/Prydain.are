@@ -1,3 +1,63 @@
+#MOBILES
+#6677
+man bad bandit~
+a bad man~
+A bad man jumps out of the foliage and hacks at you with his sword.
+~
+He's bad, oooh yeah, he's bad.
+~
+39 0 -500 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#6678
+morganna witch~
+Morganna~
+Morganna interrupts her spell research to notice you, deciding that your ears would make great material components.
+~
+She is beautiful, but she is clearly a bitch.
+~
+35 10 -1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+8000 220000
+8 8 2
+P
+generic_mage
+S
+
+~
+F
+
+~
+#6679
+merlin~
+Merlin~
+A grey haired old man putters about the room.
+~
+At first glance, you notice nothing special, but after a second, you
+begin to be struck as though you are in the presence of a mighty mage,
+and the timeless Merlin hides his majesty only through powerful dweomers.
+~
+3 8 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 500000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
 #ROOMS
 #6676
 Confusing Path~
@@ -161,58 +221,13 @@ D2
 ~
 0 -1 6676
 S
-#MOBILES
-#6677
-Man bad bandit~
-a bad man~
-A bad man jumps out of the foliage and hacks at you with his sword.
-~
-He's bad, oooh yeah, he's bad.
-~
-39 0 -500 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-P
-generic_thief
-#6678
-Morganna witch~
-Morganna~
-Morganna interrupts her spell research to notice you, deciding that your
-ears would make great material components.
-~
-She is beautiful, but she is clearly a bitch.
-~
-35 10 -1000 A 0
-40 -12 -12 1280 5d5+24
-8000 220000
-8 8 2
-P
-generic_mage
-#6679
-Merlin~
-Merlin~
-A grey haired old man putters about the room.
-~
-At first glance, you notice nothing special, but after a second, you
-begin to be struck as though you are in the presence of a mighty mage,
-and the timeless Merlin hides his majesty only through powerful dweomers.
-~
-3 8 1000 A 0
-50 -20 -20 2000 6d6+30
-10000 500000
-8 8 1
-P
-generic_mage
-#OBJECTS
 #ZONE
 #1255
 Prydain~
 6749 25 2
-M 0 6677 1 6680
-M 0 6677 2 6676
-M 0 6677 3 6681
-M 0 6679 1 6678
-M 0 6678 1 6704
+M 0     6677     1     6680
+M 0     6677     2     6676
+M 0     6677     3     6681
+M 0     6679     1     6678
+M 0     6678     1     6704
 S
-#SHOPS

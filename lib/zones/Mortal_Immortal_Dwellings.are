@@ -21,9 +21,9 @@ You see a large shuffling, furry creature, wandering about the room.
 You look at this large creature and wonder how his fur can be such an odd
 color.
 ~
-2 0 0 A 0
-1 20 20 1d4 1d3
--1 0 0 14
+2 0 0 A 7
+100 -20 -20 100d8+7115 10d8+55
+-1 0 0 15
 5 5 1
 S
 
@@ -33,7 +33,7 @@ F
 ~
 #OBJECTS
 #360
-board bulletin builders~
+board bulletin builders imm~
 a board~
 A board labelled "Imm/Builders" is on the wall.
 ~
@@ -49,7 +49,7 @@ an incredibly beautiful rose~
 A Rose like none you've ever imagined grows here.
 ~
 ~
-12 33554451 0 0
+12 33554451 278529 0
 0 0 0 0
 1 0 0
 #362
@@ -58,9 +58,9 @@ Mbuna's Hammer~
 A large hammer sizzling with electricity hovers here.
 ~
 ~
-5 33554432 24577 2684354560
+5 33554432 24577 3758096384
 0 20 100 6
-1 0 0
+35 0 0
 A
 30 58
 A
@@ -70,25 +70,27 @@ A
 A
 19 50
 L
-1
+50
 #363
 sword god~
 an exquisite sword~
 An exquisite sword is here.
 ~
 an exquisite sword~
-5 5 24577 0
+5 33554437 24577 0
 0 5 8 3
-5 100000 30000
+5 100000 100000
+A
+40 5
 #364
 helm lords~
 the helm of the lords~
 The Helm of the Lords is resting upon the floor.
 ~
 use~
-9 5 17 0
+9 33554437 17 0
 12 6 0 0
-2 132098 20981
+2 132098 132098
 A
 3 1
 A
@@ -103,9 +105,9 @@ a golden ring with a large emerald in it~
 Someone has carelessly left a golden ring with a huge emerald in it.
 ~
 an emerald ring~
-11 5 3 0
+11 33554437 3 0
 0 0 0 0
-2 45678 12301
+2 45678 45678
 A
 9 50
 A
@@ -117,7 +119,7 @@ A red and white striped candy cane is here.
 ~
 use~
 19 16 1 0
-1 1 0 0
+4 4 0 0
 0 0 0
 #367
 board bulletin builders~

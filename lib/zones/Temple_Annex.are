@@ -1,3 +1,1188 @@
+#MOBILES
+#1031
+goblin~
+a goblin~
+A goblin stands here.
+~
+The goblin is small and pitiful looking.  He is dressed in filthy
+clothes, and looks rather repulsive.
+~
+164 32768 -300 A 0
+4 17 17 13 1d8+0
+-1 800 400 23
+-1 -1 1
+S
+
+~
+F
+
+~
+#1032
+orc~
+an orc~
+An orc stands here.
+~
+The orc is small and pitiful looking.  He is dressed in filthy clothes,
+and looks rather repulsive.
+~
+36 32768 -300 A 0
+5 16 16 20 1d8+1
+-1 1000 500 22
+-1 -1 1
+S
+
+~
+F
+
+~
+#1033
+badger~
+a badger~
+A badger stands here.
+~
+She is small, but moves very quickly.
+~
+128 0 0 A 0
+1 20 20 1d4 1d3
+-1 0 100 46
+-1 -1 2
+S
+
+~
+F
+
+~
+#1034
+fire beetle~
+a fire beetle~
+A fire beetle stands here.
+~
+It is small, and has glowing red spots on its abdomen.
+~
+128 0 0 A 0
+1 20 20 1d4 1d3
+-1 200 100 9
+-1 -1 4 0 1 0
+S
+
+~
+F
+
+~
+#1035
+troglodyte~
+a troglodyte~
+A small troglodyte stands here.
+~
+She smells repulsive.
+~
+132 32768 0 A 0
+4 17 17 13 1d8+0
+-1 800 400 37
+-1 -1 2
+S
+
+~
+F
+
+~
+#1036
+cow~
+a cow~
+A cow stands here.
+~
+It's a cow... udder and all.
+~
+128 0 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 14
+-1 -1 2
+S
+
+~
+F
+
+~
+#1037
+dog wild~
+a wild dog~
+A wild dog stands here.
+~
+He looks, well, wild...
+~
+32 0 0 A 0
+3 18 18 3d6 1d6
+-1 0 300 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#1038
+frog giant~
+a giant frog~
+A giant frog stands here.
+~
+It's not easy being green.
+~
+128 0 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 12
+-1 -1 1
+S
+
+~
+F
+
+~
+#1039
+hobgoblin~
+a hobgoblin~
+A hobgoblin stands here.
+~
+He is fierce looking, and fairly strong.
+~
+164 0 -250 A 0
+4 17 17 13 1d8+0
+-1 800 400 23
+-1 -1 1
+S
+
+~
+F
+
+~
+#1040
+spider large~
+a large spider~
+A large spider stands here.
+~
+She is small, but moves quickly.
+~
+32 0 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 9
+-1 -1 2
+P
+snake
+S
+
+~
+F
+
+~
+#1041
+gnoll~
+a gnoll~
+A gnoll stands here, he looks mean.
+~
+He is dressed in yellow rags, and has a dog-like face.  He is not very
+much fun to stare at like this.  People are looking at you.
+~
+165 0 -200 A 0
+4 17 17 13 1d8+0
+-1 800 400 38
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#1042
+beetle giant~
+a giant beetle~
+A giant beetle stands here.
+~
+It is about 3 feet long, and looks like a sturdy fighter.
+~
+128 0 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 9
+-1 -1 1
+S
+
+~
+F
+
+~
+#1043
+ant~
+a giant ant~
+A giant ant stands here.
+~
+It has large mandibles, and looks like it could lift many times its own
+weight.
+~
+32 0 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 9
+-1 -1 1
+S
+
+~
+F
+
+~
+#1044
+war dog~
+a war dog~
+A war dog stands here.
+~
+He is large, and trained to kill.
+~
+32 0 0 A 0
+3 18 18 3d6 1d6
+-1 0 300 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#1045
+frog giant~
+a giant frog~
+A giant frog stands here.
+~
+It is fairly large, and tough looking.
+~
+128 0 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 12
+-1 -1 1
+S
+
+~
+F
+
+~
+#1046
+lemure~
+a lemure~
+A lemure stands here.
+~
+It is mindless and looks pretty gross too!
+~
+128 0 0 A 0
+1 20 20 1d4 1d3
+-1 0 100 15
+-1 -1 2
+S
+
+~
+F
+
+~
+#1047
+toad giant~
+a giant toad~
+A giant toad sits here.
+~
+Large and covered with warts.  Don't touch him or you'll get them too!
+~
+128 0 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 12
+-1 -1 1
+S
+
+~
+F
+
+~
+#1048
+stirge~
+a stirge~
+A stirge flaps about here.
+~
+Looks like an interesting cross between a mosquito and a bird.
+~
+160 2048 -100 A 0
+3 18 18 3d6 1d6
+-1 0 300 10
+-1 -1 2
+S
+
+~
+F
+
+~
+#1049
+troglodyte~
+a troglodyte~
+A troglodyte stands here.
+~
+Big, ugly and really smelly.
+~
+164 32768 -100 A 0
+5 16 16 20 1d8+1
+-1 1000 500 37
+-1 -1 1
+S
+
+~
+F
+
+~
+#1050
+human fighter~
+the human fighter~
+A human fighter stands here.
+~
+He would look like a tough fellow, if he weren't in drag.
+~
+5 0 0 A 0
+6 15 15 6d8+2 1d8+2
+1200 1000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#1051
+bugbear~
+a bugbear~
+A bugbear stands here.
+~
+He is furry, and nasty.  He looks like a mean walking carpet. You
+probably don't want to piss him off.
+~
+36 32768 -300 A 0
+5 16 16 20 1d8+1
+-1 1000 500 45
+-1 -1 1
+S
+
+~
+F
+
+~
+#1052
+beetle boring giant~
+a boring beetle~
+A giant boring beetle stands here.
+~
+It has a shiny black carapace.
+~
+128 0 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 9
+-1 -1 2
+S
+
+~
+F
+
+~
+#1053
+ghoul~
+a ghoul~
+A ghoul stands here.
+~
+It smells awful!  And looks worse!
+~
+32 32768 -1000 A 0
+5 16 16 20 1d8+1
+-1 1000 500 25
+-1 -1 1
+P
+ghoul
+S
+
+~
+F
+
+~
+#1054
+lizard giant~
+a giant lizard~
+A giant lizard rests here.
+~
+It is rather large.  Could probably swallow a small child whole.
+~
+128 0 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 8
+-1 -1 1
+S
+
+~
+F
+
+~
+#1055
+wererat~
+a wererat~
+A wererat stands here, staring at you intently.
+~
+It is small, but VERY quick.  A combination of rat, and man, standing
+about 4 feet tall.
+~
+96 32772 -300 A 0
+2 19 19 2d5 1d4
+-1 0 200 5
+-1 -1 1
+S
+
+~
+F
+
+~
+#1056
+ogre~
+an ogre~
+An ogre stands here, grinning at you.
+~
+He is rather large, and nasty looking.  You are well aware of his huge
+muscles.  Pissing him off is not a good idea.
+~
+37 0 -400 A 0
+6 15 15 6d8+2 1d8+2
+-1 1200 1000 19
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#1057
+spider huge~
+a huge spider~
+A huge spider scurries about.
+~
+It looks like this spider would have no problem carrying off small
+children.
+~
+32 0 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 9
+-1 -1 2
+P
+snake
+S
+
+~
+F
+
+~
+#1058
+tick giant~
+a giant tick~
+A giant tick sits here.
+~
+It looks like a nasty bloodsucker.  Get many of them in the same room,
+and they will form a government.
+~
+160 0 -100 A 0
+2 19 19 2d5 1d4
+-1 0 200 9
+-1 -1 1
+S
+
+~
+F
+
+~
+#1059
+weasel giant~
+a giant weasel~
+A giant weasel scurries about.
+~
+It is moving so fast that all you can see is some fur, a tail and at
+least 4 legs.
+~
+132 0 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 46
+-1 -1 2
+S
+
+~
+F
+
+~
+#1060
+dragon black baby~
+a black dragon~
+A very young black dragon sits here, smoke coming from its nostrils.
+~
+It is very small, and looks rather lost.
+~
+0 32768 -500 A 0
+6 15 15 6d8+2 1d8+2
+-1 6000 1000 24
+-1 -1 1
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#1061
+ape carnivorous~
+a carnivorous ape~
+A carnivorous ape stands here.
+~
+He looks like he wants to peel you, like a banana.
+~
+32 0 0 A 0
+4 17 17 13 1d8+0
+-1 0 400 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#1062
+blink dog~
+a blink dog~
+A blink dog stand here, randomly teleporting.
+~
+He doesn't stay still long enough to get a good look at him.
+~
+128 0 500 A 0
+3 18 18 3d6 1d6
+-1 0 300 13
+-1 -1 1
+P
+blink
+S
+
+~
+F
+
+~
+#1063
+dragon blue~
+a blue dragon~
+A very young blue dragon.
+~
+She looks lost and confused.
+~
+0 32768 0 A 0
+6 15 15 6d8+2 1d8+2
+-1 6000 1000 24
+-1 -1 2
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#1064
+dwarf cleric~
+a dwarven cleric~
+A dwarven cleric stands here.
+~
+He looks like someone has been using him for target practice.  Like a
+swiss cheese...
+~
+5 32768 0 A 0
+7 14 14 7d8+10 1d8+3
+-1 1400 2000 2
+-1 -1 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#1065
+gargoyle~
+a gargoyle~
+A gargoyle stands here.
+~
+He is man-sized, and has leathery bat-like wings.
+~
+36 32768 0 A 0
+5 16 16 20 1d8+1
+-1 1000 500 35
+-1 -1 1
+S
+
+~
+F
+
+~
+#1066
+ghast~
+a ghast~
+A ghast is here.
+~
+Ugly and smelly beyond description.
+~
+32 32768 -1000 A 0
+5 16 16 20 1d8+1
+-1 1000 500 25
+-1 -1 2
+P
+ghoul
+S
+
+~
+F
+
+~
+#1067
+werewolf wolfman~
+a werewolf~
+A werewolf stands here
+~
+He looks vicious and evil.
+~
+96 32772 -500 A 0
+5 16 16 20 1d8+1
+-1 1000 500 5
+-1 -1 1
+S
+
+~
+F
+
+~
+#1068
+owlbear~
+an owlbear~
+An owlbear stands here.
+~
+Looks like a cross between a large owl, and a bear.
+~
+128 0 0 A 0
+3 18 18 3d6 1d6
+-1 0 300 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#1069
+shadow~
+a shadow~
+You see a shadow on the ground.
+~
+It doesn't look like it belongs to anyone.
+~
+32 1048576 -500 A 0
+4 17 17 13 1d8+0
+-1 800 400 18
+-1 -1 0
+P
+shadow
+S
+
+~
+F
+
+~
+#1070
+toad poisonous~
+a poisonous toad~
+A poisonous toad hops about.
+~
+It looks fairly large, and the poison (you suspect) can be lethal.
+~
+128 0 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 12
+-1 -1 1
+P
+snake
+S
+
+~
+F
+
+~
+#1071
+elf assassin elven~
+an elven assassin~
+An elven assassin stands here.
+~
+She is dangerous to provoke.
+~
+37 0 -500 A 0
+6 15 15 6d8+2 1d8+2
+-1 1200 1000 1
+-1 -1 2
+P
+thief
+S
+
+~
+F
+
+~
+#1072
+displacer beast~
+a displacer beast~
+A displacer beast stands um... somewhere.
+~
+The displacer beast is a large cat-like creature with two large
+tentacles. It magically shifts its image, so it is hard to fight.
+~
+32 8192 -100 A 0
+3 18 18 3d6 1d6
+-1 0 300 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#1073
+white dragon~
+a white dragon~
+A young white dragon slithers about.
+~
+A white, lizard like creature.  Looks fairly competent, and ready to
+kill.
+~
+0 32768 500 A 0
+7 14 14 7d8+10 1d8+3
+-1 7000 2000 24
+-1 -1 2
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#1074
+leucrotta~
+a leucrotta~
+A leucrotta stands here.
+~
+A disgusting horse-like beast with a forked tongue.
+~
+128 0 -200 A 0
+2 19 19 2d5 1d4
+-1 0 200 14
+-1 -1 2
+S
+
+~
+F
+
+~
+#1075
+lizard giant subterranean~
+a giant lizard~
+A subterranean lizard stands here.
+~
+Very large.  It could probably swallow a large child.
+~
+160 0 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 8
+-1 -1 1
+S
+
+~
+F
+
+~
+#1076
+wereboar~
+a wereboar~
+A wereboar stands here.
+~
+It is a human/pig combo.  Rather ugly too.
+~
+96 32772 -100 A 0
+2 19 19 2d5 1d4
+-1 0 200 5
+-1 -1 2
+S
+
+~
+F
+
+~
+#1077
+minotaur~
+a minotaur~
+A minotaur stands here, snorting.
+~
+A large man with the head of a bull.  Not the type you want to mess with.
+~
+37 32768 -200 A 0
+5 16 16 20 1d8+1
+-1 1000 500 32
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#1078
+snake~
+a two-headed snake~
+A snake slithers about here...  It has a head at either end!
+~
+It must move about by gripping one head with the other!
+~
+0 0 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 8
+-1 -1 2
+P
+snake
+S
+
+~
+F
+
+~
+#1079
+snake poisonous rattle rattlesnake~
+a rattlesnake~
+A rattlesnake shakes his tail in warning.
+~
+It is rather large for a snake...  You probably want to go now...
+~
+0 0 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 8
+-1 -1 1
+P
+snake
+S
+
+~
+F
+
+~
+#1080
+spider giant~
+a giant spider~
+A giant spider scurries about.
+~
+It is about 8 legs across, new measurement... not feet.
+~
+32 0 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 9
+-1 -1 1
+P
+snake
+S
+
+~
+F
+
+~
+#1081
+carrion crawler~
+a carrion crawler~
+A carrion crawler searches for food here.
+~
+It is a grotesque beast, with numerous legs, and strange tentacles.
+~
+32 0 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 9
+-1 -1 1
+P
+CarrionCrawler
+S
+
+~
+F
+
+~
+#1082
+erinyes~
+an erinyes~
+An erinyes is here, folding her bat wings.
+~
+She looks like a human female... with bat wings... a tail... and horns...
+~
+128 2048 -700 A 0
+4 17 17 13 1d8+0
+-1 800 400 10
+-1 -1 2
+S
+
+~
+F
+
+~
+#1083
+hydra~
+the hydra~
+An eight-headed hydra snaps at you...  eight times!
+~
+It is a large, eight headed, dragon-like creature.
+~
+4194336 32768 -1000 A 0
+7 14 14 7d8+10 1d8+3
+-1 7000 2000 24
+-1 -1 2
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#1084
+jackalwere~
+a jackalwere~
+A jackalwere looks at you.. You feel sleepy.
+~
+It is a jackal-like creature, that has partially taken the shape of a
+man.
+~
+96 32772 -400 A 0
+5 16 16 20 1d8+1
+-1 0 500 5
+-1 -1 1
+S
+
+~
+F
+
+~
+#1085
+weretiger~
+a weretiger~
+A weretiger snarls at you.
+~
+A very large tiger/man combination... 
+~
+96 32772 -500 A 0
+5 16 16 20 1d8+1
+-1 0 500 5
+-1 -1 1
+S
+
+~
+F
+
+~
+#1086
+manticore~
+a manticore~
+A manticore stands here, tail thrashing.
+~
+It is like a lion, but with a spiked tail.
+~
+128 0 -500 A 0
+4 17 17 13 1d8+0
+-1 0 400 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#1087
+ogre magi~
+an ogre magi~
+An ogre magi stands here, feasting on human flesh.
+~
+He is large, and vaguely oriental.
+~
+37 0 -500 A 0
+6 15 15 6d8+2 1d8+2
+-1 1200 1000 19
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#1088
+otyugh~
+an otyugh~
+An otyugh squats here, tentacles flailing.
+~
+It looks like the word sounds... UGLY.
+~
+0 0 -100 A 0
+3 18 18 3d6 1d6
+-1 0 300 8
+-1 -1 2
+S
+
+~
+F
+
+~
+#OBJECTS
+#1031
+tool picks lock~
+a set of lock picks~
+A bunch of small, thin pieces of metal lie on the ground.
+~
+~
+18 0 16385 0
+101 0 0 0
+1 1000 -1
+A
+37 15
+#1032
+knife razor sharp~
+a knife~
+A small, razor sharp knife lies here.
+~
+~
+5 0 24577 0
+0 5 1 11
+1 1000 500
+A
+38 15
+#1033
+wand black~
+a black wand~
+A wand has carelessly been left here.
+~
+~
+3 64 16385 14
+7 25 25 26
+2 9500 4000
+#1034
+staff red oak~
+a red oak staff~
+A staff has carelessly been left here.
+~
+~
+4 64 16385 12
+12 10 10 5
+5 8000 4000
+#1035
+bread~
+a loaf of bread~
+A loaf of bread has been left here.
+~
+~
+19 0 1 0
+12 0 0 0
+1 10 5
+#1036
+dagger~
+a dagger~
+A dagger with a long thin blade is here.
+~
+~
+5 0 24577 0
+0 1 4 11
+1 20 10
+#1037
+sword small~
+a small sword~
+A small sword lies here.
+~
+~
+5 0 8193 0
+0 1 6 1
+4 80 10
+#1038
+club wooden~
+a wooden club~
+A simple looking wooden club is here.
+~
+~
+5 0 8193 0
+0 1 3 7
+3 10 5
+#1039
+warhammer hammer~
+a warhammer~
+A medium sized warhammer is here.
+~
+~
+5 0 8193 0
+0 1 5 7
+5 40 10
+#1040
+battle axe~
+a battle axe~
+A battle axe rests here
+~
+~
+5 0 8193 0
+0 1 10 5
+10 500 1
+#1041
+bag~
+a bag~
+A small bag.
+~
+~
+15 0 16385 0
+50 0 0 0
+2 2 1
+#1042
+shield wooden~
+a shield~
+A small wooden shield is lying on the ground.
+~
+~
+9 0 513 65
+5 5 0 0
+3 50 10
+#1043
+jacket tough leather~
+a leather jacket~
+A tough leather jacket is lying on the ground.
+~
+~
+9 0 9 65
+1 1 0 0
+6 30 5
+#1044
+jacket scale mail~
+a scale mail jacket~
+A scale mail jacket is lying on the ground.
+~
+~
+9 0 9 73
+4 4 0 0
+28 250 40
+#1045
+water cup~
+a cup~
+A cup has been set here.
+~
+~
+17 0 1 0
+16 16 0 0
+1 2 1
 #ROOMS
 #1040
 Hallway~
@@ -1678,919 +2863,83 @@ D4
 ~
 0 -1 1092
 S
-#MOBILES
-#1031
-goblin~
-a goblin~
-A goblin stands here.
-~
-The goblin is small and pitiful looking.  He is dressed in filthy
-clothes, and looks rather repulsive.
-~
-164 32768 -300 A 0
-4 16 17 13 1d1+3
--1 800 400 23
-8 8 1
-#1032
-orc~
-an orc~
-An orc stands here.
-~
-The orc is small and pitiful looking.  He is dressed in filthy
-clothes, and looks rather repulsive.
-~
-36 32768 -300 A 0
-5 16 16 20 1d1+3
--1 1000 500 22
-8 8 1
-#1033
-badger~
-a badger~
-A badger stands here.
-~
-She is small, but moves very quickly.
-~
-128 0 0 A 0
-1 19 20 1 1d1+1
--1 0 100 46
-8 8 2
-#1034
-fire beetle~
-a fire beetle~
-A fire beetle stands here.
-~
-It is small, and has glowing red spots on its abdomen.
-~
-128 0 0 A 0
-1 19 20 1 1d1+1
--1 200 100 9
-8 8 4 0 1 0
-#1035
-troglodyte~
-a troglodyte~
-A small troglodyte stands here.
-~
-She smells repulsive.
-~
-132 32768 0 A 0
-4 16 17 13 1d1+3
--1 800 400 37
-8 8 2
-#1036
-cow~
-a cow~
-A cow stands here.
-~
-It's a cow... udder and all.
-~
-128 0 0 A 0
-2 18 19 4 1d1+2
--1 0 200 14
-8 8 2
-#1037
-dog wild~
-a wild dog~
-A wild dog stands here.
-~
-He looks, well, wild...
-~
-32 0 0 A 0
-3 17 18 8 1d1+2
--1 0 300 13
-8 8 1
-#1038
-frog giant~
-a giant frog~
-A giant frog stands here.
-~
-It's not easy being green.
-~
-128 0 0 A 0
-2 18 19 4 1d1+2
--1 0 200 12
-8 8 1
-#1039
-hobgoblin~
-a hobgoblin~
-A hobgoblin stands here.
-~
-He is fierce looking, and fairly strong.
-~
-164 0 -250 A 0
-4 16 17 13 1d1+3
--1 800 400 23
-8 8 1
-#1040
-spider large~
-a large spider~
-A large spider stands here.
-~
-She is small, but moves quickly.
-~
-32 0 0 A 0
-2 18 19 4 1d1+2
--1 0 200 9
-8 8 2
-P
-snake
-#1041
-gnoll~
-a gnoll~
-A gnoll stands here, he looks mean.
-~
-He is dressed in yellow rags, and has a dog-like face.  He is not very
-much fun to stare at like this.  People are looking at you.
-~
-165 0 -200 A 0
-4 16 17 13 1d1+3
--1 800 400 38
-8 8 1
-P
-generic_warrior
-#1042
-beetle giant~
-a giant beetle~
-A giant beetle stands here.
-~
-It is about 3 feet long, and looks like a sturdy fighter.
-~
-128 0 0 A 0
-2 18 19 4 1d1+2
--1 0 200 9
-8 8 1
-#1043
-ant~
-a giant ant~
-A giant ant stands here.
-~
-It has large mandibles, and looks like it could lift many times its
-own weight.
-~
-32 0 0 A 0
-2 18 19 4 1d1+2
--1 0 200 9
-8 8 1
-#1044
-war dog~
-a war dog~
-A war dog stands here.
-~
-He is large, and trained to kill.
-~
-32 0 0 A 0
-3 17 18 8 1d1+2
--1 0 300 13
-8 8 1
-#1045
-frog giant~
-a giant frog~
-A giant frog stands here.
-~
-It is fairly large, and tough looking.
-~
-128 0 0 A 0
-2 18 19 4 1d1+2
--1 0 200 12
-8 8 1
-#1046
-lemure~
-a lemure~
-A lemure stands here.
-~
-It is mindless and looks pretty gross too!
-~
-128 0 0 A 0
-1 19 20 1 1d1+1
--1 0 100 15
-8 8 2
-#1047
-toad giant~
-a giant toad~
-A giant toad sits here.
-~
-Large and covered with warts.  Don't touch him or you'll get them too!
-~
-128 0 0 A 0
-2 18 19 4 1d1+2
--1 0 200 12
-8 8 1
-#1048
-stirge~
-a stirge~
-A stirge flaps about here.
-~
-Looks like an interesting cross between a mosquito and a bird.
-~
-160 2048 -100 A 0
-3 17 18 8 1d1+2
--1 0 300 10
-8 8 2
-#1049
-troglodyte~
-a troglodyte~
-A troglodyte stands here.
-~
-Big, ugly and really smelly.
-~
-164 32768 -100 A 0
-5 16 16 20 1d1+3
--1 1000 500 37
-8 8 1
-#1050
-human fighter~
-the human fighter~
-A human fighter stands here.
-~
-He would look like a tough fellow, if he weren't in drag.
-~
-5 0 0 A 0
-6 15 16 29 1d1+4
-1200 1000
-8 8 1
-P
-generic_warrior
-#1051
-bugbear~
-a bugbear~
-A bugbear stands here.
-~
-He is furry, and nasty.  He looks like a mean walking carpet. You probably
-don't want to piss him off.
-~
-36 32768 -300 A 0
-5 16 16 20 1d1+3
--1 1000 500 45
-8 8 1
-#1052
-beetle boring giant~
-a boring beetle~
-A giant boring beetle stands here.
-~
-It has a shiny black carapace.
-~
-128 0 0 A 0
-2 18 19 4 1d1+2
--1 0 200 9
-8 8 2
-#1053
-ghoul~
-a ghoul~
-A ghoul stands here.
-~
-It smells awful!  And looks worse!
-~
-32 32768 -1000 A 0
-5 16 16 20 1d1+3
--1 1000 500 25
-8 8 1
-P
-ghoul
-#1054
-lizard giant~
-a giant lizard~
-A giant lizard rests here.
-~
-It is rather large.  Could probably swallow a small child whole.
-~
-128 0 0 A 0
-2 18 19 4 1d1+2
--1 0 200 8
-8 8 1
-#1055
-wererat~
-a wererat~
-A wererat stands here, staring at you intently.
-~
-It is small, but VERY quick.  A combination of rat, and man, standing
-about 4 feet tall.
-~
-96 32772 -300 A 0
-2 18 19 4 1d1+2
--1 0 200 5
-8 8 1
-#1056
-ogre~
-an ogre~
-An ogre stands here, grinning at you.
-~
-He is rather large, and nasty looking.  You are well aware of his huge
-muscles.  Pissing him off is not a good idea.
-~
-37 0 -400 A 0
-6 15 16 29 1d1+4
--1 1200 1000 19
-8 8 1
-P
-generic_warrior
-#1057
-spider huge~
-a huge spider~
-A huge spider scurries about.
-~
-It looks like this spider would have no problem carrying off small
-children.
-~
-32 0 0 A 0
-2 18 19 4 1d1+2
--1 0 200 9
-8 8 2
-P
-snake
-#1058
-tick giant~
-a giant tick~
-A giant tick sits here.
-~
-It looks like a nasty bloodsucker.  Get many of them in the same room,
-and they will form a government.
-~
-160 0 -100 A 0
-2 18 19 4 1d1+2
--1 0 200 9
-8 8 1
-#1059
-weasel giant~
-a giant weasel~
-A giant weasel scurries about.
-~
-It is moving so fast that all you can see is some fur, a tail and at least
-4 legs.
-~
-132 0 0 A 0
-2 18 19 4 1d1+2
--1 0 200 46
-8 8 2
-#1060
-dragon black baby~
-a black dragon~
-A very young black dragon sits here, smoke coming from its nostrils.
-~
-It is very small, and looks rather lost.
-~
-0 32768 -500 A 0
-6 15 16 29 1d1+4
--1 6000 1000 24
-8 8 1
-P
-BreathWeapon
-#1061
-ape carnivorous~
-a carnivorous ape~
-A carnivorous ape stands here.
-~
-He looks like he wants to peel you, like a banana.
-~
-32 0 0 A 0
-4 16 17 13 1d1+3
--1 0 400 13
-8 8 1
-#1062
-blink dog~
-a blink dog~
-A blink dog stand here, randomly teleporting.
-~
-He doesn't stay still long enough to get a good look at him.
-~
-128 0 500 A 0
-3 17 18 8 1d1+2
--1 0 300 13
-8 8 1
-P
-blink
-#1063
-dragon blue~
-a blue dragon~
-A very young blue dragon.
-~
-She looks lost and confused.
-~
-0 32768 0 A 0
-6 15 16 29 1d1+4
--1 6000 1000 24
-8 8 2
-P
-BreathWeapon
-#1064
-dwarf cleric~
-a dwarven cleric~
-A dwarven cleric stands here.
-~
-He looks like someone has been using him for target practice.  Like a
-swiss cheese...
-~
-5 32768 0 A 0
-7 14 15 40 1d1+5
--1 1400 2000 2
-8 8 1
-P
-generic_cleric
-#1065
-gargoyle~
-a gargoyle~
-A gargoyle stands here.
-~
-He is man-sized, and has leathery bat-like wings.
-~
-36 32768 0 A 0
-5 16 16 20 1d1+3
--1 1000 500 35
-8 8 1
-#1066
-ghast~
-a ghast~
-A ghast is here.
-~
-Ugly and smelly beyond description.
-~
-32 32768 -1000 A 0
-5 16 16 20 1d1+3
--1 1000 500 25
-8 8 2
-P
-ghoul
-#1067
-werewolf wolfman~
-a werewolf~
-A werewolf stands here
-~
-He looks vicious and evil.
-~
-96 32772 -500 A 0
-5 16 16 20 1d1+3
--1 1000 500 5
-8 8 1
-#1068
-owlbear~
-an owlbear~
-An owlbear stands here.
-~
-Looks like a cross between a large owl, and a bear.
-~
-128 0 0 A 0
-3 17 18 8 1d1+2
--1 0 300 13
-8 8 1
-#1069
-shadow~
-a shadow~
-You see a shadow on the ground.
-~
-It doesn't look like it belongs to anyone.
-~
-32 1048576 -500 A 0
-4 16 17 13 1d1+3
--1 800 400 18
-8 8 0
-P
-shadow
-#1070
-toad poisonous~
-a poisonous toad~
-A poisonous toad hops about.
-~
-It looks fairly large, and the poison (you suspect) can be lethal.
-~
-128 0 0 A 0
-2 18 19 4 1d1+2
--1 0 200 12
-8 8 1
-P
-snake
-#1071
-elf assassin elven~
-an elven assassin~
-An elven assassin stands here.
-~
-She is dangerous to provoke.
-~
-37 0 -500 A 0
-6 15 16 29 1d1+4
--1 1200 1000 1
-8 8 2
-P
-thief
-#1072
-displacer beast~
-a displacer beast~
-A displacer beast stands um... somewhere.
-~
-The displacer beast is a large cat-like creature with two large tentacles.
-It magically shifts its image, so it is hard to fight.
-~
-32 8192 -100 A 0
-3 17 18 8 1d1+2
--1 0 300 13
-8 8 1
-#1073
-white dragon~
-a white dragon~
-A young white dragon slithers about.
-~
-A white, lizard like creature.  Looks fairly competent, and ready to kill.
-~
-0 32768 500 A 0
-7 14 15 40 1d1+5
--1 7000 2000 24
-8 8 2
-P
-BreathWeapon
-#1074
-leucrotta~
-a leucrotta~
-A leucrotta stands here.
-~
-A disgusting horse-like beast with a forked tongue.
-~
-128 0 -200 A 0
-2 18 19 4 1d1+2
--1 0 200 14
-8 8 2
-#1075
-lizard giant subterranean~
-a giant lizard~
-A subterranean lizard stands here.
-~
-Very large.  It could probably swallow a large child.
-~
-160 0 0 A 0
-2 18 19 4 1d1+2
--1 0 200 8
-8 8 1
-#1076
-wereboar~
-a wereboar~
-A wereboar stands here.
-~
-It is a human/pig combo.  Rather ugly too.
-~
-96 32772 -100 A 0
-2 18 19 4 1d1+2
--1 0 200 5
-8 8 2
-#1077
-minotaur~
-a minotaur~
-A minotaur stands here, snorting.
-~
-A large man with the head of a bull.  Not the type you want to mess with.
-~
-37 32768 -200 A 0
-5 16 16 20 1d1+3
--1 1000 500 32
-8 8 1
-P
-generic_warrior
-#1078
-snake~
-a two-headed snake~
-A snake slithers about here...  It has a head at either end!
-~
-It must move about by gripping one head with the other!
-~
-0 0 0 A 0
-2 18 19 4 1d1+2
--1 0 200 8
-8 8 2
-P
-snake
-#1079
-snake poisonous rattle rattlesnake~
-a rattlesnake~
-A rattlesnake shakes his tail in warning.
-~
-It is rather large for a snake...  You probably want to go now...
-~
-0 0 0 A 0
-2 18 19 4 1d1+2
--1 0 200 8
-8 8 1
-P
-snake
-#1080
-spider giant~
-a giant spider~
-A giant spider scurries about.
-~
-It is about 8 legs across, new measurement... not feet.
-~
-32 0 0 A 0
-2 18 19 4 1d1+2
--1 0 200 9
-8 8 1
-P
-snake
-#1081
-carrion crawler~
-a carrion crawler~
-A carrion crawler searches for food here.
-~
-It is a grotesque beast, with numerous legs, and strange tentacles.
-~
-32 0 0 A 1
-2 18 19 4 1d1+2
--1 0 200 9
-8 8 1
-P
-CarrionCrawler
-#1082
-erinyes~
-an erinyes~
-An erinyes is here, folding her bat wings.
-~
-She looks like a human female... with bat wings... a tail... and horns...
-~
-128 2048 -700 A 0
-4 16 17 13 1d1+3
--1 800 400 10
-8 8 2
-#1083
-hydra~
-the hydra~
-An eight-headed hydra snaps at you...  eight times!
-~
-It is a large, eight headed, dragon-like creature.
-~
-4194336 32768 -1000 A 3
-7 14 15 40 1d1+5
--1 7000 2000 24
-8 8 2
-P
-BreathWeapon
-#1084
-jackalwere~
-a jackalwere~
-A jackalwere looks at you.. You feel sleepy.
-~
-It is a jackal-like creature, that has partially taken the shape of a man.
-~
-96 32772 -400 A 0
-5 16 16 20 1d1+3
--1 0 500 5
-8 8 1
-#1085
-weretiger~
-a weretiger~
-A weretiger snarls at you.
-~
-A very large tiger/man combination... 
-~
-96 32772 -500 A 0
-5 16 16 20 1d1+3
--1 0 500 5
-8 8 1
-#1086
-manticore~
-a manticore~
-A manticore stands here, tail thrashing.
-~
-It is like a lion, but with a spiked tail.
-~
-128 0 -500 A 0
-4 16 17 13 1d1+3
--1 0 400 13
-8 8 1
-#1087
-ogre magi~
-an ogre magi~
-An ogre magi stands here, feasting on human flesh.
-~
-He is large, and vaguely oriental.
-~
-37 0 -500 A 0
-6 15 16 29 1d1+4
--1 1200 1000 19
-8 8 1
-P
-generic_mage
-#1088
-otyugh~
-an otyugh~
-An otyugh squats here, tentacles flailing.
-~
-It looks like the word sounds... UGLY.
-~
-0 0 -100 A 0
-3 17 18 8 1d1+2
--1 0 300 8
-8 8 2
-#OBJECTS
-#1031
-tool picks lock~
-a set of lock picks~
-A bunch of small, thin pieces of metal lie on the ground.
-~
-~
-18 0 16385 0
-101 0 0 0
-1 1000 -1
-A
-37 15
-#1032
-knife razor sharp~
-a knife~
-A small, razor sharp knife lies here.
-~
-~
-5 0 24577 0
-0 5 1 11
-1 1000 500
-A
-38 15
-#1033
-wand black~
-a black wand~
-A wand has carelessly been left here.
-~
-~
-3 64 16385 14
-7 25 25 26
-2 9500 4000
-#1034
-staff red oak~
-a red oak staff~
-A staff has carelessly been left here.
-~
-~
-4 64 16385 12
-12 10 10 5
-5 8000 4000
-#1035
-bread~
-a loaf of bread~
-A loaf of bread has been left here.
-~
-~
-19 0 1 0
-12 0 0 0
-1 10 5
-#1036
-dagger~
-a dagger~
-A dagger with a long thin blade is here.
-~
-~
-5 0 24577 0
-0 1 4 11
-1 20 10
-#1037
-sword small~
-a small sword~
-A small sword lies here.
-~
-~
-5 0 8193 0
-0 1 6 1
-4 80 10
-#1038
-club wooden~
-a wooden club~
-A simple looking wooden club is here.
-~
-~
-5 0 8193 0
-0 1 3 7
-3 10 5
-#1039
-warhammer hammer~
-a warhammer~
-A medium sized warhammer is here.
-~
-~
-5 0 8193 0
-0 1 5 7
-5 40 10
-#1040
-battle axe~
-a battle axe~
-A battle axe rests here
-~
-~
-5 0 8193 0
-0 1 10 5
-10 500 1
-#1041
-bag~
-a bag~
-A small bag.
-~
-~
-15 0 16385 0
-50 0 0 0
-2 2 1
-#1042
-shield wooden~
-a shield~
-A small wooden shield is lying on the ground.
-~
-~
-9 0 513 65
-5 5 0 0
-3 50 10
-#1043
-jacket tough leather~
-a leather jacket~
-A tough leather jacket is lying on the ground.
-~
-~
-9 0 9 65
-1 1 0 0
-6 30 5
-#1044
-jacket scale mail~
-a scale mail jacket~
-A scale mail jacket is lying on the ground.
-~
-~
-9 0 9 73
-4 4 0 0
-28 250 40
-#1045
-water cup~
-a cup~
-A cup has been set here.
-~
-~
-17 0 1 0
-16 16 0 0
-1 2 1
 #ZONE
 #100
 Temple Annex~
 1105 15 2
-M 0 1031 5 1041                   goblin
-M 0 1032 5 1041                   orc
-M 0 1033 5 1042                   badger
-G 1 1035 100 		bread
-M 0 1034 5 1043                   fire beetle
-M 0 1035 5 1044                   troglodyte
-M 0 1036 5 1045                   cow
-G 1 1045 100 		water cup
-M 0 1037 5 1046                   wild dog
-M 0 1038 5 1047                   giant toad
-M 0 1039 5 1048                   hobgoblin
-G 1 1036 100 		dagger
-M 0 1040 5 1049                   large spider
-M 0 1041 5 1050                   gnoll
-G 1 1045 100 		water cup
-M 0 1042 5 1051                   giant beetle
-M 0 1043 5 1052                   giant ant
-M 0 1044 5 1053                   war dog
-M 0 1045 5 1054                   giant frog
-G 1 1037 100 		small sword
-M 0 1046 5 1055                   lemure
-G 1 1044 100 		scale mail jacket
-M 0 1047 5 1056                   giant toad
-M 0 1048 5 1057                   stirge
-M 0 1049 5 1058                   troglodyte
-M 0 1050 5 1059                   human fighter
-M 0 1051 5 1060                   bugbear
-M 0 1052 5 1061                   boring beetle
-M 0 1053 5 1062                   ghoul
-G 1 1041 0 		bag
-M 0 1054 5 1063                   giant lizard
-M 0 1055 5 1064                   wererat
-M 0 1056 5 1065                   ogre
-G 1 1039 100 		warhammer
-M 0 1057 5 1066                   huge spider
-M 0 1058 5 1067                   giant tick
-M 0 1059 5 1068                   giant weasel
-M 0 1060 5 1069                   black dragon - baby
-M 0 1061 5 1070                   carniverous ape
-G 1 1042 100 		shield wooden
-M 0 1062 5 1071                   blink dog
-M 0 1063 5 1072                   blue dragon - baby
-M 0 1064 5 1073                   dwarven cleric
-G 1 1034 10 		red oak staff
-M 0 1065 5 1074                   gargoyle
-M 0 1066 5 1075                   ghast
-M 0 1067 5 1076                   werewolf
-M 0 1068 5 1077                   owlbear
-M 0 1069 5 1078                   shadow
-G 1 1043 100 		tough leather jacket
-M 0 1070 5 1079                   poisonous toad
-M 0 1071 5 1080                   elven assassin
-G 1 1031 40 		lock picks
-M 0 1072 5 1081                   displacer beast
-M 0 1073 5 1082                   white dragon - baby
-M 0 1074 5 1083                   leucrotta
-M 0 1075 5 1083                   giant lizard
-M 0 1076 5 1084                   wereboar
-M 0 1077 5 1085                   minotaur
-G 1 1040 100 		battle axe
-M 0 1078 5 1087                   two-headed snake
-M 0 1079 5 1088                   rattlesnake
-M 0 1080 5 1089                   giant spider
-M 0 1081 5 1090                   carrion crawler
-M 0 1082 5 1091                   erinyes
-G 1 1032 20 		knife
-M 0 1083 5 1092                   hydra
-G 1 1038 100 		wooden club
-M 0 1084 5 1093                   jackalwere
-M 0 1085 5 1094                   weretiger
-M 0 1086 5 1094                   manticore
-G 1 1040 100 		battle axe
-M 0 1087 5 1095                   ogre-magi
-G 1 1033 10 		black wand
-M 0 1088 5 1096                   otyugh
+M 0     1031     5     1041    goblin
+M 0     1032     5     1041    orc
+M 0     1033     5     1042    badger
+G 1     1035     100          bread
+M 0     1034     5     1043    fire beetle
+M 0     1035     5     1044    troglodyte
+M 0     1036     5     1045    cow
+G 1     1045     100          water cup
+M 0     1037     5     1046    wild dog
+M 0     1038     5     1047    giant toad
+M 0     1039     5     1048    hobgoblin
+G 1     1036     100          dagger
+M 0     1040     5     1049    large spider
+M 0     1041     5     1050    gnoll
+G 1     1045     100          water cup
+M 0     1042     5     1051    giant beetle
+M 0     1043     5     1052    giant ant
+M 0     1044     5     1053    war dog
+M 0     1045     5     1054    giant frog
+G 1     1037     100          small sword
+M 0     1046     5     1055    lemure
+G 1     1044     100          scale mail jacket
+M 0     1047     5     1056    giant toad
+M 0     1048     5     1057    stirge
+M 0     1049     5     1058    troglodyte
+M 0     1050     5     1059    human fighter
+M 0     1051     5     1060    bugbear
+M 0     1052     5     1061    boring beetle
+M 0     1053     5     1062    ghoul
+G 1     1041     0          bag
+M 0     1054     5     1063    giant lizard
+M 0     1055     5     1064    wererat
+M 0     1056     5     1065    ogre
+G 1     1039     100          warhammer
+M 0     1057     5     1066    huge spider
+M 0     1058     5     1067    giant tick
+M 0     1059     5     1068    giant weasel
+M 0     1060     5     1069    black dragon - baby
+M 0     1061     5     1070    carniverous ape
+G 1     1042     100          shield wooden
+M 0     1062     5     1071    blink dog
+M 0     1063     5     1072    blue dragon - baby
+M 0     1064     5     1073    dwarven cleric
+G 1     1034     10          red oak staff
+M 0     1065     5     1074    gargoyle
+M 0     1066     5     1075    ghast
+M 0     1067     5     1076    werewolf
+M 0     1068     5     1077    owlbear
+M 0     1069     5     1078    shadow
+G 1     1043     100          tough leather jacket
+M 0     1070     5     1079    poisonous toad
+M 0     1071     5     1080    elven assassin
+G 1     1031     40          lock picks
+M 0     1072     5     1081    displacer beast
+M 0     1073     5     1082    white dragon - baby
+M 0     1074     5     1083    leucrotta
+M 0     1075     5     1083    giant lizard
+M 0     1076     5     1084    wereboar
+M 0     1077     5     1085    minotaur
+G 1     1040     100          battle axe
+M 0     1078     5     1087    two-headed snake
+M 0     1079     5     1088    rattlesnake
+M 0     1080     5     1089    giant spider
+M 0     1081     5     1090    carrion crawler
+M 0     1082     5     1091    erinyes
+G 1     1032     20          knife
+M 0     1083     5     1092    hydra
+G 1     1038     100          wooden club
+M 0     1084     5     1093    jackalwere
+M 0     1085     5     1094    weretiger
+M 0     1086     5     1094    manticore
+G 1     1040     100          battle axe
+M 0     1087     5     1095    ogre-magi
+G 1     1033     10          black wand
+M 0     1088     5     1096    otyugh
 S
-#SHOPS

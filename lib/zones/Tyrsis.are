@@ -1,3 +1,806 @@
+#MOBILES
+#4650
+peddler tyrsis~
+a peddler~
+A peddler is here working his way towards town to sell his goods.
+~
+Scruffy clothes and oily hair mark this peddler as unsuccessful at his
+trade. It is unlikely that he will be selling anything worthwhile.
+~
+192 0 25 A 0
+10 11 11 10d8+41 1d8+6
+2000 5000
+-1 -1 1
+S
+
+~
+F
+
+~
+#4651
+merchant tyrsis~
+a merchant~
+A merchant is here working his way towards town to sell his goods.
+~
+This merchant is dressed in fine robes and is clearly a success at his
+trade.
+~
+192 0 351 A 0
+10 11 11 10d8+41 1d8+6
+2000 5000
+-1 -1 1
+S
+
+~
+F
+
+~
+#4652
+farmer tyrsis~
+a farmer~
+A farmer is here working his way towards town to sell his goods.
+~
+This tough looking guy is driving his cart to the market in Tyrsis.
+~
+192 0 25 A 0
+10 11 11 10d8+41 1d8+6
+2000 5000
+-1 -1 1
+S
+
+~
+F
+
+~
+#4653
+cutpurse~
+a cutpurse~
+A suspicious fellow mills about in the crowd.
+~
+This guy is obviously trying to look inconspicuous.  The only thing
+that's not obvious is why?
+~
+69 0 -25 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#4654
+federation guard watchful~
+a federation guard~
+A federation guard is standing here watching all travelers carefully.
+~
+A Federation guard is here checking everyone attempting to leave the
+city.  A large portion of those are being denied to leave.  You wonder
+who they are looking for and hope it isn't you.
+~
+3 0 -25 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4655
+federation seeker watchful~
+a federation seeker~
+A federation seeker is standing here aiding the guards in their work.
+~
+This man is wearing dark hooded robes.  Only the most basic facial
+features can be discerned but it is clear from the wolf's head badge that
+he is one of the dreaded seekers of the federation.
+~
+3 32896 -25 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 25
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4656
+federation guard~
+a federation guard~
+A federation guard is standing here guarding things and keeping the peace.
+~
+A federation guard is here trying to look inconspicuous in the crowd but
+obviously carefully watching everything that is going on.  The federation
+guards are known for their efficiency and brutality.  They are a close
+knit group.
+~
+3 0 -25 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4657
+federation guard training~
+a federation guard~
+A federation trainee is here training to be a guard.
+~
+This guy looks a lot like the federation guards you've seen all over the
+place but something is a little different about him.  At first you can't
+figure it out but then it becomes apparent as he starts to spar with
+another of his kin.  He is green.  He obviously has very little knowledge
+of real fighting techniques.
+~
+3 0 0 A 0
+10 12 12 80 2d2+6
+2000 5000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4658
+federation sergeant training~
+a federation sergeant~
+A federation Sergeant is here training new recruits.
+~
+After watching this man spar with the trainees for only a short time it
+is apparent that he is in excellent shape and is fully trained in the
+sword, shield, and pike and also several forms of hand to hand combat. 
+If you were going to be in a fight, this is the kind of guy you'd want
+guarding your back.
+~
+3 0 -400 A 2
+40 -12 -12 1280 5d5+24
+8000 220000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4659
+federation seeker training~
+a federation seeker~
+A federation seeker is standing here aiding the sergeant in his work.
+~
+This man is wearing dark hooded robes.  Only the most basic facial
+features can be discerned but it is clear from the wolf's head badge that
+he is one of the dreaded seekers of the federation.
+~
+3 32896 -25 A 0
+25 0 0 500 3d3+15
+-1 5000 80000 25
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4660
+federation corporal~
+a federation corporal~
+A federation corporal is here keeping the peace.
+~
+A federation corporal is here making his presence felt.  Surely no one
+would be interested in making trouble with such a high official nearby.
+~
+3 0 -25 A 2
+35 -8 -8 980 4d4+21
+7000 160000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4661
+federation guard~
+a federation guard~
+A federation guard is standing here guarding things and keeping the peace.
+~
+A federation guard is here trying to look inconspicuous in the crowd but
+obviously carefully watching everything that is going on.  The federation
+guards are known for their efficiency and brutality.  They are a close
+knit group.
+~
+65 0 -25 A 1
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4662
+federation guard~
+a federation guard~
+A federation guard is here guarding the warehouses.
+~
+A federation guard is here looking really bored.  He is either
+dissatisfied with his job or just really not into it at the moment.
+~
+67 0 -25 A 0
+15 8 8 180 2d2+9
+3000 30000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4663
+federation sergeant guard~
+a federation sergeant~
+A federation sergeant is here blocking your path.
+~
+This man is apparently in excellent shape and has obvious great fighting
+prowess.  He seems intent upon blocking anyone but other federation
+troops from passing this way.
+~
+3 0 -400 A 2
+40 -12 -12 1280 5d5+24
+8000 220000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4664
+beggar~
+a beggar~
+A beggar sidles up to you and tries to talk some small change out of you.
+~
+A disgusting street vermin sidles up to you and petitions you for a
+handout. He wants money of course so he can buy booze at the local bar. 
+It's always wise to give these guys food instead of money otherwise its
+just wasted.
+~
+192 0 25 A 0
+10 12 12 80 2d2+6
+2000 5000
+-1 -1 1
+S
+
+~
+F
+
+~
+#4665
+citizen~
+a citizen~
+A citizen walks though the crowd minding his own business.
+~
+This guy doesn't look like a traveler.  He probably lives here somewhere
+off the main Tyrsian Way.  Nothing particularly interesting about him
+though.
+~
+68 0 500 A 0
+15 8 8 180 2d2+9
+3000 30000
+-1 -1 1
+S
+
+~
+F
+
+~
+#4666
+street magician~
+a street magician~
+A magician is here entertaining the crowd with his slight of hand.
+~
+Obviously not a real magician but quite successful at entertaining
+chicanery.  He seems to be making quite a name for himself here.
+~
+131 0 500 A 0
+15 8 8 180 2d2+9
+3000 30000
+-1 -1 1
+P
+generic_mage
+P
+tyrsis_magician
+S
+
+~
+F
+
+~
+#4667
+street juggler~
+a street juggler~
+A tyrsian citizen walks the streets.
+~
+This person looks like he lives here.  Probably somewhere off the main
+Tyrsian Way.  Nothing particularly interesting about him.
+~
+68 0 500 A 0
+15 8 8 180 2d2+9
+3000 30000
+-1 -1 1
+S
+
+~
+F
+
+~
+#4668
+street merchant~
+a street merchant~
+A merchant is here doing some good business with the locals.
+~
+This merchant is dressed in fine robes and is clearly a success at his
+trade.
+~
+130 0 550 A 0
+10 12 12 80 2d2+6
+2000 5000
+-1 -1 1
+S
+
+~
+F
+
+~
+#4669
+street peddler~
+a street peddler~
+A peddler is here trying to sell you some junk.
+~
+Scruffy clothes and oily hair mark this peddler as unsuccessful at his
+trade.  It is unlikely that he will be selling anything worthwhile.
+~
+192 0 500 A 0
+15 8 8 180 2d2+9
+3000 30000
+-1 -1 1
+S
+
+~
+F
+
+~
+#4670
+shadowen type1~
+a shadowen~
+A dark, humanoid creature shuffles toward you.
+~
+This creature looks humanoid but just barely.  It looks DEAD but
+obviously is not because its coming toward you at a frightening pace. 
+Its clothes are in rags and even its flesh is ragged or just missing in
+places.  The most unnerving feature is its glowing red eyes which leave
+you someone entranced...
+~
+193 32896 -1000 A 2
+30 -4 -4 720 4d4+18
+-1 6000 110000 25
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4671
+shadowen type2~
+a shadowen~
+A dark, humanoid creature shuffles toward you.
+~
+This creature looks humanoid but just barely.  It looks DEAD but
+obviously is not because its coming toward you at a frightening pace. 
+Its clothes are in rags and even its flesh is ragged or just missing in
+places.  The most unnerving feature is its glowing red eyes which leave
+you someone entranced...
+~
+193 32896 -1000 A 2
+35 -8 -8 980 4d4+21
+-1 7000 160000 25
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4672
+shadowen type3~
+a shadowen~
+A dark, humanoid creature shuffles toward you.
+~
+This creature looks humanoid but just barely.  It looks DEAD but
+obviously is not because its coming toward you at a frightening pace. 
+Its clothes are in rags and even its flesh is ragged or just missing in
+places.  The most unnerving feature is its glowing red eyes which leave
+you someone entranced...
+~
+193 32896 -1000 A 2
+40 -12 -12 1280 5d5+24
+-1 8000 220000 25
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4673
+shadowen type4~
+a shadowen~
+A dark, humanoid creature shuffles toward you.
+~
+This creature looks humanoid but just barely.  It looks DEAD but
+obviously is not because its coming toward you at a frightening pace. 
+Its clothes are in rags and even its flesh is ragged or just missing in
+places.  The most unnerving feature is its glowing red eyes which leave
+you someone entranced...
+~
+193 32896 -1000 A 3
+45 -16 -16 1620 5d5+27
+-1 9000 330000 25
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4674
+shadowen type5~
+a shadowen~
+A dark, humanoid creature shuffles toward you.
+~
+This creature looks humanoid but just barely.  It looks DEAD but
+obviously is not because its coming toward you at a frightening pace. 
+Its clothes are in rags and even its flesh is ragged or just missing in
+places.  The most unnerving feature is its glowing red eyes which leave
+you someone entranced...
+~
+193 32896 -1000 A 0
+50 -20 -20 2000 6d6+30
+-1 10000 500000 25
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4675
+rimmer dall~
+Rimmer Dall~
+Rimmer Dall, the First Seeker stands before you and he doesn't look happy.
+~
+From the special wolf's head badge you can tell that this is Rimmer Dall,
+the First Seeker.  He did not rise to that rank, he really is the first
+to take up the Seeker name and is rumored to be the real leader of the
+federation itself.  The utterance of his name leaves Freeborn quaking in
+their boots.
+~
+193 32896 -1000 A 0
+50 -20 -20 2000 6d6+30
+-1 10000 500000 25
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4676
+creeper~
+the creeper~
+A creature the size of a barn and composed of both flesh and metal is here.
+~
+This creature is huge!  On top of what look like 8 tiny ant legs compared
+to its body is an iron-clad horror!  Not just clad in iron, but composed
+of it as well, intermixed with flesh and bone.  They are dark creatures
+created by corrupt elven magic of ages past for the purpose of defeating
+entire armies. It will have no problem defeating you.  Your best choice
+would be to FLEE!
+~
+4194338 32896 0 L 6
+50 -20 -20 2000 6d6+30
+-1 10000 500000 25
+-1 -1 0
+The creeper creeps towards you with an unnerving ROAR!
+~
+You here a strange clicking and scraping sound nearby.
+~
+S
+The creeper creeps towards you with an unnerving ROAR!
+~
+F
+You here a strange clicking and scraping sound nearby.
+~
+#4677
+shadowen sewer~
+a shadowen~
+A dark, humanoid creature shuffles toward you.
+~
+This creature looks humanoid but just barely.  It looks DEAD but
+obviously is not because its coming toward you at a frightening pace. 
+Its clothes are in rags and even its flesh is ragged or just missing in
+places.  The most unnerving feature is its glowing red eyes which leave
+you someone entranced...
+~
+193 32896 -1000 A 2
+30 -4 -4 720 4d4+18
+-1 6000 110000 25
+-1 -1 0
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4678
+mole~
+the mole~
+A short humanoid is here, apparently he has been waiting for you.
+~
+You have found the mole.  He makes the sewers of Tyrsis his home.  He
+alone knows its tunnels and turns well enough to find the way out
+successfully.
+~
+2 0 1000 L 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+8 8 1
+The mole whispers "West is freedom. East is shadowen who offer you things
+worse than death".
+~
+You hear some shuffling from nearby.
+~
+S
+The mole whispers "West is freedom. East is shadowen who offer you things
+worse than death".
+~
+F
+You hear some shuffling from nearby.
+~
+#4679
+lewie broker pawn~
+Lewie~
+Lewie the pawn broker is here polishing some of his wares.
+~
+Lewie is your typical business man in this part of the city.  His greasy
+hair has been chopped haphazardly, which matches the style of his greying
+beard.  His clothes probably came from his shop... perhaps once fine
+garments, they are miss fitted and rather worn.  He has a pleasent look
+on his face, as if he had just successfully swindled someone.
+~
+6 8 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+5000 0
+7 7 1
+P
+pawn_owner
+S
+
+~
+F
+
+~
+#OBJECTS
+#4650
+sword shannara fed~
+the Sword of Shannara~
+An ordinary broadsword lies on the ground.
+~
+~
+5 33554693 8193 1140850795
+0 5 6 3
+23 80000 140000
+A
+40 3
+A
+4 2
+#4651
+blade shadowen fed~
+a Shadowen Blade~
+A black obsidian sword lies here.
+~
+~
+5 33554840 8193 1140850866
+0 5 5 3
+23 80000 140000
+A
+40 2
+A
+9 15
+#4652
+badge yellow fed~
+a yellow Federation badge~
+A tattered piece of cloth lies in the dust.
+~
+~
+9 16 5 0
+15 15 0 0
+3 300 15000
+A
+2 2
+#4653
+shroud mirror~
+the Mirror Shroud~
+A black strip of cloth writhes on the ground!
+~
+~
+9 33554576 5 1073741832
+20 20 0 0
+5 20000 65000
+A
+29 524288
+A
+19 3
+#4654
+badge red~
+a red Federation badge~
+A tattered piece of cloth lies in the dust.
+~
+~
+9 16 5 0
+15 15 0 0
+3 300 15000
+A
+1 2
+A
+2 2
+#4655
+badge black fed~
+a black Federation badge~
+A tattered piece of cloth lies in the dust.
+~
+~
+9 144 5 2181038080
+15 15 0 0
+3 300 15000
+A
+2 2
+A
+40 3
+#4656
+ball crystal fed~
+a crystal ball~
+A clear ball has been left here.
+~
+~
+4 0 16385 67109020
+50 20 20 66
+3 8000 16000
+A
+3 2
+#4657
+badge wolf fed~
+a Federation Seeker badge~
+A tattered piece of cloth lies in the dust.
+~
+~
+9 33554576 5 2818572288
+15 15 0 0
+3 300 50000
+A
+13 15
+A
+12 50
+#4658
+sign tyrsis~
+the Sign to Tyrsis~
+There is a sign here pointing towards Tyrsis.
+~
+~
+16 0 0 0
+0 0 0 0
+25 1 1
+E
+graffiti~
+Federation SUX! Down with the Tyrants! Death to the Seekers!
+  --Freeborn
+~
+E
+sign~
+The sign points east towards the Federation held city of Tyrsis.
+There is some graffiti on the sign as well.
+~
+#4659
+key grate fed~
+a grate key~
+A worn key lies here.
+~
+~
+18 65568 1 0
+1 0 0 0
+1 0 -1
+#4660
+key slender fed~
+a slender key~
+A slender key lies here.
+~
+~
+18 65536 1 0
+2 0 0 0
+1 0 -1
+#4661
+key translucent fed~
+a translucent key~
+You think a key is nearby.
+~
+~
+18 65568 1 0
+2 0 0 0
+1 0 -1
+#4662
+key city fed~
+the Tyrsis city key~
+A very large key lies here.
+~
+~
+18 65536 1 0
+2 0 0 0
+1 0 -1
+#4663
+key black fed~
+a twisted black key~
+A twisted chunk of black metal lies here.
+~
+~
+18 65536 1 0
+2 0 0 0
+1 0 -1
 #ROOMS
 #4653
 The Cobblestone Path~
@@ -3069,808 +3872,186 @@ chair~
 On closer examination, it looks as if something has made a home in the
 cushions of this chair.~
 S
-#MOBILES
-#4650
-peddler tyrsis~
-a peddler~
-A peddler is here working his way towards town to sell his goods.
-~
-Scruffy clothes and oily hair mark this peddler as unsuccessful at his
-trade. It is unlikely that he will be selling anything worthwhile.
-~
-192 0 25 A 0
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-#4651
-merchant tyrsis~
-a merchant~
-A merchant is here working his way towards town to sell his goods.
-~
-This merchant is dressed in fine robes and is clearly a success at his
-trade.
-~
-192 0 351 A 0
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-#4652
-farmer tyrsis~
-a farmer~
-A farmer is here working his way towards town to sell his goods.
-~
-This tough looking guy is driving his cart to the market in Tyrsis.
-~
-192 0 25 A 0
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-#4653
-cutpurse~
-a cutpurse~
-A suspicious fellow mills about in the crowd.
-~
-This guy is obviously trying to look inconspicuous.  The only thing that's
-not obvious is why?
-~
-69 0 -25 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-P
-generic_thief
-#4654
-federation guard watchful~
-a federation guard~
-A federation guard is standing here watching all travelers carefully.
-~
-A Federation guard is here checking everyone attempting to leave the
-city.  A large portion of those are being denied to leave.  You wonder
-who they are looking for and hope it isn't you.
-~
-3 0 -25 A 1
-20 4 4 320 3d3+12
-4000 55000
-8 8 1
-P
-generic_warrior
-#4655
-federation seeker watchful~
-a federation seeker~
-A federation seeker is standing here aiding the guards in their work.
-~
-This man is wearing dark hooded robes.  Only the most basic facial
-features can be discerned but it is clear from the wolf's head badge that
-he is one of the dreaded seekers of the federation.
-~
-3 32896 -25 A 0
-25 0 0 500 3d3+15
--1 5000 80000 25
-8 8 1
-P
-generic_mage
-#4656
-federation guard~
-a federation guard~
-A federation guard is standing here guarding things and keeping the peace.
-~
-A federation guard is here trying to look inconspicuous in the crowd but
-obviously carefully watching everything that is going on.  The federation
-guards are known for their efficiency and brutality.  They are a close knit
-group.
-~
-3 0 -25 A 1
-20 4 4 320 3d3+12
-4000 55000
-8 8 1
-P
-generic_warrior
-#4657
-federation guard training~
-a federation guard~
-A federation trainee is here training to be a guard.
-~
-This guy looks a lot like the federation guards you've seen all over the
-place but something is a little different about him.  At first you can't
-figure it out but then it becomes apparent as he starts to spar with
-another of his kin.  He is green.  He obviously has very little knowledge
-of real fighting techniques.
-~
-3 0 0 A 0
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-P
-generic_warrior
-#4658
-federation sergeant training~
-a federation sergeant~
-A federation Sergeant is here training new recruits.
-~
-After watching this man spar with the trainees for only a short time it is
-apparent that he is in excellent shape and is fully trained in the sword,
-shield, and pike and also several forms of hand to hand combat.  If you were
-going to be in a fight, this is the kind of guy you'd want guarding your back.
-~
-3 0 -400 A 2
-40 -12 -12 1280 5d5+24
-8000 220000
-8 8 1
-P
-generic_warrior
-#4659
-federation seeker training~
-a federation seeker~
-A federation seeker is standing here aiding the sergeant in his work.
-~
-This man is wearing dark hooded robes.  Only the most basic facial features
-can be discerned but it is clear from the wolf's head badge that he is one
-of the dreaded seekers of the federation.
-~
-3 32896 -25 A 0
-25 0 0 500 3d3+15
--1 5000 80000 25
-8 8 1
-P
-generic_mage
-#4660
-federation corporal~
-a federation corporal~
-A federation corporal is here keeping the peace.
-~
-A federation corporal is here making his presence felt.  Surely no one
-would be interested in making trouble with such a high official nearby.
-~
-3 0 -25 A 2
-35 -8 -8 980 4d4+21
-7000 160000
-8 8 1
-P
-generic_warrior
-#4661
-federation guard~
-a federation guard~
-A federation guard is standing here guarding things and keeping the peace.
-~
-A federation guard is here trying to look inconspicuous in the crowd but
-obviously carefully watching everything that is going on.  The federation
-guards are known for their efficiency and brutality.  They are a close knit
-group.
-~
-65 0 -25 A 1
-20 4 4 320 3d3+12
-4000 55000
-8 8 1
-P
-generic_warrior
-#4662
-federation guard~
-a federation guard~
-A federation guard is here guarding the warehouses.
-~
-A federation guard is here looking really bored.  He is either dissatisfied
-with his job or just really not into it at the moment.
-~
-67 0 -25 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-P
-generic_warrior
-#4663
-federation sergeant guard~
-a federation sergeant~
-A federation sergeant is here blocking your path.
-~
-This man is apparently in excellent shape and has obvious great fighting
-prowess.  He seems intent upon blocking anyone but other federation troops
-from passing this way.
-~
-3 0 -400 A 2
-40 -12 -12 1280 5d5+24
-8000 220000
-8 8 1
-P
-generic_warrior
-#4664
-beggar~
-a beggar~
-A beggar sidles up to you and tries to talk some small change out of you.
-~
-A disgusting street vermin sidles up to you and petitions you for a handout.
-He wants money of course so he can buy booze at the local bar.  It's always
-wise to give these guys food instead of money otherwise its just wasted.
-~
-192 0 25 A 0
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-#4665
-citizen~
-a citizen~
-A citizen walks though the crowd minding his own business.
-~
-This guy doesn't look like a traveler.  He probably lives here somewhere
-off the main Tyrsian Way.  Nothing particularly interesting about him though.
-~
-68 0 500 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-#4666
-street magician~
-a street magician~
-A magician is here entertaining the crowd with his slight of hand.
-~
-Obviously not a real magician but quite successful at entertaining
-chicanery.  He seems to be making quite a name for himself here.
-~
-131 0 500 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-P
-generic_mage
-P
-tyrsis_magician
-#4667
-street juggler~
-a street juggler~
-A tyrsian citizen walks the streets.
-~
-This person looks like he lives here.  Probably somewhere off the main
-Tyrsian Way.  Nothing particularly interesting about him.
-~
-68 0 500 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-#4668
-street merchant~
-a street merchant~
-A merchant is here doing some good business with the locals.
-~
-This merchant is dressed in fine robes and is clearly a success at his
-trade.
-~
-130 0 550 A 0
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-#4669
-street peddler~
-a street peddler~
-A peddler is here trying to sell you some junk.
-~
-Scruffy clothes and oily hair mark this peddler as unsuccessful at his
-trade.  It is unlikely that he will be selling anything worthwhile.
-~
-192 0 500 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-#4670
-shadowen type1~
-a shadowen~
-A dark, humanoid creature shuffles toward you.
-~
-This creature looks humanoid but just barely.  It looks DEAD but obviously
-is not because its coming toward you at a frightening pace.  Its clothes are
-in rags and even its flesh is ragged or just missing in places.  The most
-unnerving feature is its glowing red eyes which leave you someone entranced...
-~
-193 32896 -1000 A 2
-30 -4 -4 720 4d4+18
--1 6000 110000 25
-8 8 1
-P
-generic_mage
-#4671
-shadowen type2~
-a shadowen~
-A dark, humanoid creature shuffles toward you.
-~
-This creature looks humanoid but just barely.  It looks DEAD but obviously
-is not because its coming toward you at a frightening pace.  Its clothes are
-in rags and even its flesh is ragged or just missing in places.  The most
-unnerving feature is its glowing red eyes which leave you someone entranced...
-~
-193 32896 -1000 A 2
-35 -8 -8 980 4d4+21
--1 7000 160000 25
-8 8 1
-P
-generic_mage
-#4672
-shadowen type3~
-a shadowen~
-A dark, humanoid creature shuffles toward you.
-~
-This creature looks humanoid but just barely.  It looks DEAD but obviously
-is not because its coming toward you at a frightening pace.  Its clothes are
-in rags and even its flesh is ragged or just missing in places.  The most
-unnerving feature is its glowing red eyes which leave you someone entranced...
-~
-193 32896 -1000 A 2
-40 -12 -12 1280 5d5+24
--1 8000 220000 25
-8 8 1
-P
-generic_mage
-#4673
-shadowen type4~
-a shadowen~
-A dark, humanoid creature shuffles toward you.
-~
-This creature looks humanoid but just barely.  It looks DEAD but obviously
-is not because its coming toward you at a frightening pace.  Its clothes are
-in rags and even its flesh is ragged or just missing in places.  The most
-unnerving feature is its glowing red eyes which leave you someone entranced...
-~
-193 32896 -1000 A 3
-45 -16 -16 1620 5d5+27
--1 9000 330000 25
-8 8 1
-P
-generic_mage
-#4674
-shadowen type5~
-a shadowen~
-A dark, humanoid creature shuffles toward you.
-~
-This creature looks humanoid but just barely.  It looks DEAD but obviously
-is not because its coming toward you at a frightening pace.  Its clothes are
-in rags and even its flesh is ragged or just missing in places.  The most
-unnerving feature is its glowing red eyes which leave you someone entranced...
-~
-193 32896 -1000 A 0
-50 -20 -20 2000 6d6+30
--1 10000 500000 25
-8 8 1
-P
-generic_mage
-#4675
-rimmer dall~
-Rimmer Dall~
-Rimmer Dall, the First Seeker stands before you and he doesn't look happy.
-~
-From the special wolf's head badge you can tell that this is Rimmer Dall,
-the First Seeker.  He did not rise to that rank, he really is the first to
-take up the Seeker name and is rumored to be the real leader of the federation
-itself.  The utterance of his name leaves Freeborn quaking in their boots.
-~
-193 32896 -1000 A 0
-50 -20 -20 2000 6d6+30
--1 10000 500000 25
-8 8 1
-P
-generic_mage
-#4676
-creeper~
-the creeper~
-A creature the size of a barn and composed of both flesh and metal is here.
-~
-This creature is huge!  On top of what look like 8 tiny ant legs compared to
-its body is an iron-clad horror!  Not just clad in iron, but composed of
-it as well, intermixed with flesh and bone.  They are dark creatures created
-by corrupt elven magic of ages past for the purpose of defeating entire armies.
-It will have no problem defeating you.  Your best choice would be to FLEE!
-~
-4194338 32896 0 L 6
-50 -20 -20 2000 6d6+30
--1 10000 500000 25
-8 8 0
-The creeper creeps towards you with an unnerving ROAR!
-~
-You here a strange clicking and scraping sound nearby.
-~
-S
-The creeper creeps towards you with an unnerving ROAR!
-~
-F
-You here a strange clicking and scraping sound nearby.
-~
-#4677
-shadowen sewer~
-a shadowen~
-A dark, humanoid creature shuffles toward you.
-~
-This creature looks humanoid but just barely.  It looks DEAD but obviously
-is not because its coming toward you at a frightening pace.  Its clothes are
-in rags and even its flesh is ragged or just missing in places.  The most
-unnerving feature is its glowing red eyes which leave you someone entranced...
-~
-193 32896 -1000 A 2
-30 -4 -4 720 4d4+18
--1 6000 110000 25
-8 8 0
-P
-generic_mage
-#4678
-mole~
-the mole~
-A short humanoid is here, apparently he has been waiting for you.
-~
-You have found the mole.  He makes the sewers of Tyrsis his home.  He alone
-knows its tunnels and turns well enough to find the way out successfully.
-~
-2 0 1000 L 2
-25 0 0 500 3d3+15
-5000 80000
-8 8 1
-The mole whispers "West is freedom. East is shadowen who offer you things
-worse than death".
-~
-You hear some shuffling from nearby.
-~
-S
-The mole whispers "West is freedom. East is shadowen who offer you things
-worse than death".
-~
-F
-You hear some shuffling from nearby.
-~
-#4679
-Lewie broker pawn~
-Lewie~
-Lewie the pawn broker is here polishing some of his wares.~
-Lewie is your typical business man in this part of the city.  His greasy
-hair has been chopped haphazardly, which matches the style of his greying
-beard.  His clothes probably came from his shop... perhaps once fine
-garments, they are miss fitted and rather worn.  He has a pleasent look
-on his face, as if he had just successfully swindled someone.~
-6 8 0 A 3
-40 10 -10 50d10 3d10
-5000 0
-7 7 1
-P
-pawn_owner
-#OBJECTS
-#4650
-sword shannara fed~
-the Sword of Shannara~
-An ordinary broadsword lies on the ground.
-~
-~
-5 33554693 8193 1140850795
-0 5 6 3
-23 80000 140000
-A
-40 3
-A
-4 2
-#4651
-blade shadowen fed~
-a Shadowen Blade~
-A black obsidian sword lies here.
-~
-~
-5 33554840 8193 1140850866
-0 5 5 3
-23 80000 140000
-A
-40 2
-A
-9 15
-#4652
-badge yellow fed~
-a yellow Federation badge~
-A tattered piece of cloth lies in the dust.
-~
-~
-9 16 5 0
-15 15 0 0
-3 300 15000
-A
-2 2
-#4653
-shroud mirror~
-the Mirror Shroud~
-A black strip of cloth writhes on the ground!
-~
-~
-9 33554576 5 1073741832
-20 20 0 0
-5 20000 65000
-A
-29 524288
-A
-19 3
-#4654
-badge red~
-a red Federation badge~
-A tattered piece of cloth lies in the dust.
-~
-~
-9 16 5 0
-15 15 0 0
-3 300 15000
-A
-1 2
-A
-2 2
-#4655
-badge black fed~
-a black Federation badge~
-A tattered piece of cloth lies in the dust.
-~
-~
-9 144 5 2181038080
-15 15 0 0
-3 300 15000
-A
-2 2
-A
-40 3
-#4656
-ball crystal fed~
-a crystal ball~
-A clear ball has been left here.
-~
-~
-4 0 16385 67109020
-50 20 20 66
-3 8000 16000
-A
-3 2
-#4657
-badge wolf fed~
-a Federation Seeker badge~
-A tattered piece of cloth lies in the dust.
-~
-~
-9 33554576 5 2818572288
-15 15 0 0
-3 300 50000
-A
-13 15
-A
-12 50
-#4658
-sign tyrsis~
-the Sign to Tyrsis~
-There is a sign here pointing towards Tyrsis.
-~
-~
-16 0 0 0
-0 0 0 0
-25 1 1
-E
-graffiti~
-Federation SUX! Down with the Tyrants! Death to the Seekers!
-  --Freeborn
-~
-E
-sign~
-The sign points east towards the Federation held city of Tyrsis.
-There is some graffiti on the sign as well.
-~
-#4659
-key grate fed~
-a grate key~
-A worn key lies here.
-~
-~
-18 65568 1 0
-1 0 0 0
-1 0 -1
-#4660
-key slender fed~
-a slender key~
-A slender key lies here.
-~
-~
-18 65536 1 0
-2 0 0 0
-1 0 -1
-#4661
-key translucent fed~
-a translucent key~
-You think a key is nearby.
-~
-~
-18 65568 1 0
-2 0 0 0
-1 0 -1
-#4662
-key city fed~
-the Tyrsis city key~
-A very large key lies here.
-~
-~
-18 65536 1 0
-2 0 0 0
-1 0 -1
-#4663
-key black fed~
-a twisted black key~
-A twisted chunk of black metal lies here.
-~
-~
-18 65536 1 0
-2 0 0 0
-1 0 -1
 #ZONE
 #695
 Tyrsis~
 4799 25 2
-M 0 4650 1 4654
-M 0 4650 2 4656
-M 0 4650 3 4655
-M 0 4650 4 4657
-M 0 4650 5 4675
-M 0 4650 6 4691
-M 0 4650 7 4738
-M 0 4650 8 4697
-M 0 4650 9 4701
-M 0 4651 1 4655
-M 0 4651 2 4656
-M 0 4651 3 4654
-M 0 4651 4 4657
-M 0 4651 5 4675
-M 0 4651 6 4691
-M 0 4651 7 4738
-M 0 4651 8 4697
-M 0 4651 9 4701
-M 0 4652 3 4654
-M 0 4653 1 4655
-M 0 4653 2 4656
-M 0 4653 3 4691
-M 0 4653 4 4738
-M 0 4653 5 4697
-M 0 4653 6 4701
-M 0 4654 4 4655
-M 0 4654 4 4655
-M 0 4654 4 4655
-M 0 4654 4 4655
-M 0 4654 4 4656
-M 0 4654 4 4656
-M 0 4654 4 4656
-M 0 4654 4 4656
-E 1 4652 20 3
-M 0 4655 2 4656
-M 0 4656 1 4672
-M 0 4656 2 4671
-M 0 4656 3 4686
-M 0 4656 4 4685
-M 0 4656 5 4689
-E 1 4652 20 3
-M 0 4656 6 4690
-M 0 4656 7 4690
-M 0 4656 8 4688
-M 0 4656 9 4680
-E 1 4652 20 3
-M 0 4656 10 4683
-M 0 4656 11 4708
-M 0 4656 12 4714
-E 1 4652 20 3
-M 0 4656 13 4713
-E 1 4652 20 3
-M 0 4657 1 4673
-M 0 4657 2 4673
-M 0 4657 3 4673
-M 0 4657 4 4673
-M 0 4657 5 4673
-M 0 4657 6 4674
-M 0 4657 7 4674
-M 0 4657 8 4674
-M 0 4657 9 4674
-M 0 4657 10 4674
-M 0 4658 1 4673
-E 1 4654 20 3
-M 0 4658 2 4674
-E 1 4654 20 3
-M 0 4659 2 4673
-M 0 4659 4 4674
-M 0 4660 1 4690
-E 1 4655 20 3
-M 0 4660 2 4708
-E 1 4655 20 3
-M 0 4661 1 4657
-M 0 4661 2 4678
-M 0 4661 3 4691
-M 0 4661 4 4697
-M 0 4661 5 4701
-M 0 4661 6 4738
-M 0 4661 7 4683
-M 0 4661 8 4684
-M 0 4661 9 4679
-M 0 4661 10 4682
-M 0 4661 11 4668
-M 0 4661 12 4717
-M 0 4661 13 4716
-M 0 4661 14 4666
-M 0 4661 15 4663
-M 0 4661 16 4657
-M 0 4661 17 4678
-M 0 4661 18 4691
-M 0 4661 19 4697
-M 0 4661 20 4701
-M 0 4661 21 4738
-M 0 4661 22 4657
-M 0 4661 23 4678
-M 0 4661 24 4691
-M 0 4661 25 4697
-M 0 4661 26 4701
-M 0 4661 27 4738
-M 0 4662 3 4695
-G 1 4659 1
-E 2 4652 20 3
-M 0 4663 1 4708
-E 1 4654 20 3
-M 0 4663 2 4713
-E 1 4654 20 3
-M 0 4664 1 4657
-M 0 4664 2 4675
-M 0 4664 3 4691
-M 0 4664 4 4738
-M 0 4664 5 4697
-M 0 4664 6 4701
-M 0 4665 1 4657
-M 0 4665 2 4678
-M 0 4665 3 4691
-M 0 4665 4 4697
-M 0 4665 5 4701
-M 0 4665 6 4738
-M 0 4666 1 4679
-M 0 4666 2 4684
-E 1 4656 20 17
-M 0 4667 1 4679
-M 0 4667 2 4684
-M 0 4668 1 4682
-M 0 4668 2 4681
-M 0 4669 1 4680
-M 0 4669 2 4683
-M 0 4670 1 4723
-M 0 4670 2 4732
-M 0 4670 3 4729
-M 0 4670 4 4733
-M 0 4670 5 4731
-M 0 4670 6 4749
-M 0 4670 7 4748
-M 0 4671 2 4730
-M 0 4671 4 4731
-M 0 4672 2 4728
-E 1 4657 20 3
-M 0 4672 4 4729
-E 1 4657 20 3
-M 0 4673 2 4733
-E 1 4657 20 3
-M 0 4673 4 4731
-E 1 4657 20 3
-M 0 4674 1 4732
-E 1 4657 20 3
-M 0 4674 2 4732
-E 1 4657 20 3
-M 0 4675 1 4735
-E 1 4651 20 16
-G 2 4653 20 
-E 3 4657 20 4
-X 0 4650 4735
-O 0 4650 20 4735
-M 0 4676 1 4734
-M 0 4677 1 4756
-G 1 4660 1 
-M 0 4678 1 4757
-O 0 4661 1 4721
-X 0 4658 4653
-O 0 4658 9 4653
-M 0 4679 1 4785
-D 0 4723 3 1
-D 0 4722 1 1
-D 0 4721 3 2
-D 0 4756 1 2
-D 0 4722 4 2
-D 0 4720 5 2
-D 0 4751 4 2
-D 0 4656 0 1
-D 0 4671 2 2
-D 0 4656 2 1
-D 0 4672 0 2
-D 0 4655 1 0
-D 0 4695 5 2
-D 0 4696 4 2
-D 0 4769 4 2
-D 0 4783 5 2
+M 0     4650     1     4654
+M 0     4650     2     4656
+M 0     4650     3     4655
+M 0     4650     4     4657
+M 0     4650     5     4675
+M 0     4650     6     4691
+M 0     4650     7     4738
+M 0     4650     8     4697
+M 0     4650     9     4701
+M 0     4651     1     4655
+M 0     4651     2     4656
+M 0     4651     3     4654
+M 0     4651     4     4657
+M 0     4651     5     4675
+M 0     4651     6     4691
+M 0     4651     7     4738
+M 0     4651     8     4697
+M 0     4651     9     4701
+M 0     4652     3     4654
+M 0     4653     1     4655
+M 0     4653     2     4656
+M 0     4653     3     4691
+M 0     4653     4     4738
+M 0     4653     5     4697
+M 0     4653     6     4701
+M 0     4654     4     4655
+M 0     4654     4     4655
+M 0     4654     4     4655
+M 0     4654     4     4655
+M 0     4654     4     4656
+M 0     4654     4     4656
+M 0     4654     4     4656
+M 0     4654     4     4656
+E 1     4652     20     3
+M 0     4655     2     4656
+M 0     4656     1     4672
+M 0     4656     2     4671
+M 0     4656     3     4686
+M 0     4656     4     4685
+M 0     4656     5     4689
+E 1     4652     20     3
+M 0     4656     6     4690
+M 0     4656     7     4690
+M 0     4656     8     4688
+M 0     4656     9     4680
+E 1     4652     20     3
+M 0     4656     10     4683
+M 0     4656     11     4708
+M 0     4656     12     4714
+E 1     4652     20     3
+M 0     4656     13     4713
+E 1     4652     20     3
+M 0     4657     1     4673
+M 0     4657     2     4673
+M 0     4657     3     4673
+M 0     4657     4     4673
+M 0     4657     5     4673
+M 0     4657     6     4674
+M 0     4657     7     4674
+M 0     4657     8     4674
+M 0     4657     9     4674
+M 0     4657     10     4674
+M 0     4658     1     4673
+E 1     4654     20     3
+M 0     4658     2     4674
+E 1     4654     20     3
+M 0     4659     2     4673
+M 0     4659     4     4674
+M 0     4660     1     4690
+E 1     4655     20     3
+M 0     4660     2     4708
+E 1     4655     20     3
+M 0     4661     1     4657
+M 0     4661     2     4678
+M 0     4661     3     4691
+M 0     4661     4     4697
+M 0     4661     5     4701
+M 0     4661     6     4738
+M 0     4661     7     4683
+M 0     4661     8     4684
+M 0     4661     9     4679
+M 0     4661     10     4682
+M 0     4661     11     4668
+M 0     4661     12     4717
+M 0     4661     13     4716
+M 0     4661     14     4666
+M 0     4661     15     4663
+M 0     4661     16     4657
+M 0     4661     17     4678
+M 0     4661     18     4691
+M 0     4661     19     4697
+M 0     4661     20     4701
+M 0     4661     21     4738
+M 0     4661     22     4657
+M 0     4661     23     4678
+M 0     4661     24     4691
+M 0     4661     25     4697
+M 0     4661     26     4701
+M 0     4661     27     4738
+M 0     4662     3     4695
+G 1     4659     1
+E 2     4652     20     3
+M 0     4663     1     4708
+E 1     4654     20     3
+M 0     4663     2     4713
+E 1     4654     20     3
+M 0     4664     1     4657
+M 0     4664     2     4675
+M 0     4664     3     4691
+M 0     4664     4     4738
+M 0     4664     5     4697
+M 0     4664     6     4701
+M 0     4665     1     4657
+M 0     4665     2     4678
+M 0     4665     3     4691
+M 0     4665     4     4697
+M 0     4665     5     4701
+M 0     4665     6     4738
+M 0     4666     1     4679
+M 0     4666     2     4684
+E 1     4656     20     17
+M 0     4667     1     4679
+M 0     4667     2     4684
+M 0     4668     1     4682
+M 0     4668     2     4681
+M 0     4669     1     4680
+M 0     4669     2     4683
+M 0     4670     1     4723
+M 0     4670     2     4732
+M 0     4670     3     4729
+M 0     4670     4     4733
+M 0     4670     5     4731
+M 0     4670     6     4749
+M 0     4670     7     4748
+M 0     4671     2     4730
+M 0     4671     4     4731
+M 0     4672     2     4728
+E 1     4657     20     3
+M 0     4672     4     4729
+E 1     4657     20     3
+M 0     4673     2     4733
+E 1     4657     20     3
+M 0     4673     4     4731
+E 1     4657     20     3
+M 0     4674     1     4732
+E 1     4657     20     3
+M 0     4674     2     4732
+E 1     4657     20     3
+M 0     4675     1     4735
+E 1     4651     20     16
+G 2     4653     20
+E 3     4657     20     4
+X 0     4650     4735
+O 0     4650     20     4735
+M 0     4676     1     4734
+M 0     4677     1     4756
+G 1     4660     1
+M 0     4678     1     4757
+O 0     4661     1     4721
+X 0     4658     4653
+O 0     4658     9     4653
+M 0     4679     1     4785
+D 0     4723     3     1
+D 0     4722     1     1
+D 0     4721     3     2
+D 0     4756     1     2
+D 0     4722     4     2
+D 0     4720     5     2
+D 0     4751     4     2
+D 0     4656     0     1
+D 0     4671     2     2
+D 0     4656     2     1
+D 0     4672     0     2
+D 0     4655     1     0
+D 0     4695     5     2
+D 0     4696     4     2
+D 0     4769     4     2
+D 0     4783     5     2
 S
-#SHOPS

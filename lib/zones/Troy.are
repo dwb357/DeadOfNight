@@ -1,3 +1,878 @@
+#MOBILES
+#6231
+lord menelaus achaian commander~
+Lord Menelaus~
+Lord Menelaus relaxes here on some cushions.
+~
+You see the co-commander of the Achaian forces, Lord Menelaus of the
+Atreides.  He is relaxing on several plush cushions after a hard day of
+fighting on the battlefield.  He offers you some cushions to rest upon as
+you enter and asks if you have heard any news of King Agamemnon, his
+brother and fellow commander.
+~
+3 0 1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+8000 220000
+5 5 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6232
+ajax greater achaian~
+Ajax the Greater~
+Ajax the Greater is here talking to Ajax the Lesser.
+~
+Ajax the Greater has great bushy brows and thews of iron.  He is well
+renowned as one of the bravest of the Achaians now assembled here.  He
+appears to be trading war stories with his good friend Ajax the Lesser.
+~
+3 0 300 A 2
+30 -9 -9 30d8+588 3d8+17
+6000 110000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6233
+ajax lesser achaian~
+Ajax the Lesser~
+Ajax the Lesser is here listening to Ajax the Greater.
+~
+This is Ajax the Lesser, not as big or strong or as famous as Ajax the
+Greater but in many respects just like Ajax the Greater.  He stands here
+intently listening to Ajax the Greater relate some battle stratagems.
+~
+3 0 -300 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6234
+teucer archer achaian~
+Teucer~
+Teucer the archer is here restringing his bow.
+~
+He ignores you and continues restringing his bow and meticulously oiling
+the wood.  He calmly takes out an arrow and quickly strings and releases
+it, neatly piercing the center of the bulls-eye on the far wall of the
+tent.  You feel a shiver of apprehension as you see how he got the
+reputation as the best archer among the Achaians.
+~
+3 0 -350 A 1
+25 0 0 500 3d3+15
+5000 80000
+-1 -1 1
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#6235
+diomedes achaian~
+Diomedes~
+Diomedes brashly proclaims his fighting prowess.
+~
+He loudly recites his list of kills and you cannot but be impressed when
+he tells you that he wounded Ares in personal combat.  He drones on and
+on about what a great warrior he is and how he could take Troy single
+handed and you realize that he is a great warrior but a greater braggart.
+~
+3 0 350 A 2
+40 -12 -12 1280 5d5+24
+8000 220000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6236
+odysseus achaian~
+Odysseus~
+Here stands the cunning Odysseus.
+~
+Instead of the slight, sly man you expected from the most cunning
+Achaian, you see a huge, powerful warrior standing ready for battle at a
+moments notice.  Odysseus' fame is widespread but you sense his destiny
+lies along a different path from the other Achaian heroes and that his
+fame will spread yet further before his journeys are over.
+~
+3 0 1000 A 3
+50 -20 -20 2000 6d6+30
+10000 500000
+-1 -1 1
+S
+
+~
+F
+
+~
+#6237
+nester counselor achaian~
+Nestor the counselor~
+Nestor the Achaian counselor rests his aching bones.
+~
+He is an older man who is aging well but is now more valued for his
+advice than for his fighting skills.  He exudes a sense of wisdom and
+confidence and you feel that he can still put up a stiff fight.
+~
+2 0 600 A 1
+20 4 4 320 3d3+12
+4000 55000
+5 5 1
+S
+
+~
+F
+
+~
+#6238
+lady iphigenia daughter achaian~
+the lovely Iphigenia~
+A beautiful lady languishes mournfully here.
+~
+Iphigenia is dressed in a thin cotton robe that reaches her ankles. She
+brightens visibly as she sees you enter.  Her doe brown eyes glisten as
+she relates how she has been left as a sacrifice to the offended goddess
+Artemis, so that her father King Agamemnon could lead the Achaian troops
+to the gates of Troy.  Iphigenia pleads with you to rescue her from the
+priests before they sacrifice her.
+~
+130 0 1000 A 0
+5 16 16 20 1d1+3
+1000 500
+-1 -1 2
+S
+
+~
+F
+
+~
+#6239
+philoctetes warrior achaian~
+Philoctetes~
+An injured warrior stands ready to send an arrow at you.
+~
+As you examine Philoctetes more closely, you notice a great stench
+arising from a wound on his leg.  He grins madly and shouts that none of
+you evil monsters shall take him alive.
+~
+35 8 -100 A 1
+25 0 0 500 3d3+15
+5000 80000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6240
+man architect achaian epeius~
+Epeius, the renowned architect~
+A man is here puttering around what seems like a huge, wooden horse-head.
+~
+Epeius scurries about chipping away at what seems to be the carving of
+the head of a tremendous horse.  He mutters, "This is gonna put me in the
+history books!"  You wonder what in the world he could be planning to do
+with this sculpture.
+~
+130 0 0 A 0
+15 8 8 180 2d2+9
+3000 30000
+-1 -1 1
+S
+
+~
+F
+
+~
+#6241
+briseis trojan slave~
+Briseis, the slave of Achilles~
+Briseis, a lovely Trojan woman rests on a few plush pillows.
+~
+She pines away for Achilles, her beloved Achaian master. Her hair is in 
+disarray and her clothes slightly dirty.  Obviously, she hopes this will
+dissuade Agamemnon from touching her and that he will get over his
+disappointment over the loss of Chryseis and send her back to Achilles.
+~
+130 0 0 A 0
+5 16 16 20 1d1+3
+1000 500
+5 5 2
+S
+
+~
+F
+
+~
+#6242
+chryseis trojan slave~
+Chryseis, slave of Agamemnon~
+Chryseis waits expectantly for the return of Agamemnon.
+~
+She pouts slightly as you enter.  She is hoping that her father, a priest
+of Apollo, has obtained her release from her bondage to Agamemnon.
+~
+130 0 0 A 0
+5 16 16 20 1d1+3
+1000 500
+6 6 2
+S
+
+~
+F
+
+~
+#6243
+poseidon neptune god~
+Poseidon~
+Poseidon, Lord of the oceans stands here.
+~
+Poseidon looks as old as the oceans. He has white flowing hair and a
+beard that ripples like water.  He holds a huge trident in his brawny
+hands and looks well capable of skewering you.
+~
+2 1073807488 1000 A 3
+50 -20 -20 2000 6d6+30
+-1 10000 500000 28
+-1 -1 1
+P
+water_elemental
+S
+
+~
+F
+
+~
+#6244
+priam king trojan~
+King Priam~
+Priam, the Trojan King sits wearily on his throne.
+~
+King Priam looks drained and spent from the war even thought he's too old
+to fight in it.  He is a very unprepossessing looking man and wears a
+plain leather scabbard at his side with a simple-looking long sword
+sheathed within.  He rests his head in his hand and you see that the war
+has taken its toll on his health.
+~
+3 0 500 A 2
+40 -12 -12 1280 5d5+24
+8000 220000
+6 6 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6245
+hecuba queen trojan~
+Queen Hecuba~
+Hecuba stands beside her husband.
+~
+Queen Hecuba offers her support to her beloved King and husband and she
+resignedly shakes her head at the effects of the war on Priam.
+~
+130 0 0 A 0
+7 14 15 40 1d1+5
+1400 2000
+-1 -1 2
+S
+
+~
+F
+
+~
+#6246
+hector warrior trojan~
+Prince Hector~
+A powerful-looking warrior kisses his wife passionately.
+~
+The leader of the Trojan army, Hector son of Priam, brightens noticeably
+in the glow of his wife's attentions but cannot help pondering the 
+uncertain fate of Troy.  He waves for you to leave his wife and him
+alone.
+~
+3 0 750 A 2
+40 -12 -12 1280 5d5+24
+8000 220000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6247
+paris man trojan~
+Paris~
+A beautiful young man contemplates his image in a mirror against the wall.
+~
+You look at the young man's stunning features and you realize this could
+be none other than the infamous Paris who stole Helen from the Achaian
+lord, Menelaus.  He frowns slightly as you interrupt his narcissistic
+contemplation.
+~
+3 0 0 A 2
+30 -4 -4 720 4d4+18
+6000 110000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6248
+helen lady queen woman~
+the ravishing Helen~
+An enchanting young lady sulks in a corner of the room.
+~
+She can be described as no less than stunning.  Her figure and face is 
+perfection itself.  This is none other than Helen with the face that
+launched a thousand ships.  She pouts as she sees that you are not her
+young lover Paris come to woo her.
+~
+130 0 1000 A 0
+7 14 15 40 1d1+5
+1400 2000
+-1 -1 2
+S
+
+~
+F
+
+~
+#6249
+aeneas trojan~
+Aeneas~
+Aeneas stands here with a faraway look in his eyes.
+~
+Aeneas' face glows with the immortal heritage of his mother Aphrodite. He
+contemplates his newfound knowledge that he will someday lead the
+Trojans.
+~
+3 0 1000 A 2
+40 -12 -12 1280 5d5+24
+8000 220000
+-1 -1 1
+S
+
+~
+F
+
+~
+#6250
+andromache trojan wife~
+Andromache, wife of Hector~
+Andromache embraces her husband as tears trickle down her face.
+~
+Andromache, wife of the great warrior Hector, shares a private moment
+with her husband.  She hugs Hector tightly as if she doesn't intend to
+let him leave her again for the battlefield.
+~
+130 0 1000 A 0
+5 16 16 20 1d1+3
+1000 500
+-1 -1 2
+S
+
+~
+F
+
+~
+#6251
+achaian soldier~
+an Achaian soldier~
+An Achaian soldier wanders around looking for Trojans to kill.
+~
+He has a dazed, manic look in his eyes. He stares at you and his hand
+moves toward his sword.  He thinks you might be a Trojan!
+~
+4 0 50 A 0
+10 12 12 80 2d2+6
+2000 5000
+-1 -1 1
+S
+
+~
+F
+
+~
+#6252
+trojan soldier~
+a Trojan soldier~
+A Trojan soldier wanders around killing time until the next battle.
+~
+He has a wild, manic look in his eyes. His hand shifts toward his weapon
+as he stares at you.  He must think you're an Achaian!
+~
+64 0 -50 A 0
+10 12 12 80 2d2+6
+2000 5000
+-1 -1 1
+S
+
+~
+F
+
+~
+#6253
+trojan warrior~
+a Trojan warrior~
+A Trojan warrior wanders around killing time until the next battle.
+~
+He has a cold, hard look in his eyes. A veteran of many battles, you can
+almost see his brain heat up as he tries to figure out if you are an
+Achaian spy.
+~
+68 0 -50 A 0
+15 8 8 180 2d2+9
+3000 30000
+-1 -1 1
+S
+
+~
+F
+
+~
+#6254
+achaian warrior~
+an Achaian warrior~
+An Achaian warrior wanders around looking for more Trojans to kill.
+~
+He has a wintry, bleak look in his eyes. A veteran who has notched many
+kills, you shiver as he looks at you trying to determine whether you are
+a Trojan trying to sneak away from the wasted battlefield.
+~
+68 0 50 A 0
+15 8 8 180 2d2+9
+3000 30000
+-1 -1 1
+S
+
+~
+F
+
+~
+#6255
+trojan captain~
+a Trojan captain~
+A Trojan captain ponders stratagems to rout the Achaians.
+~
+He has a faraway look in his eyes as he dreams of single-handedly driving
+the Achaian hordes away.  He hardly spares a glance at you, strangers
+though you are.
+~
+68 0 -50 A 1
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 1
+S
+
+~
+F
+
+~
+#6256
+achaian captain~
+an Achaian captain~
+An Achaian captain plans the fall of the Trojan walls.
+~
+He has a misty-eyed look as he dreams that he is the one that breaks
+through the walls that have so far held the Achaians back. He is barely 
+aware of your presence though you are strangers.
+~
+68 0 50 A 1
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 1
+S
+
+~
+F
+
+~
+#6257
+trojan woman lady~
+a Trojan lady~
+A Trojan lady walks about the city in a fetchingly short toga.
+~
+She walks timidly in the street as if afraid an Achaian barbarian will
+burst out of the shadows and carry her bodily away and rip her clothes
+off and throw her onto the cold hard dirt and...  well, you get the idea.
+~
+192 0 0 A 0
+3 17 18 8 1d1+2
+600 300
+-1 -1 2
+S
+
+~
+F
+
+~
+#6258
+trojan citizen~
+a citizen of Troy~
+A Trojan citizen walks along the street.
+~
+The citizen appears to be wandering aimlessly.  He wears a long white
+toga that flows to his sandal laden feet.
+~
+192 0 0 A 0
+5 16 16 20 1d1+3
+1000 500
+-1 -1 1
+S
+
+~
+F
+
+~
+#6259
+achilles myrmidon achaian~
+Achilles~
+A mighty warrior stands here.
+~
+You see the noble Achilles, mightiest warrior of the Achaians.  He stands
+dressed for battle but his mind appears to be elsewhere as he grieves for
+Briseis, his beloved Trojan woman.  He frowns at you as you enter the
+room.
+~
+3 128 1000 A 3
+50 -20 -20 2000 6d6+50
+10000 500000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6260
+patroclus myrmidon achaian~
+Patroclus~
+Patroclus stands here.
+~
+Patroclus is well known as one of the bravest of the Myrmidon warriors.
+He tries to comfort Achilles in his grief and glares at you as you enter.
+~
+3 0 500 A 1
+25 0 0 500 3d3+15
+5000 80000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6261
+maid~
+the maid~
+The maid is here, waiting to take your order.
+~
+She is very beautiful with golden hair, and deep blue eyes.  A good
+reason for coming here more often.
+~
+131 0 1000 A 0
+5 16 16 20 1d1+3
+1000 500
+-1 -1 2
+S
+
+~
+F
+
+~
+#OBJECTS
+#6217
+leg plates bronze~
+some leg plates~
+A pair of bronze leg plates lie on the ground.
+~
+~
+9 256 33 169
+7 7 0 0
+1 400 120
+#6218
+clipeus shield~
+a clipeus~
+A clipeus has been left here.
+~
+~
+9 256 513 0
+12 12 0 0
+1 200 60
+A
+17 -15
+#6219
+scutum shield~
+an oblong scutum~
+A large oblong shield shines brightly, here.
+~
+~
+9 0 513 1073741832
+15 15 0 0
+1 1000 1000
+A
+17 -7
+A
+35 20
+#6220
+chiton tunic~
+a chiton tunic~
+A chiton lies here on the ground.
+~
+~
+15 0 1033 0
+40 0 -1 0
+1 400 200
+A
+17 -10
+#6221
+sandals trojan~
+a pair of sandals~
+A pair of sandals are here.
+~
+~
+9 0 65 0
+1 1 0 0
+1 2000 300
+A
+14 20
+A
+17 -10
+#6222
+cape flowing~
+a cape~
+A long flowing cape is here.
+~
+~
+11 66 1025 0
+50 0 -1 0
+2 15000 7500
+A
+17 -20
+A
+29 1083392
+#6223
+chlamys cape~
+a chlamys~
+A small cape is lying on the ground.
+~
+~
+15 1 1029 0
+20 0 -1 0
+1 2000 1500
+A
+29 2048
+#6224
+corselet body~
+a corselet~
+A body corselet lies here.
+~
+~
+9 0 9 0
+13 13 0 0
+3 30000 300
+A
+17 -10
+#6225
+javelin troy~
+a javelin~
+Some warrior has left his javelin in the ground here, still bloody.
+~
+~
+5 570425408 8193 67109111
+0 3 8 11
+15 200000 125000
+A
+18 -1
+A
+19 3
+A
+30 30
+E
+javelin shaft~
+Of course it's two handed, you fool.  You can't effectively use a javelin in
+~
+#6226
+helmet crested trojan~
+a crested helmet~
+The helmet of a Trojan warrior sits here.
+~
+~
+9 33554433 17 73
+1 1 0 0
+7 60000 60000
+A
+25 -2
+A
+3 1
+A
+4 1
+A
+17 -25
+#6227
+grapes bunch food~
+a bunch of grapes~
+A bunch of juicy grapes sit here.
+~
+~
+19 1 1 0
+15 0 0 0
+1 100 500
+A
+31 15
+#6228
+fig green food~
+a fig~
+A single green fig is here.
+~
+~
+19 1 1 0
+20 0 0 0
+1 100 250
+A
+31 83
+#6229
+apple red food~
+an apple~
+A shiny red apple, waiting to be eaten, is sitting here.
+~
+~
+19 1 1 0
+20 0 0 0
+1 3000 1500
+A
+31 16
+#6230
+trident poseidon~
+Poseidon's Trident~
+A forked pole covered with seaweed is lying on the ground.
+~
+~
+5 33554499 8193 0
+0 5 3 1
+3 60000 48000
+A
+40 3
+A
+29 4096
+#6231
+achilles spear~
+Achilles's spear~
+A deadly spear has been discarded here.
+~
+~
+5 570425408 8193 1073742307
+0 7 3 11
+18 200000 200000
+A
+40 5
+A
+30 27
+#6232
+waybread bread food~
+a piece of waybread~
+A piece of bread is on the floor.
+~
+~
+19 65536 1 0
+10 0 0 0
+1 12 12
+#6233
+mace disruption~
+a Mace of Disruption~
+A mace with holy symbols lies on the ground.
+~
+~
+5 33554497 8193 0
+0 5 4 6
+2 64000 64000
+A
+30 87
+A
+40 3
+#6234
+greaves golden~
+a pair of Golden Greaves~
+A pair of golden greaves lie here.
+~
+~
+9 0 33 1107296481
+10 10 0 0
+1 23500 11750
+A
+40 3
+#6235
+armlets golden~
+a pair of Golden Armlets~
+Some golden armlets have be left here.
+~
+~
+9 0 257 1107296481
+10 10 0 0
+4 23200 11600
+A
+40 3
+#6236
+rod holy~
+the Rod of the Holy~
+A finely crafted rod with holy symbols lies on the ground.
+~
+~
+4 33554753 16385 536871389
+17 20 20 28
+5 112000 64000
+#6237
+sword small~
+a small sword~
+A small sword lies here.
+~
+~
+5 0 8193 0
+0 1 6 1
+4 80 10
 #ROOMS
 #6314
 The Beach~
@@ -1355,781 +2230,94 @@ D5
 ~
 0 -1 6373
 S
-#MOBILES
-#6231
-lord menelaus achaian commander~
-Lord Menelaus~
-Lord Menelaus relaxes here on some cushions.
-~
-You see the co-commander of the Achaian forces, Lord Menelaus of the
-Atreides.  He is relaxing on several plush cushions after a hard day of
-fighting on the battlefield.  He offers you some cushions to rest upon
-as you enter and asks if you have heard any news of King Agamemnon, his
-brother and fellow commander.
-~
-3 0 1000 A 2
-40 -12 -12 1280 5d5+24
-8000 220000
-5 5 1
-P
-generic_warrior
-#6232
-ajax greater achaian~
-Ajax the Greater~
-Ajax the Greater is here talking to Ajax the Lesser.
-~
-Ajax the Greater has great bushy brows and thews of iron.  He is well
-renowned as one of the bravest of the Achaians now assembled here.  He
-appears to be trading war stories with his good friend Ajax the Lesser.
-~
-3 0 300 A 2
-30 -4 -4 720 4d4+18
-6000 110000
-8 8 1
-P
-generic_warrior
-#6233
-ajax lesser achaian~
-Ajax the Lesser~
-Ajax the Lesser is here listening to Ajax the Greater.
-~
-This is Ajax the Lesser, not as big or strong or as famous as Ajax the
-Greater but in many respects just like Ajax the Greater.  He stands here
-intently listening to Ajax the Greater relate some battle stratagems.
-~
-3 0 -300 A 1
-25 0 0 500 3d3+15
-5000 80000
-8 8 1
-P
-generic_warrior
-#6234
-teucer archer achaian~
-Teucer~
-Teucer the archer is here restringing his bow.
-~
-He ignores you and continues restringing his bow and meticulously
-oiling the wood.  He calmly takes out an arrow and quickly strings and
-releases it, neatly piercing the center of the bulls-eye on the far wall
-of the tent.  You feel a shiver of apprehension as you see how he got
-the reputation as the best archer among the Achaians.
-~
-3 0 -350 A 1
-25 0 0 500 3d3+15
-5000 80000
-8 8 1
-P
-generic_ranger
-#6235
-diomedes achaian~
-Diomedes~
-Diomedes brashly proclaims his fighting prowess.
-~
-He loudly recites his list of kills and you cannot but be impressed when
-he tells you that he wounded Ares in personal combat.  He drones on and
-on about what a great warrior he is and how he could take Troy single
-handed and you realize that he is a great warrior but a greater braggart.
-~
-3 0 350 A 2
-40 -12 -12 1280 5d5+24
-8000 220000
-8 8 1
-P
-generic_warrior
-#6236
-odysseus achaian~
-Odysseus~
-Here stands the cunning Odysseus.
-~
-Instead of the slight, sly man you expected from the most cunning Achaian,
-you see a huge, powerful warrior standing ready for battle at a moments
-notice.  Odysseus' fame is widespread but you sense his destiny lies along
-a different path from the other Achaian heroes and that his fame will
-spread yet further before his journeys are over.
-~
-3 0 1000 A 3
-50 -20 -20 2000 6d6+30
-10000 500000
-8 8 1
-#6237
-nester counselor achaian~
-Nestor the counselor~
-Nestor the Achaian counselor rests his aching bones.
-~
-He is an older man who is aging well but is now more valued for his advice
-than for his fighting skills.  He exudes a sense of wisdom and confidence
-and you feel that he can still put up a stiff fight.
-~
-2 0 600 A 1
-20 4 4 320 3d3+12
-4000 55000
-5 5 1
-#6238
-lady iphigenia daughter achaian~
-the lovely Iphigenia~
-A beautiful lady languishes mournfully here.
-~
-Iphigenia is dressed in a thin cotton robe that reaches her ankles. She
-brightens visibly as she sees you enter.  Her doe brown eyes glisten as
-she relates how she has been left as a sacrifice to the offended goddess
-Artemis, so that her father King Agamemnon could lead the Achaian troops
-to the gates of Troy.  Iphigenia pleads with you to rescue her from the
-priests before they sacrifice her.
-~
-130 0 1000 A 0
-5 16 16 20 1d1+3
-1000 500
-8 8 2
-#6239
-philoctetes warrior achaian~
-Philoctetes~
-An injured warrior stands ready to send an arrow at you.
-~
-As you examine Philoctetes more closely, you notice a great stench arising
-from a wound on his leg.  He grins madly and shouts that none of you evil
-monsters shall take him alive.
-~
-35 8 -100 A 1
-25 0 0 500 3d3+15
-5000 80000
-8 8 1
-P
-generic_warrior
-#6240
-man architect achaian epeius~
-Epeius, the renowned architect~
-A man is here puttering around what seems like a huge, wooden horse-head.
-~
-Epeius scurries about chipping away at what seems to be the carving of
-the head of a tremendous horse.  He mutters, "This is gonna put me in
-the history books!"  You wonder what in the world he could be planning
-to do with this sculpture.
-~
-130 0 0 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-#6241
-briseis trojan slave~
-Briseis, the slave of Achilles~
-Briseis, a lovely Trojan woman rests on a few plush pillows.
-~
-She pines away for Achilles, her beloved Achaian master. Her hair is in 
-disarray and her clothes slightly dirty.  Obviously, she hopes this will
-dissuade Agamemnon from touching her and that he will get over his
-disappointment over the loss of Chryseis and send her back to Achilles.
-~
-130 0 0 A 0
-5 16 16 20 1d1+3
-1000 500
-5 5 2
-#6242
-chryseis trojan slave~
-Chryseis, slave of Agamemnon~
-Chryseis waits expectantly for the return of Agamemnon.
-~
-She pouts slightly as you enter.  She is hoping that her father, a priest
-of Apollo, has obtained her release from her bondage to Agamemnon.
-~
-130 0 0 A 0
-5 16 16 20 1d1+3
-1000 500
-6 6 2
-#6243
-poseidon neptune god~
-Poseidon~
-Poseidon, Lord of the oceans stands here.
-~
-Poseidon looks as old as the oceans. He has white flowing hair and a
-beard that ripples like water.  He holds a huge trident in his brawny
-hands and looks well capable of skewering you.
-~
-2 1073807488 1000 A 3
-50 -20 -20 2000 6d6+30
--1 10000 500000 28
-8 8 1
-P
-water_elemental
-#6244
-priam king trojan~
-King Priam~
-Priam, the Trojan King sits wearily on his throne.
-~
-King Priam looks drained and spent from the war even thought he's too
-old to fight in it.  He is a very unprepossessing looking man and wears
-a plain leather scabbard at his side with a simple-looking long sword
-sheathed within.  He rests his head in his hand and you see that the war
-has taken its toll on his health.
-~
-3 0 500 A 2
-40 -12 -12 1280 5d5+24
-8000 220000
-6 6 1
-P
-generic_warrior
-#6245
-hecuba queen trojan~
-Queen Hecuba~
-Hecuba stands beside her husband.
-~
-Queen Hecuba offers her support to her beloved King and husband and she
-resignedly shakes her head at the effects of the war on Priam.
-~
-130 0 0 A 0
-7 14 15 40 1d1+5
-1400 2000
-8 8 2
-#6246
-hector warrior trojan~
-Prince Hector~
-A powerful-looking warrior kisses his wife passionately.
-~
-The leader of the Trojan army, Hector son of Priam, brightens noticeably
-in the glow of his wife's attentions but cannot help pondering the 
-uncertain fate of Troy.  He waves for you to leave his wife and him alone.
-~
-3 0 750 A 2
-40 -12 -12 1280 5d5+24
-8000 220000
-8 8 1
-P
-generic_warrior
-#6247
-paris man trojan~
-Paris~
-A beautiful young man contemplates his image in a mirror against the wall.
-~
-You look at the young man's stunning features and you realize this could be
-none other than the infamous Paris who stole Helen from the Achaian lord,
-Menelaus.  He frowns slightly as you interrupt his narcissistic contemplation.
-~
-3 0 0 A 2
-30 -4 -4 720 4d4+18
-6000 110000
-8 8 1
-P
-generic_warrior
-#6248
-helen lady queen woman~
-the ravishing Helen~
-An enchanting young lady sulks in a corner of the room.
-~
-She can be described as no less than stunning.  Her figure and face is 
-perfection itself.  This is none other than Helen with the face that
-launched a thousand ships.  She pouts as she sees that you are not her
-young lover Paris come to woo her.
-~
-130 0 1000 A 0
-7 14 15 40 1d1+5
-1400 2000
-8 8 2
-#6249
-aeneas trojan~
-Aeneas~
-Aeneas stands here with a faraway look in his eyes.
-~
-Aeneas' face glows with the immortal heritage of his mother Aphrodite.
-He contemplates his newfound knowledge that he will someday lead the
-Trojans.
-~
-3 0 1000 A 2
-40 -12 -12 1280 5d5+24
-8000 220000
-8 8 1
-#6250
-andromache trojan wife~
-Andromache, wife of Hector~
-Andromache embraces her husband as tears trickle down her face.
-~
-Andromache, wife of the great warrior Hector, shares a private moment
-with her husband.  She hugs Hector tightly as if she doesn't intend to
-let him leave her again for the battlefield.
-~
-130 0 1000 A 0
-5 16 16 20 1d1+3
-1000 500
-8 8 2
-#6251
-achaian soldier~
-an Achaian soldier~
-An Achaian soldier wanders around looking for Trojans to kill.
-~
-He has a dazed, manic look in his eyes. He stares at you and his hand
-moves toward his sword.  He thinks you might be a Trojan!
-~
-4 0 50 A 0
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-#6252
-trojan soldier~
-a Trojan soldier~
-A Trojan soldier wanders around killing time until the next battle.
-~
-He has a wild, manic look in his eyes. His hand shifts toward his weapon
-as he stares at you.  He must think you're an Achaian!
-~
-64 0 -50 A 0
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-#6253
-trojan warrior~
-a Trojan warrior~
-A Trojan warrior wanders around killing time until the next battle.
-~
-He has a cold, hard look in his eyes. A veteran of many battles, you
-can almost see his brain heat up as he tries to figure out if you are
-an Achaian spy.
-~
-68 0 -50 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-#6254
-achaian warrior~
-an Achaian warrior~
-An Achaian warrior wanders around looking for more Trojans to kill.
-~
-He has a wintry, bleak look in his eyes. A veteran who has notched many
-kills, you shiver as he looks at you trying to determine whether you are
-a Trojan trying to sneak away from the wasted battlefield.
-~
-68 0 50 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-#6255
-trojan captain~
-a Trojan captain~
-A Trojan captain ponders stratagems to rout the Achaians.
-~
-He has a faraway look in his eyes as he dreams of single-handedly driving
-the Achaian hordes away.  He hardly spares a glance at you, strangers though
-you are.
-~
-68 0 -50 A 1
-20 4 4 320 3d3+12
-4000 55000
-8 8 1
-#6256
-achaian captain~
-an Achaian captain~
-An Achaian captain plans the fall of the Trojan walls.
-~
-He has a misty-eyed look as he dreams that he is the one that breaks
-through the walls that have so far held the Achaians back. He is barely 
-aware of your presence though you are strangers.
-~
-68 0 50 A 1
-20 4 4 320 3d3+12
-4000 55000
-8 8 1
-#6257
-trojan woman lady~
-a Trojan lady~
-A Trojan lady walks about the city in a fetchingly short toga.
-~
-She walks timidly in the street as if afraid an Achaian barbarian will
-burst out of the shadows and carry her bodily away and rip her clothes off
-and throw her onto the cold hard dirt and...  well, you get the idea.
-~
-192 0 0 A 0
-3 17 18 8 1d1+2
-600 300
-8 8 2
-#6258
-trojan citizen~
-a citizen of Troy~
-A Trojan citizen walks along the street.
-~
-The citizen appears to be wandering aimlessly.  He wears a long white toga
-that flows to his sandal laden feet.
-~
-192 0 0 A 0
-5 16 16 20 1d1+3
-1000 500
-8 8 1
-#6259
-achilles myrmidon achaian~
-Achilles~
-A mighty warrior stands here.
-~
-You see the noble Achilles, mightiest warrior of the Achaians.  He stands
-dressed for battle but his mind appears to be elsewhere as he grieves for
-Briseis, his beloved Trojan woman.  He frowns at you as you enter the room.
-~
-3 128 1000 A 3
-50 -20 -20 2000 6d6+50
-10000 500000
-8 8 1
-P
-generic_warrior
-#6260
-patroclus myrmidon achaian~
-Patroclus~
-Patroclus stands here.
-~
-Patroclus is well known as one of the bravest of the Myrmidon warriors.
-He tries to comfort Achilles in his grief and glares at you as you enter.
-~
-3 0 500 A 1
-25 0 0 500 3d3+15
-5000 80000
-8 8 1
-P
-generic_warrior
-#6261
-maid~
-the maid~
-The maid is here, waiting to take your order.
-~
-She is very beautiful with golden hair, and deep blue eyes.  A good
-reason for coming here more often.
-~
-131 0 1000 A 0
-5 16 16 20 1d1+3
-1000 500
-8 8 2
-#OBJECTS
-#6217
-leg plates bronze~
-some leg plates~
-A pair of bronze leg plates lie on the ground.
-~
-~
-9 256 33 169
-7 7 0 0
-1 400 120
-#6218
-clipeus shield~
-a clipeus~
-A clipeus has been left here.
-~
-~
-9 256 513 0
-12 12 0 0
-1 200 60
-A
-17 -15
-#6219
-scutum shield~
-an oblong scutum~
-A large oblong shield shines brightly, here.
-~
-~
-9 0 513 1073741832
-15 15 0 0
-1 1000 1000
-A
-17 -7
-A
-35 20
-#6220
-chiton tunic~
-a chiton tunic~
-A chiton lies here on the ground.
-~
-~
-15 0 1033 0
-40 0 -1 0
-1 400 200
-A
-17 -10
-#6221
-sandals trojan~
-a pair of sandals~
-A pair of sandals are here.
-~
-~
-9 0 65 0
-1 1 0 0
-1 2000 300
-A
-14 20
-A
-17 -10
-#6222
-cape flowing~
-a cape~
-A long flowing cape is here.
-~
-~
-11 66 1025 0
-50 0 -1 0
-2 15000 7500
-A
-17 -20
-A
-29 1083392
-#6223
-chlamys cape~
-a chlamys~
-A small cape is lying on the ground.
-~
-~
-15 1 1029 0
-20 0 -1 0
-1 2000 1500
-A
-29 2048
-#6224
-corselet body~
-a corselet~
-A body corselet lies here.
-~
-~
-9 0 9 0
-13 13 0 0
-3 30000 300
-A
-17 -10
-#6225
-javelin troy~
-a javelin~
-Some warrior has left his javelin in the ground here, still bloody.
-~
-~
-5 536870976 8193 67109111
-0 3 8 11
-15 200000 125000
-A
-18 -1
-A
-19 3
-A
-30 30
-E
-javelin shaft~
-Of course it's two handed, you fool.  You can't effectively use a javelin in
-~
-#6226
-helmet crested trojan~
-a crested helmet~
-The helmet of a Trojan warrior sits here.
-~
-~
-9 33554433 17 73
-1 1 0 0
-7 6000 60000
-A
-25 -2
-A
-3 1
-A
-4 1
-A
-17 -25
-#6227
-grapes bunch food~
-a bunch of grapes~
-A bunch of juicy grapes sit here.
-~
-~
-19 1 1 0
-15 0 0 0
-1 100 500
-A
-31 15
-#6228
-fig green food~
-a fig~
-A single green fig is here.
-~
-~
-19 1 1 0
-20 0 0 0
-1 100 250
-A
-31 83
-#6229
-apple red food~
-an apple~
-A shiny red apple, waiting to be eaten, is sitting here.
-~
-~
-19 1 1 0
-20 0 0 0
-1 3000 1500
-A
-31 16
-#6230
-trident poseidon~
-Poseidon's Trident~
-A forked pole covered with seaweed is lying on the ground.
-~
-~
-5 33554499 8193 0
-0 5 3 1
-3 60000 48000
-A
-40 3
-A
-29 4096
-#6231
-achilles spear~
-Achilles's spear~
-A deadly spear has been discarded here.
-~
-~
-5 536870976 8193 1073742307
-0 7 3 11
-18 200000 50000
-A
-40 5
-A
-30 27
-#6232
-waybread bread food~
-a piece of waybread~
-A piece of bread is on the floor.
-~
-~
-19 65536 1 0
-10 0 0 0
-1 12 12
-#6233
-mace disruption~
-a Mace of Disruption~
-A mace with holy symbols lies on the ground.
-~
-~
-5 33554497 8193 0
-0 5 4 6
-2 64000 32000
-A
-30 87
-A
-40 3
-#6234
-greaves golden~
-a pair of Golden Greaves~
-A pair of golden greaves lie here.
-~
-~
-9 0 33 1107296481
-10 10 0 0
-1 23500 11750
-A
-40 3
-#6235
-armlets golden~
-a pair of Golden Armlets~
-Some golden armlets have be left here.
-~
-~
-9 0 257 1107296481
-10 10 0 0
-4 23200 11600
-A
-40 3
-#6236
-rod holy~
-the Rod of the Holy~
-A finely crafted rod with holy symbols lies on the ground.
-~
-~
-4 33554753 16385 536871389
-17 20 20 28
-5 112000 64000
-#6237
-sword small~
-a small sword~
-A small sword lies here.
-~
-~
-5 0 8193 0
-0 1 6 1
-4 80 10
 #ZONE
 #350
 Troy~
 6399 40 2
-M 0 6260 1 6314                           Patroclus
-M 0 6259 1 6314                           Achilles
-E 1 6234 0 7		pair of Golden Greaves
-E 2 6235 0 10		pair of Golden Armlets
-E 3 6221 0 8		pair of sandals
-E 4 6231 0 16		Achilles' Spear
-M 0 6242 1 6315                           Chryseis
-M 0 6240 2 6316                           Epeius
-M 0 6235 1 6316                           Diomedes
-E 1 6233 0 16		Mace of Disruption
-M 0 6241 1 6319                           Briseis
-M 0 6256 1 6319                           Achaian captain
-G 1 6217 0 		pair of metal greaves
-G 2 6232 0 		piece of waybread
-G 3 6220 0 		chiton
-M 0 6236 1 6319                           Odysseus
-E 1 6225 10 16		javelin
-L 0 6225 10     LIMIT ON JAVELIN BEST
-M 0 6254 3 6320                           Achaian warrior
-G 1 6237 100 		small sword
-M 0 6254 3 6320                           Achaian warrior
-M 0 6254 3 6320                           Achaian warrior
-M 0 6237 1 6320                           Nestor
-M 0 6238 1 6321                           Iphigenia
-M 0 6251 8 6322                           Achaian soldier
-M 0 6251 8 6322                           Achaian soldier
-M 0 6251 8 6322                           Achaian soldier
-M 0 6251 8 6322                           Achaian soldier
-M 0 6251 8 6324                           Achaian soldier
-M 0 6251 8 6324                           Achaian soldier
-M 0 6251 8 6324                           Achaian soldier
-M 0 6251 8 6324                           Achaian soldier
-M 0 6234 1 6325                           Teucer
-G 1 6229 0 		apple
-M 0 6231 1 6326                           Menelaus
-E 1 6226 0 6		crested helmet
-M 0 6240 2 6327                           Epeius
-M 0 6239 1 6331                           Philoctetes
-E 1 6217 0 7		pair of metal greaves
-E 2 6222 0 17		cape
-G 3 6227 0 		bunch of grapes
-M 0 6233 1 6334                           Ajax the Lesser
-E 1 6224 0 5		corselet
-G 2 6228 0 		fig
-M 0 6232 1 6334                           Ajax the Greater
-E 1 6223 0 12		chlamys
-D 0 6336 1 1                             City Gate
-M 0 6258 8 6339                           citizen of Troy
-M 0 6258 8 6339                           citizen of Troy
-M 0 6258 8 6341                           citizen of Troy
-M 0 6258 8 6341                           citizen of Troy
-M 0 6258 8 6347                           citizen of Troy
-M 0 6258 8 6347                           citizen of Troy
-M 0 6258 8 6349                           citizen of Troy
-M 0 6258 8 6349                           citizen of Troy
-M 0 6253 4 6352                           Trojan warrior
-M 0 6253 4 6352                           Trojan warrior
-M 0 6253 4 6352                           Trojan warrior
-M 0 6253 4 6352                           Trojan warrior
-D 0 6352 3 1                             Inside the City of Troy
-M 0 6255 3 6353                           Trojan captain
-E 1 6218 0 11		clipeus
-E 2 6237 100 16		small sword
-M 0 6245 1 6355                           Queen Hecuba
-M 0 6244 1 6356                           King Priam
-M 0 6257 2 6357                           Trojan lady
-M 0 6257 2 6357                           Trojan lady
-M 0 6261 2 6358                  Maid
-M 0 6247 1 6359                           Paris
-D 0 6359 2 0                             Paris's Alcove
-M 0 6248 1 6362                           Helen
-M 0 6255 3 6364                           Trojan captain
-M 0 6249 1 6368                           Aeneas
-E 1 6219 0 11		oblong scutum
-G 2 6229 0 		apple
-M 0 6255 3 6369                           Trojan captain
-G 1 6232 0 		piece of waybread
-M 0 6252 4 6369                           Trojan soldier
-M 0 6252 4 6369                           Trojan soldier
-M 0 6252 4 6369                           Trojan soldier
-M 0 6252 4 6369                           Trojan soldier
-M 0 6243 1 6374                           Poseidon
-E 1 6230 0 16		Poseidon's Trident
-M 0 6250 1 6386                           Andromache
-M 0 6246 1 6386                           Hector
-E 1 6236 0 17		Rod of the Holy
+M 0     6260     1     6314    Patroclus
+M 0     6259     1     6314    Achilles
+E 1     6234     0     7    pair of Golden Greaves
+E 2     6235     0     10    pair of Golden Armlets
+E 3     6221     0     8    pair of sandals
+E 4     6231     0     16    Achilles' Spear
+M 0     6242     1     6315    Chryseis
+M 0     6240     2     6316    Epeius
+M 0     6235     1     6316    Diomedes
+E 1     6233     0     16    Mace of Disruption
+M 0     6241     1     6319    Briseis
+M 0     6256     1     6319    Achaian captain
+G 1     6217     0          pair of metal greaves
+G 2     6232     0          piece of waybread
+G 3     6220     0          chiton
+M 0     6236     1     6319    Odysseus
+E 1     6225     10     16    javelin
+L 0     6225     10          LIMIT ON JAVELIN BEST
+M 0     6254     3     6320    Achaian warrior
+G 1     6237     100          small sword
+M 0     6254     3     6320    Achaian warrior
+M 0     6254     3     6320    Achaian warrior
+M 0     6237     1     6320    Nestor
+M 0     6238     1     6321    Iphigenia
+M 0     6251     8     6322    Achaian soldier
+M 0     6251     8     6322    Achaian soldier
+M 0     6251     8     6322    Achaian soldier
+M 0     6251     8     6322    Achaian soldier
+M 0     6251     8     6324    Achaian soldier
+M 0     6251     8     6324    Achaian soldier
+M 0     6251     8     6324    Achaian soldier
+M 0     6251     8     6324    Achaian soldier
+M 0     6234     1     6325    Teucer
+G 1     6229     0          apple
+M 0     6231     1     6326    Menelaus
+E 1     6226     0     6    crested helmet
+M 0     6240     2     6327    Epeius
+M 0     6239     1     6331    Philoctetes
+E 1     6217     0     7    pair of metal greaves
+E 2     6222     0     17    cape
+G 3     6227     0          bunch of grapes
+M 0     6233     1     6334    Ajax the Lesser
+E 1     6224     0     5    corselet
+G 2     6228     0          fig
+M 0     6232     1     6334    Ajax the Greater
+E 1     6223     0     12    chlamys
+D 0     6336     1     1    City Gate
+M 0     6258     8     6339    citizen of Troy
+M 0     6258     8     6339    citizen of Troy
+M 0     6258     8     6341    citizen of Troy
+M 0     6258     8     6341    citizen of Troy
+M 0     6258     8     6347    citizen of Troy
+M 0     6258     8     6347    citizen of Troy
+M 0     6258     8     6349    citizen of Troy
+M 0     6258     8     6349    citizen of Troy
+M 0     6253     4     6352    Trojan warrior
+M 0     6253     4     6352    Trojan warrior
+M 0     6253     4     6352    Trojan warrior
+M 0     6253     4     6352    Trojan warrior
+D 0     6352     3     1    Inside the City of Troy
+M 0     6255     3     6353    Trojan captain
+E 1     6218     0     11    clipeus
+E 2     6237     100     16    small sword
+M 0     6245     1     6355    Queen Hecuba
+M 0     6244     1     6356    King Priam
+M 0     6257     2     6357    Trojan lady
+M 0     6257     2     6357    Trojan lady
+M 0     6261     2     6358    Maid
+M 0     6247     1     6359    Paris
+D 0     6359     2     0    Paris's Alcove
+M 0     6248     1     6362    Helen
+M 0     6255     3     6364    Trojan captain
+M 0     6249     1     6368    Aeneas
+E 1     6219     0     11    oblong scutum
+G 2     6229     0          apple
+M 0     6255     3     6369    Trojan captain
+G 1     6232     0          piece of waybread
+M 0     6252     4     6369    Trojan soldier
+M 0     6252     4     6369    Trojan soldier
+M 0     6252     4     6369    Trojan soldier
+M 0     6252     4     6369    Trojan soldier
+M 0     6243     1     6374    Poseidon
+E 1     6230     0     16    Poseidon's Trident
+M 0     6250     1     6386    Andromache
+M 0     6246     1     6386    Hector
+E 1     6236     0     17    Rod of the Holy
 S
-#SHOPS

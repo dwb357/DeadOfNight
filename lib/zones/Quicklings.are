@@ -1,3 +1,210 @@
+#MOBILES
+#3123
+quickling commoner~
+a quickling commoner~
+A quickling commoner is here, running circles around you.
+~
+The quickling commoner is extremely fast, you almost break you neck
+trying to turn your head as fast as he moves.
+~
+100 262144 -350 A 0
+10 11 11 10d8+41 1d8+6
+-1 2000 5000 40
+-1 -1 1
+S
+
+~
+F
+
+~
+#3124
+quickling raider~
+a quickling raider~
+A quickling raider stands here bluring into an attack position.
+~
+The quickling raider attacks you with a frenzied blood-lust.
+~
+101 262144 -700 A 1
+13 8 8 13d8+86 2d8+4
+-1 2600 20000 40
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#3125
+quickling baby~
+A baby quickling~
+A baby quickling is  here, running around looking for someone to "play" with.
+~
+The baby quicklings look kind of cute, but you are not deceived their
+obviously malicious intent.
+~
+38 262144 -300 A 0
+5 16 16 20 1d8+1
+-1 1000 500 40
+-1 -1 1
+S
+
+~
+F
+
+~
+#3126
+queen quickling~
+The Queen of the quicklings~
+The Queen of the quicklings here ignores you as she orders commoners around.
+~
+The Queen of the quicklings does not appear to acknowledge your existence
+as she orders quickling commoners to do their menial tasks.
+~
+38 262144 -800 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 40
+-1 -1 2
+S
+
+~
+F
+
+~
+#3127
+captain raider quickling~
+the raider captain of the quicklings~
+The raider captain is a large, extremely fast quickling.
+~
+The raider captain of the quicklings frowns at your entrance into the
+barracks, and orders his troops to attack you!
+~
+39 262144 -1000 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 40
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#3128
+quickling raider guard~
+a quickling raider guard~
+A quickling raider guard here blurs into a attack position.
+~
+The quickling raider guard attacks you, determined to hold his position.
+~
+100 262144 -700 A 1
+14 7 7 14d8+104 2d8+5
+-1 2800 25000 40
+-1 -1 1
+S
+
+~
+F
+
+~
+#3129
+tephanis king quickling~
+Tephanis, King of the quicklings~
+Tephanis glares at you with unconcealed hatred blazing in his eyes.
+~
+Tephanis is the biggest, fastest, most dangerous quickling you've ever 
+seen.  He gets off his throne angrily and rushes to attack you!
+~
+101 262144 -1000 A 1
+18 3 3 18d8+190 2d8+9
+-1 3600 45000 40
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#3130
+guard quickling~
+the quickling look-out guard~
+The quickling guard here assigned to spy on Midgaard ignores you completely.
+~
+He is hunched over some sort of spy glass which is looks through.  It 
+appears to be pointed in the direction of Midgaard.
+~
+38 262144 -500 A 1
+12 9 9 12d8+70 2d8+3
+-1 2400 15000 40
+-1 -1 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#3123
+quickling bracers~
+some Quickling Bracers~
+Someone, in their haste, has forget to pick up the bracers lying here.
+~
+~
+9 65 257 0
+6 6 0 0
+5 10000 1000
+A
+2 1
+A
+17 -2
+#3124
+quickling knife~
+a quickling knife~
+A quickling knife has fallen to the ground here.
+~
+~
+5 64 24577 0
+0 1 5 11
+4 3000 3000
+A
+18 2
+#3125
+quickling saber~
+a quickling saber~
+A quickling saber has fallen to the ground here.
+~
+~
+5 64 8193 0
+0 2 5 3
+8 7500 7500
+A
+18 2
+#3126
+short sword of speed~
+a Short sword of Speed~
+a Short sword of Speed lies here.
+~
+~
+5 65 8193 0
+0 1 6 1
+6 12000 12000
+A
+18 3
+A
+2 1
+#3127
+quickling eyeglass magical~
+a magical eyeglass~
+A magical eyeglass is lying here.
+~
+~
+11 64 524289 0
+20 20 20 54
+5 6000 6000
 #ROOMS
 #3123
 The sinister forest path~
@@ -445,195 +652,34 @@ D1
 ~
 0 -1 3141
 S
-#MOBILES
-#3123
-quickling commoner~
-a quickling commoner~
-A quickling commoner is here, running circles around you.
-~
-The quickling commoner is extremely fast, you almost break you neck trying
-to turn your head as fast as he moves.
-~
-100 262144 -350 A 0
-10 12 12 80 2d2+6
--1 2000 5000 40
-8 8 4 0 0 0
-#3124
-quickling raider~
-a quickling raider~
-A quickling raider stands here bluring into an attack position.
-~
-The quickling raider attacks you with a frenzied blood-lust.
-~
-101 262144 -700 A 0
-13 9 10 136 2d2+8
--1 2600 20000 40
-8 8 4 0 0 0
-P
-generic_warrior
-#3125
-quickling baby~
-A baby quickling~
-A baby quickling is  here, running around looking for someone to "play" with.
-~
-The baby quicklings look kind of cute, but you are not deceived their
-obviously malicious intent.
-~
-38 262144 -300 A 0
-5 16 16 20 1d1+3
--1 1000 500 40
-8 8 4 0 0 0
-#3126
-queen quickling~
-The Queen of the quicklings~
-The Queen of the quicklings here ignores you as she orders commoners around.
-~
-The Queen of the quicklings does not appear to acknowledge your existence
-as she orders quickling commoners to do their menial tasks.
-~
-38 262144 -800 A 0
-15 8 8 180 2d2+9
--1 3000 30000 40
-8 8 5 0 0 0
-#3127
-Captain Raider Quickling~
-the raider captain of the quicklings~
-The raider captain is a large, extremely fast quickling.
-~
-The raider captain of the quicklings frowns at your entrance into the
-barracks, and orders his troops to attack you!
-~
-39 262144 -1000 A 0
-15 8 8 180 2d2+9
--1 3000 30000 40
-8 8 4 0 0 0
-P
-generic_warrior
-#3128
-quickling raider guard~
-a quickling raider guard~
-A quickling raider guard here blurs into a attack position.
-~
-The quickling raider guard attacks you, determined to hold his position.
-~
-100 262144 -700 A 0
-14 8 9 157 2d2+9
--1 2800 25000 40
-8 8 4 0 0 0
-#3129
-tephanis king quickling~
-Tephanis, King of the quicklings~
-Tephanis glares at you with unconcealed hatred blazing in his eyes.
-~
-Tephanis is the biggest, fastest, most dangerous quickling you've ever 
-seen.  He gets off his throne angrily and rushes to attack you!
-~
-101 262144 -1000 A 1
-18 5 6 260 2d2+11
--1 3600 45000 40
-8 8 4 0 0 0
-P
-generic_warrior
-#3130
-guard quickling~
-the quickling look-out guard~
-The quickling guard here assigned to spy on Midgaard ignores you
-completely.
-~
-He is hunched over some sort of spy glass which is looks through.  It 
-appears to be pointed in the direction of Midgaard.
-~
-38 262144 -500 A 0
-12 10 11 116 2d2+8
--1 2400 15000 40
-8 8 4 0 0 0
-#OBJECTS
-#3123
-Quickling Bracers~
-some Quickling Bracers~
-Someone, in their haste, has forget to pick up the bracers lying here.
-~
-~
-9 65 257 0
-6 6 0 0
-5 10000 5000
-A
-2 1
-A
-17 -2
-#3124
-Quickling Knife~
-a quickling knife~
-A quickling knife has fallen to the ground here.
-~
-~
-5 64 24577 0
-0 1 5 11
-4 3000 1500
-A
-18 2
-#3125
-Quickling Saber~
-a quickling saber~
-A quickling saber has fallen to the ground here.
-~
-~
-5 64 8193 0
-0 2 5 3
-8 7500 3500
-A
-18 2
-#3126
-Short sword of Speed~
-a Short sword of Speed~
-a Short sword of Speed lies here.
-~
-~
-5 65 8193 0
-0 1 6 1
-6 12000 6000
-A
-18 3
-A
-2 1
-#3127
-quickling eyeglass magical~
-a magical eyeglass~
-A magical eyeglass is lying here.
-~
-~
-11 64 524289 0
-20 20 20 54
-5 6000 1600
 #ZONE
 #1100
 Quicklings~
 3149 40 2
-M 0 3123    6 3124    quickling commoner
-M 0 3123    6 3129    quickling commoner
-M 0 3123    6 3130    quickling commoner
-M 0 3123    6 3135    quickling commoner
-M 0 3123    6 3142    quickling commoner
-M 0 3123    6 3139    quickling commoner
-M 0 3124    4 3129    quickling raider
-M 0 3124    4 3131    quickling raider
-M 0 3124    4 3131    quickling raider
-M 0 3124    4 3141    quickling raider
-M 0 3125    4 3127    quickling baby
-E 1 3124    0   16    gives a quickling knife to baby
-M 0 3125    4 3127    quickling baby
-M 0 3125    4 3127    quickling baby
-M 0 3126    1 3128    quickling queen
-E 1 3125    0   16    gives a quickling saber to queen
-M 0 3127    1 3131    quickling raider captain
-E 1 3125    0   16    gives quickling saber to captain
-M 0 3128    3 3132    quickling raider guard
-M 0 3128    3 3132    quickling raider guard
-M 0 3128    3 3133    quickling raider guard
-M 0 3129    1 3133    Tephanis, King of the Quicklings
-E 1 3123    0   10    gives Tephanis quickling bracers
-E 2 3126    0   16    gives Tephanis Short sword of Speed
-M 0 3130    1 3142    Look-out quickling guard
-E 1 3127    0   17    Gives guard magical eyeglass
+M 0     3123     6     3124    quickling commoner
+M 0     3123     6     3129    quickling commoner
+M 0     3123     6     3130    quickling commoner
+M 0     3123     6     3135    quickling commoner
+M 0     3123     6     3142    quickling commoner
+M 0     3123     6     3139    quickling commoner
+M 0     3124     4     3129    quickling raider
+M 0     3124     4     3131    quickling raider
+M 0     3124     4     3131    quickling raider
+M 0     3124     4     3141    quickling raider
+M 0     3125     4     3127    quickling baby
+E 1     3124     0     16    gives a quickling knife to baby
+M 0     3125     4     3127    quickling baby
+M 0     3125     4     3127    quickling baby
+M 0     3126     1     3128    quickling queen
+E 1     3125     0     16    gives a quickling saber to queen
+M 0     3127     1     3131    quickling raider captain
+E 1     3125     0     16    gives quickling saber to captain
+M 0     3128     3     3132    quickling raider guard
+M 0     3128     3     3132    quickling raider guard
+M 0     3128     3     3133    quickling raider guard
+M 0     3129     1     3133    Tephanis, King of the Quicklings
+E 1     3123     0     10    gives Tephanis quickling bracers
+E 2     3126     0     16    gives Tephanis Short sword of Speed
+M 0     3130     1     3142    Look-out quickling guard
+E 1     3127     0     17    Gives guard magical eyeglass
 S
-#SHOPS

@@ -1,3 +1,198 @@
+#MOBILES
+#3150
+calimshan high paladin guildmaster~
+Calimshan the paladin~
+Calimshan, the paladin guildmaster, demonstrates his prowess in battle.
+~
+Calimshan is one of the greatest men alive.  He has devoted his life to
+the destruction of all that is evil and impure.  He is a paladin of
+mystic first order, and evil flees in his presence.
+~
+3 0 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 500000
+-1 -1 1
+P
+paladin_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#3151
+receptionist~
+the receptionist~
+A petite receptionist is here, expertly filing papers.
+~
+She seems very good at her job.
+~
+3 0 900 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+-1 -1 2
+P
+receptionist -limited 26
+P
+citizen
+S
+
+~
+F
+
+~
+#3152
+repair guy super~
+a super repair guy~
+A super repair guy stands here.
+~
+He looks very tough...
+~
+1 0 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 10000 500000 2
+-1 -1 1
+P
+RepairGuy
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#3153
+paladin guardian kazgaroth~
+Kazgaroth the paladin guardian~
+A powerful looking figure is standing guard.
+~
+He looks quite adept.
+~
+3 0 500 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 1
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#3154
+paladin guardsman~
+the paladin guardsman~
+A paladin guardsman stands here, silently standing watch.
+~
+He looks very skilled in combat, and is clad heavy, metal armor. Strapped
+to his right arm is a heavy, golden shield with the insignia of the guild
+of paladins engraved into it.
+~
+3 128 1000 A 3
+35 -14 -14 35d8+816 4d8+17
+7000 160000
+-1 -1 1
+P
+rivendell_guard
+S
+
+~
+F
+
+~
+#3155
+grand knight paladin~
+the grand Knight of paladins~
+The grand Knight of paladins rests here, welcoming you to his guild.
+~
+He is huge warrior, clad in very magical armor, he rests here, silently
+observing you.
+~
+3 128 1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+8000 220000
+-1 -1 1
+P
+rivendell_guard
+S
+
+~
+F
+
+~
+#3156
+guildguard high level paladin tothe~
+Tothe~
+Tothe, the paladin guildguard, stands at attention in front of a large altar.
+~
+This large man is clad from head to toe in a strange glowing suit of
+mail, wielding an enormous two-handed sword literally humming with
+magical energies.  I wouldn't mess with this guy!
+~
+3 0 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 500000
+-1 -1 1
+P
+blocker guild east paladin
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#OBJECTS
+#3150
+crystal key~
+a crystal key~
+A crystal key lies here in the dirt.
+~
+~
+18 256 16385 0
+25056 0 0 0
+1 1 -1
+#3151
+silvery key~
+a silvery key~
+A silvery key lies here in the dirt.
+~
+~
+18 256 16385 0
+2 0 0 0
+1 0 -1
+#3152
+emerald key~
+an emerald key~
+An emerald key lies here in the dirt.
+~
+~
+18 0 16385 0
+2 0 0 0
+1 1 -1
+#3153
+diamond key~
+a diamond key~
+A diamond key lies here in the dirt.
+~
+~
+18 0 16385 0
+2 0 0 0
+1 1 -1
+#3154
+treasure gold~
+a treasure~
+A small treasure is here.
+~
+use~
+-1 0 0 0
+50000 0 0 0
+1 0 0
 #ROOMS
 #3150
 An Arched Entryway~
@@ -443,204 +638,50 @@ D4
 ~
 0 -1 3165
 S
-#MOBILES
-#3150
-calimshan high paladin guildmaster~
-Calimshan the paladin~
-Calimshan, the paladin guildmaster, demonstrates his prowess in battle.
-~
-Calimshan is one of the greatest men alive.  He has devoted his life
-to the destruction of all that is evil and impure.  He is a paladin of
-mystic first order, and evil flees in his presence.
-~
-3 0 1000 A 3
-50 -20 -20 2000 6d6+30
-10000 500000
-8 8 1
-P
-paladin_guildmasters
-P
-death_knell
-#3151
-receptionist~
-the receptionist~
-A petite receptionist is here, expertly filing papers.
-~
-She seems very good at her job.
-~
-3 0 900 A 1
-25 0 0 500 3d3+15
-5000 80000
-8 8 2
-P
-receptionist -limited 26
-P
-citizen
-#3152
-repair guy super~
-a super repair guy~
-A super repair guy stands here.
-~
-He looks very tough...
-~
-1 0 1000 A 3
-50 -20 -20 2000 6d6+30
--1 10000 500000 2
-8 8 1
-P
-RepairGuy
-P
-generic_warrior
-#3153
-paladin guardian kazgaroth~
-Kazgaroth the paladin guardian~
-A powerful looking figure is standing guard.
-~
-He looks quite adept.
-~
-3 0 500 A 1
-20 4 4 320 3d3+12
-4000 55000
-8 8 1
-P
-generic_paladin
-#3154
-paladin guardsman~
-the paladin guardsman~
-A paladin guardsman stands here, silently standing watch.
-~
-He looks very skilled in combat, and is clad heavy, metal armor. Strapped
-to his right arm is a heavy, golden shield with the insignia of the guild
-of paladins engraved into it.
-~
-3 128 1000 A 2
-35 -8 -8 980 4d4+21
-7000 160000
-8 8 1
-P
-rivendell_guard
-#3155
-grand knight paladin~
-the grand Knight of paladins~
-The grand Knight of paladins rests here, welcoming you to his guild.
-~
-He is huge warrior, clad in very magical armor, he rests here, silently
-observing you.
-~
-3 128 1000 A 2
-40 -12 -12 1280 5d5+24
-8000 220000
-8 8 1
-P
-rivendell_guard
-#3156
-guildguard high level paladin tothe~
-Tothe~
-Tothe, the paladin guildguard, stands at attention in front of a large altar.
-~
-This large man is clad from head to toe in a strange glowing suit of mail,
-wielding an enormous two-handed sword literally humming with magical
-energies.  I wouldn't mess with this guy!
-~
-3 0 1000 A 3
-50 -20 -20 2000 6d6+30
-10000 500000
-8 8 1
-P
-blocker guild east paladin
-P
-generic_paladin
-#OBJECTS
-#3150
-crystal key~
-a crystal key~
-A crystal key lies here in the dirt.
-~
-~
-18 256 16385 0
-25056 0 0 0
-1 1 -1
-#3151
-silvery key~
-a silvery key~
-A silvery key lies here in the dirt.
-~
-~
-18 256 16385 0
-2 0 0 0
-1 0 -1
-#3152
-emerald key~
-an emerald key~
-An emerald key lies here in the dirt.
-~
-~
-18 0 16385 0
-2 0 0 0
-1 1 -1
-#3153
-diamond key~
-a diamond key~
-A diamond key lies here in the dirt.
-~
-~
-18 0 16385 0
-2 0 0 0
-1 1 -1
-#3154
-treasure gold~
-a treasure~
-A small treasure is here.
-~
-use~
-20 0 0 0
-50000 0 0 0
-1 0 0
 #ZONE
 #2700
 Paladin Realms~
-3199 53  2
-M 0 3154 20 3150     ; the Paladin Guardsman
-M 0 3154 20 3150     ; the Paladin Guardsman
-M 0 3154 20 3151     ; the Paladin Guardsman
-M 0 3154 20 3151     ; the Paladin Guardsman
-M 0 3154 20 3152     ; the Paladin Guardsman
-M 0 3154 20 3152     ; the Paladin Guardsman
-M 0 3154 20 3153     ; the Paladin Guardsman
-M 0 3154 20 3153     ; the Paladin Guardsman
-D 0 3154 1 2               ; Atop the Marble Staircase
-O 0 3150 1 3154		; the key to get in
-M 0 3154 20 3155     ; the Paladin Guardsman
-M 0 3154 20 3155     ; the Paladin Guardsman
-D 0 3155 3 2               ; The Hall of Paladins
-M 0 3151 1 3156                        receptionist
-E 1 3151 1 17		key to paladin guild
-D 0 3157 5 2                ; Meditation Chamber
-M 0 3154 20 3158      ; the Paladin Guardsman
-M 0 3154 20 3158      ; the Paladin Guardsman
-M 0 3154 20 3159      ; the Paladin Guardsman
-M 0 3154 20 3159      ; the Paladin Guardsman
-M 0 3154 20 3160      ; the Paladin Guardsman
-M 0 3154 20 3160      ; the Paladin Guardsman
-D 0 3160 3 2                 ; A Guarded Hallway
-M 0 3155 1 3161         ; the Grand Knight of Paladins
-E 1 3153 1 17		; A diamond key
-D 0 3161 1 2                 ; Throne of the Grand Knight
-D 0 3161 5 2                 ; Throne of the Grand Knight
-D 0 3162 4 2                 ; Beneath the Throne
-D 0 3163 5 2                 ; Chambers of the Grand Knight
-D 0 3164 4 2                 ; Grand Knight's Treasury
-M 0 3154 20 3165       ; the Paladin Guardsman
-M 0 3154 20 3165       ; the Paladin Guardsman
-M 0 3152 2 3166                        Super Repair Guy
-E 1 3152 1 17		emerald key
-M 0 3154 20 3168                      Paladin Guardsman
-M 0 3154 20 3168                      Paladin Guardsman
-D 0 3170 1 2                           End of Passage
-D 0 3171 3 2                           Storage Chamber
-M 0 3150 1 3175                  - paladin guildmaster
-M 0 3156 1 3174                       - paladin guildguard
-M 0 3153 1 3173                        - paladin guardian
-O 0 3154 1 3164		; treasure
+3199 53 2
+M 0     3154     20     3150    ; the Paladin Guardsman
+M 0     3154     20     3150    ; the Paladin Guardsman
+M 0     3154     20     3151    ; the Paladin Guardsman
+M 0     3154     20     3151    ; the Paladin Guardsman
+M 0     3154     20     3152    ; the Paladin Guardsman
+M 0     3154     20     3152    ; the Paladin Guardsman
+M 0     3154     20     3153    ; the Paladin Guardsman
+M 0     3154     20     3153    ; the Paladin Guardsman
+D 0     3154     1     2    ; Atop the Marble Staircase
+O 0     3150     1     3154    ; the key to get in
+M 0     3154     20     3155    ; the Paladin Guardsman
+M 0     3154     20     3155    ; the Paladin Guardsman
+D 0     3155     3     2    ; The Hall of Paladins
+M 0     3151     1     3156    receptionist
+E 1     3151     1     17    key to paladin guild
+D 0     3157     5     2    ; Meditation Chamber
+M 0     3154     20     3158    ; the Paladin Guardsman
+M 0     3154     20     3158    ; the Paladin Guardsman
+M 0     3154     20     3159    ; the Paladin Guardsman
+M 0     3154     20     3159    ; the Paladin Guardsman
+M 0     3154     20     3160    ; the Paladin Guardsman
+M 0     3154     20     3160    ; the Paladin Guardsman
+D 0     3160     3     2    ; A Guarded Hallway
+M 0     3155     1     3161    ; the Grand Knight of Paladins
+E 1     3153     1     17    ; A diamond key
+D 0     3161     1     2    ; Throne of the Grand Knight
+D 0     3161     5     2    ; Throne of the Grand Knight
+D 0     3162     4     2    ; Beneath the Throne
+D 0     3163     5     2    ; Chambers of the Grand Knight
+D 0     3164     4     2    ; Grand Knight's Treasury
+M 0     3154     20     3165    ; the Paladin Guardsman
+M 0     3154     20     3165    ; the Paladin Guardsman
+M 0     3152     2     3166    Super Repair Guy
+E 1     3152     1     17    emerald key
+M 0     3154     20     3168    Paladin Guardsman
+M 0     3154     20     3168    Paladin Guardsman
+D 0     3170     1     2    End of Passage
+D 0     3171     3     2    Storage Chamber
+M 0     3150     1     3175    - paladin guildmaster
+M 0     3156     1     3174    - paladin guildguard
+M 0     3153     1     3173    - paladin guardian
+O 0     3154     1     3164    ; treasure
 S
-#SHOPS

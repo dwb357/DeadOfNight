@@ -1,3 +1,557 @@
+#MOBILES
+#4450
+ogre~
+the ogre~
+An ogre stands here, grinning broadly.
+~
+It looks rather pleased with itself.
+~
+96 0 -200 A 0
+10 11 11 10d8+41 1d8+6
+-1 2000 5000 19
+-1 -1 1
+S
+
+~
+F
+
+~
+#4451
+ogre magi~
+an ogre magi~
+An ogre magi stands here, feasting on human flesh.
+~
+He is large, and vaguely oriental.
+~
+97 8 -500 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 19
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4452
+ogre~
+the ogre guard~
+An ogre stands here, guarding its home.
+~
+It looks rather disturbed that you have gotten this close.
+~
+34 0 -200 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 19
+-1 -1 1
+S
+
+~
+F
+
+~
+#4453
+gnome deep~
+the deep gnome~
+A deep gnome is here, mining precious stones.
+~
+He looks very tough for such a small creature!
+~
+64 0 850 A 0
+10 12 12 80 2d2+6
+-1 2000 5000 4
+-1 -1 1
+S
+
+~
+F
+
+~
+#4454
+cave turtle white~
+the cave turtle~
+A huge cave turtle swims about in these chill waters.
+~
+He is huge, and white.  He looks very hungry.
+~
+64 0 0 A 0
+2 18 19 4 1d1+2
+-1 0 200 8
+-1 -1 1
+S
+
+~
+F
+
+~
+#4455
+mind mindflayer~
+the mindflayer~
+The mindflayer walks around here, practicing incantations.
+~
+This is a horrifying monster indeed, 6'6" high. Dressed in purple and
+black, with green skin peeking out. In the center of its head are four
+large tentacles with very sharp points.
+~
+101 1073741824 -600 A 0
+10 12 12 80 2d2+6
+-1 2000 5000 34
+-1 -1 1
+P
+generic_psi
+S
+
+~
+F
+
+~
+#4456
+mind mindflayer~
+the mindflayer~
+The mindflayer is sitting here, studying a large book.
+~
+This mindflayer is six foot high. It has greenish skin, and is dressed in
+purple and black cloth. It has four small tentacles in the  center of its
+head.
+~
+101 1073741824 -650 A 0
+10 12 12 80 2d2+6
+-1 2000 5000 34
+6 6 0
+P
+generic_psi
+S
+
+~
+F
+
+~
+#4457
+wererat rat were~
+the small wererat~
+A small wererat is here, scrounging for food.
+~
+The wererat is about four foot tall. It looks very much like rat, except
+that it is standing, and seems to have prehensile hands.
+~
+96 32772 -700 A 0
+3 17 18 8 1d1+2
+-1 0 300 5
+-1 -1 1
+S
+
+~
+F
+
+~
+#4458
+wererat rat were~
+the small wererat~
+A small wererat is here, watching its master
+~
+The wererat is about four foot tall. It looks very much like rat, except
+that it is standing, and seems to have prehensile hands.
+~
+34 32772 -700 A 0
+3 17 18 8 1d1+2
+-1 0 300 5
+-1 -1 1
+S
+
+~
+F
+
+~
+#4459
+giant cave gar~
+the cave gar~
+A huge form glides silently beneath you.
+~
+It looks like a huge white fish, with lots of pointy teeth.
+~
+96 0 0 A 0
+5 16 16 20 1d1+3
+-1 0 500 11
+-1 -1 1
+S
+
+~
+F
+
+~
+#4460
+cave thing~
+the cave thing~
+A small, wretched creature squats here, shaking and muttering.
+~
+It vaguely resembles a halfling, although it is clearly old, and quite
+pitiful looking.  It snarls and shivers, truly an unpleasant sight.
+~
+64 0 -700 L 1
+6 15 16 29 1d1+4
+-1 1200 1000 22
+-1 -1 1
+The cave thing looks at you and moans "Have you seen my pretties?".
+~
+You hear a low moan from somewhere nearby.
+~
+S
+The cave thing looks at you and moans "Have you seen my pretties?".
+~
+F
+You hear a low moan from somewhere nearby.
+~
+#4461
+beholder~
+the beholder~
+A vicious beholder waves it's many eye stalks at you.
+~
+It is a large sphere, floating 4 feet off the ground.  A large mouth, and
+a single eye adorn the body, while 12 eye stalks crown the top of the
+sphere.  
+~
+97 1073741824 -1000 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 18
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4462
+lizard giant subterranean~
+a giant lizard~
+A subterranean lizard stands here.
+~
+It is a large lizard, with stone-like plates on its back, which makes it
+very hard to damage.
+~
+96 0 0 A 0
+3 17 18 8 1d1+2
+-1 0 300 8
+-1 -1 1
+S
+
+~
+F
+
+~
+#4463
+slug giant~
+the giant slug~
+A giant slug is crawling here, sliming every flat surface in sight.
+~
+He is really big, and rather putrescent.  A trail of slime leads off into
+the distance.  By the way... he looks very hungry.
+~
+64 0 0 A 0
+3 17 18 8 1d1+2
+-1 0 300 8
+-1 -1 1
+S
+
+~
+F
+
+~
+#4464
+drow outcast soldier~
+the drow soldier~
+An outcast drow soldier stares at you in anger.
+~
+She appears to be an outcast from the small drow city to the east.
+~
+97 0 -1000 A 0
+10 12 12 80 2d2+6
+-1 2000 5000 29
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4465
+outcast drow warrior~
+the drow warrior~
+An outcast drow warrior stands here, smirking evilly as you approach.
+~
+She seems to resent your intrusion into her home.
+~
+97 0 -1000 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 29
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4466
+outcast drow cleric~
+the drow cleric~
+An outcast drow cleric readies her weapon.
+~
+She seems to have fallen from grace with the goddess of the drow.
+~
+97 0 -1000 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 29
+-1 -1 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#4467
+outcast drow leader~
+the drow leader~
+The leader of the outcasts stares at you, wondering why you wish to die.
+~
+Although ragged and young, she is extremely beautiful, and quite a
+scrappy fighter to boot.
+~
+97 0 -1000 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 29
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4468
+troll cave~
+the cave troll~
+A gangly cave troll grins at you hungrily, showing lots of bug teeth.
+~
+He grins when you look at him. Good thing you came along, as he was just
+starting to get hungry.
+~
+97 0 -700 A 0
+10 12 12 80 2d2+6
+-1 2000 5000 21
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#OBJECTS
+#4450
+chain mail shirt~
+a chain mail shirt~
+A chain mail shirt is lying on the ground.
+~
+~
+9 0 9 73
+5 5 0 0
+16 450 60
+#4451
+bronze breast plate~
+a bronze breast plate~
+A bronze breast plate is lying on the ground.
+~
+~
+9 0 9 73
+6 6 0 0
+29 550 75
+#4452
+raft~
+a raft~
+A raft has been left here.
+~
+~
+-1 0 1 0
+0 0 0 0
+100 400 50
+#4453
+gloves leather~
+a pair of leather gloves~
+A pair of leather gloves is lying on the ground.
+~
+~
+9 0 129 65
+1 1 0 0
+2 5 1
+#4454
+gauntlets chain~
+a pair of chain gauntlets~
+A pair of chain gauntlets is lying on the ground.
+~
+~
+9 0 129 73
+5 5 0 0
+3 100 15
+#4455
+gloves studded leather~
+a pair of studded leather gloves~
+A pair of studded leather gloves is lying on the ground.
+~
+~
+9 0 129 65
+3 3 0 0
+3 50 8
+#4456
+cap leather~
+a leather cap~
+A leather cap is lying on the ground.
+~
+~
+9 0 17 65
+1 1 0 0
+2 5 1
+#4457
+pants leather~
+a pair of leather pants~
+A pair of leather pants is lying on the ground.
+~
+~
+9 0 33 0
+1 1 0 0
+2 5 1
+#4458
+sleeves leather~
+a pair of leather sleeves~
+A pair of leather sleeves is lying on the ground.
+~
+~
+9 0 257 65
+1 1 0 0
+2 5 1
+#4459
+longsword noble~
+a noble's longsword~
+A drow noble's longsword made of adamantite lies here
+~
+slash~
+5 0 8193 0
+0 1 8 3
+2 7000 3500
+A
+40 2
+#4460
+scroll tattered~
+a tattered scroll~
+A worn and tattered scroll has been left here.
+~
+~
+2 64 1 0
+24 24 -1 -1
+15 1100 400
+#4461
+giant club~
+the Giant Club~
+A giant's club lies here.
+~
+~
+5 0 8193 0
+0 2 6 7
+30 800 200
+#4462
+drow short sword~
+a drow short sword~
+A short sword of drowan origin lies here.
+~
+~
+5 64 8193 0
+0 1 6 11
+3 1200 600
+A
+40 2
+#4463
+drow ginsu knife~
+a drow ginsu knife~
+An adamantine serrated knife lies here.
+~
+~
+5 64 24577 0
+0 1 4 3
+3 400 100
+A
+40 2
+A
+19 3
+#4464
+drow broad sword~
+a drow broad sword~
+An adamantine broadsword lies here.
+~
+~
+5 64 8193 0
+0 1 8 3
+5 400 100
+A
+40 2
+#4465
+drow chain shirt~
+a drow chain shirt~
+A drow chain shirt lies here
+~
+~
+9 64 9 2684354625
+7 7 0 0
+5 8000 1000
+#4466
+drow chain leggings~
+a pair of drow chain leggings~
+A pair of drow chain leggings lies here
+~
+~
+9 64 33 2684354625
+7 7 0 0
+5 70 18
+#4467
+drow boots chain~
+a pair of drow-chain boots~
+A pair of drow-chain boots lies here
+~
+~
+9 64 65 2684354625
+7 7 0 0
+5 70 400
+#4468
+large spear~
+a large spear~
+A very large spear lies here, with a gleaming metal tip.
+~
+~
+5 64 8193 0
+0 1 12 11
+8 1500 750
+A
+40 1
+#4469
+long leather whip~
+a long leather whip~
+A long leather whip lies in coils on the ground.
+~
+~
+5 64 8193 0
+0 4 2 2
+8 1000 500
+A
+18 1
 #ROOMS
 #4450
 A large cave~
@@ -1733,583 +2287,142 @@ D2
 ~
 0 -1 4543
 S
-#MOBILES
-#4450
-ogre~
-the ogre~
-An ogre stands here, grinning broadly.
-~
-It looks rather pleased with itself.
-~
-96 0 -200 A 0
-10 12 12 80 2d2+6
--1 2000 5000 19
-8 8 1
-#4451
-ogre magi~
-an ogre magi~
-An ogre magi stands here, feasting on human flesh.
-~
-He is large, and vaguely oriental.
-~
-97 8 -500 A 0
-15 8 8 180 2d2+9
--1 3000 30000 19
-8 8 1
-P
-generic_mage
-#4452
-ogre~
-the ogre guard~
-An ogre stands here, guarding its home.
-~
-It looks rather disturbed that you have gotten this close.
-~
-34 0 -200 A 0
-15 8 8 180 2d2+9
--1 3000 30000 19
-8 8 1
-#4453
-gnome deep~
-the deep gnome~
-A deep gnome is here, mining precious stones.
-~
-He looks very tough for such a small creature!
-~
-64 0 850 A 0
-10 12 12 80 2d2+6
--1 2000 5000 4
-8 8 1
-#4454
-cave turtle white~
-the cave turtle~
-A huge cave turtle swims about in these chill waters.
-~
-He is huge, and white.  He looks very hungry.
-~
-64 0 0 A 0
-2 18 19 4 1d1+2
--1 0 200 8
-8 8 1
-#4455
-mind mindflayer~
-the mindflayer~
-The mindflayer walks around here, practicing incantations.
-~
-This is a horrifying monster indeed, 6'6" high. Dressed in purple and black,
-with green skin peeking out. In the center of its head are four large
-tentacles with very sharp points.
-~
-101 1073741824 -600 A 0
-10 12 12 80 2d2+6
--1 2000 5000 34
-8 8 1
-P
-generic_psi
-#4456
-mind mindflayer~
-the mindflayer~
-The mindflayer is sitting here, studying a large book.
-~
-This mindflayer is six foot high. It has greenish skin, and is dressed in
-purple and black cloth. It has four small tentacles in the  center of its
-head.
-~
-101 1073741824 -650 A 0
-10 12 12 80 2d2+6
--1 2000 5000 34
-6 6 0
-P
-generic_psi
-#4457
-wererat rat were~
-the small wererat~
-A small wererat is here, scrounging for food.
-~
-The wererat is about four foot tall. It looks very much like rat, except
-that it is standing, and seems to have prehensile hands.
-~
-96 32772 -700 A 0
-3 17 18 8 1d1+2
--1 0 300 5
-8 8 1
-#4458
-wererat rat were~
-the small wererat~
-A small wererat is here, watching its master
-~
-The wererat is about four foot tall. It looks very much like rat, except
-that it is standing, and seems to have prehensile hands.
-~
-34 32772 -700 A 0
-3 17 18 8 1d1+2
--1 0 300 5
-8 8 1
-#4459
-giant cave gar~
-the cave gar~
-A huge form glides silently beneath you.
-~
-It looks like a huge white fish, with lots of pointy teeth.
-~
-96 0 0 A 0
-5 16 16 20 1d1+3
--1 0 500 11
-8 8 1
-#4460
-cave thing~
-the cave thing~
-A small, wretched creature squats here, shaking and muttering.
-~
-It vaguely resembles a halfling, although it is clearly old, and quite
-pitiful looking.  It snarls and shivers, truly an unpleasant sight.
-~
-64 0 -700 L 1
-6 15 16 29 1d1+4
--1 1200 1000 22
-8 8 1
-The cave thing looks at you and moans "Have you seen my pretties?".
-~
-You hear a low moan from somewhere nearby.
-~
-#4461
-beholder~
-the beholder~
-A vicious beholder waves it's many eye stalks at you.
-~
-It is a large sphere, floating 4 feet off the ground.  A large mouth,
-and a single eye adorn the body, while 12 eye stalks crown the top of
-the sphere.  
-~
-97 1073741824 -1000 A 0
-15 8 8 180 2d2+9
--1 3000 30000 18
-8 8 1
-P
-generic_mage
-#4462
-lizard giant subterranean~
-a giant lizard~
-A subterranean lizard stands here.
-~
-It is a large lizard, with stone-like plates on its back, which makes it
-very hard to damage.
-~
-96 0 0 A 0
-3 17 18 8 1d1+2
--1 0 300 8
-8 8 1
-#4463
-slug giant~
-the giant slug~
-A giant slug is crawling here, sliming every flat surface in sight.
-~
-He is really big, and rather putrescent.  A trail of slime leads off into
-the distance.  By the way... he looks very hungry.
-~
-64 0 0 A 0
-3 17 18 8 1d1+2
--1 0 300 8
-8 8 1
-#4464
-drow outcast soldier~
-the drow soldier~
-An outcast drow soldier stares at you in anger.
-~
-She appears to be an outcast from the small drow city to the east.
-~
-97 0 -1000 A 0
-10 12 12 80 2d2+6
--1 2000 5000 29
-8 8 1
-P
-generic_warrior
-#4465
-outcast drow warrior~
-the drow warrior~
-An outcast drow warrior stands here, smirking evilly as you approach.
-~
-She seems to resent your intrusion into her home.
-~
-97 0 -1000 A 0
-15 8 8 180 2d2+9
--1 3000 30000 29
-8 8 1
-P
-generic_warrior
-#4466
-outcast drow cleric~
-the drow cleric~
-An outcast drow cleric readies her weapon.
-~
-She seems to have fallen from grace with the goddess of the drow.
-~
-97 0 -1000 A 0
-15 8 8 180 2d2+9
--1 3000 30000 29
-8 8 1
-P
-generic_cleric
-#4467
-outcast drow leader~
-the drow leader~
-The leader of the outcasts stares at you, wondering why you wish to die.
-~
-Although ragged and young, she is extremely beautiful, and quite a scrappy
-fighter to boot.
-~
-97 0 -1000 A 1
-20 4 4 320 3d3+12
--1 4000 55000 29
-8 8 1
-P
-generic_warrior
-#4468
-troll cave~
-the cave troll~
-A gangly cave troll grins at you hungrily, showing lots of bug teeth.
-~
-He grins when you look at him. Good thing you came along, as he was just
-starting to get hungry.
-~
-97 0 -700 A 0
-10 12 12 80 2d2+6
--1 2000 5000 21
-8 8 1
-P
-generic_warrior
-#OBJECTS
-#4450
-chain mail shirt~
-a chain mail shirt~
-A chain mail shirt is lying on the ground.
-~
-~
-9 0 9 73
-5 5 0 0
-16 450 60
-#4451
-bronze breast plate~
-a bronze breast plate~
-A bronze breast plate is lying on the ground.
-~
-~
-9 0 9 73
-6 6 0 0
-29 550 75
-#4452
-raft~
-a raft~
-A raft has been left here.
-~
-~
-22 0 1 0
-0 0 0 0
-100 400 50
-#4453
-gloves leather~
-a pair of leather gloves~
-A pair of leather gloves is lying on the ground.
-~
-~
-9 0 129 65
-1 1 0 0
-2 5 1
-#4454
-gauntlets chain~
-a pair of chain gauntlets~
-A pair of chain gauntlets is lying on the ground.
-~
-~
-9 0 129 73
-5 5 0 0
-3 100 15
-#4455
-gloves studded leather~
-a pair of studded leather gloves~
-A pair of studded leather gloves is lying on the ground.
-~
-~
-9 0 129 65
-3 3 0 0
-3 50 8
-#4456
-cap leather~
-a leather cap~
-A leather cap is lying on the ground.
-~
-~
-9 0 17 65
-1 1 0 0
-2 5 1
-#4457
-pants leather~
-a pair of leather pants~
-A pair of leather pants is lying on the ground.
-~
-~
-9 0 33 0
-1 1 0 0
-2 5 1
-#4458
-sleeves leather~
-a pair of leather sleeves~
-A pair of leather sleeves is lying on the ground.
-~
-~
-9 0 257 65
-1 1 0 0
-2 5 1
-#4459
-longsword noble~
-a noble's longsword~
-A drow noble's longsword made of adamantite lies here
-~
-slash~
-5 0 8193 0
-0 1 8 3
-2 7000 3500
-A
-40 2
-#4460
-scroll tattered~
-a tattered scroll~
-A worn and tattered scroll has been left here.
-~
-~
-2 64 1 0
-24 24 -1 -1
-15 1100 400
-#4461
-Giant Club~
-the Giant Club~
-A giant's club lies here.
-~
-~
-5 0 8193 0
-0 2 6 7
-30 800 200
-#4462
-drow short sword~
-a drow short sword~
-A short sword of drowan origin lies here.
-~
-~
-5 64 8193 0
-0 1 6 11
-3 1200 600
-A
-40 2
-#4463
-drow ginsu knife~
-a drow ginsu knife~
-An adamantine serrated knife lies here.
-~
-~
-5 64 24577 0
-0 1 4 3
-3 400 100
-A
-40 2
-A
-19 3
-#4464
-drow broad sword~
-a drow broad sword~
-An adamantine broadsword lies here.
-~
-~
-5 64 8193 0
-0 1 8 3
-5 400 100
-A
-40 2
-#4465
-drow chain shirt~
-a drow chain shirt~
-A drow chain shirt lies here
-~
-~
-9 64 9 2684354625
-7 7 0 0
-5 8000 1000
-#4466
-drow chain leggings~
-a pair of drow chain leggings~
-A pair of drow chain leggings lies here
-~
-~
-9 64 33 2684354625
-7 7 0 0
-5 70 18
-#4467
-drow boots chain~
-a pair of drow-chain boots~
-A pair of drow-chain boots lies here
-~
-~
-9 64 65 2684354625
-7 7 0 0
-5 70 400
-#4468
-large spear~
-a large spear~
-A very large spear lies here, with a gleaming metal tip.
-~
-~
-5 64 8193 0
-0 1 12 11
-8 1500 750
-A
-40 1
-#4469
-long leather whip~
-a long leather whip~
-A long leather whip lies in coils on the ground.
-~
-~
-5 64 8193 0
-0 4 2 2
-8 1000 500
-A
-18 1
 #ZONE
 #162
 Undercaves I~
 4549 30 2
-M 0 4450 9 4450   ; the ogre
-G 1 4450 50 		chain mail shirt
-G 2 4455 50 		studded gauntlets
-M 0 4452 2 4450   ; the ogre guard
-G 1 4450 50 		chain mail shirt
-G 2 4455 50 		studded gauntlets
-M 0 4452 2 4451   ; the ogre guard
-E 1 4456 39 6		; a leather cap
-E 2 4457 40 7		; a pair of leather pants
-E 3 4453 39 9		; a pair of leather gloves
-E 4 4458 38 10		; a pair of leather sleeves
-M 0 4450 9 4453   ; the ogre
-G 1 4450 50 		chain mail shirt
-G 2 4455 50 		studded gauntlets
-M 0 4451 3 4455   ; the ogre magi
-G 1 4451 50 		bronze plate
-G 2 4454 50 		chain gauntlets
-G 3 4468 10
-M 0 4450 9 4456   ; the ogre
-M 0 4450 9 4457   ; the ogre
-G 1 4450 50 		chain mail shirt
-G 2 4455 50 		studded gauntlets
-M 0 4450 9 4457   ; the ogre
-G 1 4450 50 		chain mail shirt
-G 2 4455 50 		studded gauntlets
-M 0 4450 9 4459   ; the ogre
-G 1 4450 50 		chain mail shirt
-G 2 4455 50 		studded gauntlets
-M 0 4450 9 4459   ; the ogre
-G 1 4450 50 		chain mail shirt
-G 2 4455 50 		studded gauntlets
-M 0 4453 7 4462   ; The deep gnome
-M 0 4453 7 4464   ; The deep gnome
-M 0 4453 7 4468   ; The deep gnome
-M 0 4453 7 4468   ; The deep gnome
-M 0 4453 7 4469   ; The deep gnome
-M 0 4453 7 4471   ; The deep gnome
-M 0 4453 7 4476   ; The deep gnome
-M 0 4462 2 4470   ; A giant lizard
-M 0 4462 2 4471   ; A giant lizard
-M 0 4454 1 4478   ; The cave turtle
-M 0 4459 1 4491   ; The cave gar
-M 0 4460 1 4494   ; The cave thing
-G 1 4452 20 		Give a raft
-M 0 4463 2 4496   ; The giant slug
-M 0 4463 2 4498   ; The giant slug
-M 0 4468 9 4499   ; the cave troll
-E 1 4461 43 16		; The Giant Club
-M 0 4468 9 4499   ; the cave troll
-E 1 4461 43 16		; The Giant Club
-M 0 4465 6 4504   ; The drow warrior
-G 1 4465 20
-G 2 4463 20
-G 3 4467 20
-M 0 4465 6 4504   ; The drow warrior
-G 1 4465 20
-G 2 4464 20
-G 3 4466 20
-M 0 4464 9 4505   ; The drow soldier
-G 1 4465 20
-G 2 4462 20
-G 3 4467 20
-M 0 4464 9 4506   ; The drow soldier
-G 1 4465 20
-G 2 4462 20
-G 3 4467 20
-M 0 4466 2 4507   ; The drow cleric
-G 1 4465 20
-G 2 4464 20
-G 3 4466 20
-M 0 4465 6 4508   ; The drow warrior
-G 1 4465 20
-G 2 4464 20
-M 0 4465 6 4508   ; The drow warrior
-G 1 4465 20
-G 2 4463 20
-M 0 4465 6 4508   ; The drow warrior
-G 1 4465 20
-G 2 4463 20
-M 0 4464 9 4509   ; The drow soldier
-G 1 4465 20
-G 2 4462 20
-M 0 4467 1 4509   ; The drow leader
-G 1 4459 20
-G 2 4465 20
-G 3 4466 20
-G 4 4467 20
-M 0 4465 6 4511   ; The drow warrior
-G 1 4463 20
-G 2 4465 20
-G 3 4466 20
-G 4 4467 20
-M 0 4464 9 4511   ; The drow soldier
-G 1 4465 20
-G 2 4462 20
-M 0 4464 9 4512   ; The drow soldier
-G 1 4465 20
-G 2 4462 20
-M 0 4464 9 4512   ; The drow soldier
-G 1 4462 20
-G 2 4466 20
-M 0 4464 9 4514   ; The drow soldier
-G 1 4465 20
-G 2 4462 20
-M 0 4464 9 4514   ; The drow soldier
-G 1 4462 20
-G 2 4466 20
-M 0 4466 2 4514   ; The drow cleric
-G 1 4465 20
-G 2 4464 20
-G 3 4466 20
-M 0 4464 9 4515   ; The drow soldier
-G 1 4462 20
-G 2 4466 20
-G 3 4467 20
-M 0 4461 1 4519   ; The beholder
-G 1 4460 10
-M 0 4456 4 4524   ; The mindflayer
-G 1 4469 10
-M 0 4457 8 4524   ; The small wererat
-M 0 4457 8 4524   ; The small wererat
-M 0 4455 3 4526   ; The mindflayer
-G 1 4469 10
-M 0 4455 3 4526   ; The mindflayer
-G 1 4469 10
-M 0 4456 3 4526   ; The mindflayer
-G 1 4469 10
-M 0 4458 4 4524   ; The mindflayer
-M 0 4458 8 4526   ; The small wererat
-M 0 4458 8 4526   ; The small wererat
-M 0 4458 8 4529   ; The small wererat
-M 0 4458 8 4529   ; The small wererat
-M 0 4457 8 4529   ; The small wererat
-M 0 4457 8 4529   ; The small wererat
+M 0     4450     9     4450    ; the ogre
+G 1     4450     50          chain mail shirt
+G 2     4455     50          studded gauntlets
+M 0     4452     2     4450    ; the ogre guard
+G 1     4450     50          chain mail shirt
+G 2     4455     50          studded gauntlets
+M 0     4452     2     4451    ; the ogre guard
+E 1     4456     39     6    ; a leather cap
+E 2     4457     40     7    ; a pair of leather pants
+E 3     4453     39     9    ; a pair of leather gloves
+E 4     4458     38     10    ; a pair of leather sleeves
+M 0     4450     9     4453    ; the ogre
+G 1     4450     50          chain mail shirt
+G 2     4455     50          studded gauntlets
+M 0     4451     3     4455    ; the ogre magi
+G 1     4451     50          bronze plate
+G 2     4454     50          chain gauntlets
+G 3     4468     10
+M 0     4450     9     4456    ; the ogre
+M 0     4450     9     4457    ; the ogre
+G 1     4450     50          chain mail shirt
+G 2     4455     50          studded gauntlets
+M 0     4450     9     4457    ; the ogre
+G 1     4450     50          chain mail shirt
+G 2     4455     50          studded gauntlets
+M 0     4450     9     4459    ; the ogre
+G 1     4450     50          chain mail shirt
+G 2     4455     50          studded gauntlets
+M 0     4450     9     4459    ; the ogre
+G 1     4450     50          chain mail shirt
+G 2     4455     50          studded gauntlets
+M 0     4453     7     4462    ; The deep gnome
+M 0     4453     7     4464    ; The deep gnome
+M 0     4453     7     4468    ; The deep gnome
+M 0     4453     7     4468    ; The deep gnome
+M 0     4453     7     4469    ; The deep gnome
+M 0     4453     7     4471    ; The deep gnome
+M 0     4453     7     4476    ; The deep gnome
+M 0     4462     2     4470    ; A giant lizard
+M 0     4462     2     4471    ; A giant lizard
+M 0     4454     1     4478    ; The cave turtle
+M 0     4459     1     4491    ; The cave gar
+M 0     4460     1     4494    ; The cave thing
+G 1     4452     20          Give a raft
+M 0     4463     2     4496    ; The giant slug
+M 0     4463     2     4498    ; The giant slug
+M 0     4468     9     4499    ; the cave troll
+E 1     4461     43     16    ; The Giant Club
+M 0     4468     9     4499    ; the cave troll
+E 1     4461     43     16    ; The Giant Club
+M 0     4465     6     4504    ; The drow warrior
+G 1     4465     20
+G 2     4463     20
+G 3     4467     20
+M 0     4465     6     4504    ; The drow warrior
+G 1     4465     20
+G 2     4464     20
+G 3     4466     20
+M 0     4464     9     4505    ; The drow soldier
+G 1     4465     20
+G 2     4462     20
+G 3     4467     20
+M 0     4464     9     4506    ; The drow soldier
+G 1     4465     20
+G 2     4462     20
+G 3     4467     20
+M 0     4466     2     4507    ; The drow cleric
+G 1     4465     20
+G 2     4464     20
+G 3     4466     20
+M 0     4465     6     4508    ; The drow warrior
+G 1     4465     20
+G 2     4464     20
+M 0     4465     6     4508    ; The drow warrior
+G 1     4465     20
+G 2     4463     20
+M 0     4465     6     4508    ; The drow warrior
+G 1     4465     20
+G 2     4463     20
+M 0     4464     9     4509    ; The drow soldier
+G 1     4465     20
+G 2     4462     20
+M 0     4467     1     4509    ; The drow leader
+G 1     4459     20
+G 2     4465     20
+G 3     4466     20
+G 4     4467     20
+M 0     4465     6     4511    ; The drow warrior
+G 1     4463     20
+G 2     4465     20
+G 3     4466     20
+G 4     4467     20
+M 0     4464     9     4511    ; The drow soldier
+G 1     4465     20
+G 2     4462     20
+M 0     4464     9     4512    ; The drow soldier
+G 1     4465     20
+G 2     4462     20
+M 0     4464     9     4512    ; The drow soldier
+G 1     4462     20
+G 2     4466     20
+M 0     4464     9     4514    ; The drow soldier
+G 1     4465     20
+G 2     4462     20
+M 0     4464     9     4514    ; The drow soldier
+G 1     4462     20
+G 2     4466     20
+M 0     4466     2     4514    ; The drow cleric
+G 1     4465     20
+G 2     4464     20
+G 3     4466     20
+M 0     4464     9     4515    ; The drow soldier
+G 1     4462     20
+G 2     4466     20
+G 3     4467     20
+M 0     4461     1     4519    ; The beholder
+G 1     4460     10
+M 0     4456     4     4524    ; The mindflayer
+G 1     4469     10
+M 0     4457     8     4524    ; The small wererat
+M 0     4457     8     4524    ; The small wererat
+M 0     4455     3     4526    ; The mindflayer
+G 1     4469     10
+M 0     4455     3     4526    ; The mindflayer
+G 1     4469     10
+M 0     4456     3     4526    ; The mindflayer
+G 1     4469     10
+M 0     4458     4     4524    ; The mindflayer
+M 0     4458     8     4526    ; The small wererat
+M 0     4458     8     4526    ; The small wererat
+M 0     4458     8     4529    ; The small wererat
+M 0     4458     8     4529    ; The small wererat
+M 0     4457     8     4529    ; The small wererat
+M 0     4457     8     4529    ; The small wererat
 S
-#SHOPS

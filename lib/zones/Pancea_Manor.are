@@ -1,3 +1,179 @@
+#MOBILES
+#1400
+king pancea~
+the King of Pancea~
+The King of Pancea stands here in all his majesty.
+~
+He is decked out in the richest robes and finery.  He sports more jewelry
+than Liberace, especially rings.
+~
+2051 128 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 10000 500000 28
+-1 -1 1
+P
+mob_hero_ring
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#1401
+wraith hero hunter~
+the wraith of Pancea~
+The wraith of Pancea hovers about the room.
+~
+The wraith is translucent, giving the appearance of a true ghost.  Some
+say it is actually the ghost of one of Pancea's greatest hero's.  If that
+is so, his or her name has been lost for centuries.
+~
+2051 2050 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 10000 500000 28
+-1 -1 1
+P
+herohunter
+S
+
+~
+F
+
+~
+#1402
+king guard sentinel~
+the king's guard~
+The king's guard is here on duty.
+~
+The King's guard is just plain big!  He looks experienced and willing to
+give his life up for the king's survival.  He is well over 6 feet tall
+and looks like he can tear down trees.  I wouldn't mess with him.
+~
+7 128 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+25000 500000
+-1 -1 1
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#1403
+king guard wander~
+the king's guard~
+The king's guard is here walking his patrol.
+~
+The King's guard is just plain big!  He looks experienced and willing to
+give his life up for the king's survival.  He is well over 6 feet tall
+and looks like he can tear down trees.  I wouldn't mess with him.
+~
+69 128 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+25000 500000
+-1 -1 1
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#1404
+king servant~
+a servant~
+A household servant is doing her business here at this time.
+~
+The servant takes her time in what she is doing.  She is proud of her
+king and proud of her work.  She will not move out of the way unless you
+ask nicely.
+~
+68 0 0 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+-1 -1 2
+S
+
+~
+F
+
+~
+#1405
+king cook~
+the king's cook~
+The king's cook is here complaining about something.
+~
+This man is in horrible shape.  His eyes are sunken, his hair is
+disheveled and he looks to be on the verge of collapse.  He looks up and
+kindly asks you to go away.
+~
+70 0 0 L 2
+30 -9 -9 30d8+588 3d8+17
+6000 110000
+-1 -1 1
+The cook grumbles "Please leave me alone, I'm stressed enough as it is".
+~
+Someone nearby is complaining about something.
+~
+S
+The cook grumbles "Please leave me alone, I'm stressed enough as it is".
+~
+F
+Someone nearby is complaining about something.
+~
+#1406
+king jailer~
+the jailer~
+A large jailer is here humming softly.
+~
+This man is responsible for the King's entertainment.  You wouldn't want
+to ruin his majesty's fun now would you?
+~
+66 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+8000 220000
+-1 -1 1
+S
+
+~
+F
+
+~
+#1407
+ivan cat~
+the mage's cat~
+A small black cat is sitting here watching you.
+~
+This cat is all black.  He is a mix of breeds but you notice,
+frighteningly, that it looks at you intelligently.  It thinks it's
+smarter than you.  It seems to say "don't attack me cause I will kill
+you".  You notice a small collar with the name "Ivan" printed on it.
+~
+2 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 10000 500000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#1400
+silver glowing key~
+a silver glowing key~
+A silver glowing key is hovering slightly above the ground here.
+~
+~
+18 67 1 0
+0 0 0 0
+1 0 -1
 #ROOMS
 #1400
 Palace road~
@@ -162,7 +338,7 @@ feet thick.  As you walk through it you notice that it is made of
 ironwood and is reinforced with steel and granite blocks several
 feet thick.  It would take quite an effort to get through these
 walls by conventional means.  You see a small courtyard to the east.
-Engraved in a huge block of granite is some writing.  There is a glow
+Engraved in a huge block of grantie is some writing.  There is a glow
 rock above it so all who pass may read it. 
 ~
 22 0 1
@@ -748,178 +924,50 @@ D2
 ~
 0 -1 1438
 S
-#MOBILES
-#1400
-king pancea~
-the King of Pancea~
-The King of Pancea stands here in all his majesty.
-~
-He is decked out in the richest robes and finery.  He sports more
-jewelry than Liberace, especially rings.
-~
-2051 128 1000 A 3
-50 -20 -20 2000 6d6+30
--1 10000 500000 28
-8 8 1
-P
-mob_hero_ring
-P
-generic_warrior
-#1401
-wraith hero hunter~
-the wraith of Pancea~
-The wraith of Pancea hovers about the room.
-~
-The wraith is translucent, giving the appearance of a true ghost.  Some
-say it is actually the ghost of one of Pancea's greatest hero's.  If that
-is so, his or her name has been lost for centuries.
-~
-2051 2050 1000 A 3
-50 -20 -20 2000 6d6+30
--1 10000 500000 28
-8 8 1
-P
-herohunter
-#1402
-king guard sentinel~
-the king's guard~
-The king's guard is here on duty.
-~
-The King's guard is just plain big!  He looks experienced and willing to
-give his life up for the king's survival.  He is well over 6 feet tall
-and looks like he can tear down trees.  I wouldn't mess with him.
-~
-7 128 1000 A 3
-50 -20 -20 2000 6d6+30
-25000 500000
-8 8 1
-P
-generic_paladin
-#1403
-king guard wander~
-the king's guard~
-The king's guard is here walking his patrol.
-~
-The King's guard is just plain big!  He looks experienced and willing to
-give his life up for the king's survival.  He is well over 6 feet tall
-and looks like he can tear down trees.  I wouldn't mess with him.
-~
-69 128 1000 A 3
-50 -20 -20 2000 6d6+30
-25000 500000
-8 8 1
-P
-generic_paladin
-#1404
-king servant~
-a servant~
-A household servant is doing her business here at this time.
-~
-The servant takes her time in what she is doing.  She is proud of her king
-and proud of her work.  She will not move out of the way unless you ask nicely.
-~
-68 0 0 A 1
-25 0 0 500 3d3+15
-5000 80000
-8 8 2
-#1405
-king cook~
-the king's cook~
-The king's cook is here complaining about something.
-~
-This man is in horrible shape.  His eyes are sunken, his hair is disheveled
-and he looks to be on the verge of collapse.  He looks up and kindly asks
-you to go away.
-~
-70 0 0 L 3
-30 -4 -4 720 4d4+18
-6000 110000
-8 8 1
-The cook grumbles "Please leave me alone, I'm stressed enough as it is".
-~
-Someone nearby is complaining about something.
-~
-#1406
-king jailer~
-the jailer~
-A large jailer is here humming softly.
-~
-This man is responsible for the King's entertainment.  You wouldn't want
-to ruin his majesty's fun now would you?
-~
-66 0 0 A 2
-40 -12 -12 1280 5d5+24
-8000 220000
-8 8 1
-#1407
-ivan cat~
-the mage's cat~
-A small black cat is sitting here watching you.
-~
-This cat is all black.  He is a mix of breeds but you notice, frighteningly,
-that it looks at you intelligently.  It thinks it's smarter than you.  It
-seems to say "don't attack me cause I will kill you".  You notice a small
-collar with the name "Ivan" printed on it.
-~
-2 0 0 A 3
-50 -20 -20 2000 6d6+30
--1 10000 500000 13
-8 8 1
-#OBJECTS
-#1400
-silver glowing key~
-a silver glowing key~
-A silver glowing key is hovering slightly above the ground here.
-~
-~
-18 67 1 0
-0 0 0 0
-1 0 -1
 #ZONE
 #640
 Pancea Manor~
 1449 28 2
-M 0 1400 1 1418  ;Pancea King
-M 0 1401 1 1408  ;Pancea Wraith
-M 0 1402 8 1402  ;King guard sentinal
-M 0 1402 8 1402  ;King guard sentinal
-M 0 1402 8 1409  ;King guard sentinal
-M 0 1402 8 1409  ;King guard sentinal
-M 0 1402 8 1406  ;King guard sentinal
-M 0 1402 8 1406  ;King guard sentinal
-M 0 1402 8 1425  ;King guard sentinal
-M 0 1402 8 1425  ;King guard sentinal
-M 0 1404 6 1410  ;servant
-M 0 1404 6 1415  ;servant
-M 0 1404 6 1419  ;servant
-M 0 1404 6 1421  ;servant
-M 0 1404 6 1428  ;servant
-M 0 1404 6 1430  ;servant
-M 0 1406 1 1407   ; Jailer
-E 1 1400 1 17		;silver glowing key
-M 0 1403 4 1429  ;King guard wandering
-M 0 1403 4 1407  ;King guard wandering
-M 0 1403 4 1417  ;King guard wandering
-M 0 1403 4 1420  ;King guard wandering
-M 0 1405 1 1411   ; cook
-M 0 1407 1 1438   ; Ivan my cat
-D 0 1407 1 2  ; Closed and locked east
-D 0 1408 3 2  ; closed and locked west
-D 0 1402 1 1  ; closed east
-D 0 1409 3 1  ; closed west
-D 0 1410 0 1  ; closed north
-D 0 1411 2 1  ; closed south
-D 0 1410 1 1  ; closed east
-D 0 1414 3 1  ; closed west
-D 0 1411 1 1  ; closed east
-D 0 1412 3 1  ; closed west
-D 0 1415 2 1  ; closed south
-D 0 1418 0 1  ; closed north
-D 0 1422 1 1  ; closed east
-D 0 1423 3 1  ; closed west
-D 0 1429 2 1  ; closed south
-D 0 1432 0 1  ; closed north
-D 0 1430 2 1  ; closed south
-D 0 1433 0 1  ; closed north
+M 0     1400     1     1418    ;Pancea King
+M 0     1401     1     1408    ;Pancea Wraith
+M 0     1402     8     1402    ;King guard sentinal
+M 0     1402     8     1402    ;King guard sentinal
+M 0     1402     8     1409    ;King guard sentinal
+M 0     1402     8     1409    ;King guard sentinal
+M 0     1402     8     1406    ;King guard sentinal
+M 0     1402     8     1406    ;King guard sentinal
+M 0     1402     8     1425    ;King guard sentinal
+M 0     1402     8     1425    ;King guard sentinal
+M 0     1404     6     1410    ;servant
+M 0     1404     6     1415    ;servant
+M 0     1404     6     1419    ;servant
+M 0     1404     6     1421    ;servant
+M 0     1404     6     1428    ;servant
+M 0     1404     6     1430    ;servant
+M 0     1406     1     1407    ; Jailer
+E 1     1400     1     17    ;silver glowing key
+M 0     1403     4     1429    ;King guard wandering
+M 0     1403     4     1407    ;King guard wandering
+M 0     1403     4     1417    ;King guard wandering
+M 0     1403     4     1420    ;King guard wandering
+M 0     1405     1     1411    ; cook
+M 0     1407     1     1438    ; Ivan my cat
+D 0     1407     1     2    ; Closed and locked east
+D 0     1408     3     2    ; closed and locked west
+D 0     1402     1     1    ; closed east
+D 0     1409     3     1    ; closed west
+D 0     1410     0     1    ; closed north
+D 0     1411     2     1    ; closed south
+D 0     1410     1     1    ; closed east
+D 0     1414     3     1    ; closed west
+D 0     1411     1     1    ; closed east
+D 0     1412     3     1    ; closed west
+D 0     1415     2     1    ; closed south
+D 0     1418     0     1    ; closed north
+D 0     1422     1     1    ; closed east
+D 0     1423     3     1    ; closed west
+D 0     1429     2     1    ; closed south
+D 0     1432     0     1    ; closed north
+D 0     1430     2     1    ; closed south
+D 0     1433     0     1    ; closed north
 S
-#SHOPS

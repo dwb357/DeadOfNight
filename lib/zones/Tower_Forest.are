@@ -79,7 +79,7 @@ A cute little rabbit is nibbling the grass here.
 This guy is soooo cute!  He wiggles his nose at you and searches for more
 clover.
 ~
-64 0 0 A 3
+64 0 0 A 0
 10 11 11 10d8+41 1d8+6
 -1 0 0 14
 7 7 1
@@ -96,7 +96,7 @@ A large timber wolf growls hungrily.
 ~
 Large and lean, he looks really really hungry.
 ~
-100 786432 0 A 3
+100 786432 0 A 1
 15 6 6 15d8+123 2d8+6
 -1 0 0 13
 7 7 1
@@ -221,7 +221,7 @@ A
 A
 19 3
 L
-30
+20
 #10453
 punch dagger steel bar~
 a needle of steel~
@@ -236,7 +236,7 @@ A
 A
 32 2
 L
-20
+30
 #10454
 priest cowl hood satin black~
 a hood of soft black material~
@@ -260,7 +260,7 @@ A slim tube of black rock lies innocently on its side.
 use~
 3 33554496 16385 2155872749
 0 0 0 0
-2 10000 100000
+2 100000 100000
 A
 24 -1
 A

@@ -1,3 +1,348 @@
+#MOBILES
+#2294
+golem iron~
+the iron golem~
+A large iron golem stands here.
+~
+He is large, and metallic.
+~
+2 0 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 30
+-1 -1 1
+S
+
+~
+F
+
+~
+#2295
+golem clay~
+the clay golem~
+A clay golem stands here
+~
+He is large, and ceramic.
+~
+2 0 0 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 30
+-1 -1 1
+S
+
+~
+F
+
+~
+#2296
+golem stone~
+the stone golem~
+A stone golem stands here
+~
+He looks large and granite like.
+~
+2 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 30
+-1 -1 1
+S
+
+~
+F
+
+~
+#2297
+spectre~
+the spectre~
+A spectre stands here, reaching out for you.
+~
+He looks sad.
+~
+35 32770 0 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 25
+-1 -1 1
+P
+ghoul
+S
+
+~
+F
+
+~
+#2298
+mummy akinra~
+the mummy~
+A mummy gasps in astonishment at your success thus far.
+~
+He looks like he wants to change your luck.
+~
+32806 1073741824 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 6000 110000 25
+-1 -1 1
+S
+
+~
+F
+
+~
+#2299
+golem statue stone akinra~
+the statue~
+A statue of Akinra stands here, and blocks your path.
+~
+He looks really mean.
+~
+34 0 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 30
+-1 -1 1
+S
+
+~
+F
+
+~
+#2300
+anubis~
+Anubis~
+Anubis sits in his throne, wearing a glowing key.
+~
+He has the body of a man, and the head of a jackal.
+~
+34 128 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 6000 110000 28
+6 6 1
+S
+
+~
+F
+
+~
+#2301
+mimic chest~
+the mimic~
+An ornate chest sits in the corner.
+~
+It looks well made.
+~
+2 4 0 A 0
+10 11 11 10d8+41 1d8+6
+-1 20000 5000 5
+-1 -1 1
+S
+
+~
+F
+
+~
+#2302
+rust monster~
+a rust monster~
+A rust monster squats here, eagerly eyeing your armor and weapons.
+~
+It looks hungry.
+~
+97 0 0 A 0
+10 11 11 10d8+41 1d8+6
+-1 2000 5000 13
+-1 -1 1
+P
+RustMonster
+S
+
+~
+F
+
+~
+#2303
+crocodile nile~
+the nile crocodile~
+The nile crocodile swallows the last of his rat appetizer.
+~
+I bet you're next!
+~
+96 0 0 A 0
+10 11 11 10d8+41 1d8+6
+-1 0 5000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#2304
+naga guardian~
+the guardian naga~
+The guardian naga slithers toward you to protect her lair.
+~
+You are intruders, and you must die.
+~
+66 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 8
+-1 -1 2
+S
+
+~
+F
+
+~
+#2305
+rat~
+the rabid rat~
+The rabid rat scurries towards you.  Its eyes glowing deep red.
+~
+They scurry into the shadows and attack en-masse.
+~
+96 32768 0 A 0
+2 19 19 2d5 1d4
+-1 0 200 46
+-1 -1 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#2294
+stone key~
+a stone key~
+a roughly hewn stone key lies in the dust here
+~
+~
+18 0 1 0
+0 0 0 0
+1 1000 -1
+#2295
+glowing key~
+a glowing key~
+a glowing key emits a strange light
+~
+~
+18 3 1 0
+0 0 0 0
+1 1000 -1
+#2296
+diamond key~
+a diamond key~
+a diamond studded key has been left here
+~
+~
+18 0 1 0
+0 0 0 0
+1 1000 -1
+#2297
+emerald key~
+an emerald key~
+a gold key inlaid with emeralds has been left here
+~
+~
+18 0 1 0
+0 0 0 0
+1 1000 -1
+#2298
+treasure~
+a huge treasure~
+your eyes fall upon a large mound of coins
+~
+~
+20 0 1 0
+30000 0 0 0
+1 30000 0
+#2299
+bracers defense~
+a pair of bracers~
+a well used pair of bracers has been left behind
+~
+~
+9 65 257 536870912
+25 25 0 0
+1 20000 20000
+A
+17 -40
+A
+18 -1
+#2300
+akinra medallion~
+the medallion of Akinra~
+the ancient medallion of Akinra has been removed from his neck
+~
+~
+9 65 5 536870912
+10 10 0 0
+1 25000 20000
+A
+12 50
+A
+4 -1
+#2301
+mercury boots~
+mercury's boots~
+a pair of winged boots lies here
+~
+~
+9 33554496 65 0
+1 1 0 0
+1 32000 32000
+A
+14 50
+A
+2 2
+#2302
+dagger slicing~
+a dagger of slicing~
+a deadly dagger has been left here
+~
+~
+5 0 24577 536870912
+0 2 10 11
+1 10000 10000
+A
+18 3
+A
+19 -3
+#2303
+coffin inner sarcophagus~
+the inner sarcophagus~
+a smaller duplicate of the outer sarcophagus lie here
+~
+~
+15 0 1 0
+400 15 2297 0
+24 50000 50000
+E
+coffin sarcophagus~
+Looking at Akinra's final resting place you see a small emerald lock.
+~
+#2304
+coffin outer sarcophagus~
+the outer sarcophagus~
+Resting here you see a huge coffin with the image of the great Akinra.
+~
+~
+15 0 0 0
+500 15 2296 0
+500 50000 1000
+E
+coffin sarcophagus~
+The beautiful design of this sarcophagus does not hide the small hidden diamond
+lock to your trained eye.
+~
+#2305
+sapphire bracelet~
+a sapphire bracelet~
+A sapphire bracelet sits here.
+~
+~
+8 64 4097 0
+0 0 0 0
+10 5000 5000
+A
+25 -2
 #ROOMS
 #2294
 The rope to the Pyramid~
@@ -815,360 +1160,86 @@ commit suicide!  You're dead.
 ~
 36 4 0
 S
-#MOBILES
-#2294
-golem iron~
-the iron golem~
-A large iron golem stands here.
-~
-He is large, and metallic.
-~
-2 0 0 A 1
-25 0 0 500 3d3+15
--1 5000 80000 30
-8 8 1
-#2295
-golem clay~
-the clay golem~
-A clay golem stands here
-~
-He is large, and ceramic.
-~
-2 0 0 A 0
-15 8 8 180 2d2+9
--1 3000 30000 30
-8 8 1
-#2296
-golem stone~
-the stone golem~
-A stone golem stands here
-~
-He looks large and granite like.
-~
-2 0 0 A 1
-20 4 4 320 3d3+12
--1 4000 55000 30
-8 8 1
-#2297
-spectre~
-the spectre~
-A spectre stands here, reaching out for you.
-~
-He looks sad.
-~
-35 32770 0 A 0
-15 8 8 180 2d2+9
--1 3000 30000 25
-8 8 1
-P
-ghoul
-#2298
-mummy akinra~
-the mummy~
-A mummy gasps in astonishment at your success thus far.
-~
-He looks like he wants to change your luck.
-~
-32806 1073741824 0 A 2
-30 -4 -4 720 4d4+18
--1 6000 110000 25
-8 8 1
-#2299
-golem statue stone akinra~
-the statue~
-A statue of Akinra stands here, and blocks your path.
-~
-He looks really mean.
-~
-34 0 0 A 1
-25 0 0 500 3d3+15
--1 5000 80000 30
-8 8 1
-#2300
-anubis~
-Anubis~
-Anubis sits in his throne, wearing a glowing key.
-~
-He has the body of a man, and the head of a jackal.
-~
-34 128 0 A 2
-30 -4 -4 720 4d4+18
--1 6000 110000 28
-6 6 1
-#2301
-mimic chest~
-the mimic~
-An ornate chest sits in the corner.
-~
-It looks well made.
-~
-2 4 0 A 0
-10 12 12 80 2d2+6
--1 20000 5000 5
-8 8 1
-#2302
-rust monster~
-a rust monster~
-A rust monster squats here, eagerly eyeing your armor and weapons.
-~
-It looks hungry.
-~
-97 0 0 A 0
-10 12 12 80 2d2+6
--1 2000 5000 13
-8 8 1
-P
-RustMonster
-#2303
-crocodile nile~
-the nile crocodile~
-The nile crocodile swallows the last of his rat appetizer.
-~
-I bet you're next!
-~
-96 0 0 A 0
-10 12 12 80 2d2+6
--1 0 5000 13
-8 8 1
-#2304
-naga guardian~
-the guardian naga~
-The guardian naga slithers toward you to protect her lair.
-~
-You are intruders, and you must die.
-~
-66 0 0 A 1
-20 4 4 320 3d3+12
--1 4000 55000 8
-8 8 2
-#2305
-rat~
-the rabid rat~
-The rabid rat scurries towards you.  Its eyes glowing deep red.
-~
-They scurry into the shadows and attack en-masse.
-~
-96 32768 0 A 0
-2 18 19 4 1d1+2
--1 0 200 46
-8 8 1
-#OBJECTS
-#2294
-stone key~
-a stone key~
-a roughly hewn stone key lies in the dust here
-~
-~
-18 0 1 0
-0 0 0 0
-1 1000 -1
-#2295
-glowing key~
-a glowing key~
-a glowing key emits a strange light
-~
-~
-18 3 1 0
-0 0 0 0
-1 1000 -1
-#2296
-diamond key~
-a diamond key~
-a diamond studded key has been left here
-~
-~
-18 0 1 0
-0 0 0 0
-1 1000 -1
-#2297
-emerald key~
-an emerald key~
-a gold key inlaid with emeralds has been left here
-~
-~
-18 0 1 0
-0 0 0 0
-1 1000 -1
-#2298
-treasure~
-a huge treasure~
-your eyes fall upon a large mound of coins
-~
-~
-20 0 1 0
-30000 0 0 0
-1 30000 0
-#2299
-bracers defense~
-a pair of bracers~
-a well used pair of bracers has been left behind
-~
-~
-9 65 257 536870912
-25 25 0 0
-1 20000 10000
-A
-17 -40
-A
-18 -1
-#2300
-akinra medallion~
-the medallion of Akinra~
-the ancient medallion of Akinra has been removed from his neck
-~
-~
-9 65 5 536870912
-10 10 0 0
-1 25000 20000
-A
-12 50
-A
-4 -1
-#2301
-mercury boots~
-mercury's boots~
-a pair of winged boots lies here
-~
-~
-9 33554496 65 0
-1 1 0 0
-1 32000 32000
-A
-14 50
-A
-2 2
-#2302
-dagger slicing~
-a dagger of slicing~
-a deadly dagger has been left here
-~
-~
-5 0 24577 536870912
-0 2 10 11
-1 10000 10000
-A
-18 3
-A
-19 -3
-#2303
-coffin inner sarcophagus~
-the inner sarcophagus~
-a smaller duplicate of the outer sarcophagus lie here
-~
-~
-15 0 1 0
-400 15 2297 0
-24 50000 1000
-E
-coffin sarcophagus~
-Looking at Akinra's final resting place you see a small emerald lock.
-~
-#2304
-coffin outer sarcophagus~
-the outer sarcophagus~
-Resting here you see a huge coffin with the image of the great Akinra.
-~
-~
-15 0 0 0
-500 15 2296 0
-500 50000 1000
-E
-coffin sarcophagus~
-The beautiful design of this sarcophagus does not hide the small hidden diamond
-lock to your trained eye.
-~
-#2305
-sapphire bracelet~
-a sapphire bracelet~
-A sapphire bracelet sits here.
-~
-~
-8 64 4097 0
-0 0 0 0
-10 550 200
-A
-25 -2
 #ZONE
 #1000
 The Pyramid~
-2349 52  2
-M 0 2294 5 2311               IRON GOLEM
-E 1 2297 1 17		EMERALD KEY
-M 0 2295 5 2310               CLAY GOLEM
-E 1 2296 1 17		DIAMOND KEY
-M 0 2296 5 2308               STONE GOLEM
-E 1 2294 1 17		STONE KEY
-M 0 2297 5 2325               SPECTER
-E 1 2305 0 14		SAPPHIRE BRACELET
-E 2 2301 0 8		MERCURY'S BOOTS
-E 3 2302 0 16		DAGGER OF SLICING
-M 0 2298 1 2295               MUMMY
-M 0 2299 2 2296               STATUE
-M 0 2300 1 2313                                   ANUBIS
-E 1 2295 1 3		GLOWING KEY
-M 0 2301 4 2302               MIMIC
-G 1 2298 0 		TREASURE
-M 0 2301 4 2302
-M 0 2301 4 2302
-M 0 2301 4 2302
-M 0 2302 4 2343               RUST MONSTER
-M 0 2302 4 2343
-M 0 2302 4 2343
-M 0 2302 4 2343
-M 0 2303 10 2338    NILE CROC
-M 0 2303 10 2338
-M 0 2303 10 2338
-M 0 2303 10 2338
-M 0 2303 10 2338
-M 0 2303 10 2338
-M 0 2303 10 2338
-M 0 2303 10 2338
-M 0 2303 10 2338
-M 0 2303 10 2338
-M 0 2303 10 2338
-M 0 2304 5 2316               GUARDIAN NAGA
-M 0 2304 5 2316
-M 0 2304 5 2316
-M 0 2304 5 2316
-M 0 2304 5 2316
-M 0 2305 20 2327    RATS
-M 0 2305 20 2327
-M 0 2305 20 2327
-M 0 2305 20 2327
-M 0 2305 20 2327
-M 0 2305 20 2327
-M 0 2305 20 2327
-M 0 2305 20 2327
-M 0 2305 20 2327
-M 0 2305 20 2327
-M 0 2305 20 2327
-M 0 2305 20 2327
-M 0 2305 20 2327
-M 0 2305 20 2327
-M 0 2305 20 2327
-M 0 2305 20 2327
-M 0 2305 20 2327
-M 0 2305 20 2327
-M 0 2305 20 2327
-M 0 2305 20 2327
-X 0 2304 2295
-O 0 2304 1 2295		OUTER COFFIN
-P 1 2303 0 2304		INNER COFFIN
-P 1 2299 999 2303		BRACERS
-P 2 2300 999 2303		MEDALLION
-D 0 2298 5 2          TO COFFIN
-D 0 2295 4 2
-D 0 2298 1 2           TO TREASURE ROOM
-D 0 2302 3 2
-D 0 2308 2 1           TO STONE GOLEM
-D 0 2309 0 1
-D 0 2310 0 1          TO CLAY GOLEM
-D 0 2309 2 1
-D 0 2311 2 1          TO IRON GOLEM
-D 0 2312 0 1
-D 0 2313 0 2           TO ANUBIS
-D 0 2312 2 2
-D 0 2328 4 2           TO MAZE
-D 0 2314 5 2
+2349 52 2
+M 0     2294     5     2311    IRON GOLEM
+E 1     2297     1     17    EMERALD KEY
+M 0     2295     5     2310    CLAY GOLEM
+E 1     2296     1     17    DIAMOND KEY
+M 0     2296     5     2308    STONE GOLEM
+E 1     2294     1     17    STONE KEY
+M 0     2297     5     2325    SPECTER
+E 1     2305     0     14    SAPPHIRE BRACELET
+E 2     2301     0     8    MERCURY'S BOOTS
+E 3     2302     0     16    DAGGER OF SLICING
+M 0     2298     1     2295    MUMMY
+M 0     2299     2     2296    STATUE
+M 0     2300     1     2313    ANUBIS
+E 1     2295     1     3    GLOWING KEY
+M 0     2301     4     2302    MIMIC
+G 1     2298     0          TREASURE
+M 0     2301     4     2302
+M 0     2301     4     2302
+M 0     2301     4     2302
+M 0     2302     4     2343    RUST MONSTER
+M 0     2302     4     2343
+M 0     2302     4     2343
+M 0     2302     4     2343
+M 0     2303     10     2338    NILE CROC
+M 0     2303     10     2338
+M 0     2303     10     2338
+M 0     2303     10     2338
+M 0     2303     10     2338
+M 0     2303     10     2338
+M 0     2303     10     2338
+M 0     2303     10     2338
+M 0     2303     10     2338
+M 0     2303     10     2338
+M 0     2303     10     2338
+M 0     2304     5     2316    GUARDIAN NAGA
+M 0     2304     5     2316
+M 0     2304     5     2316
+M 0     2304     5     2316
+M 0     2304     5     2316
+M 0     2305     20     2327    RATS
+M 0     2305     20     2327
+M 0     2305     20     2327
+M 0     2305     20     2327
+M 0     2305     20     2327
+M 0     2305     20     2327
+M 0     2305     20     2327
+M 0     2305     20     2327
+M 0     2305     20     2327
+M 0     2305     20     2327
+M 0     2305     20     2327
+M 0     2305     20     2327
+M 0     2305     20     2327
+M 0     2305     20     2327
+M 0     2305     20     2327
+M 0     2305     20     2327
+M 0     2305     20     2327
+M 0     2305     20     2327
+M 0     2305     20     2327
+M 0     2305     20     2327
+X 0     2304     2295
+O 0     2304     1     2295    OUTER COFFIN
+P 1     2303     0     2304    INNER COFFIN
+P 1     2299     999     2303    BRACERS
+P 2     2300     999     2303    MEDALLION
+D 0     2298     5     2    TO COFFIN
+D 0     2295     4     2
+D 0     2298     1     2    TO TREASURE ROOM
+D 0     2302     3     2
+D 0     2308     2     1    TO STONE GOLEM
+D 0     2309     0     1
+D 0     2310     0     1    TO CLAY GOLEM
+D 0     2309     2     1
+D 0     2311     2     1    TO IRON GOLEM
+D 0     2312     0     1
+D 0     2313     0     2    TO ANUBIS
+D 0     2312     2     2
+D 0     2328     4     2    TO MAZE
+D 0     2314     5     2
 S
-#SHOPS

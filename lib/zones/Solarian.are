@@ -2,18 +2,25 @@
 #30800
 solarian guard~
 The Solarian Guard~
-A Solarian Guard stands here, carefully checking credentials.~
+A Solarian Guard stands here, carefully checking credentials.
+~
   Tall, handsome, and drop-deadly, you sure don't think you want to fight
 this guy just to get out of some lousy rose garden.
 ~
-65562 33554564 1000 A 5
-75 -54 -54 75d8+3960 8d8+39
+65562 33554564 1000 A 6
+75 -20 -20 75d8+3960 8d8+39
 0 0
 7 7 4 0 526336 0
 P
 blocker clan north solarian
 P
 generic_paladin
+S
+
+~
+F
+
+~
 #30801
 solarian banfiz mage caster~
 Banfiz~
@@ -24,13 +31,19 @@ the hauned look in his eyes you feel certain he has an evil twin
 somewhere in the realms.
 ~
 2 0 1000 A 4
-50 -29 -29 50d8+1721 5d8+28
+50 -20 -20 50d8+1721 5d8+28
 20000 0
 7 7 1
 P
 generic_mage
 P
 caster_for_hire
+S
+
+~
+F
+
+~
 #30802
 solarian bartender~
 the bartender~
@@ -40,13 +53,19 @@ A swarthy bartender is here.
 about him, you feel it best if you didn't cause much of a scene tonight.
 ~
 2 0 1000 A 4
-50 -29 -29 50d8+1721 5d8+28
+50 -20 -20 50d8+1721 5d8+28
 10000 0
 7 7 1
 P
 shop_keeper
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #30803
 solarian cleric caster~
 a cleric~
@@ -66,6 +85,12 @@ P
 caster_for_hire
 P
 generic_cleric
+S
+
+~
+F
+
+~
 #30804
 solarian receptionist brother henry~
 Brother Henry~
@@ -80,10 +105,17 @@ most patient and helpful chap.
 6 6 1
 P
 receptionist -limited 25
+S
+
+~
+F
+
+~
 #30805
 solarian guard~
 The Solarian Guard~
-A Solarian Guard stands here, carefully checking credentials.~
+A Solarian Guard stands here, carefully checking credentials.
+~
   Tall, handsome, and drop-deadly, you sure don't think you want to fight
 this guy just to get out of some lousy rose garden.
 ~
@@ -95,6 +127,12 @@ P
 blocker clan up solarian
 P
 generic_paladin
+S
+
+~
+F
+
+~
 #30806
 solarian talan shopkeeper~
 Talan~
@@ -111,6 +149,12 @@ P
 generic_mage
 P
 shop_keeper
+S
+
+~
+F
+
+~
 #30807
 solarian repair man~
 The Solarian repair man~
@@ -120,7 +164,7 @@ A man dressed in light garbs stands here, tinkering.
 armor.
 ~
 67 0 1000 A 4
-50 -29 -29 50d8+1721 5d8+28
+50 -20 -20 50d8+1721 5d8+28
 3214 1000000
 7 7 1
 P
@@ -128,7 +172,11 @@ RepairGuy
 P
 generic_warrior
 S
-Do you have anything you need repaired?~
+Do you have anything you need repaired?
+~
+F
+
+~
 #OBJECTS
 #30800
 solarian key tiny~

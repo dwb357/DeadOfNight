@@ -1,3 +1,523 @@
+#MOBILES
+#2756
+mud monster mudmonster~
+The horrifying mudmonster~
+A horrifying mudmonster is slowly evolving from the mud...
+~
+It sure looks like something out of a horror movie.  It strongly
+resembles a huge figure made up from mud alone, and it sure looks like it
+had human  flesh for breakfast and is strongly intent on having the same
+for dinner.
+~
+64 0 -250 A 1
+12 9 9 12d8+70 2d8+3
+-1 0 15000 5
+5 5 0
+S
+
+~
+F
+
+~
+#2757
+bat~
+the small bat~
+The small fierce-looking bat is hanging from the ceiling, obviously sleeping.
+~
+You have never in your entire life seen such a mean looking small
+creature, though it looks rather peaceful, hanging there, sleeping.  The
+thought of  arousing this cruel creature doesn't appeal to you.
+~
+96 0 -500 A 0
+1 20 20 1d4 1d3
+-1 0 100 46
+4 4 0
+S
+
+~
+F
+
+~
+#2758
+rat~
+The great sewer rat~
+The huge and hungry looking sewer rat sits here.
+~
+It is large, and very hungry looking.
+~
+96 0 -1000 L 0
+2 19 19 2d5 1d4
+-1 0 200 46
+-1 -1 1
+The huge rat squeaks and scurries about.
+~
+You hear a strange scurrying and squeaking nearby.
+~
+S
+The huge rat squeaks and scurries about.
+~
+F
+You hear a strange scurrying and squeaking nearby.
+~
+#2759
+spider~
+The small spider~
+The small hairy spider.
+~
+It's got a lot of legs.
+~
+96 0 -700 A 0
+1 20 20 1d4 1d3
+-1 0 100 9
+-1 -1 1
+S
+
+~
+F
+
+~
+#2760
+beetle~
+a giant earth beetle~
+A giant mean looking earth beetle is here.
+~
+It's got quite a few legs.
+~
+64 0 -300 A 0
+2 19 19 2d5 1d4
+-1 0 200 9
+4 4 1
+S
+
+~
+F
+
+~
+#2761
+maggot~
+a maggot~
+A giant maggot.
+~
+You wonder just how many corpse this thing ate to get so big.
+~
+64 0 300 A 0
+1 20 20 1d4 1d3
+-1 0 100 9
+-1 -1 1
+S
+
+~
+F
+
+~
+#2762
+snake~
+The slithering snake~
+The snake slithers towards you.
+~
+It flicks its tongue at you, scenting the air.
+~
+96 0 -500 A 0
+2 19 19 2d5 1d4
+-1 0 200 8
+-1 -1 1
+P
+snake
+S
+
+~
+F
+
+~
+#2763
+red dragon~
+the red dragon~
+The Red fierce-looking dragon stares at you angrily.
+~
+The red dragon stares at you, angrily, as he wakes when you arrives.  He
+says "Oh, human YOU woke me up... Hsssss", as he moves closer, "Can one
+NEVER sleep in peace... Hsssss".
+~
+4194338 0 -1000 A 1
+15 6 6 15d8+123 2d8+6
+-1 15000 30000 24
+-1 -1 1
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#2764
+sea hag~
+the sea hag~
+The sea hag is swimming around here.
+~
+The sea hag is so ghastly looking that you feel the deepest fear.  Big
+yellow eyes and sharp teeth.  Its ears are very big, and it has small
+sharp horns.  This type of monster is one of the greatest haters of
+beauty.
+~
+65 8 -800 A 1
+14 7 7 14d8+104 2d8+5
+2800 25000
+-1 -1 2
+P
+generic_mage
+S
+
+~
+F
+
+~
+#2765
+guardian naga~
+the guardian naga~
+The guardian naga looks kindly at you.
+~
+The naga are a snake-liked creature.  She is covered in green-gold scale
+with silvery triangles along her back.  Her eyes are golden.  She noticed
+that you looked at her, and she says "Watch out. This way leads to some
+evil creatures".
+~
+3 0 700 A 1
+12 9 9 12d8+70 2d8+3
+-1 2400 15000 8
+-1 -1 2
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#2766
+scaled basilisk~
+the scaled basilisk~
+The scaled basilisk crawls towards you slowly.
+~
+The basilisk is a reptilian monster.  It has eight legs, and a strong
+toothy jaws.  It is dull brown with yellowish underbelly.  Its eyes are
+glowing pale green.
+~
+64 0 -250 A 1
+13 8 8 13d8+86 2d8+4
+-1 0 20000 8
+-1 -1 1
+S
+
+~
+F
+
+~
+#2767
+lemure blob~
+the lemure blob~
+The lemure blob slithers terribly precisely towards you for an attack!
+~
+This looks like a vaguely human blob.  Big black yellow eyes, and a mouth
+going a little bit out from the face.  The lemure does not look
+interested in you at all, but anyway it attacks.  It looks like its mind
+has been burned out.
+~
+96 0 -500 A 0
+5 16 16 20 1d8+1
+-1 0 500 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#2768
+jones cruncher ettin~
+Jones "the cruncher" Ettin~
+Jones is standing here glaring at you.
+~
+At the first sight you thought Jones was an Orc, but when he came closer
+you saw his second head.  He wears an animal skin dress, filthy and moth
+eaten.  Jones really stinks.
+~
+68 0 -480 A 0
+10 11 11 10d8+41 1d8+6
+-1 2000 5000 20
+5 5 1
+S
+
+~
+F
+
+~
+#2769
+harold mouse killer ettin~
+Harold "the mouse killer" Ettin~
+Harold is standing here looking confused at you.
+~
+When you look at Harold, you feel pity.  His dress are really poor, and
+the one of his heads hangs down.  At the rope around his stomach hang
+dead mice and rats.  He does not smell good.
+~
+68 0 200 A 0
+10 11 11 10d8+41 1d8+6
+-1 2000 5000 20
+5 5 1
+S
+
+~
+F
+
+~
+#2770
+master mind mindflayer~
+the master mindflayer~
+The master mindflayer is here, looking at you with an evil look.
+~
+It's a seven foot tall humanoid dressed in a purple cloak, and swinging a
+black and purple rod above its head as if it was going to attack you any
+moment now.  In the middle of its head are four tentacles with sharp
+points.
+~
+101 1073741824 -800 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 34
+-1 -1 1
+P
+generic_psi
+S
+
+~
+F
+
+~
+#2771
+senior mind mindflayer~
+the senior mindflayer~
+The senior mindflayer walks around here, looking for something useful.
+~
+This is a horrifying monster indeed, 6'6" high.  Dressed in purple and
+black, and carrying a large mace in its hand.  In the center of its head
+are four large tentacles with very sharp points.
+~
+69 1073741824 -600 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 34
+-1 -1 1
+P
+generic_psi
+S
+
+~
+F
+
+~
+#2772
+junior mind mindflayer~
+the junior mindflayer~
+The junior mindflayer is here, watching you carefully from the corner.
+~
+This mindflayer is six foot high.  It has a small mace in its belt, and
+is dressed in purple and black cloth.  It has four small tentacles in the 
+center of its head.
+~
+69 1073741824 -350 A 0
+10 11 11 10d8+41 1d8+6
+-1 2000 5000 34
+-1 -1 1
+P
+generic_psi
+S
+
+~
+F
+
+~
+#2773
+wererat rat were~
+the ugly wererat~
+an ugly wererat is here, looking at you with a strange flick in his eyes.
+~
+The wererat is about four foot tall.  It looks very much like rat, except
+that it is standing.
+~
+96 32772 -700 A 0
+3 18 18 3d6 1d6
+-1 0 300 5
+-1 -1 1
+S
+
+~
+F
+
+~
+#2774
+rat gigantic~
+the gigantic rat~
+There is a gigantic rat here, looking at you with a hungry look.
+~
+The gigantic rat is about ten foot long from head to tail and has claws
+the size of your head looking very nasty.
+~
+34 0 -800 A 0
+4 17 17 13 1d8+0
+-1 0 400 46
+-1 -1 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#2756
+potion remove poison white~
+a white potion~
+A small white potion rests here.
+~
+~
+10 64 16385 0
+12 43 -1 -1
+1 1800 950
+#2757
+potion healing silver~
+a silver potion~
+A small silver vial rests here.
+~
+~
+10 64 16385 0
+12 83 -1 -1
+1 3300 500
+#2758
+ring silver~
+a glinting ring of silver~
+A lovely silver ring has been left here.
+~
+~
+1 64 65539 0
+0 0 10 0
+1 10000 10000
+A
+17 -10
+A
+18 2
+#2759
+rod devil~
+the devil rod~
+The mysterious devil rod lies on the floor.
+~
+~
+5 64 8193 0
+0 2 6 3
+6 16000 6000
+A
+18 2
+A
+1 -1
+#2760
+mace large~
+the large mace~
+A large mace lies here.
+~
+~
+5 64 8193 0
+0 1 6 7
+10 1000 200
+A
+19 2
+#2761
+mace small~
+the small mace~
+a small mace has been left here.
+~
+crush~
+5 64 8193 0
+0 1 6 7
+6 600 100
+A
+19 1
+#2762
+cloak purple~
+a purple cloak~
+A purple cloak lies on the floor.
+~
+~
+12 64 5 0
+0 0 0 0
+5 5000 2500
+A
+25 -1
+A
+17 -10
+#2763
+potion neon blue~
+an neon blue potion~
+A neon blue potion stands on the floor.
+~
+~
+10 64 1 0
+14 6 -1 -1
+4 100 200
+#2764
+key black~
+a black key~
+A black key has been left on the floor.
+~
+~
+18 0 1 0
+0 0 0 0
+2 10 -1
+#2765
+skull white~
+a strange white skull~
+A strange white skull lies on the floor looking at you.
+~
+~
+9 192 17 0
+1 1 0 0
+30 0 2500
+A
+2 -4
+#2766
+stick small light~
+a small stick~
+A small stick lies here.
+~
+~
+1 0 81921 0
+0 0 -1 0
+2 200 200
+#2767
+boots muddy~
+a pair of muddy boots~
+A pair of muddy boots has been dropped here.
+~
+~
+9 64 65 73
+10 10 0 0
+3 1000 500
+#2768
+treasure coins~
+a huge treasure~
+There is a huge treasure here, looking very valuable.
+~
+~
+-1 0 1 0
+6000 0 0 0
+0 0 0
+#2769
+sword short~
+a short sword~
+There lies a short sword.
+~
+~
+5 0 8193 0
+0 1 6 11
+4 80 10
+A
+40 1
 #ROOMS
 #2800
 The muddy sewer~
@@ -3976,526 +4496,122 @@ D3
 ~
 0 -1 2975
 S
-#MOBILES
-#2756
-mud monster mudmonster~
-The horrifying mudmonster~
-A horrifying mudmonster is slowly evolving from the mud...
-~
-It sure looks like something out of a horror movie.  It strongly resembles
-a huge figure made up from mud alone, and it sure looks like it had human 
-flesh for breakfast and is strongly intent on having the same for dinner.
-~
-64 0 -250 A 0
-12 10 11 116 2d2+8
--1 0 15000 5
-5 5 0
-#2757
-bat~
-the small bat~
-The small fierce-looking bat is hanging from the ceiling, obviously sleeping.
-~
-You have never in your entire life seen such a mean looking small creature,
-though it looks rather peaceful, hanging there, sleeping.  The thought of 
-arousing this cruel creature doesn't appeal to you.
-~
-96 0 -500 A 0
-1 19 20 1 1d1+1
--1 0 100 46
-4 4 0
-#2758
-rat~
-The great sewer rat~
-The huge and hungry looking sewer rat sits here.
-~
-It is large, and very hungry looking.
-~
-96 0 -1000 L 1
-2 18 19 4 1d1+2
--1 0 200 46
-8 8 1
-The huge rat squeaks and scurries about.
-~
-You hear a strange scurrying and squeaking nearby.
-~
-#2759
-spider~
-The small spider~
-The small hairy spider.
-~
-It's got a lot of legs.
-~
-96 0 -700 A 0
-1 19 20 1 1d1+1
--1 0 100 9
-8 8 1
-#2760
-beetle~
-a giant earth beetle~
-A giant mean looking earth beetle is here.
-~
-It's got quite a few legs.
-~
-64 0 -300 A 0
-2 18 19 4 1d1+2
--1 0 200 9
-4 4 1
-#2761
-maggot~
-a maggot~
-A giant maggot.
-~
-You wonder just how many corpse this thing ate to get so big.
-~
-64 0 300 A 0
-1 19 20 1 1d1+1
--1 0 100 9
-8 8 1
-#2762
-snake~
-The slithering snake~
-The snake slithers towards you.
-~
-It flicks its tongue at you, scenting the air.
-~
-96 0 -500 A 0
-2 18 19 4 1d1+2
--1 0 200 8
-8 8 1
-P
-snake
-#2763
-red dragon~
-the red dragon~
-The Red fierce-looking dragon stares at you angrily.
-~
-The red dragon stares at you, angrily, as he wakes when you arrives.  He
-says "Oh, human YOU woke me up... Hsssss", as he moves closer, "Can one
-NEVER sleep in peace... Hsssss".
-~
-4194338 0 -1000 A 0
-15 8 8 180 2d2+9
--1 15000 30000 24
-8 8 1
-P
-BreathWeapon
-#2764
-sea hag~
-the sea hag~
-The sea hag is swimming around here.
-~
-The sea hag is so ghastly looking that you feel the deepest fear.  Big
-yellow eyes and sharp teeth.  Its ears are very big, and it has small sharp
-horns.  This type of monster is one of the greatest haters of beauty.
-~
-65 8 -800 A 0
-14 8 9 157 2d2+9
-2800 25000
-8 8 2
-P
-generic_mage
-#2765
-guardian naga~
-the guardian naga~
-The guardian naga looks kindly at you.
-~
-The naga are a snake-liked creature.  She is covered in green-gold scale
-with silvery triangles along her back.  Her eyes are golden.  She noticed
-that you looked at her, and she says "Watch out. This way leads to some
-evil creatures".
-~
-3 0 700 A 0
-12 10 11 116 2d2+8
--1 2400 15000 8
-8 8 2
-P
-generic_cleric
-#2766
-scaled basilisk~
-the scaled basilisk~
-The scaled basilisk crawls towards you slowly.
-~
-The basilisk is a reptilian monster.  It has eight legs, and a strong
-toothy jaws.  It is dull brown with yellowish underbelly.  Its eyes are
-glowing pale green.
-~
-64 0 -250 A 0
-13 9 10 136 2d2+8
--1 0 20000 8
-8 8 1
-#2767
-lemure blob~
-the lemure blob~
-The lemure blob slithers terribly precisely towards you for an attack!
-~
-This looks like a vaguely human blob.  Big black yellow eyes, and a mouth
-going a little bit out from the face.  The lemure does not look interested
-in you at all, but anyway it attacks.  It looks like its mind has been
-burned out.
-~
-96 0 -500 A 0
-5 16 16 20 1d1+3
--1 0 500 13
-8 8 1
-#2768
-jones cruncher ettin~
-Jones "the cruncher" Ettin~
-Jones is standing here glaring at you.
-~
-At the first sight you thought Jones was an Orc, but when he came closer
-you saw his second head.  He wears an animal skin dress, filthy and moth
-eaten.  Jones really stinks.
-~
-68 0 -480 A 0
-10 12 12 80 2d2+6
--1 2000 5000 20
-5 5 1
-#2769
-harold mouse killer ettin~
-Harold "the mouse killer" Ettin~
-Harold is standing here looking confused at you.
-~
-When you look at Harold, you feel pity.  His dress are really poor,
-and the one of his heads hangs down.  At the rope around his stomach
-hang dead mice and rats.  He does not smell good.
-~
-68 0 200 A 0
-10 12 12 80 2d2+6
--1 2000 5000 20
-5 5 1
-#2770
-master mind mindflayer~
-the master mindflayer~
-The master mindflayer is here, looking at you with an evil look.
-~
-It's a seven foot tall humanoid dressed in a purple cloak, and swinging a
-black and purple rod above its head as if it was going to attack you any
-moment now.  In the middle of its head are four tentacles with sharp points.
-~
-101 1073741824 -800 A 0
-20 4 4 320 3d3+12
--1 4000 55000 34
-8 8 1
-P
-generic_psi
-#2771
-senior mind mindflayer~
-the senior mindflayer~
-The senior mindflayer walks around here, looking for something useful.
-~
-This is a horrifying monster indeed, 6'6" high.  Dressed in purple and black,
-and carrying a large mace in its hand.  In the center of its head are four large
-tentacles with very sharp points.
-~
-69 1073741824 -600 A 0
-15 8 8 180 2d2+9
--1 3000 30000 34
-8 8 1
-P
-generic_psi
-#2772
-junior mind mindflayer~
-the junior mindflayer~
-The junior mindflayer is here, watching you carefully from the corner.
-~
-This mindflayer is six foot high.  It has a small mace in its belt, and is
-dressed in purple and black cloth.  It has four small tentacles in the 
-center of its head.
-~
-69 1073741824 -350 A 0
-10 12 12 80 2d2+6
--1 2000 5000 34
-8 8 1
-P
-generic_psi
-#2773
-wererat rat were~
-the ugly wererat~
-an ugly wererat is here, looking at you with a strange flick in his eyes.
-~
-The wererat is about four foot tall.  It looks very much like rat, except
-that it is standing.
-~
-96 32772 -700 A 0
-3 17 18 8 1d1+2
--1 0 300 5
-8 8 1
-#2774
-rat gigantic~
-the gigantic rat~
-There is a gigantic rat here, looking at you with a hungry look.
-~
-The gigantic rat is about ten foot long from head to tail and has claws
-the size of your head looking very nasty.
-~
-34 0 -800 A 0
-4 16 17 13 1d1+3
--1 0 400 46
-8 8 1
-#OBJECTS
-#2756
-potion remove poison white~
-a white potion~
-A small white potion rests here.
-~
-~
-10 64 16385 0
-12 43 -1 -1
-1 1800 950
-#2757
-potion healing silver~
-a silver potion~
-A small silver vial rests here.
-~
-~
-10 64 16385 0
-12 83 -1 -1
-1 3300 500
-#2758
-ring silver~
-a glinting ring of silver~
-A lovely silver ring has been left here.
-~
-~
-1 64 65539 0
-0 0 10 0
-1 10000 3000
-A
-17 -10
-A
-18 2
-#2759
-rod devil~
-the devil rod~
-The mysterious devil rod lies on the floor.
-~
-~
-5 64 8193 0
-0 2 6 3
-6 16000 6000
-A
-18 2
-A
-1 -1
-#2760
-mace large~
-the large mace~
-A large mace lies here.
-~
-~
-5 64 8193 0
-0 1 6 7
-10 1000 200
-A
-19 2
-#2761
-mace small~
-the small mace~
-a small mace has been left here.
-~
-crush~
-5 64 8193 0
-0 1 6 7
-6 600 100
-A
-19 1
-#2762
-cloak purple~
-a purple cloak~
-A purple cloak lies on the floor.
-~
-~
-12 64 5 0
-0 0 0 0
-5 5000 2500
-A
-25 -1
-A
-17 -10
-#2763
-potion neon blue~
-an neon blue potion~
-A neon blue potion stands on the floor.
-~
-~
-10 64 1 0
-14 6 -1 -1
-4 100 200
-#2764
-key black~
-a black key~
-A black key has been left on the floor.
-~
-~
-18 0 1 0
-0 0 0 0
-2 10 -1
-#2765
-skull white~
-a strange white skull~
-A strange white skull lies on the floor looking at you.
-~
-~
-9 192 17 0
-1 1 0 0
-30 0 2500
-A
-2 -4
-#2766
-stick small light~
-a small stick~
-A small stick lies here.
-~
-~
-1 0 81921 0
-0 0 -1 0
-2 200 200
-#2767
-boots muddy~
-a pair of muddy boots~
-A pair of muddy boots has been dropped here.
-~
-~
-9 64 65 73
-10 10 0 0
-3 1000 500
-#2768
-treasure coins~
-a huge treasure~
-There is a huge treasure here, looking very valuable.
-~
-~
-20 0 1 0
-6000 0 0 0
-0 0 0
-#2769
-sword short~
-a short sword~
-There lies a short sword.
-~
-~
-5 0 8193 0
-0 1 6 11
-4 80 10
-A
-40 1
 #ZONE
 #1300
 Sewers & Maze~
 2999 35 2
-M 0 2757 9 2833            The mean bat
-M 0 2757 9 2821            The mean bat
-M 0 2757 9 2803            The mean bat
-M 0 2757 9 2803            The mean bat
-M 0 2758 3 2840             The Sewer Rat
-M 0 2758 3 2826             The Sewer Rat
-M 0 2759 8 2832           The Small Hairy Spider
-M 0 2759 8 2832           The Small Hairy Spider
-M 0 2759 8 2832           The Small Hairy Spider
-M 0 2759 8 2830           The Small Hairy Spider
-M 0 2759 8 2830           The Small Hairy Spider
-M 0 2759 8 2841           The Small Hairy Spider
-M 0 2760 3 2863            The Earth Beetle
-G 1 2756 0
-M 0 2761 7 2873            The Giant Maggot
-M 0 2761 7 2873            The Giant Maggot
-M 0 2761 7 2883            The Giant Maggot
-M 0 2758 7 2865             The Sewer Rat
-M 0 2756 3 2864            The Horrifying Mudmonster
-M 0 2756 3 2864            The Horrifying Mudmonster
-G 1 2757 0 		Healing potionCarried
-M 0 2762 7 2874            The slithering snake
-M 0 2762 7 2883            The slithering snake
-M 0 2762 7 2883            The slithering snake
-D 0 2877 5 1
-D 0 2922 4 1
-D 0 2890 3 2
-D 0 2890 2 1
-D 0 2891 0 1
-D 0 2897 0 1
-M 0 2770 1 2890
-E 1 2759 4 16
-E 2 2762 4 3
-G 3 2764 1
-X 0 2763 2889
-O 0 2763 6 2889
-X 0 2768 2889
-O 0 2768 0 2889
-M 0 2771 1 2892
-E 1 2760 4 16
-M 0 2772 2 2894
-G 1 2757 100
-E 2 2761 8 16
-M 0 2772 2 2896
-G 1 2757 100
-E 2 2761 8 16
-X 0 2765 2895
-O 0 2765 4 2895
-X 0 2766 2900
-O 0 2766 20 2900
-X 0 2766 2907
-O 0 2766 20 2907
-X 0 2766 2916
-O 0 2766 20 2916
-X 0 2767 2903
-O 0 2767 4 2903
-M 0 2773 10 2903
-E 1 2769 16 16
-M 0 2773 10 2902
-E 1 2769 16 16
-M 0 2773 10 2904
-E 1 2769 16 16
-M 0 2773 10 2906
-E 1 2769 16 16
-M 0 2773 10 2908
-E 1 2769 16 16
-M 0 2773 10 2910
-E 1 2769 16 16
-M 0 2773 10 2912
-G 1 2757 100
-E 2 2769 16 16
-M 0 2773 10 2914
-E 1 2769 16 16
-M 0 2773 10 2919
-E 1 2769 16 16
-M 0 2773 10 2919
-E 1 2769 16 16
-M 0 2774 1 2920
-D 0 2922 4 1
-D 0 2877 5 1
-M 0 2758 5 2927
-E 1 2758 0 2
-M 0 2758 5 2927
-M 0 2756 8 2928
-G 1 2757 100
-G 2 2757 100
-M 0 2756 8 2928
-M 0 2756 8 2923
-M 0 2756 8 2923
-G 1 2757 100
-M 0 2756 8 2922
-D 0 2877 5 1
-D 0 2922 4 1
-D 0 2946 0 1
-D 0 2947 2 1
-D 0 2949 1 1
-D 0 2952 3 1
-D 0 2955 1 1
-D 0 2956 3 1
-D 0 2936 2 1
-D 0 2937 0 1
-D 0 2935 2 1
-D 0 2936 0 1
-M 0 2763 1 2959          Load The Red Dragon
-G 1 2757 100 		Healing potion Carried
-M 0 2764 2 2975          Load The Sea Hag
-G 1 2757 100 		Healing potion Carried
-M 0 2765 2 2966          Load The Good Guardian Naga
-M 0 2766 3 2970          Load The Basilisk
-G 1 2757 100 		Healing potion Carried
-M 0 2767 6 2937          Load The Lemure Blob
-M 0 2768 1 2950          Load Jones
-G 1 2757 100 		Healing potion Carried
-M 0 2769 1 2955          Load Herald
+M 0     2757     9     2833    The mean bat
+M 0     2757     9     2821    The mean bat
+M 0     2757     9     2803    The mean bat
+M 0     2757     9     2803    The mean bat
+M 0     2758     3     2840    The Sewer Rat
+M 0     2758     3     2826    The Sewer Rat
+M 0     2759     8     2832    The Small Hairy Spider
+M 0     2759     8     2832    The Small Hairy Spider
+M 0     2759     8     2832    The Small Hairy Spider
+M 0     2759     8     2830    The Small Hairy Spider
+M 0     2759     8     2830    The Small Hairy Spider
+M 0     2759     8     2841    The Small Hairy Spider
+M 0     2760     3     2863    The Earth Beetle
+G 1     2756     0
+M 0     2761     7     2873    The Giant Maggot
+M 0     2761     7     2873    The Giant Maggot
+M 0     2761     7     2883    The Giant Maggot
+M 0     2758     7     2865    The Sewer Rat
+M 0     2756     3     2864    The Horrifying Mudmonster
+M 0     2756     3     2864    The Horrifying Mudmonster
+G 1     2757     0          Healing potionCarried
+M 0     2762     7     2874    The slithering snake
+M 0     2762     7     2883    The slithering snake
+M 0     2762     7     2883    The slithering snake
+D 0     2877     5     1
+D 0     2922     4     1
+D 0     2890     3     2
+D 0     2890     2     1
+D 0     2891     0     1
+D 0     2897     0     1
+M 0     2770     1     2890
+E 1     2759     4     16
+E 2     2762     4     3
+G 3     2764     1
+X 0     2763     2889
+O 0     2763     6     2889
+X 0     2768     2889
+O 0     2768     0     2889
+M 0     2771     1     2892
+E 1     2760     4     16
+M 0     2772     2     2894
+G 1     2757     100
+E 2     2761     8     16
+M 0     2772     2     2896
+G 1     2757     100
+E 2     2761     8     16
+X 0     2765     2895
+O 0     2765     4     2895
+X 0     2766     2900
+O 0     2766     20     2900
+X 0     2766     2907
+O 0     2766     20     2907
+X 0     2766     2916
+O 0     2766     20     2916
+X 0     2767     2903
+O 0     2767     4     2903
+M 0     2773     10     2903
+E 1     2769     16     16
+M 0     2773     10     2902
+E 1     2769     16     16
+M 0     2773     10     2904
+E 1     2769     16     16
+M 0     2773     10     2906
+E 1     2769     16     16
+M 0     2773     10     2908
+E 1     2769     16     16
+M 0     2773     10     2910
+E 1     2769     16     16
+M 0     2773     10     2912
+G 1     2757     100
+E 2     2769     16     16
+M 0     2773     10     2914
+E 1     2769     16     16
+M 0     2773     10     2919
+E 1     2769     16     16
+M 0     2773     10     2919
+E 1     2769     16     16
+M 0     2774     1     2920
+D 0     2922     4     1
+D 0     2877     5     1
+M 0     2758     5     2927
+E 1     2758     0     2
+M 0     2758     5     2927
+M 0     2756     8     2928
+G 1     2757     100
+G 2     2757     100
+M 0     2756     8     2928
+M 0     2756     8     2923
+M 0     2756     8     2923
+G 1     2757     100
+M 0     2756     8     2922
+D 0     2877     5     1
+D 0     2922     4     1
+D 0     2946     0     1
+D 0     2947     2     1
+D 0     2949     1     1
+D 0     2952     3     1
+D 0     2955     1     1
+D 0     2956     3     1
+D 0     2936     2     1
+D 0     2937     0     1
+D 0     2935     2     1
+D 0     2936     0     1
+M 0     2763     1     2959    Load The Red Dragon
+G 1     2757     100          Healing potion Carried
+M 0     2764     2     2975    Load The Sea Hag
+G 1     2757     100          Healing potion Carried
+M 0     2765     2     2966    Load The Good Guardian Naga
+M 0     2766     3     2970    Load The Basilisk
+G 1     2757     100          Healing potion Carried
+M 0     2767     6     2937    Load The Lemure Blob
+M 0     2768     1     2950    Load Jones
+G 1     2757     100          Healing potion Carried
+M 0     2769     1     2955    Load Herald
 S
-#SHOPS

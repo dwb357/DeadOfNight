@@ -2,43 +2,73 @@
 #10390
 orthrus hound dog~
 a  two headed orthrus~
-Orthrus watches you warily.~
-This is a huge hound with two heads.~
-6 262144 -450 A 1
+Orthrus watches you warily.
+~
+This is a huge hound with two heads.
+~
+6 262144 -450 A 0
 3 18 18 3d6 1d6
 -1 0 0 13
 7 7 0
+S
+
+~
+F
+
+~
 #10391
 scylla dog monster~
 the scylla~
-A huge six headed dog monster is here.~
-The Scylla is a huge dog-monster.  She has 6 heads, twelve feet, and 18 rows of teeth.~
+A huge six headed dog monster is here.
+~
+The Scylla is a huge dog-monster.  She has 6 heads, twelve feet, and 18
+rows of teeth.
+~
 4194370 0 -500 A 0
 7 14 14 7d8+10 1d8+3
 -1 0 0 13
 7 7 5 793600 0 0
 S
-The Scylla yelps like a frightened puppy.~
+The Scylla yelps like a frightened puppy.
+~
 F
-You hear something that sounds like the yelp of a frightened puppy.~
+You hear something that sounds like the yelp of a frightened puppy.
+~
 #10392
 aloeid man huge~
 the aloeid~
-A huge man is standing here.~
-The Aloeid is a huge giant with thick, ugly, grayish skin.~
+A huge man is standing here.
+~
+The Aloeid is a huge giant with thick, ugly, grayish skin.
+~
 4194368 0 -300 A 0
-3 18 17 3d6 1d6
+3 18 18 3d6 1d6
 -1 0 0 20
 7 7 4 32 0 0
+S
+
+~
+F
+
+~
 #10393
 stymphalian bird~
 a stymphalian bird~
-a stymphalian bird is here watching you with round dark eyes.~
-This bird is the size of a crane.  Its beak, claws, and wings are made of metal.~
+a stymphalian bird is here watching you with round dark eyes.
+~
+This bird is the size of a crane.  Its beak, claws, and wings are made of
+metal.
+~
 64 2048 -450 A 0
 5 16 16 2d5 1d8+1
 -1 0 0 10
 7 7 3 384 0 4
+S
+
+~
+F
+
+~
 #OBJECTS
 #10390
 metal beak~
@@ -54,7 +84,8 @@ L
 #10391
 dog head amulet~
 a dog head amulet~
-a dog head amulet on a chain is laying here.~
+a dog head amulet on a chain is laying here.
+~
 use~
 11 0 5 2147483648
 0 0 0 0
@@ -66,7 +97,8 @@ L
 #10392
 gold feather~
 a golden feather~
-a delicate gold feather is here.~
+a delicate gold feather is here.
+~
 use~
 8 0 278529 0
 0 0 0 0

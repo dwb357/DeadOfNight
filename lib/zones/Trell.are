@@ -7,7 +7,7 @@ A crystalline praying mantis stands here.
 A crystalline figure, sparkling in the light.
 ~
 65602 33851424 0 A 2
-30 -9 -9 30d8+588 5d5+17
+30 -9 -9 30d8+588 3d8+17
 -1 4000 0 9
 7 7 3 0 269572 0
 S
@@ -23,7 +23,7 @@ A worker is here.
 ~
 A crystalline entity is here.
 ~
-64 786432 0 A 1
+64 786432 0 A 2
 25 -4 -4 25d8+396 3d8+12
 -1 6000 0 18
 7 7 3 0 269572 0

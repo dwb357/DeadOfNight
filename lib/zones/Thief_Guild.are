@@ -28,7 +28,7 @@ A gorgeous woman dressed in very little.  Several long stips of silk wind
 about her body.  They move sinously as she moves.
 ~
 320 0 -500 A 1
-20 1 1 20d1+280 2d4+11
+20 1 1 20d8+241 2d8+11
 5000 0
 7 7 2
 P
@@ -94,7 +94,7 @@ use~
 A
 2 2
 A
-32 5
+32 6
 L
 15
 #ROOMS

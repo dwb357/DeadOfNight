@@ -1,6 +1,6 @@
 #ROOMS
 #31001
-Inland Sea Road West of Midgaard~
+Inland Sea Road ~
   You stand on the great road on the west side of Midgaard.  To the north
 are forested hills, while to the south lies the great inland sea.
 ~
@@ -146,8 +146,8 @@ D3
 0 0 31010
 S
 #31010
-TBD: Seaside~
-  You stand in the soon to be thriving shipping port of Seaside.
+Plains Road~
+To the west you see what looks like the beginnings of a sea port.
 ~
 0 0 1
 D1

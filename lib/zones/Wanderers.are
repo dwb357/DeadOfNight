@@ -55,13 +55,11 @@ D0
 ~
 0 0 30751
 S
-#MOBILES
-#OBJECTS
 #ZONE
 #1
 Wanderers~
 30774 10 2
-* wanderers
-D 0 30751 3 1		; close entrance inside
-* All Done, All Through
+*                      wanderers
+D 0     30751     3     1    ; close entrance inside
+*                      All Done, All Through
 S

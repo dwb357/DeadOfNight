@@ -1,3 +1,357 @@
+#MOBILES
+#5200
+skull bearer~
+a skull bearer~
+A skull bearer is here doing many acts of evil.
+~
+This creature may have been human once but has been so twisted by its
+evil doings that is no longer resembles any normal creature
+~
+38 0 -1000 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 25
+-1 -1 1
+S
+
+~
+F
+
+~
+#5201
+skull bearer jailer~
+the skull bearer jailer~
+The jailer of the skull bearers stands here abusing his prisoners.
+~
+The jailer has had a horrible life. The only way he can make his life
+look good is to make others miserable. This is a creature who really
+enjoys his job...
+~
+38 0 -1000 L 2
+30 -9 -9 30d8+588 3d8+17
+-1 6000 110000 25
+-1 -1 1
+The jailer cracks his whip across the back of a prisoner. OUCH!!!
+~
+You hear the crack of a whip followed by a scream of pain.
+~
+S
+The jailer cracks his whip across the back of a prisoner. OUCH!!!
+~
+F
+You hear the crack of a whip followed by a scream of pain.
+~
+#5202
+skull bearer wanderer~
+a skull bearer~
+A skull bearer wanders around here looking for evil things to do.
+~
+The skull bearer might have been human once, but he has been so twisted
+by his evil deeds that he is human no longer.
+~
+100 0 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 25
+-1 -1 1
+S
+
+~
+F
+
+~
+#5203
+prisoner paramor~
+a prisoner~
+A prisoner runs around here trying to escape.
+~
+This poor man has been to hell and back. You feel very sorry for him,
+maybe you should put him out of his misery.
+~
+64 0 -349 A 0
+10 11 11 10d8+41 1d8+6
+10 5000
+6 6 1
+S
+
+~
+F
+
+~
+#5204
+druid guard paramor~
+a druid guard~
+A druid guardsman stands here keeping a silent watch.
+~
+The druid guardsman looks very dignified standing here in his grey robes.
+He doesn't look at all like the person you'd want to be messing with.
+~
+3 33554432 0 A 3
+35 -14 -14 35d8+816 4d8+17
+7000 160000
+-1 -1 1
+P
+generic_druid
+S
+
+~
+F
+
+~
+#5205
+druid librarian paramor~
+a druid librarian~
+A druid librarian quietly searches for a missing tome.
+~
+This frail old man looks rather weak.  For all his weakness though he
+could show you a thing or two about fighting, and would probably beat you
+in a one on one fight.
+~
+65 33554432 0 A 2
+30 -9 -9 30d8+588 3d8+17
+6000 110000
+-1 -1 1
+P
+generic_druid
+S
+
+~
+F
+
+~
+#5206
+mystic guard druid~
+a mystic druid guard~
+A mystic druid guard stands watch over the keep here.
+~
+This man looks to be really powerful, not muscular.  His eyes betray a
+hidden power that he commands.  He looks like he would be a formidable
+opponent.
+~
+3 33554560 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+16000 220000
+-1 -1 1
+P
+generic_druid
+S
+
+~
+F
+
+~
+#5207
+allanon paramor~
+Allanon~
+Allanon stands before you, druid fire crackling from his fingertips.
+~
+A formidable man, all of seven feet all, with raven hair and beard to
+match. His piercing blue eyes look right through you.  This is not a man
+to be taken lightly.
+~
+3 33554560 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 500000
+-1 -1 1
+P
+generic_druid
+S
+
+~
+F
+
+~
+#5208
+wolf grey~
+the large, grey wolf~
+A large, grey wolf is here, glaring hungrily at you.
+~
+The large, grey wolf eyes you with interest while licking its lips.
+~
+96 0 -150 A 0
+3 18 18 3d6 1d6
+-1 0 300 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#5200
+dungeon key~
+an ugly iron key~
+A large simple looking iron key has been carelessly left here.
+~
+~
+18 0 16385 0
+8700 0 0 0
+1 1 -1
+#5201
+tower key~
+a mithril key~
+A key made of the finest mithril has been left here.
+~
+~
+18 3 16385 0
+8701 0 0 0
+1 50 -1
+#5202
+stiehl dagger~
+the Stiehl~
+A wicked looking silvery blade emiting an aura of evil is lying here.
+~
+~
+5 33554433 24577 2147483747
+0 2 10 1
+6 48000 48000
+A
+32 5
+A
+40 3
+#5203
+sword shanara~
+the Sword of Shanara~
+A golden sword has been embedded in a block of stone
+~
+~
+5 33554499 24577 1073741897
+0 5 5 3
+12 80000 80000
+A
+40 3
+A
+29 33554432
+#5204
+sword skull bearer~
+a sword of the Skull Bearers~
+An Evil looking blade bearing the mark of the skull has been dropped
+here
+~
+~
+5 130 8193 2147483747
+0 2 8 5
+12 10000 5000
+A
+18 1
+A
+19 2
+#5205
+cloak skull bearer~
+a cloak of The Skull Bearers~
+A black cloak with a red skull emblazoned on it has been discarded here
+~
+~
+9 0 1029 2684354560
+5 5 0 0
+2 5000 5000
+A
+17 -25
+#5206
+helm skull bearers~
+a Skull Bearer's helm~
+A helm bearing the symbol of The Skull has fallen to the ground here
+~
+~
+9 0 17 2684354659
+12 12 0 0
+6 4000 3000
+A
+19 2
+#5207
+robe druid~
+a Druid's robe~
+A worn grey robe has been been left lying on the floor
+~
+~
+9 1 9 1073741836
+10 10 0 0
+3 7500 10000
+A
+25 -1
+A
+40 1
+#5208
+druid staff~
+a druidic staff~
+A wooden staff carved with mystic runes lies here
+~
+~
+5 259 8193 1073741836
+0 3 7 4
+8 50000 50000
+A
+12 25
+#5209
+druid ring~
+a Druid's ring~
+A ring of silver with gold runes is barely visible in the dust here
+~
+~
+9 3 3 1073741836
+5 5 0 0
+1 15000 15000
+A
+17 -30
+A
+25 -2
+#5210
+druid history tome~
+the book of druid history~
+A heavy leatherbound tome with mystic runes on it has been left here
+~
+~
+8 33554817 16385 12
+0 0 0 0
+7 75000 75000
+A
+18 2
+A
+19 1
+A
+13 15
+A
+4 1
+#5211
+druid flame~
+a small blue flame~
+A small blue flame burns cooly on the ground
+~
+~
+1 33620160 81921 1073741836
+0 0 -1 0
+1 12000 12000
+A
+40 1
+A
+5 1
+A
+4 1
+#5212
+jailers whip bull~
+a black bull whip~
+A black coil of leather has been left behind
+~
+~
+5 33554624 8193 2147483658
+0 3 7 2
+6 35000 35000
+A
+40 3
+#5213
+uniform prisoners~
+a prisoners uniform~
+A pile of rags lies in the corner
+~
+~
+9 33554560 9 0
+1 1 0 0
+1 25000 25000
+A
+17 10
+A
+40 -5
+A
+25 5
 #ROOMS
 #5200
 Path to Paramor~
@@ -941,477 +1295,170 @@ The fact is you still die...
 ~
 51 772 0 0
 S
-#MOBILES
-#5200
-skull bearer~
-a skull bearer~
-A skull bearer is here doing many acts of evil.
-~
-This creature may have been human once but has been so twisted by its evil
-doings that is no longer resembles any normal creature
-~
-38 0 -1000 A 1
-20 4 4 320 3d3+12
--1 4000 55000 25
-8 8 1
-#5201
-skull bearer jailer~
-the skull bearer jailer~
-The jailer of the skull bearers stands here abusing his prisoners.
-~
-The jailer has had a horrible life. The only way he can make his life look
-good is to make others miserable. This is a creature who really enjoys his
-job...
-~
-38 0 -1000 L 3
-30 -4 -4 720 4d4+18
--1 6000 110000 25
-8 8 1
-The jailer cracks his whip across the back of a prisoner. OUCH!!!
-~
-You hear the crack of a whip followed by a scream of pain.
-~
-S
-The jailer cracks his whip across the back of a prisoner. OUCH!!!
-~
-F
-You hear the crack of a whip followed by a scream of pain.
-~
-#5202
-skull bearer wanderer~
-a skull bearer~
-A skull bearer wanders around here looking for evil things to do.
-~
-The skull bearer might have been human once, but he has been so twisted by
-his evil deeds that he is human no longer.
-~
-100 0 -1000 A 1
-25 0 0 500 3d3+15
--1 5000 80000 25
-8 8 1
-#5203
-prisoner paramor~
-a prisoner~
-A prisoner runs around here trying to escape.
-~
-This poor man has been to hell and back. You feel very sorry for him, maybe
-you should put him out of his misery.
-~
-64 0 -349 A 0
-10 12 12 80 2d2+6
-10 5000
-6 6 1
-#5204
-druid guard paramor~
-a druid guard~
-A druid guardsman stands here keeping a silent watch.
-~
-The druid guardsman looks very dignified standing here in his grey robes.
-He doesn't look at all like the person you'd want to be messing with.
-~
-3 33554432 0 A 0
-35 -8 -8 980 4d4+21
-7000 160000
-8 8 1
-P
-generic_druid
-#5205
-druid librarian paramor~
-a druid librarian~
-A druid librarian quietly searches for a missing tome.
-~
-This frail old man looks rather weak.  For all his weakness though he could
-show you a thing or two about fighting, and would probably beat you in a
-one on one fight.
-~
-65 33554432 0 A 0
-30 -4 -4 720 4d4+18
-6000 110000
-8 8 1
-P
-generic_druid
-#5206
-mystic guard druid~
-a mystic druid guard~
-A mystic druid guard stands watch over the keep here.
-~
-This man looks to be really powerful, not muscular.  His eyes betray a
-hidden power that he commands.  He looks like he would be a formidable
-opponent.
-~
-3 33554560 0 A 0
-40 -12 -12 1280 5d5+24
-16000 220000
-8 8 1
-P
-generic_druid
-#5207
-allanon paramor~
-Allanon~
-Allanon stands before you, druid fire crackling from his fingertips.
-~
-A formidable man, all of seven feet all, with raven hair and beard to match.
-His piercing blue eyes look right through you.  This is not a man to be taken
-lightly.
-~
-3 33554560 1000 A 0
-50 -20 -20 2000 6d6+30
-10000 500000
-8 8 1
-P
-generic_druid
-#5208
-wolf grey~
-the large, grey wolf~
-A large, grey wolf is here, glaring hungrily at you.
-~
-The large, grey wolf eyes you with interest while licking its lips.
-~
-96 0 -150 A 0
-3 17 18 8 1d1+2
--1 0 300 13
-8 8 1
-#OBJECTS
-#5200
-dungeon key~
-an ugly iron key~
-A large simple looking iron key has been carelessly left here.
-~
-~
-18 0 16385 0
-8700 0 0 0
-1 1 -1
-#5201
-tower key~
-a mithril key~
-A key made of the finest mithril has been left here.
-~
-~
-18 3 16385 0
-8701 0 0 0
-1 50 -1
-#5202
-stiehl dagger~
-the Stiehl~
-A wicked looking silvery blade emiting an aura of evil is lying here.
-~
-~
-5 33554433 24577 2147483747
-0 2 10 1
-6 20000 48000
-A
-32 5
-A
-40 3
-#5203
-sword shanara~
-the Sword of Shanara~
-A golden sword has been embedded in a block of stone
-~
-~
-5 33554499 24577 1073741897
-0 5 5 3
-12 80000 72000
-A
-40 3
-A
-29 33554432
-#5204
-sword skull bearer~
-a sword of the Skull Bearers~
-An Evil looking blade bearing the mark of the skull has been dropped
-here
-~
-~
-5 130 8193 2147483747
-0 2 8 5
-12 10000 5000
-A
-18 1
-A
-19 2
-#5205
-cloak skull bearer~
-a cloak of The Skull Bearers~
-A black cloak with a red skull emblazoned on it has been discarded here
-~
-~
-9 0 1029 2684354560
-5 5 0 0
-2 5000 5000
-A
-17 -25
-#5206
-helm skull bearers~
-a Skull Bearer's helm~
-A helm bearing the symbol of The Skull has fallen to the ground here
-~
-~
-9 0 17 2684354659
-12 12 0 0
-6 4000 3000
-A
-19 2
-#5207
-robe druid~
-a Druid's robe~
-A worn grey robe has been been left lying on the floor
-~
-~
-9 1 9 1073741836
-10 10 0 0
-3 7500 10000
-A
-25 -1
-A
-40 1
-#5208
-druid staff~
-a druidic staff~
-A wooden staff carved with mystic runes lies here
-~
-~
-5 259 8193 1073741836
-0 3 7 4
-8 50000 15000
-A
-12 25
-#5209
-druid ring~
-a Druid's ring~
-A ring of silver with gold runes is barely visible in the dust here
-~
-~
-9 3 3 1073741836
-5 5 0 0
-1 15000 3000
-A
-17 -30
-A
-25 -2
-#5210
-druid history tome~
-the book of druid history~
-A heavy leatherbound tome with mystic runes on it has been left here
-~
-~
-8 33554817 16385 12
-0 0 0 0
-7 750000 65000
-A
-18 2
-A
-19 1
-A
-13 15
-A
-4 1
-#5211
-druid flame~
-a small blue flame~
-A small blue flame burns cooly on the ground
-~
-~
-1 65728 81921 1073741836
-0 0 -1 0
-1 12000 5500
-A
-40 1
-A
-5 1
-A
-4 1
-#5212
-jailers whip bull~
-a black bull whip~
-A black coil of leather has been left behind
-~
-~
-5 33554624 8193 2147483658
-0 3 7 2
-6 35000 35000
-A
-40 3
-#5213
-uniform prisoners~
-a prisoners uniform~
-A pile of rags lies in the corner
-~
-~
-9 128 9 0
-1 1 0 0
-1 0 0
-A
-17 10
-A
-40 -5
-A
-25 5
 #ZONE
 #1475
 Paramor Druids~
-5299 63  2
-M 0 5208 15 5204   ; the large, grey wolf
-M 0 5208 15 5204   ; the large, grey wolf
-M 0 5208 15 5204   ; the large, grey wolf
-M 0 5208 15 5204   ; the large, grey wolf
-M 0 5208 15 5204   ; the large, grey wolf
-M 0 5208 15 5208   ; the large, grey wolf
-M 0 5208 15 5208   ; the large, grey wolf
-M 0 5208 15 5208   ; the large, grey wolf
-M 0 5208 15 5208   ; the large, grey wolf
-M 0 5208 15 5208   ; the large, grey wolf
-M 0 5208 15 5208   ; the large, grey wolf
-M 0 5208 15 5208   ; the large, grey wolf
-M 0 5208 15 5208   ; the large, grey wolf
-M 0 5208 15 5208   ; the large, grey wolf
-M 0 5208 15 5208   ; the large, grey wolf
-D 0 5208 1 1   ; The End of the Tunnel
-D 0 5209 3 1   ; Secret Passage Into the Keep
-D 0 5213 0 1   ; Passage Under Paramor
-D 0 5214 2 1   ; Walkway Over the Furnace
-D 0 5215 1 1   ; Walkway Over the Furnace
-D 0 5216 1 0   ; The Room Gets Hotter
-D 0 5219 2 0   ; The Room Gets Hotter
-D 0 5221 0 1   ; Passage Under Paramor
-D 0 5221 3 1   ; Passage Under Paramor
-D 0 5222 1 1   ; The Secret Staircase
-D 0 5222 2 1   ; The Secret Staircase
-M 0 5202 4 5224   ; A Skull Bearer
-E 1 5206 0 6		; A Skull Bearer's helm
-E 2 5205 0 12		; a cloak of The Skull Bearers
-E 3 5204 0 16		; A sword of the Skull Bearers
-M 0 5202 4 5224   ; A Skull Bearer
-E 1 5206 0 6		; A Skull Bearer's helm
-E 2 5205 0 12		; a cloak of The Skull Bearers
-E 3 5204 0 16		; A sword of the Skull Bearers
-M 0 5200 4 5225   ; A Skull Bearer
-E 1 5206 0 6		; A Skull Bearer's helm
-E 2 5205 0 12		; a cloak of The Skull Bearers
-E 3 5204 0 16		; A sword of the Skull Bearers
-M 0 5200 4 5225   ; A Skull Bearer
-E 1 5206 0 6		; A Skull Bearer's helm
-E 2 5205 0 12		; a cloak of The Skull Bearers
-E 3 5204 0 16		; A sword of the Skull Bearers
-D 0 5225 1 2   ; The Dungeon of Paramor
-D 0 5225 3 2   ; The Dungeon of Paramor
-M 0 5203 5 5226   ; A prisoner
-E 1 5213 5 5		; a prisoners uniform
-D 0 5226 1 2   ; A Small Cell
-M 0 5203 5 5227   ; A prisoner
-E 1 5213 5 5		; a prisoners uniform
-D 0 5227 3 2   ; A Small Cell
-M 0 5202 4 5228   ; A Skull Bearer
-E 1 5206 0 6		; A Skull Bearer's helm
-E 2 5205 0 12		; a cloak of The Skull Bearers
-E 3 5204 0 16		; A sword of the Skull Bearers
-M 0 5202 1 5228   ; A Skull Bearer
-E 1 5206 0 6		; A Skull Bearer's helm
-E 2 5205 0 12		; a cloak of The Skull Bearers
-E 3 5204 0 16		; A sword of the Skull Bearers
-M 0 5201 1 5229   ; The Skull Bearer Jailer
-E 1 5206 0 6		; A Skull Bearer's helm
-E 2 5205 0 12		; a cloak of The Skull Bearers
-E 3 5212 0 16		; A black bull whip
-E 4 5200 1 17		; an ugly iron key
-M 0 5200 4 5229   ; A Skull Bearer
-E 1 5206 0 6		; A Skull Bearer's helm
-E 2 5205 0 12		; a cloak of The Skull Bearers
-E 3 5204 0 16		; A sword of the Skull Bearers
-M 0 5200 4 5229   ; A Skull Bearer
-E 1 5206 0 6		; A Skull Bearer's helm
-E 2 5205 0 12		; a cloak of The Skull Bearers
-E 3 5204 0 16		; A sword of the Skull Bearers
-D 0 5229 0 2   ; The Dungeon of Paramor
-D 0 5229 1 2   ; The Dungeon of Paramor
-D 0 5229 3 2   ; The Dungeon of Paramor
-M 0 5203 5 5230   ; A prisoner
-E 1 5213 5 5		; a prisoners uniform
-D 0 5230 1 2   ; A Small Cell
-D 0 5230 3 1   ; A Small Cell
-M 0 5203 5 5231   ; A prisoner
-E 1 5213 5 5		; a prisoners uniform
-D 0 5231 3 2   ; A Small Cell
-M 0 5203 5 5232   ; A prisoner
-E 1 5213 5 5		; a prisoners uniform
-D 0 5232 2 2   ; A Small Cell
-D 0 5234 0 2   ; The Gate to Paramor
-M 0 5204 5 5235   ; A druid guard
-E 1 5209 0 2		; a Druid's ring
-E 2 5207 0 5		; A Druid's robe
-E 3 5208 9 16		; A druidic staff
-M 0 5204 5 5235   ; A druid guard
-E 1 5209 0 2		; a Druid's ring
-E 2 5207 0 5		; A Druid's robe
-E 3 5208 9 16		; A druidic staff
-D 0 5235 0 1   ; The Library Antechamber
-D 0 5235 1 2   ; The Library Antechamber
-D 0 5235 2 2   ; The Library Antechamber
-M 0 5205 4 5236   ; A Druid Librarian
-E 1 5209 0 2		; a Druid's ring
-E 2 5207 0 5		; A Druid's robe
-D 0 5236 2 1   ; The Druid's Library
-M 0 5204 5 5237   ; A druid guard
-E 1 5209 0 2		; a Druid's ring
-E 2 5207 0 5		; A Druid's robe
-E 3 5208 9 16		; A druidic staff
-M 0 5205 4 5237   ; A Druid Librarian
-E 1 5209 0 2		; a Druid's ring
-E 2 5207 0 5		; A Druid's robe
-D 0 5237 3 1   ; The Druid's Library
-D 0 5238 1 1   ; The Secret Staircase
-M 0 5204 5 5239   ; A druid guard
-E 1 5209 0 2		; a Druid's ring
-E 2 5207 0 5		; A Druid's robe
-E 3 5208 9 16		; A druidic staff
-M 0 5205 4 5239   ; A Druid Librarian
-E 1 5209 0 2		; a Druid's ring
-E 2 5207 0 5		; A Druid's robe
-D 0 5239 2 2   ; The Druid's Library
-D 0 5240 0 2   ; Base of the Tower
-D 0 5241 2 1   ; Bottom of the Stairway
-M 0 5204 5 5242   ; A druid guard
-E 1 5209 0 2		; a Druid's ring
-E 2 5207 0 5		; A Druid's robe
-E 3 5208 9 16		; A druidic staff
-M 0 5205 4 5242   ; A Druid Librarian
-E 1 5209 0 2		; a Druid's ring
-E 2 5207 0 5		; A Druid's robe
-D 0 5242 0 1   ; The Druid's Library
-D 0 5243 3 2   ; Base of the Tower
-D 0 5244 0 2   ; A Landing in the Tower
-M 0 5206 4 5245   ; A Mystic Druid Guard
-E 1 5209 0 2		; a Druid's ring
-E 2 5207 0 5		; A Druid's robe
-E 3 5208 9 16		; A druidic staff
-M 0 5206 4 5245   ; A Mystic Druid Guard
-E 1 5209 0 2		; a Druid's ring
-E 2 5207 0 5		; A Druid's robe
-E 3 5208 9 16		; A druidic staff
-D 0 5245 0 1   ; End of the Hallway
-D 0 5245 2 2   ; End of the Hallway
-D 0 5246 2 1   ; Top of the Secret Staircase
-D 0 5247 4 1   ; A Hallway Over the Library
-D 0 5248 0 2   ; A Landing in the Tower
-M 0 5206 4 5249   ; A Mystic Druid Guard
-E 1 5209 0 2		; a Druid's ring
-E 2 5207 0 5		; A Druid's robe
-E 3 5208 9 16		; A druidic staff
-M 0 5206 4 5249   ; A Mystic Druid Guard
-E 1 5209 0 2		; a Druid's ring
-E 2 5207 0 5		; A Druid's robe
-E 3 5208 9 16		; A druidic staff
-D 0 5249 2 2   ; End of the Hallway
-X 0 5203 5251
-O 0 5203 0 5251		; The Sword of Shanara
-X 0 5202 5252
-O 0 5202 0 5252		; Stiehl
-M 0 5207 1 5253   ; Allanon
-G 1 5201 1 		; a mithril key
-E 2 5211 0 0		; A small blue flame
-E 3 5209 0 2		; a Druid's ring
-E 4 5207 0 5		; A Druid's robe
-E 5 5210 0 17		; The book of druid history
-D 0 5253 5 1   ; The Secret Library of the Druids
+5299 63 2
+M 0     5208     15     5204    ; the large, grey wolf
+M 0     5208     15     5204    ; the large, grey wolf
+M 0     5208     15     5204    ; the large, grey wolf
+M 0     5208     15     5204    ; the large, grey wolf
+M 0     5208     15     5204    ; the large, grey wolf
+M 0     5208     15     5208    ; the large, grey wolf
+M 0     5208     15     5208    ; the large, grey wolf
+M 0     5208     15     5208    ; the large, grey wolf
+M 0     5208     15     5208    ; the large, grey wolf
+M 0     5208     15     5208    ; the large, grey wolf
+M 0     5208     15     5208    ; the large, grey wolf
+M 0     5208     15     5208    ; the large, grey wolf
+M 0     5208     15     5208    ; the large, grey wolf
+M 0     5208     15     5208    ; the large, grey wolf
+M 0     5208     15     5208    ; the large, grey wolf
+D 0     5208     1     1    ; The End of the Tunnel
+D 0     5209     3     1    ; Secret Passage Into the Keep
+D 0     5213     0     1    ; Passage Under Paramor
+D 0     5214     2     1    ; Walkway Over the Furnace
+D 0     5215     1     1    ; Walkway Over the Furnace
+D 0     5216     1     0    ; The Room Gets Hotter
+D 0     5219     2     0    ; The Room Gets Hotter
+D 0     5221     0     1    ; Passage Under Paramor
+D 0     5221     3     1    ; Passage Under Paramor
+D 0     5222     1     1    ; The Secret Staircase
+D 0     5222     2     1    ; The Secret Staircase
+M 0     5202     4     5224    ; A Skull Bearer
+E 1     5206     0     6    ; A Skull Bearer's helm
+E 2     5205     0     12    ; a cloak of The Skull Bearers
+E 3     5204     0     16    ; A sword of the Skull Bearers
+M 0     5202     4     5224    ; A Skull Bearer
+E 1     5206     0     6    ; A Skull Bearer's helm
+E 2     5205     0     12    ; a cloak of The Skull Bearers
+E 3     5204     0     16    ; A sword of the Skull Bearers
+M 0     5200     4     5225    ; A Skull Bearer
+E 1     5206     0     6    ; A Skull Bearer's helm
+E 2     5205     0     12    ; a cloak of The Skull Bearers
+E 3     5204     0     16    ; A sword of the Skull Bearers
+M 0     5200     4     5225    ; A Skull Bearer
+E 1     5206     0     6    ; A Skull Bearer's helm
+E 2     5205     0     12    ; a cloak of The Skull Bearers
+E 3     5204     0     16    ; A sword of the Skull Bearers
+D 0     5225     1     2    ; The Dungeon of Paramor
+D 0     5225     3     2    ; The Dungeon of Paramor
+M 0     5203     5     5226    ; A prisoner
+E 1     5213     5     5    ; a prisoners uniform
+D 0     5226     1     2    ; A Small Cell
+M 0     5203     5     5227    ; A prisoner
+E 1     5213     5     5    ; a prisoners uniform
+D 0     5227     3     2    ; A Small Cell
+M 0     5202     4     5228    ; A Skull Bearer
+E 1     5206     0     6    ; A Skull Bearer's helm
+E 2     5205     0     12    ; a cloak of The Skull Bearers
+E 3     5204     0     16    ; A sword of the Skull Bearers
+M 0     5202     1     5228    ; A Skull Bearer
+E 1     5206     0     6    ; A Skull Bearer's helm
+E 2     5205     0     12    ; a cloak of The Skull Bearers
+E 3     5204     0     16    ; A sword of the Skull Bearers
+M 0     5201     1     5229    ; The Skull Bearer Jailer
+E 1     5206     0     6    ; A Skull Bearer's helm
+E 2     5205     0     12    ; a cloak of The Skull Bearers
+E 3     5212     0     16    ; A black bull whip
+E 4     5200     1     17    ; an ugly iron key
+M 0     5200     4     5229    ; A Skull Bearer
+E 1     5206     0     6    ; A Skull Bearer's helm
+E 2     5205     0     12    ; a cloak of The Skull Bearers
+E 3     5204     0     16    ; A sword of the Skull Bearers
+M 0     5200     4     5229    ; A Skull Bearer
+E 1     5206     0     6    ; A Skull Bearer's helm
+E 2     5205     0     12    ; a cloak of The Skull Bearers
+E 3     5204     0     16    ; A sword of the Skull Bearers
+D 0     5229     0     2    ; The Dungeon of Paramor
+D 0     5229     1     2    ; The Dungeon of Paramor
+D 0     5229     3     2    ; The Dungeon of Paramor
+M 0     5203     5     5230    ; A prisoner
+E 1     5213     5     5    ; a prisoners uniform
+D 0     5230     1     2    ; A Small Cell
+D 0     5230     3     1    ; A Small Cell
+M 0     5203     5     5231    ; A prisoner
+E 1     5213     5     5    ; a prisoners uniform
+D 0     5231     3     2    ; A Small Cell
+M 0     5203     5     5232    ; A prisoner
+E 1     5213     5     5    ; a prisoners uniform
+D 0     5232     2     2    ; A Small Cell
+D 0     5234     0     2    ; The Gate to Paramor
+M 0     5204     5     5235    ; A druid guard
+E 1     5209     0     2    ; a Druid's ring
+E 2     5207     0     5    ; A Druid's robe
+E 3     5208     9     16    ; A druidic staff
+M 0     5204     5     5235    ; A druid guard
+E 1     5209     0     2    ; a Druid's ring
+E 2     5207     0     5    ; A Druid's robe
+E 3     5208     9     16    ; A druidic staff
+D 0     5235     0     1    ; The Library Antechamber
+D 0     5235     1     2    ; The Library Antechamber
+D 0     5235     2     2    ; The Library Antechamber
+M 0     5205     4     5236    ; A Druid Librarian
+E 1     5209     0     2    ; a Druid's ring
+E 2     5207     0     5    ; A Druid's robe
+D 0     5236     2     1    ; The Druid's Library
+M 0     5204     5     5237    ; A druid guard
+E 1     5209     0     2    ; a Druid's ring
+E 2     5207     0     5    ; A Druid's robe
+E 3     5208     9     16    ; A druidic staff
+M 0     5205     4     5237    ; A Druid Librarian
+E 1     5209     0     2    ; a Druid's ring
+E 2     5207     0     5    ; A Druid's robe
+D 0     5237     3     1    ; The Druid's Library
+D 0     5238     1     1    ; The Secret Staircase
+M 0     5204     5     5239    ; A druid guard
+E 1     5209     0     2    ; a Druid's ring
+E 2     5207     0     5    ; A Druid's robe
+E 3     5208     9     16    ; A druidic staff
+M 0     5205     4     5239    ; A Druid Librarian
+E 1     5209     0     2    ; a Druid's ring
+E 2     5207     0     5    ; A Druid's robe
+D 0     5239     2     2    ; The Druid's Library
+D 0     5240     0     2    ; Base of the Tower
+D 0     5241     2     1    ; Bottom of the Stairway
+M 0     5204     5     5242    ; A druid guard
+E 1     5209     0     2    ; a Druid's ring
+E 2     5207     0     5    ; A Druid's robe
+E 3     5208     9     16    ; A druidic staff
+M 0     5205     4     5242    ; A Druid Librarian
+E 1     5209     0     2    ; a Druid's ring
+E 2     5207     0     5    ; A Druid's robe
+D 0     5242     0     1    ; The Druid's Library
+D 0     5243     3     2    ; Base of the Tower
+D 0     5244     0     2    ; A Landing in the Tower
+M 0     5206     4     5245    ; A Mystic Druid Guard
+E 1     5209     0     2    ; a Druid's ring
+E 2     5207     0     5    ; A Druid's robe
+E 3     5208     9     16    ; A druidic staff
+M 0     5206     4     5245    ; A Mystic Druid Guard
+E 1     5209     0     2    ; a Druid's ring
+E 2     5207     0     5    ; A Druid's robe
+E 3     5208     9     16    ; A druidic staff
+D 0     5245     0     1    ; End of the Hallway
+D 0     5245     2     2    ; End of the Hallway
+D 0     5246     2     1    ; Top of the Secret Staircase
+D 0     5247     4     1    ; A Hallway Over the Library
+D 0     5248     0     2    ; A Landing in the Tower
+M 0     5206     4     5249    ; A Mystic Druid Guard
+E 1     5209     0     2    ; a Druid's ring
+E 2     5207     0     5    ; A Druid's robe
+E 3     5208     9     16    ; A druidic staff
+M 0     5206     4     5249    ; A Mystic Druid Guard
+E 1     5209     0     2    ; a Druid's ring
+E 2     5207     0     5    ; A Druid's robe
+E 3     5208     9     16    ; A druidic staff
+D 0     5249     2     2    ; End of the Hallway
+X 0     5203     5251
+O 0     5203     0     5251    ; The Sword of Shanara
+X 0     5202     5252
+O 0     5202     0     5252    ; Stiehl
+M 0     5207     1     5253    ; Allanon
+G 1     5201     1          ; a mithril key
+E 2     5211     0     0    ; A small blue flame
+E 3     5209     0     2    ; a Druid's ring
+E 4     5207     0     5    ; A Druid's robe
+E 5     5210     0     17    ; The book of druid history
+D 0     5253     5     1    ; The Secret Library of the Druids
 S
-#SHOPS

@@ -11,6 +11,12 @@ feet with webbed toes, ideal for swimming.
 40 -19 -19 40d8+1081 4d8+22
 -1 0 0 10
 7 7 0
+S
+
+~
+F
+
+~
 #10001
 celtic pidgeon~
 a small pidgeon~
@@ -23,6 +29,12 @@ good meal.
 40 -19 -19 40d8+1081 4d8+22
 -1 0 0 10
 7 7 0
+S
+
+~
+F
+
+~
 #10002
 celtic bar patron man~
 a bar patron~
@@ -31,9 +43,15 @@ A man sits at the bar drinking a pint.
 He has bright red hair and green eyes and he gazes at his beer lovingly.
 ~
 2 0 0 A 4
-50 -29 -29 50d8+1721 5d8+28
+50 -20 -20 50d8+1721 5d8+28
 3456 0
 7 7 1
+S
+
+~
+F
+
+~
 #10003
 celtic bar patron woman~
 a bar patron~
@@ -42,9 +60,15 @@ A woman sits at the table waiting for her beer.
 She has long auburn hair and freckles on her nose.
 ~
 2 0 0 A 4
-50 -29 -29 50d8+1721 5d8+28
+50 -20 -20 50d8+1721 5d8+28
 1203 0
 7 7 2
+S
+
+~
+F
+
+~
 #10004
 celtic barmaid ~
 a pretty barmaid~
@@ -53,9 +77,15 @@ A barmaid scurries about bringing fresh pints to the patrons.
 You look at a small lass with bright eyes.
 ~
 0 0 0 A 5
-55 -34 -34 55d8+2095 6d8+28
+55 -20 -20 55d8+2095 6d8+28
 1243 0
 7 7 2
+S
+
+~
+F
+
+~
 #10005
 celtic wandering merchant~
 a wandering merchant~
@@ -65,9 +95,15 @@ This guant man looks like he hasn't eaten in a week.  You wonder why he
 doesn't cook the chicken for himself.
 ~
 196 0 -100 A 5
-52 -31 -31 52d8+1866 6d8+25
+52 -20 -20 52d8+1866 6d8+25
 3000 30000
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #10006
 celtic mage eamon~
 Eamon~
@@ -76,23 +112,36 @@ Eamon the celtic mage stands here deep in thought.
 You see a tall man with shocking red hair and brilliant green eyes.
 ~
 68 8 300 A 4
-50 -29 -29 50d8+1721 5d8+28
-3000 30000
-8 8 1
+59 -20 -20 50d8+1721 5d8+28
+5000 30000
+-1 -1 1
 P
 generic_mage
+S
+
+~
+F
+
+~
 #10007
 celtic guard man~
 a guard~
-A large man stands here keeping an eye on things.~
+A large man stands here keeping an eye on things.
+~
 You see a trained fighter, ready to help those in need.
 ~
 65 0 1000 A 5
-60 -39 -39 60d8+2507 6d8+33
+60 -20 -20 60d8+2507 6d8+33
 4000 55000
-8 8 1
+-1 -1 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #10008
 celtic horse~
 a horse~
@@ -103,7 +152,13 @@ You look at a fine white horse.
 2097280 0 0 A 3
 40 -19 -19 40d8+1081 4d8+22
 -1 0 5000 14
-8 8 1
+-1 -1 1
+S
+
+~
+F
+
+~
 #10009
 celtic bouncer man~
 the bouncer~
@@ -112,28 +167,39 @@ A large man stands here watching the door.
 You look at a large man who sneers back at you.
 ~
 2 0 350 A 5
-60 -39 -39 60d8+4000 6d8+33
+60 -20 -20 60d8+2507 6d8+33
 5892 0
 7 7 1
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #10010
 celtic grocer maureen~
 the grocer~
-The grocer is here flitting about the shop straightening out stuff.
-
+The grocer is here flitting about the shop straightening out stuff. 
 ~
 You see a pretty young lass with dark hair and blue eyes.  Her large
 bosum bounces as she moves about the room.
 ~
-2 0 0 A 3
-50 20 85 150d16+200 5d9+25
+2 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
 10000 0
 7 7 1
 P
 shop_keeper
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #10011
 celtic alchemist kari~
 The alchemist~
@@ -143,12 +209,18 @@ You gaze upon a ravishing beauty.  Heir long brown hair shines in the
 light from the window.  As you look into her blue eyes you see a glint of
 mischeviousness that makes you wonder what she's thinking.
 ~
-2 0 1000 A 3
-50 20 85 150d16+200 5d9+25
+2 0 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
 10000 0
 7 7 1
 P
 shop_keeper
+S
+
+~
+F
+
+~
 #10012
 celtic scribe kathleen~
 the scribe~
@@ -156,12 +228,18 @@ The scribe is here putting ink to a new scroll.
 ~
 She is tall and lovely with dark hair and vibrant green eyes.
 ~
-2 0 0 A 3
-50 20 85 150d16+200 5d9+25
+2 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
 10000 0
 7 7 1
 P
 shop_keeper
+S
+
+~
+F
+
+~
 #10013
 celtic bartender ellen~
 the bartender~
@@ -171,23 +249,36 @@ She is an old woman with gnarled hands, yet she hefts a pint as if it
 were a feather.
 ~
 2 0 0 A 4
-50 -29 -29 50d8+1721 5d8+28
+50 -20 -20 50d8+1721 5d8+28
 10000 0
 7 7 2
 P
 shop_keeper
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #10014
 celtic high council~
 a member of the High Council~
 A member of the High Council is here acting important.
 ~
+
 ~
 64 0 0 A 4
-50 -29 -29 50d8+1721 5d8+28
+50 -20 -20 50d8+1721 5d8+28
 5902 0
 7 7 2
+S
+
+~
+F
+
+~
 #10015
 celtic maiden woman~
 a celtic maiden~
@@ -196,9 +287,15 @@ A fair maiden walks about.
 Her long red hair sets your heart a flutter.
 ~
 16 0 1000 A 4
-50 -29 -29 50d8+1721 5d8+28
+50 -20 -20 50d8+1721 5d8+28
 100 0
 7 7 2
+S
+
+~
+F
+
+~
 #10016
 celtic lad boy~
 a wee lad~
@@ -207,60 +304,102 @@ A wee lad scrambles about.
 You look at a scrawny boy with freckles about his face.
 ~
 4 0 750 A 4
-45 -24 -24 45d8+1383 5d8+23
+45 -20 -20 45d8+1383 5d8+23
 990 0
 7 7 1
+S
+
+~
+F
+
+~
 #10017
 celtic lass girl~
 a pretty lass~
 A pretty lass idles down the street singing a song.
 ~
+
 ~
 0 0 1000 A 4
-50 -29 -29 50d8+1721 5d8+28
+50 -20 -20 50d8+1721 5d8+28
 456 0
 6 6 2
+S
+
+~
+F
+
+~
 #10018
 celtic mother woman~
 a mother to be~
 A woman who is obviously with child stands here.
 ~
+
 ~
 0 0 1000 A 4
-50 -29 -29 50d8+1721 5d8+28
+50 -20 -20 50d8+1721 5d8+28
 1093 0
 7 7 2
+S
+
+~
+F
+
+~
 #10019
 celtic lad man~
 a large man~
-A large man pushes a cart of coal up the street.~
+A large man pushes a cart of coal up the street.
+~
+
 ~
 4 0 750 A 4
-50 -29 -29 50d8+1721 5d8+28
+50 -20 -20 50d8+1721 5d8+28
 1204 0
 7 7 1
+S
+
+~
+F
+
+~
 #10020
 celtic beggar~
 a beggar~
 A beggar is here asking you to spare one small coin.
 ~
+
 ~
-128 0 0 A 2
-50 -9 -9 30d8+588 3d8+17
+128 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
 10 0
 6 6 1
+S
+
+~
+F
+
+~
 #10021
 celtic cleaner~
 a cleaner~
 A street cleaner goes about his job.
 ~
+
 ~
 196 0 0 A 4
-50 -29 -29 50d8+1721 5d8+28
+50 -20 -20 50d8+1721 5d8+28
 0 0
 7 7 1
 P
 janitor
+S
+
+~
+F
+
+~
 #OBJECTS
 #10000
 water pitcher~
@@ -402,7 +541,7 @@ A pair of worn work gloves is on the ground.
 ~
 11 33554432 129 0
 0 0 0 0
-2 34972 23098
+2 52000 52000
 A
 1 3
 A
@@ -419,7 +558,7 @@ A small celtic cross was left behind careslessly.
 ~
 11 33554440 262145 268435478
 0 0 0 0
-1 120932 23093
+1 120932 120932
 A
 29 16
 L
@@ -431,10 +570,14 @@ A sword with celtic knotwork engraved in the blade is here.
 ~
 use~
 5 33554501 8193 268435723
-0 8 6 3
-20 90000 30000
+0 8 8 3
+25 90000 90000
 A
 40 6
+A
+18 -3
+A
+19 3
 L
 60
 #10015
@@ -445,7 +588,7 @@ Some silver armor with celtic knotwork engraved on it is here.
 use~
 9 33554437 9 265
 3 5 0 0
-8 120000 50942
+8 120000 120000
 A
 17 -50
 A
@@ -460,7 +603,7 @@ A large staff topped with a celtic cross is on the ground.
 use~
 1 37 16385 268436476
 0 0 0 0
-3 60932 20985
+3 60932 60932
 A
 12 60
 L

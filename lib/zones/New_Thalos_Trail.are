@@ -347,19 +347,19 @@ D5
 S
 #1987
 Your foot gets caught in a wrung of the rope bridge and the bridge collapses!~
-  Freefall With you attached to it, the bridge falls to the depths
-below.  With a loud THUD you land, and landing on the jagged rocks
-below is the last thing you will ever remember! 
+  Freefall With you attached to it, the bridge falls to the depths below. 
+With a loud THUD you land, and landing on the jagged rocks below is the
+last thing you will ever remember! 
 ~
 61 4 5
 S
 #1988
 CRUSHED~
   Well you either are a real slow reader or you aren't real good at
-taking a hint.  From now on when a room says move I would suggest
-you do so. 
+taking a hint.  From now on when a room says move I would suggest you do
+so. 
 ~
-61 4 5
+61 6 5
 D4
 ~
 ~
@@ -379,7 +379,3 @@ D3
 ~
 0 -1 1937
 S
-#MOBILES
-#OBJECTS
-#ZONE
-#SHOPS

@@ -6,8 +6,8 @@ A disgusting animal is here.  You can't tell what it is.
 ~
 Ugly ugly ugly.
 ~
-96 0 -50 A 0
-30 -9 -9 30d8+200 3d8
+96 0 -50 A 2
+30 -9 -9 30d8+588 3d8+17
 -1 3511 0 13
 7 7 3 0 262144 0
 S
@@ -42,8 +42,8 @@ A stalactite waits to fall on you.
 ~
 A stalactite, need I say more?
 ~
-8388704 35127296 -100 A 3
-55 -19 -19 40d8+1081 4d8+22
+8388704 35127296 -100 A 5
+55 -20 -20 55d8+2095 6d8+28
 -1 6542 0 17
 7 7 3 0 2048 0
 S
@@ -59,8 +59,8 @@ A mushy monster is mushing along.
 ~
 It's REALLY mushy.
 ~
-1088 0 0 A 1
-45 1 1 20d8+241 2d8+11
+1088 0 0 A 4
+45 -20 -20 45d8+1383 5d8+23
 6845 0
 7 7 0
 S
@@ -97,7 +97,7 @@ use~
 8 10 0 0
 2 50000 50000
 A
-46 -1
+46 1
 A
 9 10
 L
@@ -646,7 +646,7 @@ M 0     10502     3     10530    stalag
 M 0     10503     10     10530    mush
 *
 M 0     10501     10     10528    corpse
-*G 1     10500     2          ring
+G 1     10500     2          ring
 M 0     10504     10     10531    big mush
 *
 S

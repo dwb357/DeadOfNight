@@ -1,3 +1,346 @@
+#MOBILES
+#16610
+hoeur demon~
+the Hoeur~
+The Hoeur stands here guarding.
+~
+A huge man-bat creature with scaly wings, his body is glowing. Now would
+be a good time to recall...
+~
+35 136 -1000 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 6000 110000 26
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#16620
+black dragon~
+the black dragon~
+The black dragon is hungry, you are her food, DINNER time.
+~
+The black dragon is huge and strong...  Her hide is thick, hard, and jet
+black. She flaps wings, slaps her tail and the cavern shakes, as she
+leaps at you.
+~
+4194338 0 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 25000 80000 24
+-1 -1 2
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#16630
+portal guard~
+the portal guard~
+A portal guard stands here to prevent creatures from leaving the Abyss.
+~
+A huge burly man stands here.  He tells you "Don't enter, or you will
+surely die".  He is wearing full plate mail and carries some very nasty
+looking weapons.  He says "If you enter, make sure you have a recall...
+you've been warned".
+~
+2 0 1000 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+-1 -1 1
+S
+
+~
+F
+
+~
+#16631
+portal guard chief~
+the chief portal guard~
+The chief portal guard stands here to prevent creatures from leaving the Abyss.
+~
+A huge burly man stands here.  He tells you "Don't enter, or you will
+surely die".  He is wearing full plate mail and carries some very nasty
+looking weapons.  He says "If you enter, make sure you have a recall...
+you've been warned".  He looks like the chief of the portal guards, be
+careful he probably protects them from harm! 
+~
+3 0 1000 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+8 8 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#16640
+priest cleric~
+a priest~
+A priest stands here uttering arcane words.
+~
+A man of the cloth, he adorns a long flowing black robe.  In one hand he
+holds a mace adorned with dragon-like features.  On his head is a long
+and huge tattoo of a black dragon.  He says "Join us!".
+~
+3 0 0 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+-1 -1 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#16650
+high priest~
+a high priest~
+A high priest stands here, before an altar, waiting to preform a sacrifice.
+~
+A gargantuan man of the cloth stands here with a large flowing dragon
+cloak. He says "Join us, we will rule the world!"  He has a scepter with
+a dragon's claw on it.
+~
+3 0 0 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#16660
+minotaur~
+the minotaur~
+The minotaur stands here licking his wicked blade.
+~
+A huge half-man, half-bull humanoid is standing here licking its evilly
+curved and wicked blade.  You see him flaring his nostrils at you and you
+wonder if it isn't time to leave.
+~
+35 0 -1000 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 32
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#16670
+elf warrior~
+an elven warrior~
+An elven warrior stands here guard a doorway into the unknown.
+~
+A tall but slender man, with pointed ears and green almond eyes, stands
+here mindlessly fingering his sword and mutter words in a arcane fashion. 
+He says in a rich baritone voice "Please go away, I don't have time to
+talk, I must guard this portal with my life".
+~
+3 0 1000 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 1
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#16680
+drow warrior~
+the drow maiden~
+A female drow warrior stands here looking very displeased.
+~
+A female drow warrior is standing here balancing a dagger on her finger.
+She says in a high pitched squeal, "Leave now, or DIE!"  She then draws
+her weapons.  You'd better do something fast!
+~
+35 0 -1000 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 29
+-1 -1 2
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#16690
+elemental air~
+an air elemental~
+An air elemental is here, racing madly about the room.
+~
+A tornado with glowing green eyes swirls about the room.
+~
+34 264192 0 A 1
+12 9 9 12d8+70 2d8+3
+-1 2400 15000 17
+-1 -1 3 32 0 0
+P
+air_elemental
+S
+
+~
+F
+
+~
+#16692
+elemental earth~
+an earth elemental~
+A earth elemental stands here, he contorts his ugly face in a silent scream.
+~
+A man-like creature rises out of the ground, with fists the size of small
+boulders.  It doesn't appear to like you very much at all!
+~
+34 0 0 A 0
+12 10 11 116 2d2+8
+-1 2400 15000 17
+-1 -1 3 16 0 0
+P
+earth_elemental
+S
+
+~
+F
+
+~
+#16694
+elemental fire~
+a fire elemental~
+A fire elemental burns here consuming all in sight.
+~
+It coughs and hacks.  Telepathically it tells you, "Buddy, gotta light?"
+It explodes into many great balls of fire.
+~
+34 134217728 0 A 0
+12 10 11 116 2d2+8
+-1 2400 15000 17
+-1 -1 3 0 1 0
+P
+fire_elemental
+S
+
+~
+F
+
+~
+#16696
+elemental water~
+a water elemental~
+A water elemental rises out of the pool, it's not happy to see you!
+~
+It is huge wave like thing.  It squirts you, playfully.
+~
+34 0 0 A 0
+12 10 11 116 2d2+8
+-1 2400 15000 17
+-1 -1 3 0 0 2
+P
+water_elemental
+S
+
+~
+F
+
+~
+#OBJECTS
+#5110
+wand lightning blue silver~
+a silvery blue wand~
+A silvery blue wand has been dropped in the dirt
+~
+~
+3 33554497 16385 14
+6 10 10 25
+1 80000 80000
+#16610
+crystal sword~
+the Crystal Sword~
+A transparent crystalline sword floats here.
+~
+~
+5 67 8193 3221225472
+0 7 2 3
+10 20000 20000
+A
+18 -2
+A
+19 2
+#16615
+talisman medallion amulet~
+the Talisman d'Balor~
+A small round shiny medallion lies here.
+~
+~
+11 97 5 2684354560
+0 0 0 0
+1 5000 5000
+A
+5 2
+A
+3 -2
+#16620
+whip flaming flail~
+the flaming whip~
+Balor's flaming whip burns here peacefully.
+~
+~
+5 33554499 8193 2684354560
+0 3 6 2
+10 50000 50000
+A
+40 4
+#16625
+key~
+the elven key~
+A ancient key lies partially buried in the dirt.
+~
+~
+18 0 1 0
+2 0 0 0
+3 5000 -1
+#16630
+wand firestone fireball stick~
+a magical wand~
+A small stick of firestone is laying on the ground.
+~
+~
+3 352 16385 1610612736
+3 7 7 26
+1 2500 1000
+#16635
+potion black bottle pitch ~
+A pitch black potion~
+A small and delicate pitch black bottle is sitting here on the ground.
+~
+~
+10 96 1 0
+20 -1 17 36
+1 1500 300
 #ROOMS
 #16605
 The River~
@@ -740,365 +1083,99 @@ D5
 ~
 0 -1 2200
 S
-#MOBILES
-#16610
-Hoeur demon~
-the Hoeur~
-The Hoeur stands here guarding.
-~
-A huge man-bat creature with scaly wings, his body is glowing. Now would be
-a good time to recall...
-~
-35 136 -1000 A 0
-30 -4 -4 720 4d4+18
--1 6000 110000 26
-8 8 1
-P
-generic_mage
-#16620
-Black Dragon~
-the black dragon~
-The black dragon is hungry, you are her food, DINNER time.
-~
-The black dragon is huge and strong...  Her hide is thick, hard, and jet
-black. She flaps wings, slaps her tail and the cavern shakes, as she leaps
-at you.
-~
-4194338 0 -1000 A 1
-25 0 0 500 3d3+15
--1 25000 80000 24
-8 8 2
-P
-BreathWeapon
-#16630
-Portal guard~
-the portal guard~
-A portal guard stands here to prevent creatures from leaving the Abyss.
-~
-A huge burly man stands here.  He tells you "Don't enter, or you will surely
-die".  He is wearing full plate mail and carries some very nasty looking
-weapons.  He says "If you enter, make sure you have a recall... you've been
-warned".
-~
-2 0 1000 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-#16631
-Portal guard chief~
-the chief portal guard~
-The chief portal guard stands here to prevent creatures from leaving the Abyss.
-~
-A huge burly man stands here.  He tells you "Don't enter, or you will surely
-die".  He is wearing full plate mail and carries some very nasty looking
-weapons.  He says "If you enter, make sure you have a recall... you've been
-warned".  He looks like the chief of the portal guards, be careful he probably
-protects them from harm! 
-~
-3 0 1000 A 1
-25 0 0 500 3d3+15
-5000 80000
-8 8 1
-P
-generic_warrior
-#16640
-Priest cleric~
-a priest~
-A priest stands here uttering arcane words.
-~
-A man of the cloth, he adorns a long flowing black robe.  In one hand he
-holds a mace adorned with dragon-like features.  On his head is a long and
-huge tattoo of a black dragon.  He says "Join us!".
-~
-3 0 0 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-P
-generic_cleric
-#16650
-high priest~
-a high priest~
-A high priest stands here, before an altar, waiting to preform a sacrifice.
-~
-A gargantuan man of the cloth stands here with a large flowing dragon cloak.
-He says "Join us, we will rule the world!"  He has a scepter with a dragon's
-claw on it.
-~
-3 0 0 A 0
-20 4 4 320 3d3+12
-4000 55000
-8 8 1
-P
-generic_cleric
-#16660
-minotaur~
-the minotaur~
-The minotaur stands here licking his wicked blade.
-~
-A huge half-man, half-bull humanoid is standing here licking its evilly
-curved and wicked blade.  You see him flaring his nostrils at you and you
-wonder if it isn't time to leave.
-~
-35 0 -1000 A 0
-15 8 8 180 2d2+9
--1 3000 30000 32
-8 8 1
-P
-generic_warrior
-#16670
-Elf warrior~
-an elven warrior~
-An elven warrior stands here guard a doorway into the unknown.
-~
-A tall but slender man, with pointed ears and green almond eyes, stands here
-mindlessly fingering his sword and mutter words in a arcane fashion.  He says
-in a rich baritone voice "Please go away, I don't have time to talk, I must
-guard this portal with my life".
-~
-3 0 1000 A 0
-15 8 8 180 2d2+9
--1 3000 30000 1
-8 8 1
-P
-generic_warrior
-#16680
-Drow warrior~
-the drow maiden~
-A female drow warrior stands here looking very displeased.
-~
-A female drow warrior is standing here balancing a dagger on her finger.
-She says in a high pitched squeal, "Leave now, or DIE!"  She then draws her
-weapons.  You'd better do something fast!
-~
-35 0 -1000 A 0
-15 8 8 180 2d2+9
--1 3000 30000 29
-8 8 2
-P
-generic_warrior
-#16690
-Elemental air~
-an air elemental~
-An air elemental is here, racing madly about the room.
-~
-A tornado with glowing green eyes swirls about the room.
-~
-34 264192 0 A 0
-12 10 11 116 2d2+8
--1 2400 15000 17
-8 8 3 32 0 0
-P
-air_elemental
-#16692
-Elemental earth~
-an earth elemental~
-A earth elemental stands here, he contorts his ugly face in a silent scream.
-~
-A man-like creature rises out of the ground, with fists the size of small
-boulders.  It doesn't appear to like you very much at all!
-~
-34 0 0 A 0
-12 10 11 116 2d2+8
--1 2400 15000 17
-8 8 3 16 0 0
-P
-earth_elemental
-#16694
-Elemental fire~
-a fire elemental~
-A fire elemental burns here consuming all in sight.
-~
-It coughs and hacks.  Telepathically it tells you, "Buddy, gotta light?"
-It explodes into many great balls of fire.
-~
-34 134217728 0 A 0
-12 10 11 116 2d2+8
--1 2400 15000 17
-8 8 3 0 1 0
-P
-fire_elemental
-#16696
-Elemental water~
-a water elemental~
-A water elemental rises out of the pool, it's not happy to see you!
-~
-It is huge wave like thing.  It squirts you, playfully.
-~
-34 0 0 A 0
-12 10 11 116 2d2+8
--1 2400 15000 17
-8 8 3 0 0 2
-P
-water_elemental
-#OBJECTS
-#5110
-wand lightning blue silver~
-a silvery blue wand~
-A silvery blue wand has been dropped in the dirt
-~
-~
-3 33554497 16385 14
-6 10 10 25
-1 80000 40000
-#16610
-Crystal Sword~
-the Crystal Sword~
-A transparent crystalline sword floats here.
-~
-~
-5 67 8193 3221225472
-0 7 2 3
-10 20000 5000
-A
-18 -2
-A
-19 2
-#16615
-Talisman medallion amulet~
-the Talisman d'Balor~
-A small round shiny medallion lies here.
-~
-~
-11 97 5 2684354560
-0 0 0 0
-1 5000 1000
-A
-5 2
-A
-3 -2
-#16620
-Whip flaming flail~
-the flaming whip~
-Balor's flaming whip burns here peacefully.
-~
-~
-5 33554499 8193 2684354560
-0 3 6 2
-10 50000 36000
-A
-40 4
-#16625
-Key~
-the elven key~
-A ancient key lies partially buried in the dirt.
-~
-~
-18 0 1 0
-2 0 0 0
-3 5000 -1
-#16630
-wand firestone fireball stick~
-a magical wand~
-A small stick of firestone is laying on the ground.
-~
-~
-3 352 16385 1610612736
-3 7 7 26
-1 2500 1000
-#16635
-potion black bottle pitch ~
-A pitch black potion~
-A small and delicate pitch black bottle is sitting here on the ground.
-~
-~
-10 96 1 0
-20 -1 17 36
-1 1500 300
 #ZONE
 #2200
 The Heour~
 16645 60 2
-M 0 16610 1 16641             Heour
-E 1 16620 0 16		(whip)
-E 2 16615 0 3		(talisman)
-M 0 16680 15 16633             Drow Maiden
-E 1 5110 0 1
-M 0 16680 15 16633             Drow
-E 1 5110 0 1
-M 0 16680 15 16633             Drow
-E 1 5110 0 1
-M 0 16680 15 16633             Drow
-E 1 5110 0 1
-M 0 16680 15 16633             Drow
-E 1 5110 0 1
-M 0 16680 15 16633             Drow
-E 1 5110 0 1
-M 0 16680 15 16633             Drow
-E 1 5110 0 1
-M 0 16680 15 16633             Drow
-E 1 5110 0 1
-M 0 16680 15 16633             Drow
-E 1 5110 0 1
-M 0 16680 15 16633             Drow
-E 1 5110 0 1
-M 0 16680 15 16633             Drow
-E 1 5110 0 1
-M 0 16680 15 16633             Drow
-E 1 5110 0 1
-M 0 16680 15 16633             Drow
-E 1 5110 0 1
-M 0 16680 15 16633             Drow
-E 1 5110 0 1
-M 0 16680 15 16633             Drow
-E 1 5110 0 1
-M 0 16660 14 16635             Minotaur
-M 0 16660 14 16635             Minotaur
-M 0 16660 14 16635             Minotaur
-M 0 16660 14 16635             Minotaur
-M 0 16660 14 16635         Minotaur
-M 0 16660 14 16635         Minotaur
-M 0 16660 14 16635         Minotaur
-M 0 16660 14 16635         Minotaur
-M 0 16660 14 16635         Minotaur
-M 0 16660 14 16635             Minotaur
-M 0 16660 14 16635             Minotaur
-M 0 16660 14 16635             Minotaur
-M 0 16660 14 16635             Minotaur
-M 0 16660 14 16635             Minotaur
-M 0 16670 2 16632             Grey Elf
-G 1 16625 1 		(key)
-E 2 16630 0 1		(fireball wand)
-M 0 16670 2 16632             Grey Elf
-E 1 16630 0 1		(Fireball wand)
-M 0 16650 1 16613             The High Priest
-G 1 16635 0 		(the black potion)
-M 0 16640 7 16613             The lesser Priest
-M 0 16640 7 16613             The lesser Priest
-M 0 16640 7 16613             The lesser Priest
-M 0 16640 7 16613             The lesser Priest
-M 0 16640 7 16613             The lesser Priest
-M 0 16640 7 16613             The lesser Priest
-M 0 16640 7 16613             The lesser Priest
-M 0 16620 1 16614             The Black Dragoness
-G 1 16610 0 		(the Crystal Sword)
-M 0 16690 1 16623             The Air Elemental
-M 0 16694 1 16625             The Fire Elemental
-M 0 16692 1 16627             The Earth Elemental
-M 0 16696 1 16630             The Water Elemental
-M 0 16630 15 16620            The Portal Guard
-M 0 16630 15 16620            The Portal Guard
-M 0 16630 15 16620            The Portal Guard
-M 0 16630 15 16620            The Portal Guard
-M 0 16630 15 16620            The Portal Guard
-M 0 16630 15 16620            The Portal Guard
-M 0 16630 15 16620            The Portal Guard
-M 0 16630 15 16620            The Portal Guard
-M 0 16630 15 16620            The Portal Guard
-M 0 16630 15 16620            The Portal Guard
-M 0 16630 15 16620            The Portal Guard
-M 0 16630 15 16620            The Portal Guard
-M 0 16630 15 16620            The Portal Guard
-M 0 16630 15 16620            The Portal Guard
-M 0 16630 15 16620            The Portal Guard
-M 0 16631 1 16620             The Chief Portal Guard
-M 0 16631 1 16620             The Chief Portal Guard
-M 0 16631 1 16620             The Chief Portal Guard
-D 0 16632 1 2            Close and lock door (Grey side to Drow)
-D 0 16633 3 2            Close and lock door (Drow side to Grey)
-D 0 16633 1 1                 Close door (Drow side to Maze)
-D 0 16634 3 1                 Close door (Maze side to Drow)
-D 0 16634 1 1                 Close door (Maze side to Keepers)
-D 0 16635 3 1                 Close door (Keepers to Maze)
+M 0     16610     1     16641    Heour
+E 1     16620     0     16    (whip)
+E 2     16615     0     3    (talisman)
+M 0     16680     15     16633    Drow Maiden
+E 1     5110     0     1
+M 0     16680     15     16633    Drow
+E 1     5110     0     1
+M 0     16680     15     16633    Drow
+E 1     5110     0     1
+M 0     16680     15     16633    Drow
+E 1     5110     0     1
+M 0     16680     15     16633    Drow
+E 1     5110     0     1
+M 0     16680     15     16633    Drow
+E 1     5110     0     1
+M 0     16680     15     16633    Drow
+E 1     5110     0     1
+M 0     16680     15     16633    Drow
+E 1     5110     0     1
+M 0     16680     15     16633    Drow
+E 1     5110     0     1
+M 0     16680     15     16633    Drow
+E 1     5110     0     1
+M 0     16680     15     16633    Drow
+E 1     5110     0     1
+M 0     16680     15     16633    Drow
+E 1     5110     0     1
+M 0     16680     15     16633    Drow
+E 1     5110     0     1
+M 0     16680     15     16633    Drow
+E 1     5110     0     1
+M 0     16680     15     16633    Drow
+E 1     5110     0     1
+M 0     16660     14     16635    Minotaur
+M 0     16660     14     16635    Minotaur
+M 0     16660     14     16635    Minotaur
+M 0     16660     14     16635    Minotaur
+M 0     16660     14     16635    Minotaur
+M 0     16660     14     16635    Minotaur
+M 0     16660     14     16635    Minotaur
+M 0     16660     14     16635    Minotaur
+M 0     16660     14     16635    Minotaur
+M 0     16660     14     16635    Minotaur
+M 0     16660     14     16635    Minotaur
+M 0     16660     14     16635    Minotaur
+M 0     16660     14     16635    Minotaur
+M 0     16660     14     16635    Minotaur
+M 0     16670     2     16632    Grey Elf
+G 1     16625     1          (key)
+E 2     16630     0     1    (fireball wand)
+M 0     16670     2     16632    Grey Elf
+E 1     16630     0     1    (Fireball wand)
+M 0     16650     1     16613    The High Priest
+G 1     16635     0          (the black potion)
+M 0     16640     7     16613    The lesser Priest
+M 0     16640     7     16613    The lesser Priest
+M 0     16640     7     16613    The lesser Priest
+M 0     16640     7     16613    The lesser Priest
+M 0     16640     7     16613    The lesser Priest
+M 0     16640     7     16613    The lesser Priest
+M 0     16640     7     16613    The lesser Priest
+M 0     16620     1     16614    The Black Dragoness
+G 1     16610     0          (the Crystal Sword)
+M 0     16690     1     16623    The Air Elemental
+M 0     16694     1     16625    The Fire Elemental
+M 0     16692     1     16627    The Earth Elemental
+M 0     16696     1     16630    The Water Elemental
+M 0     16630     15     16620    The Portal Guard
+M 0     16630     15     16620    The Portal Guard
+M 0     16630     15     16620    The Portal Guard
+M 0     16630     15     16620    The Portal Guard
+M 0     16630     15     16620    The Portal Guard
+M 0     16630     15     16620    The Portal Guard
+M 0     16630     15     16620    The Portal Guard
+M 0     16630     15     16620    The Portal Guard
+M 0     16630     15     16620    The Portal Guard
+M 0     16630     15     16620    The Portal Guard
+M 0     16630     15     16620    The Portal Guard
+M 0     16630     15     16620    The Portal Guard
+M 0     16630     15     16620    The Portal Guard
+M 0     16630     15     16620    The Portal Guard
+M 0     16630     15     16620    The Portal Guard
+M 0     16631     1     16620    The Chief Portal Guard
+M 0     16631     1     16620    The Chief Portal Guard
+M 0     16631     1     16620    The Chief Portal Guard
+D 0     16632     1     2    Close and lock door (Grey side to Drow)
+D 0     16633     3     2    Close and lock door (Drow side to Grey)
+D 0     16633     1     1    Close door (Drow side to Maze)
+D 0     16634     3     1    Close door (Maze side to Drow)
+D 0     16634     1     1    Close door (Maze side to Keepers)
+D 0     16635     3     1    Close door (Keepers to Maze)
 S
-#SHOPS

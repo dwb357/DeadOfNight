@@ -1,3 +1,455 @@
+#MOBILES
+#30850
+sherwood spellcaster lom~
+Lom~
+Lom hobbles about.
+~
+  You see an old man nearly stooped over double.  He uses a cane with a
+skull on it to help himself around the room.
+~
+2 134217728 -1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+5400 65003
+7 7 1
+P
+caster_for_hire
+P
+generic_mage
+S
+What can I do for you?
+~
+F
+
+~
+#30851
+sherwood kranar~
+Kranar~
+A withered old man wanders about.
+~
+  You see a short, wrinkled old man.
+~
+2 134217728 -1000 A 7
+100 -20 -20 100d8+7115 10d8+55
+-1 2312 143002 1
+7 7 4 1040783 2048 0
+P
+shop_keeper
+P
+generic_mage
+S
+
+~
+F
+
+~
+#30852
+sherwood baker~
+the baker~
+The Baker Stands here baking.
+~
+  A man stands here wearing a tall white hat.  He has flour on his face.
+~
+2 0 -1000 A 0
+10 11 11 10d8+41 1d8+6
+1832 56000
+7 7 1
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#30853
+sherwood receptionist~
+the receptionist~
+A tall slender woman stands here talking to the guests.
+~
+  You see a tall slender woman.
+~
+2 0 -1000 A 0
+10 11 11 10d8+41 1d8+6
+1002 56000
+7 7 5 0 2048 0
+P
+receptionist
+S
+
+~
+F
+
+~
+#30854
+sherwood bartender sean~
+Sean, the bartender~
+Sean, the bartender is pouring drinks for your fellow clansmen.
+~
+  The bartender is faithfully pouring drinks for you and your fellow
+clansmen.
+~
+2 0 -1000 A 0
+10 11 11 10d8+41 1d8+6
+-1 1251 56000 2
+7 7 5 0 2048 0
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#30855
+sherwood guard~
+a Diablo guard~
+A huge Guard stands here asking for your identification.
+~
+  You see a huge man towering over you.  He is asking you for your papers
+and you feel that you had better oblige him.
+~
+6 33816580 -1000 A 3
+38 -17 -17 38d8+971 4d8+20
+5400 1000000
+7 7 3 0 527360 0
+P
+blocker clan north sherwood
+S
+Let me see your papers.  NOW!
+~
+F
+
+~
+#30856
+sherwood watchman~
+a Diablo watchman~
+A Sherwood watchman keeps an eye out for intruders.
+~
+  You see a short stout dwarf scanning the crowd.  He looks mean and
+you're glad you are a clan member and not an intruder.
+~
+78 33817088 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 1200 300000 2
+7 7 4 0 2048 0
+S
+Hello clansman.
+~
+F
+
+~
+#30857
+sherwood repair man~
+The Diablo repair man~
+The Sherwood Repair man stands here repairing something.
+~
+  You look at a tall man with nimble fingers.  He is fixing someone's
+armor.
+~
+67 0 -1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+3214 1000000
+7 7 1
+P
+RepairGuy
+P
+generic_warrior
+S
+Do you have anything you need repaired?
+~
+F
+
+~
+#30858
+sherwood guard little john~
+Little John~
+A large man stands here twirling a staff.
+~
+A burly fellow with a hearty laugh invites you to spar with him.
+~
+70 33587712 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+0 0
+7 7 4 0 3072 0
+P
+blocker clan west sherwood
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#30859
+sherwood cleric pindar~
+the old cleric~
+Pindar the cleric sits in the corner meditating.
+~
+You see a wise old man deep in thought.
+~
+10 128 -1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+325 433994
+6 7 1
+P
+caster_for_hire
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#OBJECTS
+#30850
+sherwood black mages hat~
+a black pointy hat~
+A Black Pointy hat lies here.
+~
+~
+11 33554496 17 2684355582
+0 0 0 0
+1 500000 200000
+A
+12 10
+A
+9 10
+L
+20
+#30851
+sherwood loaf bread~
+a loaf of bread~
+A loaf of bread sits here.
+~
+~
+19 16 1 0
+12 0 0 0
+1 10 5
+L
+1
+#30852
+sherwood seed cake~
+a seed cake~
+A tasty seed cake has been left here.
+~
+~
+19 0 1 0
+12 0 0 0
+2 40 10
+L
+1
+#30853
+sherwood danish pastry~
+a danish pastry~
+A small danish pastry sits here.
+~
+~
+19 16 1 0
+5 0 0 0
+0 5 3
+L
+1
+#30854
+potion sherwood healing cure critic~
+a potion of healing~
+A vial with an international white and red label is here.
+~
+~
+10 0 16385 2684354560
+50 15 0 0
+1 6800 0
+L
+1
+#30855
+sherwood staff purple black~
+a purple and black staff~
+A purple and black staff has been carelessly left here.
+~
+~
+5 570425345 8193 2684354820
+0 2 8 11
+1 250000 25000
+A
+30 74
+L
+15
+#30856
+sherwood scroll recall~
+a scroll of recall~
+A scroll of recall is here on the ground.
+~
+~
+2 65616 1 0
+50 42 0 0
+1 4603 0
+L
+1
+#30857
+sherwood fountain~
+a fountain~
+A large fountain is here.
+~
+~
+12 1 0 0
+0 0 0 0
+100000 0 0
+P
+fountain
+#30858
+board sherwood clan~
+a bulletin board~
+A board labelled Clan Leaders Board is on the wall.
+~
+~
+-1 512 0 0
+0 0 0 0
+10000 0 0
+P
+board -guild Sherwood -remove 6 -read 1 -write 1
+#30859
+sherwood silky grey gloves~
+some silky grey gloves~
+A pair of silky grey gloves is on the ground. 
+~
+~
+11 33554432 129 2684354616
+0 0 0 0
+2 43000 3000
+A
+1 1
+A
+17 -20
+L
+20
+#30860
+sherwood pint beer ~
+a frosty pint~
+You see a pint of dark beer.
+~
+~
+17 16 1 0
+2 2 1 0
+2 100 5
+E
+pint guiness~
+  It has a smooth white head on it.  You take a moment to carve a smiley
+face in the foam with your finger.
+~
+#30861
+sherwood shot glass whiskey~
+a crystal shot glass~
+A lovely shot glass with amber liquid sits on the bar.
+~
+~
+17 16 1 0
+1 1 5 0
+1 50 0
+#30862
+sherwood earring~
+a black ruby earring~
+A dark stone earring rests on the floor.
+~
+~
+11 8 262145 2684354560
+0 0 0 0
+1 0 1000
+A
+29 16
+L
+15
+#30863
+board sherwood member~
+a bulletin board~
+A board labelled clan member to clan member is here.
+~
+~
+-1 512 0 0
+0 0 0 0
+10000 0 0
+P
+board -guild Sherwood -remove 6 -read 1 -write 1
+#30864
+sherwood atm strongbox~
+a strongbox~
+A strongbox is here for clan members finances.
+~
+~
+13 0 0 0
+0 0 0 0
+100000 0 0
+E
+strongbox~
+An open trunk with folks throwing in and taking out...that glint of gold
+is very inviting.
+~
+P
+atm_machine
+#30865
+sherwood fountain stream~
+a stream~
+A stream dances through the glade.
+~
+~
+17 0 0 0
+0 0 0 0
+10000 0 0
+E
+stream~
+It's a stream, you might drink from it?  (PLEASE take a bath
+downstream!).
+~
+P
+fountain
+#30866
+board sherwood tree~
+a bulletin board~
+A tree is here with messages posted to it.
+~
+~
+-1 512 0 0
+0 0 0 0
+1000 0 0
+E
+tree~
+Feel free to add your message, we even take bad jokes here.  :)
+~
+P
+board -guild Sherwood -remove 6 -read 1 -write 1
+#30867
+sherwood earring~
+a dangling earring~
+You see s small earring with a crossed wand and an arrow inscribed on it.
+~
+~
+11 0 262145 0
+0 0 0 0
+0 0 0
+#30868
+sherwood fire~
+a fire~
+A nice fire is centered in the campground.
+~
+use~
+13 0 0 0
+0 0 0 0
+100000 0 0
+E
+fire~
+You look into the dancing flames of the fire.
+~
+#30869
+sherwood wooden staff~
+a wooden staff~
+a long wooden staff has been left here.
+~
+~
+5 0 8193 0
+0 4 6 11
+10 5000 1000
+L
+25
 #ROOMS
 #30850
 A Clearing~
@@ -439,443 +891,6 @@ D0
 P
 dump
 S
-#MOBILES
-#30850
-Diablo spellcaster lom~
-Lom~
-Lom hobbles about.~
-  You see an old man nearly stooped over double.  He uses a cane with a
-skull on it to help himself around the room.
-~
-2 134217728 -1000 A 4
-50 -29 -29 50d8+1721 5d8+28
-5400 65003
-7 7 1
-P
-caster_for_hire
-P
-generic_mage
-S
-What can I do for you?
-~
-#30851
-Diablo kranar~
-Kranar~
-A withered old man wanders about.~
-  You see a short, wrinkled old man.
-~
-2 134217728 -1000 A 5
-100 -79 -79 100d8+7115 10d8+55
--1 2312 143002 1
-7 7 4 1040783 2048 0
-P
-shop_keeper
-P
-generic_mage
-#30852
-Diablo baker~
-the baker~
-The Baker Stands here baking.~
-  A man stands here wearing a tall white hat.  He has flour on his face.
-~
-2 0 -1000 A 0
-10 11 11 10d8+41 1d8+6
-1832 56000
-7 7 1
-P
-shop_keeper
-#30853
-Diablo receptionist~
-the receptionist~
-A tall slender woman stands here talking to the guests.
-~
-  You see a tall slender woman.
-~
-2 0 -1000 A 0
-10 11 11 10d8+41 1d8+6
-1002 56000
-7 7 5 0 2048 0
-P
-receptionist
-#30854
-Diablo bartender Sean~
-Sean, the bartender~
-Sean, the bartender is pouring drinks for your fellow clansmen.
-~
-  The bartender is faithfully pouring drinks for you and your fellow
-clansmen.
-~
-2 0 -1000 A 0
-10 11 11 10d8+41 1d8+6
--1 1251 56000 2
-7 7 5 0 2048 0
-P
-shop_keeper
-#30855
-diablo guard~
-a Diablo guard~
-A huge Guard stands here asking for your identification.
-~
-  You see a huge man towering over you.  He is asking you for your papers
-and you feel that you had better oblige him.~
-6 33816580 -1000 A 3
-38 -17 -17 38d8+971 4d8+20
-5400 1000000
-7 7 3 0 527360 0
-P
-blocker clan north sherwood
-S
-Let me see your papers.  NOW!~
-#30856
-diablo watchman~
-a Diablo watchman~
-A Diablo watchman keeps an eye out for intruders.
-~
-  You see a short stout dwarf scanning the crowd.  He looks mean and
-you're glad you are a clan member and not an intruder.
-~
-78 33817088 -1000 A 2
-25 -4 -4 25d8+396 3d8+12
--1 1200 300000 2
-7 7 4 0 2048 0
-S
-Hello clansman.~
-#30857
-diablo repair man~
-The Diablo repair man~
-The Diablo Repair man stands here repairing something.
-~
-  You look at a tall man with nimble fingers.  He is fixing someone's
-armor.
-~
-67 0 -1000 A 4
-50 -29 -29 50d8+1721 5d8+28
-3214 1000000
-7 7 1
-P
-RepairGuy
-P
-generic_warrior
-S
-Do you have anything you need repaired?~
-#30858
-sherwood guard little john~
-Little John~
-A large man stands here twirling a staff.
-~
-A burly fellow with a hearty laugh invites you to spar with him.
-~
-70 33587712 0 A 4
-50 -29 -29 50d8+1721 5d8+28
-0 0
-7 7 4 0 3072 0
-P
-blocker clan west sherwood
-P
-generic_ranger
-#30859
-Diablo cleric Pindar~
-the old cleric~
-Pindar the cleric sits in the corner meditating.
-~
-You see a wise old man deep in thought.
-~
-10 128 -1000 A 4
-50 -29 -29 50d8+1721 5d8+28
-325 433994
-6 7 1
-P
-caster_for_hire
-P
-generic_cleric
-#OBJECTS
-#30850
-sherwood black mages hat~
-a black pointy hat~
-A Black Pointy hat lies here.~
-~
-11 33554496 17 2684355582
-0 0 0 0
-1 500000 20000
-A
-12 10
-A
-9 10
-L
-20
-#30851
-sherwood loaf bread~
-a loaf of bread~
-A loaf of bread sits here.
-~
-~
-19 16 1 0
-12 0 0 0
-1 10 5
-L
-1
-#30852
-sherwood seed cake~
-a seed cake~
-A tasty seed cake has been left here.
-~
-~
-19 0 1 0
-12 0 0 0
-2 40 10
-L
-1
-#30853
-sherwood danish pastry~
-a danish pastry~
-A small danish pastry sits here.
-~
-~
-19 16 1 0
-5 0 0 0
-0 5 3
-L
-1
-#30854
-potion sherwood healing cure critic~
-a potion of healing~
-A vial with an international white and red label is here.
-~
-~
-10 0 16385 2684354560
-50 15 0 0
-1 6800 0
-L
-1
-#30855
-sherwood staff purple black~
-a purple and black staff~
-A purple and black staff has been carelessly left here.
-~
-~
-5 570425345 8193 2684354820
-0 2 8 11
-1 250000 15000
-A
-30 74
-L
-15
-#30856
-sherwood scroll recall~
-a scroll of recall~
-A scroll of recall is here on the ground.
-~
-~
-2 65616 1 0
-50 42 0 0
-1 4603 0
-L
-1
-#30857
-sherwood fountain~
-a fountain~
-A large fountain is here.
-~
-~
-12 1 0 0
-0 0 0 0
-100000 0 0
-P
-fountain
-#30858
-board sherwood clan~
-a bulletin board~
-A board labelled Clan Leaders Board is on the wall.
-~
-~
-24 512 0 0
-0 0 0 0
-10000 0 0
-P
-board -guild Sherwood -remove 6 -read 1 -write 1
-#30859
-sherwood silky grey gloves~
-some silky grey gloves~
-A pair of silky grey gloves is on the ground. 
-~
-~
-11 33554432 129 2684354616
-0 0 0 0
-2 43000 3000
-A
-1 1
-A
-17 -20
-L
-20
-#30860
-sherwood pint beer ~
-a frosty pint~
-You see a pint of dark beer.
-~
-~
-17 16 1 0
-2 2 1 0
-2 100 5
-E
-pint guiness~
-  It has a smooth white head on it.  You take a moment to carve a smiley
-face in the foam with your finger.
-~
-#30861
-sherwood shot glass whiskey~
-a crystal shot glass~
-A lovely shot glass with amber liquid sits on the bar.
-~
-~
-17 16 1 0
-1 1 5 0
-1 50 0
-#30862
-sherwood earring~
-a black ruby earring~
-A dark stone earring rests on the floor.
-~
-~
-11 8 262145 2684354560
-0 0 0 0
-1 0 1000
-A
-29 16
-L
-15
-#30863
-board sherwood member~
-a bulletin board~
-A board labelled clan member to clan member is here.
-~
-~
-24 512 0 0
-0 0 0 0
-10000 0 0
-P
-board -guild Sherwood -remove 6 -read 1 -write 1
-#30864
-sherwood atm strongbox~
-a strongbox~
-A strongbox is here for clan members finances.
-~
-~
-13 0 0 0
-0 0 0 0
-100000 0 0
-E
-strongbox~
-An open trunk with folks throwing in and taking out...that glint of gold
-is very inviting.
-~
-P
-atm_machine
-#30865
-sherwood fountain stream~
-a stream~
-A stream dances through the glade.
-~
-~
-17 0 0 0
-0 0 0 0
-10000 0 0
-E
-stream~
-It's a stream, you might drink from it?  (PLEASE take a bath
-downstream!).
-~
-P
-fountain
-#30866
-board sherwood tree~
-a bulletin board~
-A tree is here with messages posted to it.
-~
-~
-24 512 0 0
-0 0 0 0
-1000 0 0
-E
-tree~
-Feel free to add your message, we even take bad jokes here.  :)
-~
-P
-board -guild Sherwood -remove 6 -read 1 -write 1
-#30867
-sherwood earring~
-a dangling earring~
-You see s small earring with a crossed wand and an arrow inscribed on it.
-~
-~
-11 0 262145 0
-0 0 0 0
-0 0 0
-#30868
-sherwood fire~
-a fire~
-A nice fire is centered in the campground.
-~
-use~
-13 0 0 0
-0 0 0 0
-100000 0 0
-E
-fire~
-You look into the dancing flames of the fire.
-~
-#30869
-sherwood wooden staff~
-a wooden staff~
-a long wooden staff has been left here.
-~
-~
-5 0 8193 0
-0 4 6 11
-10 5000 1000
-L
-25
-#ZONE
-#1
-Sherwood~
-30899 10 2
-* diablos and sherwood
-O 0 30863 1 30868         ; player board.
-O 0 30858 1 30866         ; clan board.
-O 0 30857 1 30856         ; fountain
-M 0 30850 1 30860		; spellcaster lom
-M 0 30851 1 30855		; kranar
-G 1 30850 1000	; mages hat
-G 2 30854 1000	; healing potion
-G 3 30855 1000	; purple black staff
-G 4 30856 1000	; scroll recall
-G 5 30859 1000	; silky grey gloves
-M 0 30852 1 30854		; baker
-G 1 30851 1000	; loaf bread
-G 2 30852 1000	; seed cake
-G 3 30853 1000	; danish pastry
-M 0 30853 1 30863		; receptionist
-M 0 30854 1 30862         ; bartender
-G 1 30860 1000      ; pint
-G 2 30861 1000      ; shot
-M 0 30859 1 30877 	; cleric.
-M 0 30855 2 30852		; Guard
-E 1 30859 1000 9		; silky grey gloves
-M 0 30856 4 30856		; watchman
-E 1 30859 1000 9		; silky grey gloves
-M 0 30856 4 30859		; watchman
-E 1 30859 1000 9		; silky grey gloves
-M 0 30856 4 30859		; watchman
-E 1 30859 1000 9		; silky grey gloves
-M 0 30857 1 30859		; repair guy
-* second hall
-M 0 30858 1 30873		; little john
-E 1 30869 1000 16	; wooden staff
-O 0 30864 1 30874		; atm
-O 0 30865 1 30874		; fountain
-O 0 30866 1 30874		; board
-O 0 30868 1 30874		; fire (move to a room extra?)
-S
 #SHOPS
 #30851
 30856
@@ -964,3 +979,44 @@ Thanks.~
 24
 0
 0
+#ZONE
+#1
+Sherwood~
+30899 10 2
+*                      diablos and sherwood
+O 0     30863     1     30868    ; player board.
+O 0     30858     1     30866    ; clan board.
+O 0     30857     1     30856    ; fountain
+M 0     30850     1     30860    ; spellcaster lom
+M 0     30851     1     30855    ; kranar
+G 1     30850     1000          ; mages hat
+G 2     30854     1000          ; healing potion
+G 3     30855     1000          ; purple black staff
+G 4     30856     1000          ; scroll recall
+G 5     30859     1000          ; silky grey gloves
+M 0     30852     1     30854    ; baker
+G 1     30851     1000          ; loaf bread
+G 2     30852     1000          ; seed cake
+G 3     30853     1000          ; danish pastry
+M 0     30853     1     30863    ; receptionist
+M 0     30854     1     30862    ; bartender
+G 1     30860     1000          ; pint
+G 2     30861     1000          ; shot
+M 0     30859     1     30877    ; cleric.
+M 0     30855     2     30852    ; Guard
+E 1     30859     1000     9    ; silky grey gloves
+M 0     30856     4     30856    ; watchman
+E 1     30859     1000     9    ; silky grey gloves
+M 0     30856     4     30859    ; watchman
+E 1     30859     1000     9    ; silky grey gloves
+M 0     30856     4     30859    ; watchman
+E 1     30859     1000     9    ; silky grey gloves
+M 0     30857     1     30859    ; repair guy
+*                      second hall
+M 0     30858     1     30873    ; little john
+E 1     30869     1000     16    ; wooden staff
+O 0     30864     1     30874    ; atm
+O 0     30865     1     30874    ; fountain
+O 0     30866     1     30874    ; board
+O 0     30868     1     30874    ; fire (move to a room extra?)
+S

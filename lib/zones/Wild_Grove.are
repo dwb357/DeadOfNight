@@ -1,3 +1,255 @@
+#MOBILES
+#3029
+deer frightened~
+The deer~
+There is a deer here, hiding from the hunters.
+~
+She looks very frightened.
+~
+192 0 0 A 0
+5 16 16 20 1d8+1
+-1 0 500 14
+-1 -1 2
+S
+
+~
+F
+
+~
+#3030
+bear huge brown~
+The huge bear~
+There is a huge brown bear here, snoring loudly.
+~
+You see a bear.  Very large, very asleep, very brown.  You recognize him
+as a kodiak bear, and remember that these bears are very testy when
+awakened.  The bear seems to be hibernating late this year.
+~
+34 0 -100 A 1
+15 6 6 15d8+123 2d8+6
+-1 0 30000 13
+4 4 1
+S
+
+~
+F
+
+~
+#3031
+brave hunter~
+the brave hunter~
+The brave hunter is here, looking for a deer to kill.
+~
+This soul of masculinity hides in the underbrush with his crossbow and
+waits for a deer to wander by.  Then he kills it.
+~
+196 0 -200 A 0
+8 13 13 8d8+19 1d8+4
+1600 3000
+-1 -1 1
+S
+
+~
+F
+
+~
+#3032
+annoying chipmunk chip~
+the annoying chipmunk~
+An annoying chipmunk is here, stuffing it's cheeks with nuts.
+~
+This guy is incredible!  He keeps putting nuts and stuff into his mouth,
+but he never swallows it, and never seems to fill his cheeks.
+~
+192 0 0 A 0
+1 20 20 1d4 1d3
+-1 0 100 46
+-1 -1 1
+S
+
+~
+F
+
+~
+#3033
+great stag deer~
+the great stag~
+The great stag poses majestically upon a convenient rock.
+~
+This magnificent creature stands before you, um, just kind of standing
+there, really... he lives to pose like this!
+~
+2 0 0 A 1
+12 9 9 12d8+70 2d8+3
+-1 0 15000 14
+-1 -1 1
+S
+
+~
+F
+
+~
+#3034
+bee swarm~
+a swarm of bees~
+There is a huge swarm of bees buzzing around in here.
+~
+Composed of several million bees, this swarm looks like it is ready to go
+to find another place to live.
+~
+2 0 0 A 0
+5 16 16 20 1d8+1
+-1 0 500 9
+-1 -1 0
+S
+
+~
+F
+
+~
+#3035
+wolf mother~
+the mother wolf~
+The mother wolf is here, suckling her litter.
+~
+This wolf is suckling her litter... until you walk in!
+~
+34 0 -100 A 0
+8 13 13 8d8+19 1d8+4
+-1 0 3000 13
+6 6 2
+S
+
+~
+F
+
+~
+#3036
+wolf baby cub~
+the wolf cub~
+There is a wolf cub here, just hanging out.
+~
+The cub sits around, wondering why it's mommy is not there anymore.
+~
+2 0 100 A 0
+2 19 19 2d5 1d4
+-1 0 200 13
+6 6 1
+S
+
+~
+F
+
+~
+#3037
+wolf angry~
+the angry wolf~
+Standing before you is a wolf.  He is really mad that you are in his den.
+~
+This is a fine specimen of um, lupicity?  Big, strong, smelly, and
+violent. A fine father and protector...unfortunately for you, you are
+what he is supposed to protect against!
+~
+34 0 -250 A 1
+12 9 9 12d8+70 2d8+3
+-1 0 15000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#3038
+dryad~
+the forest dryad~
+A forest dryad steps out of a tree before you!
+~
+She is a powerful guardian of the forest... be careful what you do in
+here...
+~
+64 1048576 300 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 16
+-1 -1 2
+S
+
+~
+F
+
+~
+#3039
+form misty mist~
+the misty form~
+A misty form is slowly coming into being here
+~
+Seemingly made of nothing at all, when you look closer, it seems to have
+a vague circular object inside it.
+~
+2 2 -350 A 1
+18 3 3 18d8+190 2d8+9
+3600 45000
+-1 -1 0
+S
+
+~
+F
+
+~
+#OBJECTS
+#3029
+corpse deer dead~
+a dead deer~
+A recently eviscerated deer is here.
+~
+~
+15 0 1 0
+35 0 -1 0
+21 100 1
+#3030
+royal jelly potion~
+some royal jelly~
+A lump of royal jelly sits here.  It looks good!
+~
+~
+10 0 16385 0
+30 15 15 39
+4 6000 6000
+#3031
+stag horn antler~
+the stag horn~
+The antler from a great stag lies here.
+~
+~
+5 256 8193 536871004
+0 3 6 11
+10 7500 6000
+A
+5 1
+#3032
+skin hide bear bearskin~
+a bear skin~
+A largish heap of something brown lies in the dust.
+~
+~
+9 192 1029 0
+10 10 0 0
+14 6800 7000
+A
+1 1
+A
+3 -1
+A
+4 -1
+#3033
+belt mist band~
+a misty band~
+Odd, there is a hoop of mist, just hovering here.
+~
+~
+9 32 2049 0
+15 15 0 0
+1 15000 8500
 #ROOMS
 #3029
 On a wooded path~
@@ -645,221 +897,35 @@ FOREVER!
 ~
 38 4 0
 S
-#MOBILES
-#3029
-deer frightened~
-The deer~
-There is a deer here, hiding from the hunters.
-~
-She looks very frightened.
-~
-192 0 0 A 0
-5 16 16 20 1d1+3
--1 0 500 14
-8 8 2
-#3030
-bear huge brown~
-The huge bear~
-There is a huge brown bear here, snoring loudly.
-~
-You see a bear.  Very large, very asleep, very brown.  You recognize him as a
-kodiak bear, and remember that these bears are very testy when awakened.  The
-bear seems to be hibernating late this year.
-~
-34 0 -100 A 0
-15 8 8 180 2d2+9
--1 0 30000 13
-4 4 1
-#3031
-brave hunter~
-the brave hunter~
-The brave hunter is here, looking for a deer to kill.
-~
-This soul of masculinity hides in the underbrush with his crossbow and waits
-for a deer to wander by.  Then he kills it.
-~
-196 0 -200 A 0
-8 13 14 52 1d1+5
-1600 3000
-8 8 1
-#3032
-annoying chipmunk chip~
-the annoying chipmunk~
-An annoying chipmunk is here, stuffing it's cheeks with nuts.
-~
-This guy is incredible!  He keeps putting nuts and stuff into his mouth, but
-he never swallows it, and never seems to fill his cheeks.
-~
-192 0 0 A 0
-1 19 20 1 1d1+1
--1 0 100 46
-8 8 1
-#3033
-great stag deer~
-the great stag~
-The great stag poses majestically upon a convenient rock.
-~
-This magnificent creature stands before you, um, just kind of standing there,
-really... he lives to pose like this!
-~
-2 0 0 A 0
-12 10 11 116 2d2+8
--1 0 15000 14
-8 8 1
-#3034
-bee swarm~
-a swarm of bees~
-There is a huge swarm of bees buzzing around in here.
-~
-Composed of several million bees, this swarm looks like it is ready to go to
-find another place to live.
-~
-2 0 0 A 0
-5 16 16 20 1d1+3
--1 0 500 9
-8 8 0
-#3035
-wolf mother~
-the mother wolf~
-The mother wolf is here, suckling her litter.
-~
-This wolf is suckling her litter... until you walk in!
-~
-34 0 -100 A 0
-8 13 14 52 1d1+5
--1 0 3000 13
-6 6 2
-#3036
-wolf baby cub~
-the wolf cub~
-There is a wolf cub here, just hanging out.
-~
-The cub sits around, wondering why it's mommy is not there anymore.
-~
-2 0 100 A 0
-2 18 19 4 1d1+2
--1 0 200 13
-6 6 1
-#3037
-wolf angry~
-the angry wolf~
-Standing before you is a wolf.  He is really mad that you are in his den.
-~
-This is a fine specimen of um, lupicity?  Big, strong, smelly, and violent.
-A fine father and protector...unfortunately for you, you are what he is
-supposed to protect against!
-~
-34 0 -250 A 0
-12 10 11 116 2d2+8
--1 0 15000 13
-8 8 1
-#3038
-dryad~
-the forest dryad~
-A forest dryad steps out of a tree before you!
-~
-She is a powerful guardian of the forest... be careful what you do in here...
-~
-64 1048576 300 A 0
-15 8 8 180 2d2+9
--1 3000 30000 16
-8 8 2
-#3039
-form misty mist~
-the misty form~
-A misty form is slowly coming into being here
-~
-Seemingly made of nothing at all, when you look closer, it seems to have a
-vague circular object inside it.
-~
-2 2 -350 A 1
-18 5 6 260 2d2+11
-3600 45000
-8 8 0
-#OBJECTS
-#3029
-corpse deer dead~
-a dead deer~
-A recently eviscerated deer is here.
-~
-~
-15 0 1 0
-35 0 -1 0
-21 100 1
-#3030
-royal jelly potion~
-some royal jelly~
-A lump of royal jelly sits here.  It looks good!
-~
-~
-10 0 16385 0
-30 15 15 39
-4 6000 6000
-#3031
-stag horn antler~
-the stag horn~
-The antler from a great stag lies here.
-~
-~
-5 256 8193 536871004
-0 3 6 11
-10 7500 6000
-A
-5 1
-#3032
-skin hide bear bearskin~
-a bear skin~
-A largish heap of something brown lies in the dust.
-~
-~
-9 64 1029 0
-10 10 0 0
-14 6800 7000
-A
-1 1
-A
-3 -1
-A
-4 -1
-#3033
-belt mist band~
-a misty band~
-Odd, there is a hoop of mist, just hovering here.
-~
-~
-9 32 2049 0
-15 15 0 0
-1 15000 8500
 #ZONE
 #1090
 Wild Grove~
 3068 95 2
-M 0 3030 1 3055
-G 1 3032 0
-M 0 3035 1 3059               Mother Wolf
-M 0 3036 6 3059               Wolf Cub
-M 0 3036 6 3059               Wolf Cub
-M 0 3036 6 3059               Wolf Cub
-M 0 3037 1 3058               Papa Wolf
-M 0 3034 1 3065               Swarm of Bees
-G 1 3030 0 		Royal Jelly to bees
-M 0 3039 1 3067               Misty Form
-G 1 3033 0 		Misty Band to Misty Form
-M 0 3033 1 3032               The Great Stag
-E 1 3031 0 16		Stag wields Stag Horn
-M 0 3038 5 3034               Dryad
-M 0 3038 5 3039               Dryad
-M 0 3038 5 3052               Dryad
-M 0 3032 7 3034               Annoying Chipmunk
-M 0 3032 7 3038               Annoying Chipmunk
-M 0 3032 7 3042               Annoying Chipmunk
-M 0 3032 7 3045               Annoying Chipmunk
-M 0 3031 1 3038               Brave Hunter
-G 1 3029 0 		Dead Deer to Brave Hunter (*giggle*)
-M 0 3029 6 3041               Deer
-M 0 3029 6 3053               Deer
-M 0 3029 6 3056               Deer
-D 0 3047 5 1
-D 0 3066 4 1
+M 0     3030     1     3055
+G 1     3032     0
+M 0     3035     1     3059    Mother Wolf
+M 0     3036     6     3059    Wolf Cub
+M 0     3036     6     3059    Wolf Cub
+M 0     3036     6     3059    Wolf Cub
+M 0     3037     1     3058    Papa Wolf
+M 0     3034     1     3065    Swarm of Bees
+G 1     3030     0          Royal Jelly to bees
+M 0     3039     1     3067    Misty Form
+G 1     3033     0          Misty Band to Misty Form
+M 0     3033     1     3032    The Great Stag
+E 1     3031     0     16    Stag wields Stag Horn
+M 0     3038     5     3034    Dryad
+M 0     3038     5     3039    Dryad
+M 0     3038     5     3052    Dryad
+M 0     3032     7     3034    Annoying Chipmunk
+M 0     3032     7     3038    Annoying Chipmunk
+M 0     3032     7     3042    Annoying Chipmunk
+M 0     3032     7     3045    Annoying Chipmunk
+M 0     3031     1     3038    Brave Hunter
+G 1     3029     0          Dead Deer to Brave Hunter (*giggle*)
+M 0     3029     6     3041    Deer
+M 0     3029     6     3053    Deer
+M 0     3029     6     3056    Deer
+D 0     3047     5     1
+D 0     3066     4     1
 S
-#SHOPS
