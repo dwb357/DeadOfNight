@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/05/13 20:34:14 $
-*  $Revision: 1.26 $
+*  $Date: 1997/06/25 06:21:51 $
+*  $Revision: 1.28 $
 ************************************************************************* */
 
 #include "config.h"
@@ -838,7 +838,7 @@ void wear(struct char_data *ch, struct obj_data *obj_object, int keyword)
     case WEAR_BACK:
 	if(!CAN_WEAR(obj_object, ITEM_WEAR_BACK))
 	    send_to_char("You can't wear that on your back.\n\r", ch);
-	else if(ch->equipment[ITEM_WEAR_BACK])
+	else if(ch->equipment[WEAR_BACK])
 	    send_to_char("You already wear something on your back.\n\r", ch);
 	else
 	    wear_object(ch, obj_object, keyword);
@@ -859,7 +859,7 @@ void wear(struct char_data *ch, struct obj_data *obj_object, int keyword)
     case WEAR_EYES:
 	if(!CAN_WEAR(obj_object, ITEM_WEAR_EYE))
 	    send_to_char("You can't wear that over your eyes.\n\r", ch);
-	else if(ch->equipment[keyword])
+	else if(ch->equipment[WEAR_EYES])
 	    send_to_char("You already wear something over your eyes.\n\r", ch);
 	else
 	    wear_object(ch, obj_object, keyword);
@@ -868,6 +868,8 @@ void wear(struct char_data *ch, struct obj_data *obj_object, int keyword)
     case WEAR_HOVER:
 	if(!CAN_WEAR(obj_object, ITEM_WEAR_HOVER))
 	    send_to_char("It'd just fall to the ground.\n\r", ch);
+	else if(ch->equipment[WEAR_HOVER])
+	    send_to_char("You already have something hovering.\n\r", ch);
 	else
 	    wear_object(ch, obj_object, keyword);
 	break;
