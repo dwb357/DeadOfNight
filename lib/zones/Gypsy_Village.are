@@ -780,6 +780,25 @@ A
 1 1
 L
 30
+#3227
+gate gateway portal~
+the portal~
+A strange white portal, edged in black, has been erected in the encampment.
+~
+use~
+12 134217828 0 0
+0 0 0 0
+1000 0 -1
+E
+gate gateway portal~
+  This portal is a featureless white, unstained by any of the dirt and
+grime that covers much of the rest of the encampment, and its edges are
+distinguished by plain black lines.  It looks oddly two-dimensional, as
+if a drawing from a piece of paper has been made to magically come to
+life.  Nothing can be seen through it but a swirling grey mist.
+~
+P
+range_gate -in 9750 9821
 #ROOMS
 #3200
 Southern Entrance to the Gypsy Village~
@@ -1616,4 +1635,6 @@ G 3     3220     999
 M 0     3222     1     3224    ; The Gypsy Receptionist
 M 0     3210     1     3226    ; The Gypsy Paladin
 M 0     3214     1     3227    ; The Priest CaravanMaster
+X 0     3227     3216          portal to Gener in mages' encampment - remove
+O 0     3227     1     3216    portal to Gener in mages' encampment
 S

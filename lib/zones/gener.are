@@ -1,0 +1,1936 @@
+#MOBILES
+#9750
+furry white beastie~
+a furry white beastie~
+A furry, white beastie thingy snaps its teeth viciously.
+~
+It looks like a rough sketch of some sort of small furry animal.
+~
+96 0 0 A 0
+15 11 11 10d8+41 1d8+6
+-1 0 0 13
+7 7 0
+S
+
+~
+F
+
+~
+#9751
+mad warrior~
+a mad warrior~
+A warrior with blank white orbs for eyes is here.
+~
+He appears to be perfectly normal except for the blank, white eyes and
+the drool running down his chin.
+~
+64 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+10000 0
+7 7 4 0 786432 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#9752
+mad cleric~
+a mad cleric~
+A cleric with blank white orbs for eyes is here.
+~
+He appears to be perfectly normal except for the blank, white eyes and
+the drool running down his chin.
+~
+64 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+10000 0
+7 7 4 0 786432 0
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#9753
+mad thief~
+a mad thief~
+A thief with blank white orbs for eyes is here.
+~
+He appears to be perfectly normal except for the blank, white eyes and
+the drool running down his chin.
+~
+64 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+20000 0
+7 7 4 0 786432 0
+P
+generic_thief
+S
+
+~
+F
+
+~
+#9754
+mad psionist~
+a mad psionist~
+A psionist with blank white orbs for eyes is here.
+~
+He appears to be perfectly normal except for the blank, white eyes and
+the drool running down his chin.
+~
+64 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+10000 0
+7 7 4 0 786432 0
+P
+generic_psi
+S
+
+~
+F
+
+~
+#9755
+mad druid~
+a mad druid~
+A druid with blank white orbs for eyes is here.
+~
+He appears to be perfectly normal except for the blank, white eyes and
+the drool running down his chin.
+~
+64 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+10000 0
+7 7 4 0 786432 0
+P
+generic_druid
+S
+
+~
+F
+
+~
+#9756
+mad ranger~
+a mad ranger~
+A ranger with blank white orbs for eyes is here.
+~
+He appears to be perfectly normal except for the blank, white eyes and
+the drool running down his chin.
+~
+64 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+10000 0
+7 7 4 0 786432 0
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#9757
+mad mage~
+a mad mage~
+A mage with blank, white orbs for eyes is here.
+~
+He appears to be perfectly normal except for the blank, white eyes and
+the drool running down his chin.
+~
+64 134217728 0 A 2
+30 -9 -9 30d8+588 3d8+17
+10000 0
+7 7 4 0 786432 0
+P
+generic_mage
+S
+
+~
+F
+
+~
+#9758
+mad paladin~
+a mad paladin~
+A paladin with blank, white orbs for eyes is here.
+~
+He appears to be perfectly normal except for the blank, white eyes and
+the drool running down his chin.
+~
+64 33554560 1000 A 2
+30 -9 -9 30d8+588 3d8+17
+10000 0
+7 7 4 0 786432 0
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#9759
+mad citizen man~
+a crazed citizen~
+A man with blank, white orbs for eyes is here.
+~
+He appears to be perfectly normal except for the blank, white eyes and
+the drool running down his chin.
+~
+64 0 0 A 1
+20 1 1 20d8+241 2d8+11
+0 0
+7 7 4 0 786432 0
+S
+
+~
+F
+
+~
+#9760
+mad citizen woman~
+a crazed citizen~
+A woman with blank, white orbs for eyes is here.
+~
+She appears to be perfectly normal except for the blank, white eyes and
+the drool running down her chin.
+~
+64 0 0 A 1
+20 1 1 20d8+241 2d8+11
+0 0
+7 7 5 0 786432 0
+S
+
+~
+F
+
+~
+#9761
+mad dog~
+a mad dog~
+A dog with blank, white orbs for eyes is here.
+~
+It appears to be perfectly normal except for the blank, white eyes and
+the drool running down its chin.
+~
+64 0 0 A 1
+15 6 6 15d8+123 2d8+6
+-1 0 0 13
+7 7 3 0 786432 0
+S
+
+~
+F
+
+~
+#9762
+mad cow~
+a mad cow~
+A cow with blank, white orbs for eyes is here.
+~
+It appears to be perfectly normal except for the blank, white eyes and
+the drool running down its chin.
+~
+2097216 0 0 A 0
+15 20 20 1d4 1d3
+-1 0 0 14
+7 7 3 0 786432 0
+S
+
+~
+F
+
+~
+#9763
+adull lord~
+the adull lord~
+The outline of a humanlike creature stands here.
+~
+It looks like a three dimensional outline of a human, but it's filled
+with what could only be described as swirling madness.
+~
+32802 1073750144 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 0 18
+7 7 3 0 1317888 0
+P
+generic_psi
+S
+
+~
+F
+
+~
+#OBJECTS
+#9750
+chest~
+a chest~
+A chest sits here, half phased out of this reality.
+~
+use~
+15 0 0 0
+10 13 9751 0
+0 0 0
+E
+chest~
+  The chest seems to be only partly in this reality.  In fact you can
+almost see through it.
+~
+#9751
+phased key~
+a phased key~
+A key lies here, partly phased out of reality.
+~
+use~
+18 65543 16385 0
+0 0 0 0
+1 0 -1
+#9752
+wand unreality~
+a wand of unreality~
+A wand lies here, changing the nature of reality around it.
+~
+use~
+3 33554512 16385 0
+35 10 10 2
+5 10000 10000
+E
+wand unreality~
+  The wand seems to be moving things around it in and out of other
+dimensions.
+~
+L
+35
+#9753
+sacred orb~
+a sacred orb~
+A small orb glows with holy light.
+~
+use~
+11 33554761 1048577 0
+0 0 0 0
+5 10000 10000
+A
+4 2
+L
+10
+#9754
+fire orb~
+a fiery orb~
+A firey orb lies here, looking like it is about to explode.
+~
+use~
+5 33554505 49153 99
+0 5 6 4
+1 10000 10000
+A
+30 57
+L
+35
+#9755
+portal gate gateway~
+a white, featureless gate~
+A white, featureless gate filled with swirling colors stands before you.
+~
+use~
+12 134217799 0 0
+0 0 0 0
+1000 0 -1
+E
+portal gate gateway~
+  It is a white rectangle outlined in black, and filled with swirling
+colors though nothing is quite distinguishable.
+~
+P
+range_gate -in -peace 3216
+#ROOMS
+#9750
+Inside the Gate~
+  There is a jolt of disbelief as you enter this area.  You could enter
+it a thousand times and each time you would still be shocked.  The
+landscape stretches out around you in stark black and white.  It looks
+like a line drawing done on a brilliant white sheet of paper, then
+somehow expanded out to become reality.  Bright white grass, edged with
+black, waves in a breeze that also flutters black-edged and veined leaves
+on white trees beneath a white sky with fluffy white clouds.  The only
+way you can tell there are clouds is because they, like everything else
+here, are outlined in black.  The only color that mars this stark
+landscape is that which you can see through the gate.
+~
+0 0 2
+D0
+~
+~
+0 0 9753
+D3
+~
+~
+0 0 9751
+S
+#9751
+In a Field~
+  Like all the rest of the land, there is nothing here but black and
+white.  Black-edged grass whispers beneath your feet and a black-edged
+city beckons to you from a black-edged horizon.  To the south the world
+seems simply to end in a boiling grey mist.  Well, at least it isn't
+black and white.
+~
+0 0 2
+D3
+~
+~
+0 0 9752
+D0
+~
+~
+0 0 9754
+D1
+~
+~
+0 0 9821
+S
+#9752
+In a Field~
+  Like all the rest of the land, there is nothing here but black and
+white.  Black-edged grass whispers beneath your feet and a black-edged
+city beckons to you from a black-edged horizon.  To the south and west
+the world seems simply to end in a boiling grey mist.  Well, at least it
+isn't black and white.
+~
+0 0 2
+D0
+~
+~
+0 0 9755
+D1
+~
+~
+0 0 9751
+S
+#9753
+In a Field~
+  Like all the rest of the land, there is nothing here but black and
+white.  Black edged grass whispers beneath your feet and a black edged
+city beckons to you from a black edged horizon.  To the east the world
+seems simply to end in a boiling grey mist.  Well, at least it isn't
+black and white.
+~
+0 0 2
+D0
+~
+~
+0 0 9756
+D3
+~
+~
+0 0 9754
+D2
+~
+~
+0 0 9821
+S
+#9754
+In a Field~
+  Like all the rest of the land, there is nothing here but black and
+white.  Black-edged grass whispers beneath your feet and a black-edged
+city beckons to you from a black-edged horizon.
+~
+0 0 2
+D3
+~
+~
+0 0 9755
+D1
+~
+~
+0 0 9753
+D2
+~
+~
+0 0 9751
+D0
+~
+~
+0 0 9757
+S
+#9755
+In a Field~
+  Like all the rest of the land, there is nothing here but black and
+white.  Black-edged grass whispers beneath your feet and a black-edged
+city beckons to you from a black-edged horizon.  To the west the world
+seems simply to end in a boiling grey mist.  Well, at least it isn't
+black and white.
+~
+0 0 2
+D0
+~
+~
+0 0 9758
+D2
+~
+~
+0 0 9752
+D1
+~
+~
+0 0 9754
+S
+#9756
+In a Field~
+  Like all the rest of the land, there is nothing here but black and
+white.  Black-edged grass whispers beneath your feet and a black-edged
+city beckons to you from a black-edged horizon.  To the east the world
+seems simply to end in a boiling grey mist.  Well, at least it isn't
+black and white.
+~
+0 0 2
+D2
+~
+~
+0 0 9753
+D0
+~
+~
+0 0 9759
+D3
+~
+~
+0 0 9757
+S
+#9757
+In a Field~
+  Like all the rest of the land, there is nothing here but black and
+white.  Black-edged grass whispers beneath your feet and a black-edged
+city beckons to you from a black-edged horizon. 
+~
+0 0 2
+D3
+~
+~
+0 0 9758
+D1
+~
+~
+0 0 9756
+D2
+~
+~
+0 0 9754
+D0
+~
+~
+0 0 9760
+S
+#9758
+In a Field~
+  Like all the rest of the land, there is nothing here but black and
+white.  Black-edged grass whispers beneath your feet and a black-edged
+city beckons to you from a black-edged horizon.   To the west the world
+seems simply to end in a boiling grey mist.  Well, at least it isn't
+black and white.
+~
+0 0 2
+D0
+~
+~
+0 0 9761
+D2
+~
+~
+0 0 9755
+D1
+~
+~
+0 0 9757
+S
+#9759
+In a Field~
+  Like all the rest of the land, there is nothing here but black and
+white.  Black-edged grass whispers beneath your feet and a black-edged
+city beckons to you from a black-edged horizon.   To the east and north
+the world seems simply to end in a boiling grey mist.  Well, at least it
+isn't black and white.
+~
+0 0 2
+D2
+~
+~
+0 0 9756
+D3
+~
+~
+0 0 9760
+S
+#9760
+In a Field~
+  Like all the rest of the land, there is nothing here but black and
+white.  Black-edged grass whispers beneath your feet and a black-edged
+city beckons to you from a black-edged horizon.   To the north there
+seems to be a path leading between walls of boiling grey mist.  At the
+far end of the path you can make out the black and white walls of a city.
+~
+0 0 2
+D1
+~
+~
+0 0 9759
+D3
+~
+~
+0 0 9761
+D2
+~
+~
+0 0 9757
+D0
+~
+~
+0 0 9762
+S
+#9761
+In a Field~
+  Like all the rest of the land, there is nothing here but black and
+white.  Black-edged grass whispers beneath your feet and a black-edged
+city beckons to you from a black-edged horizon.   To the west and north
+the world seems simply to end in a boiling grey mist.  Well, at least it
+isn't black and white.
+~
+0 0 2
+D1
+~
+~
+0 0 9760
+D2
+~
+~
+0 0 9758
+S
+#9762
+Close to the Field~
+  You are on a path between the field and the city.  To either side of
+you are walls of boiling grey mist.  The pebbled path beneath your feet
+is composed of white stones starkly outlined in black.
+~
+0 0 2
+D2
+~
+~
+0 0 9760
+D0
+~
+~
+0 0 9763
+S
+#9763
+Closer to the Field than the City~
+  You are on a path between the field and the city.  To either side of
+you are walls of boiling grey mist.  The pebbled path beneath your feet
+is composed of white stones starkly outlined in black.
+~
+0 0 2
+D2
+~
+~
+0 0 9762
+D0
+~
+~
+0 0 9764
+S
+#9764
+Closer to the City than the Field~
+  You are on a path between the field and the city.  To either side of
+you are walls of boiling grey mist.  The pebbled path beneath your feet
+is composed of white stones starkly outlined in black.
+~
+0 0 2
+D2
+~
+~
+0 0 9763
+D0
+~
+~
+0 0 9765
+S
+#9765
+Close to the City~
+  You are on a path between the field and the city.  To either side of
+you are walls of boiling grey mist.  The pebbled path beneath your feet
+is composed of white stones starkly outlined in black.  Directly before
+you lie the city gates.  Huge planks of white are quite neatly edged with
+black and covered with little black lines that seem to represent the
+grain of the wood.  To the side of the gate is a sign.
+~
+0 4 2
+D2
+~
+~
+0 0 9764
+D0
+~
+~
+67 0 9766
+E
+sign~
+  Unsurprisingly it is a white sign with black printing.  It reads
+"Welcome to the city of Adull in the land of Gener.  We feel great sorrow
+that you have found your way here but don't blame us.  You were the one
+who chose to come here."
+~
+S
+#9766
+Inside the City Gates~
+  You stand inside the city gates of Adull.  The whole city seems to be
+composed of featureless white cubes and bland white streets.  Luckily
+they are all outlined in black or you would be bumping into walls and
+tripping over curbs. 
+~
+0 0 1
+D2
+~
+~
+67 0 9765
+D3
+~
+~
+0 0 9767
+D1
+~
+~
+0 0 9770
+D0
+~
+~
+0 0 9775
+S
+#9767
+1 Street~
+  You are on a bland and blank white street.  There is a white cubic
+building to the north.
+~
+0 0 1
+D1
+~
+~
+0 0 9766
+D3
+~
+~
+0 0 9768
+D0
+~
+~
+0 0 9774
+S
+#9768
+The Corner of 1 and A~
+  Two bland, white streets meet here at a bland, white intersection. 
+There is a bland, white cubic house to the west.
+~
+0 0 1
+D1
+~
+~
+0 0 9767
+D3
+~
+~
+0 0 9769
+D0
+~
+~
+0 0 9812
+E
+sign~
+  You appear to be on the corner of A and 1.
+~
+S
+#9769
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D1
+~
+~
+0 0 9768
+S
+#9770
+1 Street~
+  You are on a bland and blank white street.  There is a white cubic
+building to the north.
+~
+0 0 1
+D3
+~
+~
+0 0 9766
+D1
+~
+~
+0 0 9771
+D0
+~
+~
+0 0 9776
+S
+#9771
+The Corner of 1 and C~
+  Two bland white streets meet here at a bland white intersection.  There
+is a bland white cubic house to the east.
+~
+0 0 1
+D3
+~
+~
+0 0 9770
+D1
+~
+~
+0 0 9772
+D0
+~
+~
+0 0 9777
+E
+sign~
+  You appear to be on the corner of C and 1.
+~
+S
+#9772
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D3
+~
+~
+0 0 9771
+S
+#9773
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D1
+~
+~
+0 0 9812
+S
+#9774
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D1
+~
+~
+0 0 9775
+D2
+~
+~
+0 0 9767
+D3
+~
+~
+0 0 9812
+D0
+~
+~
+0 0 9781
+S
+#9775
+B Street~
+  You are on a bland and blank white street.  There are white cubic
+buildings to the east and west.
+~
+0 0 1
+D2
+~
+~
+0 0 9766
+D1
+~
+~
+0 0 9776
+D3
+~
+~
+0 0 9774
+D0
+~
+~
+0 0 9782
+S
+#9776
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D1
+~
+~
+0 0 9777
+D2
+~
+~
+0 0 9770
+D3
+~
+~
+0 0 9775
+D0
+~
+~
+0 0 9783
+S
+#9777
+C Street~
+  You are on a bland and blank white street.  There are white cubic
+buildings to the east and west.
+~
+0 0 1
+D1
+~
+~
+0 0 9778
+D2
+~
+~
+0 0 9771
+D3
+~
+~
+0 0 9776
+D0
+~
+~
+0 0 9784
+S
+#9778
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D3
+~
+~
+0 0 9777
+S
+#9779
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D1
+~
+~
+0 0 9780
+S
+#9780
+The Corner of 2 and A~
+  Two bland, white streets meet here at a bland, white intersection. 
+There is a bland, white cubic house to the west.
+~
+0 0 1
+D1
+~
+~
+0 0 9781
+D3
+~
+~
+0 0 9779
+D0
+~
+~
+0 0 9787
+D2
+~
+~
+0 0 9812
+E
+sign~
+  You appear to be on the corner of A and 2.
+~
+S
+#9781
+2 Street~
+  You are on a bland and blank white street.  There are white cubic
+buildings to the north and south.
+~
+0 0 1
+D1
+~
+~
+0 0 9782
+D3
+~
+~
+0 0 9780
+D2
+~
+~
+0 0 9774
+D0
+~
+~
+0 0 9788
+S
+#9782
+The Corner of 2 and B~
+  Two bland, white streets meet here at a bland, white intersection. 
+~
+0 0 1
+D0
+~
+~
+0 0 9789
+D1
+~
+~
+0 0 9783
+D3
+~
+~
+0 0 9781
+D2
+~
+~
+0 0 9775
+E
+sign~
+  You appear to be on the corner of B and 2
+~
+S
+#9783
+2 Street~
+  You are on a bland and blank white street.  There are white cubic
+buildings to the north and south.
+~
+0 0 1
+D1
+~
+~
+0 0 9784
+D3
+~
+~
+0 0 9782
+D2
+~
+~
+0 0 9776
+D0
+~
+~
+0 0 9790
+S
+#9784
+The Corner of 2 and C~
+  Two bland, white streets meet here at a bland white intersection. 
+There is a bland, white cubic house to the east.
+~
+0 0 1
+D2
+~
+~
+0 0 9777
+D1
+~
+~
+0 0 9785
+D3
+~
+~
+0 0 9783
+D0
+~
+~
+0 0 9791
+E
+sign~
+  You appear to be on the corner of C and 2.
+~
+S
+#9785
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D3
+~
+~
+0 0 9784
+S
+#9786
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D1
+~
+~
+0 0 9787
+S
+#9787
+A Street~
+  You are on a bland and blank white street.  There are white cubic
+buildings to the east and west.
+~
+0 0 1
+D3
+~
+~
+0 0 9786
+D1
+~
+~
+0 0 9788
+D2
+~
+~
+0 0 9780
+D0
+~
+~
+0 0 9794
+S
+#9788
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D3
+~
+~
+0 0 9787
+D1
+~
+~
+0 0 9789
+D2
+~
+~
+0 0 9781
+D0
+~
+~
+0 0 9795
+S
+#9789
+B Street~
+  You are on a bland and blank white street.  There are white cubic
+buildings to the east and west.
+~
+0 0 1
+D3
+~
+~
+0 0 9788
+D1
+~
+~
+0 0 9790
+D2
+~
+~
+0 0 9782
+D0
+~
+~
+0 0 9796
+S
+#9790
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D1
+~
+~
+0 0 9791
+D3
+~
+~
+0 0 9789
+D2
+~
+~
+0 0 9783
+D0
+~
+~
+0 0 9797
+S
+#9791
+C Street~
+  You are on a bland and blank white street.  There are white cubic
+buildings to the east and west.
+~
+0 0 1
+D3
+~
+~
+0 0 9790
+D2
+~
+~
+0 0 9784
+D1
+~
+~
+0 0 9792
+D0
+~
+~
+0 0 9798
+S
+#9792
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D3
+~
+~
+0 0 9791
+S
+#9793
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D1
+~
+~
+0 0 9794
+S
+#9794
+The Corner of 3 and A~
+  Two bland, white streets meet here at a bland, white intersection. 
+There is a bland, white cubic house to the west.
+~
+0 0 1
+D1
+~
+~
+0 0 9795
+D3
+~
+~
+0 0 9793
+D0
+~
+~
+0 0 9801
+D2
+~
+~
+0 0 9787
+E
+sign~
+  You appear to be on the corner of A and 3.
+~
+S
+#9795
+3 Street~
+  You are on a bland and blank white street.  There are white cubic
+buildings to the north and south.
+~
+0 0 1
+D1
+~
+~
+0 0 9796
+D3
+~
+~
+0 0 9794
+D0
+~
+~
+0 0 9802
+D2
+~
+~
+0 0 9788
+S
+#9796
+The Corner of 3 and B~
+  Two bland, white streets meet here at a bland, white intersection. 
+~
+0 0 1
+D1
+~
+~
+0 0 9797
+D3
+~
+~
+0 0 9795
+D0
+~
+~
+0 0 9803
+D2
+~
+~
+0 0 9789
+E
+sign~
+  You appear to be on the corner of B and 3~
+S
+#9797
+3 Street~
+  You are on a bland and blank white street.  There are white cubic
+buildings to the north and south.
+~
+0 0 1
+D1
+~
+~
+0 0 9798
+D3
+~
+~
+0 0 9796
+D0
+~
+~
+0 0 9804
+D2
+~
+~
+0 0 9790
+S
+#9798
+The Corner of 3 and C~
+  Two bland, white streets meet here at a bland white intersection. 
+There is a bland, white cubic house to the east.
+~
+0 0 1
+D2
+~
+~
+0 0 9791
+D0
+~
+~
+0 0 9805
+D1
+~
+~
+0 0 9799
+D3
+~
+~
+0 0 9797
+E
+sign~
+  You appear to be on the corner of C and 3.
+~
+S
+#9799
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D3
+~
+~
+0 0 9798
+S
+#9800
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D1
+~
+~
+0 0 9801
+S
+#9801
+A Street~
+  You are on a bland and blank white street.  There are white cubic
+buildings to the east and west.
+~
+0 0 1
+D3
+~
+~
+0 0 9800
+D1
+~
+~
+0 0 9802
+D2
+~
+~
+0 0 9794
+D0
+~
+~
+0 0 9807
+S
+#9802
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D3
+~
+~
+0 0 9801
+D1
+~
+~
+0 0 9803
+D2
+~
+~
+0 0 9795
+D0
+~
+~
+0 0 9808
+S
+#9803
+B Street~
+  You are on a bland blank white street.  There are white cubic buildings
+to the east and west.
+~
+0 0 1
+D3
+~
+~
+0 0 9802
+D1
+~
+~
+0 0 9804
+D2
+~
+~
+0 0 9796
+D0
+~
+~
+0 0 9809
+S
+#9804
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D3
+~
+~
+0 0 9803
+D1
+~
+~
+0 0 9805
+D0
+~
+~
+0 0 9810
+D2
+~
+~
+0 0 9797
+S
+#9805
+C Street~
+  You are on a bland and blank white street.  There are white cubic
+buildings to the east and west.
+~
+0 0 1
+D3
+~
+~
+0 0 9804
+D1
+~
+~
+0 0 9806
+D2
+~
+~
+0 0 9798
+D0
+~
+~
+0 0 9811
+S
+#9806
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D3
+~
+~
+0 0 9805
+S
+#9807
+The Corner of 4 and A~
+  Two bland white streets meet here at a bland white intersection.  There
+are bland white cubic houses to the west and north.
+~
+0 0 1
+D2
+~
+~
+0 0 9801
+D3
+~
+~
+0 0 9819
+D1
+~
+~
+0 0 9808
+D0
+~
+~
+0 0 9813
+E
+sign~
+  You appear to be on the corner of 4 and A.
+~
+S
+#9808
+4 Street~
+  You are on a bland and blank white street.  There are white cubic
+buildings to the north and south.
+~
+0 0 1
+D2
+~
+~
+0 0 9802
+D3
+~
+~
+0 0 9807
+D1
+~
+~
+0 0 9809
+D0
+~
+~
+0 0 9814
+S
+#9809
+The Corner of 4 and B~
+  Two bland, white streets meet here at a bland, white intersection. 
+There is a bland, white cubic temple to the north.
+~
+0 0 1
+D2
+~
+~
+0 0 9803
+D3
+~
+~
+0 0 9808
+D1
+~
+~
+0 0 9810
+D0
+~
+~
+0 0 9815
+E
+sign~
+  You appear to be on the corner of B and 4
+~
+S
+#9810
+4 Street~
+  You are on a bland and blank white street.  There are white cubic
+buildings to the north and south.
+~
+0 0 1
+D2
+~
+~
+0 0 9804
+D3
+~
+~
+0 0 9809
+D1
+~
+~
+0 0 9811
+D0
+~
+~
+0 0 9816
+S
+#9811
+The Corner of 4 and C~
+  Two bland, white streets meet here at a bland, white intersection. 
+There are bland, white cubic houses to the east and north.
+~
+0 0 1
+D2
+~
+~
+0 0 9805
+D3
+~
+~
+0 0 9810
+D1
+~
+~
+0 0 9818
+D0
+~
+~
+0 0 9817
+E
+sign~
+  You appear to be on the corner of C and 4.
+~
+S
+#9812
+A Street~
+  You are on a bland and blank white street.  There are white cubic
+buildings to the east and west.
+~
+0 0 1
+D2
+~
+~
+0 0 9768
+D3
+~
+~
+0 0 9773
+D0
+~
+~
+0 0 9780
+D1
+~
+~
+0 0 9774
+S
+#9813
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D2
+~
+~
+0 0 9807
+S
+#9814
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D2
+~
+~
+0 0 9808
+S
+#9815
+A White, Featureless Temple Antechamber~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.  It's amazing how much the temple looks like the houses around here.
+~
+0 12 0
+D2
+~
+~
+0 0 9809
+D0
+~
+~
+0 0 9820
+S
+#9816
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D2
+~
+~
+0 0 9810
+S
+#9817
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D2
+~
+~
+0 0 9811
+S
+#9818
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D3
+~
+~
+0 0 9811
+S
+#9819
+A White, Featureless Room~
+  This room is a perfect cube with blank walls, floor and ceiling.  There
+isn't any furniture or decoration here.  It's enough to drive a person
+mad.
+~
+0 8 0
+D1
+~
+~
+0 0 9807
+S
+#9820
+Temple of Adull~
+  You are in the main temple of Adull.  This means you are in a bland,
+white, featureless room which is considerably larger than the other
+bland, white, featureless rooms around here.
+~
+0 65544 0
+D2
+~
+~
+0 0 9815
+S
+#9821
+Inside the Gate~
+  Like all the rest of the land there is nothing here but black and
+white.  Black-edged grass whispers beneath your feet and a black-edged
+city beckons to you from a black-edged horizon.  Glowing before you is
+the gateway back to your reality.  Perhaps you should take it.
+~
+0 0 2
+D0
+~
+~
+0 0 9753
+D3
+~
+~
+0 0 9751
+S
+#LAYOUT
+9750 1 1184 480 1234 530
+9751 1 1188 335 1238 385
+9752 1 1187 257 1237 307
+9753 1 1120 409 1170 459
+9754 1 1123 333 1173 383
+9755 1 1123 254 1173 304
+9756 1 1048 406 1098 456
+9757 1 1049 333 1099 383
+9758 1 1049 253 1099 303
+9759 1 987 403 1037 453
+9760 1 986 330 1036 380
+9761 1 986 255 1036 305
+9762 1 922 329 972 379
+9763 1 861 328 911 378
+9764 1 797 327 847 377
+9765 1 732 326 782 376
+9766 1 663 325 713 375
+9767 1 663 259 713 309
+9768 1 662 185 712 235
+9769 1 663 107 713 170
+9770 1 661 395 711 445
+9771 1 659 461 709 511
+9772 1 659 525 709 575
+9773 1 574 106 624 156
+9774 1 580 260 630 310
+9775 1 576 326 626 376
+9776 1 578 393 628 443
+9777 1 578 464 628 514
+9778 1 576 535 626 585
+9779 1 508 103 558 153
+9780 1 510 180 560 230
+9781 1 511 257 561 307
+9782 1 511 324 561 374
+9783 1 509 394 559 444
+9784 1 505 465 555 515
+9785 1 505 533 555 583
+9786 1 444 101 494 151
+9787 1 444 179 494 229
+9788 1 441 253 491 303
+9789 1 439 325 489 375
+9790 1 438 391 488 441
+9791 1 436 466 486 516
+9792 1 437 530 487 580
+9793 1 377 104 427 154
+9794 1 375 172 425 222
+9795 1 377 251 427 301
+9796 1 375 323 425 373
+9797 1 373 390 423 440
+9798 1 372 459 422 509
+9799 1 370 525 420 575
+9800 1 311 100 361 150
+9801 1 311 174 361 224
+9802 1 311 250 361 300
+9803 1 310 319 360 369
+9804 1 307 388 357 438
+9805 1 304 455 354 505
+9806 1 305 524 355 574
+9807 1 242 171 292 221
+9808 1 241 247 291 297
+9809 1 241 318 291 368
+9810 1 242 385 292 435
+9811 1 242 453 292 503
+9812 1 577 184 627 234
+9813 1 170 172 220 222
+9814 1 169 239 219 289
+9815 1 169 316 219 366
+9816 1 169 389 219 439
+9817 1 170 452 220 502
+9818 1 238 516 288 566
+9819 1 245 102 295 152
+9820 1 100 315 150 365
+9821 1 1229 411 1279 461
+~
+#ZONE
+#9750
+The Plane of Gener~
+9849 30 1
+* AUTHOR: Scialania@hotmail.com
+*                      Very basic boring hunting area levels 15-35 mobs
+*
+M 0     9750     15     9750    Loading Gener beasties
+M 0     9750     15     9751    Loading Gener beasties
+M 0     9750     15     9752    Loading Gener beasties
+M 0     9750     15     9753    Loading Gener beasties
+M 0     9750     15     9754    Loading Gener beasties
+M 0     9750     15     9755    Loading Gener beasties
+M 0     9750     15     9756    Loading Gener beasties
+M 0     9750     15     9757    Loading Gener beasties
+M 0     9750     15     9758    Loading Gener beasties
+M 0     9750     15     9759    Loading Gener beasties
+M 0     9750     15     9760    Loading Gener beasties
+M 0     9750     15     9761    Loading Gener beasties
+M 0     9750     15     9821    Loading Gener beasties
+M 0     9751     1     9770    Loading Mad Warrior
+M 0     9752     1     9779    Loading Mad Cleric
+M 0     9753     1     9789    Loading Mad Thief
+M 0     9754     1     9799    Loading Mad Psi
+M 0     9755     1     9789    Loading Mad Druid
+M 0     9756     1     9799    Loading Mad Ranger
+M 0     9757     1     9808    Loading Mad Mage
+M 0     9758     1     9818    Loading Mad Paladin
+M 0     9759     20     9774    Loading Mad Citizen
+M 0     9759     20     9774    Loading Mad Citizen
+M 0     9760     20     9774    Loading Mad Citizen
+M 0     9760     20     9774    Loading Mad Citizen
+M 0     9759     20     9784    Loading Mad Citizen
+M 0     9759     20     9784    Loading Mad Citizen
+M 0     9760     20     9784    Loading Mad Citizen
+M 0     9760     20     9784    Loading Mad Citizen
+M 0     9759     20     9794    Loading Mad Citizen
+M 0     9759     20     9794    Loading Mad Citizen
+M 0     9760     20     9794    Loading Mad Citizen
+M 0     9760     20     9794    Loading Mad Citizen
+M 0     9759     20     9804    Loading Mad Citizen
+M 0     9759     20     9804    Loading Mad Citizen
+M 0     9760     20     9804    Loading Mad Citizen
+M 0     9760     20     9804    Loading Mad Citizen
+M 0     9759     20     9813    Loading Mad Citizen
+M 0     9759     20     9813    Loading Mad Citizen
+M 0     9760     20     9813    Loading Mad Citizen
+M 0     9760     20     9813    Loading Mad Citizen
+M 0     9761     10     9761    Loading Mad Dog
+M 0     9761     10     9761    Loading Mad Dog
+M 0     9761     10     9761    Loading Mad Dog
+M 0     9761     10     9761    Loading Mad Dog
+M 0     9761     10     9761    Loading Mad Dog
+M 0     9761     10     9761    Loading Mad Dog
+M 0     9761     10     9761    Loading Mad Dog
+M 0     9761     10     9761    Loading Mad Dog
+M 0     9761     10     9761    Loading Mad Dog
+M 0     9761     10     9761    Loading Mad Dog
+M 0     9762     10     9758    Loading Mad Cow
+M 0     9762     10     9758    Loading Mad Cow
+M 0     9762     10     9758    Loading Mad Cow
+M 0     9762     10     9758    Loading Mad Cow
+M 0     9762     10     9758    Loading Mad Cow
+M 0     9763     1     9820    Loading Adull Lord
+G 1     9751     1          Giving Key to Lord
+X 0     9750     9815          Removing Chest
+O 0     9750     1     9815    Loading Chest
+P 1     9753     5     9750    Putting holy orb in chest
+P 2     9754     5     9750    Putting fire orb in chest
+P 3     9752     5     9750    Putting wand in chest
+X 0     9755     9750          remove range gate at beginning of zone
+O 0     9755     2     9750    load range gate at beginning of zone
+X 0     9755     9821          remove range gate at end of zone
+O 0     9755     2     9821    load range gate in 9821 - Ky
+S
