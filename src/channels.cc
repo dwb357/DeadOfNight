@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:23 $
-*  $Revision: 1.22 $
+*  $Date: 1998/12/15 22:13:42 $
+*  $Revision: 1.23 $
 */
 
 #include "config.h"
@@ -606,12 +606,12 @@ public:
 	if(!Channel::Filter(ch, vict, mess))
 	    return false;
 
-	struct CGuild* guild;
-    
 	if(!ch)
 	    return CGuild::FindGuild(vict) != 0;
 
-	return ((guild = CGuild::FindGuild(vict)) && guild->IsMember(ch));
+	CGuild* guild = CGuild::FindGuild(ch);
+
+	return guild && guild->IsMember(vict);
     }
 };
 

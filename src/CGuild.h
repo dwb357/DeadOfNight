@@ -30,6 +30,7 @@ public:
     static void		Kill(void);
     static void		AddGuild(CGuild* iGuild);
     static CGuild*	FindGuild(char_data* ch);
+    static CGuild*	SponsoredBy(char_data* ch);
     static CGuild*	FindGuild(const char* name);
     static CGuild*	FindGuild(int num);
     static void		InitGuilds(void);
@@ -44,6 +45,9 @@ public:
     // guild membership management
     int			IsMember(char_data* ch);
     int			Join(char_data* ch);
+
+    // what level is this person in this clan
+    int			Level(char_data* ch);
 
     // execute the "clan" command
     int			DoCommand(char_data* ch, char* argument, int cmd);

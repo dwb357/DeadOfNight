@@ -55,11 +55,7 @@ void CGuild::AddGuild(CGuild* iGuild)
 
 CGuild* CGuild::FindGuild(char_data* ch)
 {
-    for(GuildListIterator it = gGuilds.begin() ; it != gGuilds.end() ; it++)
-	if((*it)->IsMember(ch))
-	    return *it;
-
-    return NULL;
+    return FindGuild(ch->guild);
 }
 
 CGuild* CGuild::FindGuild(const char* name)
@@ -78,6 +74,18 @@ CGuild* CGuild::FindGuild(int num)
 {
     for(GuildListIterator it = gGuilds.begin() ; it != gGuilds.end() ; it++)
 	if((*it)->number == num)
+	    return *it;
+
+    return NULL;
+}
+
+CGuild* CGuild::SponsoredBy(char_data* ch)
+{
+    if(!IS_IMMORTAL(ch))
+	return NULL;
+
+    for(GuildListIterator it = gGuilds.begin() ; it != gGuilds.end() ; it++)
+	if(ss_match((*it)->sponsor, ch->name, TRUE))
 	    return *it;
 
     return NULL;
@@ -139,12 +147,24 @@ CGuild::~CGuild(void)
 
 int CGuild::IsMember(char_data* ch)
 {
-    return ch->guild == number;
+    return ((ch->guild == number) ||
+	    (IS_IMMORTAL(ch) && ss_match(Sponsor(), ch->name, TRUE)));
 }
 
 int CGuild::Join(char_data* ch)
 {
     ch->guild = number;
+    return 0;
+}
+
+int CGuild::Level(char_data* ch)
+{
+    if(ch->guild == number)
+	return ch->guild_level;
+
+    if(IS_IMMORTAL(ch) && ss_match(Sponsor(), ch->name, TRUE))
+	return maxlevel + 1;
+
     return 0;
 }
 
@@ -212,8 +232,8 @@ int CGuild::DoCommand(char_data* ch, char* argument, int cmd)
 void CGuild::DoEnlist(char_data* ch, char* argument)
 {
     char_data*	vict = get_char_room(argument, ch->in_room);
-    
-    if(ch->guild_level < enlist)
+
+    if(Level(ch) < enlist)
 	send_to_char("You can't do that\n\r", ch);
     else if(!vict)
 	send_to_char("You can't find them\n\r", ch);
@@ -242,13 +262,13 @@ void CGuild::DoEject(char_data* ch, char* argument)
 {
     char_data*	vict = get_char_room(argument, ch->in_room);
     
-    if(ch->guild_level < eject)
+    if(Level(ch) < eject)
 	send_to_char("You can't do that\n\r", ch);
     else if(!vict)
 	send_to_char("You can't find them\n\r", ch);
     else if(!IsMember(vict))
 	send_to_char("They're not in it\n\r", ch);
-    else if(ch->guild_level <= vict->guild_level)
+    else if(Level(ch) <= Level(vict))
 	send_to_char("They're more important than you are.\n\r", ch);
     else
     {
@@ -277,7 +297,7 @@ void CGuild::DoLevel(char_data* ch, char* argument)
     
     if(!buf[0])
 	print_ch(ch, "Your guild level is %d\n", ch->guild_level);
-    else if(ch->guild_level < level)
+    else if(Level(ch) < level)
 	send_to_char("You can't do that\n\r", ch);
     else if(level > maxlevel)
 	send_to_char("Illegal Level\n\r", ch);
@@ -289,9 +309,9 @@ void CGuild::DoLevel(char_data* ch, char* argument)
 	print_ch(ch, "%s is level %d\n\r", GET_IDENT(vict), vict->guild_level);
     else if((lev = atoi(argument)) < 1 || lev > maxlevel)
 	send_to_char("Illegal level\n\r", ch);
-    else if(vict->guild_level >= ch->guild_level)
+    else if(Level(vict) >= Level(ch))
 	send_to_char("They're more important than you are!\n\r", ch);
-    else if(lev >= ch->guild_level)
+    else if(lev >= Level(ch))
 	send_to_char("Stick to your limits buddy!\n\r", ch);
     else
     {
@@ -309,9 +329,7 @@ void CGuild::DoLevel(char_data* ch, char* argument)
 
 void CGuild::DoResign(char_data* ch, char* argument)
 {
-    print_log("%s has resigned from %s",
-	      GET_IDENT(ch),
-	      ss_data(Name()));
+    print_log("%s has resigned from %s", GET_IDENT(ch), ss_data(Name()));
 
     print_ch(ch, "You resign from %s\n\r", ss_data(Name()));
     
@@ -321,8 +339,9 @@ void CGuild::DoResign(char_data* ch, char* argument)
 
 void do_clan(struct char_data* ch, char* arg, int cmd)
 {
-    CGuild*	guild = CGuild::FindGuild(ch);
-    
+    CGuild*	guild = IS_IMMORTAL(ch) ? CGuild::SponsoredBy(ch) 
+					: CGuild::FindGuild(ch);
+
     if(!guild)
     {
 	send_to_char("You'll have to join one first.\n\r", ch);
