@@ -5,8 +5,8 @@
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2001/04/18 02:37:34 $
-*  $Revision: 1.57 $
+*  $Date: 2001/10/29 04:04:38 $
+*  $Revision: 1.57.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -304,7 +304,7 @@ void stop_follower(char_data *ch, bool expire)
     if(it != master->followers.end())
 	master->followers.erase(it);
 
-    master = 0;
+    ch->master = 0;
 
     REMOVE_BIT(ch->affected_by, AFF_CHARM | AFF_GROUP);
     REMOVE_BIT(ch->mob_act, ACT_TRAILING);
