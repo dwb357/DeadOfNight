@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:44 $
-*  $Revision: 1.62 $
+*  $Date: 2002/11/10 09:59:31 $
+*  $Revision: 1.63 $
 */
 
 #include "structs.h"
@@ -47,6 +47,10 @@ bool IsAnimal(char_data* ch);
 bool IsUndead(const char_data* ch);
 bool IsExtraPlanar(char_data* ch);
 bool IsVampire(const char_data* ch);
+bool IsBleedable(const char_data* ch);
+bool IsColdBlooded(const char_data* ch);
+bool IsBadBlooded(const char_data* ch);
+bool IsBloodless(const char_data* ch);
 
 bool LearnFromMistake(char_data* ch, int sknum, bool silent);
 int CheckMeditating(char_data* s);

@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2002/11/10 02:03:45 $						  *
-*  $Revision: 1.199 $							  *
+*  $Date: 2002/11/10 09:59:31 $						  *
+*  $Revision: 1.200 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -3129,4 +3129,97 @@ void randomize_mob(char_data* mob)
     mob->hitroll = mob->hitroll * random / 100;
     mob->damroll = mob->damroll * random / 100;
     ComputeExp(mob);
+}
+
+bool IsColdBlooded(const char_data *ch) {
+  switch(GET_RACE(ch)) {
+    case RACE_REPTILE:
+    case RACE_MARINE:
+    case RACE_AMPHIBIAN:
+    case RACE_DRAGON:
+    case RACE_SERPENT:
+      return true;
+    default:
+      return false;
+  }
+}
+
+
+bool IsBadBlooded(const char_data *ch) {
+  switch(GET_RACE(ch)) {
+    case RACE_INSECT:
+    case RACE_FLORA:
+    case RACE_SLIME:
+    case RACE_TREANT:
+      return true;
+    default:
+      return false;
+  }
+}
+
+bool IsBloodless(const char_data *ch) {
+  switch(GET_RACE(ch)) {
+    case RACE_ELEMENTAL:
+    case RACE_PLANAR:
+    case RACE_UNDEAD:
+    case RACE_UNDERWORLD:
+    case RACE_HEAVEN:
+    case RACE_GHOST:
+    case RACE_GOLEM:
+    case RACE_GARGOYLE:
+    case RACE_GITHYANKI:
+	return true;
+	break;
+    default:
+      return false;
+  }
+}
+
+bool IsBleedable(const char_data *ch) {
+  if( IsVampire(ch) ) return false;
+
+  switch(GET_RACE(ch)) {
+    case RACE_HUMAN:
+    case RACE_ELF:
+    case RACE_DWARF:
+    case RACE_HOBBIT:
+    case RACE_GNOME:
+    case RACE_LYCANTH:
+    case RACE_HALFELF:
+    case RACE_HALFORC:
+    case RACE_AVIAN:
+    case RACE_AMPHIBIAN:
+    case RACE_CARNIVORE:
+    case RACE_HERBIVORE:
+    case RACE_OMNIVORE:
+    case RACE_OGRE:
+    case RACE_GIANT:
+    case RACE_TROLL:
+    case RACE_ORC:
+    case RACE_GOBLIN:
+    case RACE_DRAGON:
+    case RACE_DROW:
+    case RACE_ENFAN:
+    case RACE_MINOTAUR:
+    case RACE_CYCLOPS:
+    case RACE_MINDFLAYER:
+    case RACE_SKEXIE:
+    case RACE_TROGLODYTE:
+    case RACE_GNOLL:
+    case RACE_QUICKLING:
+    case RACE_PATRYN:
+    case RACE_SARTAN:
+    case RACE_TYTAN:
+    case RACE_HALFBREED:
+    case RACE_KOBOLD:
+    case RACE_RODENT:
+    case RACE_HUMAAN:
+    case RACE_VAMPIRE:
+    case RACE_HALFOGRE:
+  	return true;
+ 	break;
+    default:
+	return false;
+	break;
+    }
 }

@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/12/05 16:38:23 $
+*  $Revision: 1.295 $
 */
 
 #include "system.h"
@@ -843,6 +843,20 @@ void make_corpse(char_data *ch) {
         corpse->weight = GET_WEIGHT(ch);
 
         corpse->char_name = ch->name;
+	if( IS_AFFECTED(ch,AFF_POISON) ) {
+	  SET_BIT( corpse->value[1], CONT_POISONED );
+	}
+        if( IsColdBlooded(ch) ) {
+          SET_BIT( corpse->value[1], CONT_COLDBLOOD );
+          SET_BIT( corpse->value[1], CONT_POISONED );
+        }
+        if( IsBadBlooded(ch) ) {
+          SET_BIT( corpse->value[1], CONT_BADBLOOD );
+          SET_BIT( corpse->value[1], CONT_POISONED );
+        }
+        if( IsBloodless(ch) ) {
+          SET_BIT( corpse->value[1], CONT_BLOODLESS );
+        }
     }
 
     if(GET_GOLD(ch)>0 &&

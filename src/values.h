@@ -4,9 +4,9 @@
 /* ************************************************************************
  * Copyright 1995-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/20 21:46:35 $
+*  $Revision: 1.64 $
 ************************************************************************* */
 
 // max level (this really should be set to 127)
@@ -252,6 +252,10 @@
 #define CONT_PICKPROOF      2
 #define CONT_CLOSED         4
 #define CONT_LOCKED         8
+#define CONT_POISONED      (1<<28)
+#define CONT_COLDBLOOD     (1<<29)
+#define CONT_BADBLOOD      (1<<30)
+#define CONT_BLOODLESS     (1<<31)
 
 /* The following defs are for room_data  */
 
@@ -518,6 +522,7 @@
 #define ACT_TRAILING  ((FLAGS)1<<26)  // trailing, not following
 #define ACT_CONCEN    ((FLAGS)1<<27)  // concentrating, limit action selection
 #define ACT_SWINDLER  ((FLAGS)1<<28)	// been caught swindling lately?
+#define ACT_BLOODLESS ((FLAGS)1<<29) // mob has no blood
 
 /* For players : const FLAGS */
 #define PLR_BRIEF     ((FLAGS)1<<0)
