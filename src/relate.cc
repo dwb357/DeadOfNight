@@ -2,8 +2,8 @@
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/07 08:27:40 $
-*  $Revision: 1.30 $
+*  $Date: 1999/06/07 18:29:12 $
+*  $Revision: 1.31 $
  */
 
 #include "config.h"
@@ -862,6 +862,19 @@ void affected_type::remove(void)
     }
 
     m_holder = NULL;
+}
+
+void affected_type::transfer(char_data* to, char_data* from)
+{
+    // move the caster if need be
+    if(from && m_caster == from->Ident())
+	m_caster = to->Ident();
+
+    // unaffect the old char
+    remove();
+
+    // affect the new char
+    apply(to);
 }
 
 void affected_type::affect(void)

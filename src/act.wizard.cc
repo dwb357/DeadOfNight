@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/06 19:04:23 $
-*  $Revision: 1.157 $
+*  $Date: 1999/06/06 20:13:28 $
+*  $Revision: 1.158 $
 ************************************************************************* */
 
 #include "config.h"
@@ -95,10 +95,7 @@ void trans_affects(char_data *from, char_data *to)
     affected_type *af;
 
     while((af = from->affected) != NULL)
-    {
-	af->remove();
-	af->apply(to);
-    }
+	af->transfer(to, from);
 }
 
 void do_reimburse(char_data *ch, char *argument, int cmd)

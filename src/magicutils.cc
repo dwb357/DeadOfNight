@@ -4,8 +4,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:33 $
-*  $Revision: 1.21 $
+*  $Date: 1999/03/05 06:56:09 $
+*  $Revision: 1.22 $
 */
 
 #include "config.h"
@@ -35,18 +35,18 @@ void SwitchStuff( char_data *giver, char_data *taker)
      *  taker
      */
   
-    for (j = 1; j< MAX_WEAR; j++) {
-	if (giver->equipment[j]) {
-	    obj = unequip_char(giver, j);
-	    obj_to_char(obj, taker);
-	}
-    }
-  
     while(!giver->carrying.empty())
     {
 	obj = giver->carrying.back();
 	obj_from_char(obj);
 	obj_to_char(obj, taker);
+    }
+  
+    for (j = 1; j< MAX_WEAR; j++) {
+	if (giver->equipment[j]) {
+	    obj = unequip_char(giver, j);
+	    obj_to_char(obj, taker);
+	}
     }
   
     /*

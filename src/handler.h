@@ -4,8 +4,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/08/16 04:09:46 $
-*  $Revision: 1.17 $
+*  $Date: 1999/03/05 06:56:07 $
+*  $Revision: 1.18 $
 ************************************************************************* */
 
 #include "events.h"
@@ -51,6 +51,7 @@ public:
     // (un)apply us to a character
     void			apply(char_data* ch);
     void			remove(void);
+    void			transfer(char_data* to, char_data* from = 0);
 
     // only for saving/restoring, unaffect us but don't take
     // us out of the list
