@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:11 $
-*  $Revision: 1.66 $
+*  $Author: smith $
+*  $Date: 2002/06/27 00:49:06 $
+*  $Revision: 1.67 $
  */
 
 #include "system.h"
@@ -138,8 +138,8 @@ int load_one_room(FILE *fl, room_data *rp) {
 
     extra_descr_data new_descr;
 
-    rp->name = fread_string(fl);
-    rp->description = fread_string(fl);
+    rp->name.fread(fl);
+    rp->description.fread(fl);
 
     ptr = fgets(buf, sizeof(buf), fl);
 
@@ -298,8 +298,8 @@ int setup_dir(FILE *fl, room_data* rp, int dir) {
     CREATE(exit, room_direction_data, 1);
     rp->dir_option[dir] = exit;
 
-    exit->general_description = fread_string(fl);
-    exit->keyword = fread_string(fl);
+    exit->general_description.fread(fl);
+    exit->keyword.fread(fl);
 
     ptr = fgets(buf, sizeof(buf), fl);
 
