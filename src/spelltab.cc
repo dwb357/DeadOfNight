@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/30 00:37:40 $
-*  $Revision: 1.49 $
+*  $Date: 1998/12/30 05:06:07 $
+*  $Revision: 1.50 $
  */
 
 #include "config.h"
@@ -297,7 +297,7 @@ void spell_info::do_area_attack(byte level, char_data* ch, int type)
     }
     
     CHAR_IN_LIST(victim, roomp->people)
-	if (!IS_IMMORTAL(victim) && !in_group(ch, victim))
+	if (!CanHurt(ch, victim) && !in_group(ch, victim))
 	    spell(level, ch, type, victim, 0);
     END;
 }

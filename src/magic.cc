@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1999/01/30 21:46:20 $
-*  $Revision: 1.123 $
+*  $Date: 1999/01/30 23:41:07 $
+*  $Revision: 1.124 $
 ************************************************************************* */
 
 #include "config.h"
@@ -276,7 +276,7 @@ void area_affect(int level, int dam, char_data *ch,
 	{
 	    int done = dam;
 		 
-	    if(IS_IMMORTAL(vict))
+	    if(!CanHurt(ch, vict))
 		send_to_char(
 			     "Some puny mortal tries to hurt you.\n\r", vict);
 	    else 
@@ -2231,11 +2231,18 @@ void spell_empathic_heal(byte level, char_data *ch, int type,
 
     if(ch != victim)
     {
-	GET_ALIGNMENT(ch) += (30 * will_heal) / GET_HIT(ch);
-	if(GET_ALIGNMENT(ch) > 1000)
-	    GET_ALIGNMENT(ch) = 1000;
-	else if(GET_ALIGNMENT(ch) < -1000)
-	    GET_ALIGNMENT(ch) = -1000;
+	if(IS_GOOD(victim) || IS_NEUTRAL(victim))
+	{
+	    GET_ALIGNMENT(ch) += (30 * will_heal) / GET_HIT(ch);
+	    if(GET_ALIGNMENT(ch) > 1000)
+		GET_ALIGNMENT(ch) = 1000;
+	}
+	else if(IS_EVIL(victim))
+	{
+	    GET_ALIGNMENT(ch) -= (30 * will_heal) / GET_HIT(ch);
+	    if(GET_ALIGNMENT(ch) < -1000)
+		GET_ALIGNMENT(ch) = -1000;
+	}
     }
 }
 
@@ -3237,7 +3244,7 @@ void spell_poison_gas(byte level, char_data *ch, int type,
     CHAR_IN_LIST(vict, real_roomp(ch->in_room)->people)
 	if (ch!=vict && !in_group(ch,vict))
 	{
-	    if(IS_IMMORTAL(vict))
+	    if(!CanHurt(ch, vict))
 		send_to_char( "Some puny mortal tries to hurt you.\n\r", vict);
 	    else
 	    {

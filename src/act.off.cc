@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:20 $
-*  $Revision: 1.24 $
+*  $Date: 1999/01/03 08:25:55 $
+*  $Revision: 1.25 $
  ************************************************************************* */
 
 #include "config.h"
@@ -60,7 +60,7 @@ void do_hit(struct char_data *ch, char *argument, int cmd)
     {
 	send_to_char("You can not attack players until you reach level 5.\n\r", ch);
     }
-    else if (IS_IMMORTAL(victim) && !IS_IMMORTAL(ch))
+    else if(!CanHurt(ch, victim))
     {
 	send_to_char("Leave the gods alone.\n\r", ch);
     }

@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1999/01/01 02:47:00 $
-*  $Revision: 1.49 $
+*  $Date: 1999/01/23 06:49:46 $
+*  $Revision: 1.50 $
  ************************************************************************* */
 
 #include "config.h"
@@ -810,10 +810,8 @@ bool spell_target(struct char_data* ch,
 				   at them. */
     {
 	if((*tar_char != ch) &&
-	   IS_IMMORTAL(*tar_char) &&
-	   IS_SET(targets, TAR_VIOLENT) &&
-	   ((GET_MAX_LEVEL(*tar_char) >= GET_MAX_LEVEL(ch)) ||
-	    !IS_IMMORTAL(ch)))
+	   !CanHurt(ch, *tar_char) &&
+	   IS_SET(targets, TAR_VIOLENT))
 	{
 	    send_to_char("Leave the gods alone!\r\n", ch);
 	    return FALSE;

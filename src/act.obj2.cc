@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/27 22:09:49 $
-*  $Revision: 1.41 $
+*  $Date: 1999/01/31 06:04:55 $
+*  $Revision: 1.42 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1157,6 +1157,7 @@ int remove_equip(char_data* ch, int index, int verbose)
 	send_to_char("You can't let go of it, it must be CURSED!\n\r", ch);
 	return 0;
     }
+
     if(missile && IS_OBJ_STAT(missile, ITEM_NODROP) && !IS_IMMORTAL(ch))
     {
 	send_to_char("The missile is CURSED!  You can't let go of either.\n\r",

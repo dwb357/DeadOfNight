@@ -6,8 +6,8 @@
 *  Usage: Utility macros                                                  *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:48 $
-*  $Revision: 1.31 $
+*  $Date: 1998/12/26 05:25:42 $
+*  $Revision: 1.32 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -260,6 +260,14 @@ void WAIT_STATE(struct char_data* ch, int cycle);
 
 #define IS_IMMORTAL(ch)	(IS_PC(ch) ? IS_GOD(ch) : \
                          IS_SET((ch)->mob_act, ACT_IMMORTAL))
+
+inline bool CanHurt(char_data* ch, char_data* vict)
+{
+    if(!IS_IMMORTAL(vict))
+	return true;
+
+    return GET_TRUST(ch) && GET_TRUST(ch) >= GET_TRUST(vict);
+}
 
 int IS_POLICE(struct char_data* ch);
 

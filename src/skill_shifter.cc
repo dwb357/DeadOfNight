@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/09 19:54:15 $
-*  $Revision: 1.44 $
+*  $Date: 1998/11/18 02:16:29 $
+*  $Revision: 1.45 $
 */
 #include "config.h"
 
@@ -583,7 +583,7 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
 	send_to_char("Shift into what?\n\r",ch);
 	return;
     }
-    else if(IS_IMMORTAL(target))
+    else if(!CanHurt(ch, target))
     {
 	send_to_char("Leave the gods alone\n\r", ch);
 	return;

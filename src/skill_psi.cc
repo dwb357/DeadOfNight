@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/28 10:20:03 $
-*  $Revision: 1.29 $
+*  $Date: 1999/01/26 07:22:59 $
+*  $Revision: 1.30 $
 */
 #include "config.h"
 
@@ -797,7 +797,7 @@ void do_brainstorm (struct char_data *ch, char *arg, int cmd)
     rp = real_roomp(ch->in_room);
     CHAR_IN_LIST(vict, rp->people)
 	if(ch!=vict && !in_group(ch,vict)) {
-	    if(IS_IMMORTAL(vict))
+	    if(!CanHurt(ch, vict))
 		send_to_char( "Some puny mortal tries to hurt you.\n\r", vict);
 	    else {
 		if (IsImmune(ch, IMM_PSIONIC))

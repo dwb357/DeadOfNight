@@ -2,8 +2,8 @@
   Various utilities for handling traps
 *
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:08:46 $
-*  $Revision: 1.13 $
+*  $Date: 1998/11/05 01:33:16 $
+*  $Revision: 1.14 $
 */
 
 #include "config.h"
@@ -144,7 +144,7 @@ void FindTrapDamage( char_data *v, obj_data *i)
 
 void TrapDamage(char_data *v, int damtype, int amnt, obj_data *t)
 {
-    amnt = SkipImmortals(v, amnt);
+    amnt = SkipImmortals(v, NULL, amnt);
     if (amnt == -1) {
 	return;
     }

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/02/07 23:57:04 $
-*  $Revision: 1.183 $
+*  $Date: 1999/02/08 01:17:41 $
+*  $Revision: 1.184 $
 */
 
 #include "config.h"
@@ -55,7 +55,6 @@
 void DamageStuff(char_data *v, int type, int dam);
 void BreakLifeSaverObj(char_data *ch);
 int BrittleCheck(char_data *ch, int dam);
-int SkipImmortals(char_data *v, int amnt);
 int Getw_type(int type);
 int Getw_type(obj_data* obj);
 void MakeScrap(char_data *ch, obj_data *obj, int dam_type);
@@ -1761,7 +1760,7 @@ void FireShieldCheck(char_data* ch, char_data* v,
     if(!IS_AFFECTED(ch, AFF_FIRESHIELD) || !dam)
 	return;
 
-    dam = SkipImmortals(v, dam);
+    dam = SkipImmortals(v, ch, dam);
     
     dam = PreProcDam(v, SPELL_FIRESHIELD, dam);
 
@@ -1828,7 +1827,8 @@ void DamageMessages(char_data *ch, char_data *v, int dam,
 	    for(j=1,messages=fight_messages[i].msg;(j<nr)&&(messages);j++)
 		messages=messages->next;
 	
-	    if(!IS_NPC(v) && IS_IMMORTAL(v)) {
+	    
+	    if(!CanHurt(ch, v)) {
 		if(v != ch)
 		    act(messages->god_msg.attacker_msg, 
 			FALSE, ch, weapon, v, TO_CHAR);
@@ -2119,7 +2119,7 @@ int damage(char_data *ch, char_data *victim,
     if(DamCheckDeny(ch, victim, attacktype))
 	return(FALSE);
 
-    dam = SkipImmortals(victim, dam);
+    dam = SkipImmortals(victim, ch, dam);
 
     if(!DamDetailsOk(ch, victim, dam, attacktype))
 	return(FALSE);
@@ -3291,19 +3291,9 @@ int GetItemDamageType(int type)
   
 }
 
-int SkipImmortals(char_data *v, int amnt)
+int SkipImmortals(char_data *v, char_data* ch, int amnt)
 {
-  /* You can't damage an immortal! */
-  
-  if(IS_IMMORTAL(v) && !IS_NPC(v)) 
-    amnt = 0;
-  
-  /* special type of monster */		
-  if(IS_SET(v->mob_act, ACT_IMMORTAL)) {
-    amnt = -1;
-  }
-  return(amnt);
-  
+    return (ch ? CanHurt(ch, v) : IS_IMMORTAL(v)) ? amnt : 0;
 }
 
 

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/23 23:16:47 $
-*  $Revision: 1.52 $
+*  $Date: 1999/01/26 07:22:59 $
+*  $Revision: 1.53 $
 */
 #include "config.h"
 
@@ -620,7 +620,8 @@ void do_animal_friendship(struct char_data *ch, char *argument,int command)
     return;
   }
 
-  if(IS_IMMORTAL(target)) {
+  if(!CanHurt(ch, target))
+  {
       send_to_char("Leave the gods alone\n\r", ch);
       return;
   }

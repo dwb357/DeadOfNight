@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/10 04:06:12 $
-*  $Revision: 1.13 $
+*  $Date: 1999/01/22 07:30:31 $
+*  $Revision: 1.14 $
 */
 #include "config.h"
 
@@ -119,7 +119,7 @@ void do_bleed(char_data *ch, char* args, int cmdNo)
     }
 
     // can't bleed immortals...
-    if(IS_IMMORTAL(vict))
+    if(!CanHurt(ch, vict))
     {
 	send_to_char("Leave the gods alone.\n\r", ch);
 	return;
