@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1995/11/13 18:59:12 $
-*  $Revision: 1.3 $
+*  $Date: 1995/11/16 23:36:57 $
+*  $Revision: 1.4 $
 */
 #include "config.h"
 
@@ -32,8 +32,35 @@
 #include "act.h"
 #include "opinion.h"
 #include "spell_util.h"
+#include "timers.h"
+#include "util_mem.h"
 
 /*** ranger skills ***/ 
+struct craft_stage
+{
+    int			duration;
+    int			skill;
+    int			mana;
+    char*		start_to_char;
+    char*		start_to_room;
+    char*		fail_to_char;
+    char*		fail_to_room;
+    char*		succ_to_char;
+    char*		succ_to_room;
+};
+
+struct craft_event
+{
+    event_t		event;
+    CHARACTER		player;
+    craft_stage*	stage;
+    struct obj_data*	result;
+};
+
+void start_craft(craft_event*	event,
+		 struct char_data* ch, 
+		 craft_stage* stage, 
+		 struct obj_data* result);
  
 void do_hunt (struct char_data *ch, char *argument, int command)
 {
@@ -427,184 +454,241 @@ void do_craft(struct char_data *ch, char *arg, int cmd)
   else if (!str_cmp(buf, "bow"))
     do_bowyery(ch,arg,cmd);
   else {
-    send_to_char("Cmon chief, select between: arrow & bow.\n\r",ch);
+    send_to_char("C'mon chief, select between: arrow & bow.\n\r",ch);
     return;
   }
 
 }   
 
+
+
+void craft_proc(event_t* e, long now)
+{
+    craft_event*	event = (craft_event*) e;
+    craft_stage*	stage = event->stage;
+    struct char_data*	ch;
+
+    if(!(ch = FindChar(event->player)))
+    {
+	extract_obj(event->result);
+	event_free(e);
+	return;
+    }
+    
+    if(now)			// called from event code
+    {
+	if(number(1, 100) < ch->skills[stage->skill].learned)
+	{
+	    send_to_char(stage->succ_to_char, ch);
+	    act(stage->succ_to_room, TRUE, ch, 0, 0, TO_ROOM);
+
+	    stage = ++event->stage; // next stage
+	    
+	    if(!stage->skill)	// done?
+	    {
+		obj_to_char(event->result, ch);
+		return;
+	    }
+	}
+	else
+	{
+	    send_to_char(stage->fail_to_char, ch);
+	    act(stage->fail_to_room, TRUE, ch, 0, 0, TO_ROOM);
+	    LearnFromMistake(ch, stage->skill, 0);
+
+	    ch->timers[CRAFT_TIMER] = 0;
+	    extract_obj(event->result);
+	    event_free(e);
+	}
+    }
+
+    start_craft(event, ch, stage, event->result);
+}
+
+void start_craft(craft_event*	event,
+		 struct char_data* ch, 
+		 craft_stage* stage, 
+		 struct obj_data* result)
+{
+    if(!event)
+    {
+	CREATE(event, craft_event, 1);
+	event->player = ch->myIdent;
+	event->stage = stage;
+	event->result = result;
+	ch->timers[CRAFT_TIMER] = (event_t*) event;
+    }
+    
+    if(stage->mana)
+    {
+	if(stage->mana > GET_MANA(ch))
+	{
+	    send_to_char("You don't have the energy to finish", ch);
+
+	    ch->timers[CRAFT_TIMER] = 0;
+	    extract_obj(event->result);
+	    event_free((event_t*) event);
+	}
+	use_mana(ch, stage->mana);
+    }
+
+    send_to_char(stage->start_to_char, ch);
+    act(stage->start_to_room, TRUE, ch, 0, 0, TO_ROOM);
+    
+    WAIT_STATE(ch, stage->duration + 1);
+    event_queue_pulse((event_t*) event, next_pulse(stage->duration),
+		      craft_proc, NULL);
+}
+
+
 void do_fletchery(struct char_data *ch, char *argument, int command)
 {
+    static craft_stage	fletchery_stages[] =
+    {
+	{
+	    PULSE_VIOLENCE * 2,	SKILL_FLETCHERY,	10,
 
-  struct obj_data *obj, *temp;
-  int item =-1;
+	    "You look for something sturdy with which to make arrows.\n\r",
+	    "$n begins looking carefully at the surrounding trees",
 
-  if (!can_do(ch, SKILL_FLETCHERY, FALSE))
-    return;
+	    "You can't seem to find anything sturdy enough.\n\r",
+	    "$n grunts and places $s hands on $s hips in exasperation.",
 
-  if (real_roomp(ch->in_room)->sector_type != SECT_FOREST) {
-    send_to_char("Yeah, and while your at it go play a nice merc MUD...try a forest dope.\n\r", ch);
-    return;
-  }
+	    "You find an acceptable branch and begin crafting your arrow.\n\r",
+	    "$n picks a long, slender branch and begins crafting $s arrow."
+	    },
+	{
+	    PULSE_VIOLENCE,		SKILL_FLETCHERY,	10,
 
-  /* Let's force the people to have "components" for the arrow */
-  if (!ch->equipment[HOLD]) {
-    send_to_char("You need to hold some feathers to make arrows.",ch);
-    return;
-  }
+	    "You try to attach the fletching to the shaft...\n\r",
+	    "$n begins binding the fletching to the shaft...",
+
+	    "You break your carefully picked shaft.\n\r",
+	    "$n breaks the shaft, and throws the broken stick to the ground.",
+
+	    "You craft a fine arrow.\n\r",
+	    "$n smoothes the feathers and inspects $s newly made arrow."
+	    },
+	{
+	    0,			0,			0
+	    }
+    };
+
+    struct obj_data *obj;
+
+    if (!can_do(ch, SKILL_FLETCHERY, FALSE))
+	return;
+
+    if (real_roomp(ch->in_room)->sector_type != SECT_FOREST) 
+    {
+	send_to_char("You think you'd have better luck in a forest.\n\r", ch);
+	return;
+    }
+
+    /* Let's force the people to have "components" for the arrow */
+    if (!(obj = ch->equipment[HOLD]) || ObjVnum(obj) != 6658)
+    {
+	send_to_char("You need to hold some feathers to make arrows.\n\r",ch);
+	return;
+    }
   
-  temp = unequip_char(ch, HOLD);
-  if (temp) {
-    obj_to_char(temp, ch);
-    if (ObjVnum(temp) != 6658) {
-      send_to_char("Feathers usually work best...try holding feathers so you can use them.", ch);
-      return;
-    }
-    obj_from_char(temp);
-    extract_obj(temp);
-  } else {
-    log("Serious screwup in do_fletchery");
-    return;
-  }
+    extract_obj(obj);
 
-  /* Stage one: finding and crafting the shaft */
-  charge_mana(ch, SKILL_FLETCHERY, TRUE);
-  send_to_char("You look around, trying to find something sturdy with which to make arrows.\n\r",ch);
-  act("$n begins looking carefully at the surrounding trees, searching for something.",TRUE,ch,0,0,TO_ROOM);
-  if(number(1,101) > ch->skills[SKILL_FLETCHERY].learned) {
-    send_to_char("You can't seem to find anything sturdy enough to construct the shaft.\n\r",ch);
-    act("$n grunts and places $s hands on $s hips in exasperation.",TRUE,ch,0,0,TO_ROOM);
-    LearnFromMistake(ch, SKILL_FLETCHERY, 0);
-    return;
-  } else {
-    send_to_char("You find an acceptable branch and begin crafting your arrow.\n\r",ch);
-    act("$n picks a long, slender branch off the ground and begins crafting $s arrow.",TRUE,ch,0,0,TO_ROOM);
-   }    
-    /* Stage two: finishing off the arrow */
-    charge_mana(ch, SKILL_FLETCHERY, TRUE);
-    send_to_char("You try to attach the fletching to the shaft...",ch);
-    act("$n begins binding the fletching to the shaft...",TRUE,ch,0,0,TO_ROOM);
-    if(number(1,101) > ch->skills[SKILL_FLETCHERY].learned) {
-      send_to_char("and end up breaking it instead.\n\r",ch);
-      act("$n fumbles, breaking the shaft, and throws the broken stick to the ground.",TRUE,ch,0,0,TO_ROOM);
-      LearnFromMistake(ch,SKILL_FLETCHERY,1);
-      return;
-    } else {
-      send_to_char("and do a jolly good job of it.\n\r",ch);
-      act("$n smoothes the feathers lightly and inspects $s newly made arrow.",TRUE,ch,0,0,TO_ROOM);
-    }
-
-    item = 6659;
-    obj = make_object(item, VIRTUAL);
-    if(!obj) {
-      log("Serious screwup in do_fletchery");
-      return; 
+    /* build the final result */
+    if(!(obj = make_object(6659, VIRTUAL)))
+    {
+	log("Serious screwup in do_fletchery");
+	return; 
     }
 
     obj->cost_per_day = GET_MAX_LEVEL(ch);
     obj->cost = GET_MAX_LEVEL(ch);
-    obj->value[0] = (70 - (GET_MAX_LEVEL(ch)*(ch->skills[SKILL_FLETCHERY].learned/100)));
-    obj->value[1] = 3 + ((GET_MAX_LEVEL(ch)/10) * (ch->skills[SKILL_FLETCHERY].learned/100));
+    obj->value[0] = 70 - 
+	GET_MAX_LEVEL(ch) * ch->skills[SKILL_FLETCHERY].learned / 100;
+    obj->value[1] = 3 +
+	GET_MAX_LEVEL(ch) * ch->skills[SKILL_FLETCHERY].learned / 1000;
     obj->value[2] = obj->value[1];
     obj->value[3] = 1;
-    if(number(1,3) == 1) {
-      obj->value[1] -=number(1,2);
-      obj->value[2] -=number(1,2);
-      send_to_char("Suddenly you notice that the arrow is slightly warped.\n\r",ch);
-      act("$n growls in anger as they seem to notice something about the arrow.",TRUE,ch,0,0,TO_ROOM);
-    }
 
-  obj_to_char(obj, ch);
-  WAIT_STATE(ch, PULSE_VIOLENCE*3);
+    // drag out the actual construction
+    start_craft(0, ch, fletchery_stages, obj);
 }
 
 void do_bowyery(struct char_data *ch, char *argument, int command)
 {
-  struct obj_data *obj;
-  int item =-1;
-  int num =0;
+    static craft_stage	bow_stages[] = 
+    {
+	{
+	    PULSE_VIOLENCE,	SKILL_BOWYERY,		10,
 
-  if (!can_do(ch, SKILL_BOWYERY, FALSE))
-    return;
+	    "You begin to search for an appropriate tree.\n\r",
+	    "$n begins searching through the woods for something.",
 
-  if (real_roomp(ch->in_room)->sector_type != SECT_FOREST) {
-    send_to_char("What are you going to do, make a bow out of stone?\n\r", ch);
-    return;
-  }
+	    "You can't seem to find an appropriate tree.\n\r",
+	    "$n stomps around in disgust.",
 
-  /* Let's break this up into stages and make them succeed a number of times
-     to actually craft this bow. */
-  
-  /* Stage one: finding the wood */
-  charge_mana(ch, SKILL_BOWYERY, TRUE);
-  num += 2;
-  if (number(1,101) > ch->skills[SKILL_BOWYERY].learned) {
-    send_to_char("You can't seem to find any materials to craft the bow from.\n\r", ch);
-    act("$n looks around at the trees and shrugs $s shoulders in confusion.",TRUE, ch, 0, 0, TO_ROOM);
-    LearnFromMistake(ch, SKILL_BOWYERY, 0);
-    WAIT_STATE(ch, PULSE_VIOLENCE*num);
-    return;
-  } else {
-      send_to_char("You carefully look around and pick out an appropriate limb.\n\r", ch);
-      act("$n slides $s hands lovingly over a nearby tree and carefully cuts off a long limb from its trunk.",TRUE,ch,0,0,TO_ROOM);
+	    "You carefully look around and pick out an appropriate limb.\n\r",
+	    "$n slides $s hands carefully cuts a long limb from its trunk."
+	},
+
+	{
+	    PULSE_VIOLENCE,	SKILL_BOWYERY,		10,
+
+	    "You begin bending the wood into the proper shape...\n\r",
+	    "$n carefully wets the wood and begins bending it.",
+
+	    "The wood shatters into splinters!\n\r",
+	    "$n gasps in suprise as the limb suddenly shatters!",
+	    
+	    "You slowly bend the limb into the proper shape.\n\r",
+	    "$n smiles broadly as they bend the limb into the proper shape."
+	    },
+      
+	{
+	    PULSE_VIOLENCE,	SKILL_BOWYERY,		10,
+
+	    "You take a length of catgut and begin stringing the bow...\n\r",
+	    "$n takes a length of catgut and begins stringing the bow.",
+
+	    "The string snaps and the bow is ruined!\n\r",
+	    "The string suddenly snaps and the bow is ruined!",
+
+	    "You carefully string the bow and admire your craftsmanship!\n\r",
+	    "$n slowly runs $s hands over the bow, feeling its quality."
+	},
+	{
+	    0,			0,			0
+	    }
+    };
+    struct obj_data *obj;
+
+    if (!can_do(ch, SKILL_BOWYERY, FALSE))
+	return;
+
+    if (real_roomp(ch->in_room)->sector_type != SECT_FOREST) 
+    {
+	send_to_char("What are you going to do, make a bow out of stone?\n\r", 
+		     ch);
+	return;
     }
 
-  /* Stage two: bending and crafting the wood */
-  charge_mana(ch, SKILL_BOWYERY, TRUE);
-  num +=2;
-  send_to_char("You begin bending the wood into the proper shape...\n\r",ch);
-  act("$n carefully wets the wood with some water from $s canteen.",TRUE,ch,0,0,TO_ROOM);
-  act("$n begins bending the limb into shape.",TRUE,ch,0,0,TO_ROOM);
-  if (number(1,101) > ch->skills[SKILL_BOWYERY].learned) {
-    send_to_char("The wood shatters into splinters!\n\r",ch);
-    act("$n gasps in suprise as the limb suddenly shatters during $s effort!",TRUE,ch,0,0,TO_ROOM);
-    LearnFromMistake(ch, SKILL_BOWYERY, 0);
-    WAIT_STATE(ch, PULSE_VIOLENCE*num);
-    return;
-  } else {
-      send_to_char("You slowly bend the limb into the proper shape.\n\r",ch);
-      act("$n smiles broadly as they bend the supple limb into the proper shape.",TRUE,ch,0,0,TO_ROOM);
+    if(!(obj = make_object(6657, VIRTUAL)))
+    {
+	log("Serious screwup in do_bowyery.");
+	return;
     }
 
-  /* Stage three: stringing the bow */
-  charge_mana(ch, SKILL_BOWYERY, TRUE);
-  num +=2;
-  send_to_char("You draw a length of catgut from your belt pouch and begin stringing the bow...\n\r", ch);
-  act("$n draws a length of catgut from $s belt pouch and begins stringing the bow.",TRUE,ch,0,0,TO_ROOM);
-  if (number(1,101) > ch->skills[SKILL_BOWYERY].learned) {
-    send_to_char("The string snaps and the bow is ruined!\n\r",ch);
-    act("The string suddenly snaps and the bow is ruined!",TRUE,ch,0,0,TO_ROOM);
-    LearnFromMistake(ch, SKILL_BOWYERY, 0);
-    WAIT_STATE(ch, PULSE_VIOLENCE*num);
-    return;
-  } else {
-      send_to_char("You carefully string the bow and admire your craftsmanship!\n\r", ch);
-      act("$n slowly runs $s hands over the bow, feeling its quality and shape.",TRUE,ch,0,0,TO_ROOM);
-    }
+    obj->cost_per_day = GET_MAX_LEVEL(ch) * 100;
+    obj->value[0] = GET_STR(ch);
+    obj->value[1] = MIN(GET_STR(ch),
+			GET_MAX_LEVEL(ch) * ch->skills[SKILL_BOWYERY].learned
+			/ 500);
+    obj->value[2] = obj->value[1];
+    obj->value[3] = 1;
 
-  WAIT_STATE(ch, PULSE_VIOLENCE*num);
-  item = 6657;
-  obj = make_object(item, VIRTUAL);
-  if (!obj) {
-    log("Serious screwup in do_bowyery.");
-    return;
-  }
+    obj->weight = 7 + number(1, 3);
 
-  obj->cost_per_day = GET_MAX_LEVEL(ch) * 100;
-  obj->value[0] = GET_STR(ch);
-  obj->value[1] = MIN(GET_STR(ch),(GET_MAX_LEVEL(ch) / 5) * (ch->skills[SKILL_BOWYERY].learned / 100));
-  obj->value[2] = MIN(GET_STR(ch),(GET_MAX_LEVEL(ch) / 5) * (ch->skills[SKILL_BOWYERY].learned / 100));
-  obj->value[3] = 1;
-  obj->weight = 7 + number(1, 3);
-  if (number(1,3) == 1) {
-    obj->value[1] = MIN(1, (obj->value[1] - number(1,3)));
-    obj->value[2] = MIN(1, (obj->value[2] - number(1,3)));
-    send_to_char("You seem to notice a small knot in the wood that looks like it weakens the bow.\n\r", ch); 
-    act("$n peers closely at the bow and grumbles as they seem to notice something.",TRUE,ch,0,0,TO_ROOM);
-  }
-
-  obj_to_char(obj, ch);
-  
+    start_craft(0, ch, bow_stages, obj);
 }  
 
 
