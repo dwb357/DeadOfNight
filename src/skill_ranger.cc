@@ -1,7 +1,7 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
+*  $Author: smith $
 */
 #include "system.h"
 
@@ -695,7 +695,7 @@ int track(char_data *ch) {
 
     if (vict ? ch->in_room == vict->in_room
             : ch->in_room == ch->hunt_info->dest) {
-        if(vict->mob_act & ACT_LURKER)
+        if(vict && vict->mob_act & ACT_LURKER)
             send_to_char("##You have lost the trail!\n\r", ch);
         else
             send_to_char("##You have found your target!\n\r",ch);
