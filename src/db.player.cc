@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:25 $
-*  $Revision: 1.124 $
+*  $Date: 2001/12/26 09:55:03 $
+*  $Revision: 1.124.2.1 $
  */
 
 
@@ -1264,7 +1264,7 @@ char_data* ReadPlayer(PlayerDir* pd, int flags)
 	SpaceForSkills(ch);
 	
 	status = read_player(ch, fp, flags);
-
+        char_to_world(ch);
 	fclose(fp);
 	
 	if((status == 8) || (status == 15))

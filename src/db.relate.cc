@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/25 14:03:42 $
-*  $Revision: 1.49.2.1 $
+*  $Date: 2001/12/26 09:55:03 $
+*  $Revision: 1.49.2.2 $
  */
 
 #include "config.h"
@@ -495,15 +495,15 @@ void obj_to_char(obj_data *object, char_data *ch)
 /* take an object from a char */
 void obj_from_char(obj_data *object)
 {
-    char_data* carrier = FindChar(object->carried_by);
-
     if (!object) {
 	log("No object to be take from char.");
 	abort();
     }
+
+    char_data* carrier = FindChar(object->carried_by);
   
     if (!carrier) {
-	log("this object is not carried by anyone");
+	print_log("%s object is not carried by anyone",OBJ_NAME(object));
 	abort();
     }
   
