@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:20 $
-*  $Revision: 1.3 $
+*  $Date: 1997/03/08 04:47:34 $
+*  $Revision: 1.4 $
 */
 #include "config.h"
 
@@ -22,6 +22,7 @@
 #include "comm.h"
 #include "fight.h"
 #include "util_str.h"
+#include "timers.h"
 
 bool SkillSave (int clss,struct char_data *ch,struct char_data *target)
 {
@@ -60,6 +61,13 @@ int can_do(struct char_data *ch, int skill, bool quiet)
     struct spell_info *ability;
     int x, flag=FALSE;
  
+    if(ch->timers[CRAFT_TIMER])
+    {
+	if(!quiet)
+	    send_to_char("You're way too busy right now.\n\r", ch);
+	return false;
+    }
+
     if (IS_AFFECTED(ch, AFF_CHARM) && (skill != SKILL_DUAL_WIELD))
     {
 	if(!quiet)
