@@ -805,6 +805,8 @@ D0
 ~
 ~
 3 0 7955
+P
+house -limited=50 -normal=18 mo
 S
 #7984
 A bedroom~
@@ -1036,7 +1038,7 @@ use~
 0 0 0 0
 1 200000 1
 #7953
-mortal key 2146~
+mo mortal key 2146~
 a Pangaean key~
 A key of Pangaean make lies here.
 ~
