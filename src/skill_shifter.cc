@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/25 15:44:19 $
-*  $Revision: 1.15 $
+*  $Date: 1997/06/28 01:52:06 $
+*  $Revision: 1.16 $
 */
 #include "config.h"
 
@@ -424,7 +424,7 @@ char_data* shift_mob(char_data* ch, char_data* target)
 	    update_pos(ch);
 	    if(GET_POS(ch) == POSITION_DEAD)
 	    {
-		die(ch);
+		DamageEpilog(target, ch);
 		return NULL;
 	    }
 	}

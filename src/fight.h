@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1995/11/19 06:45:16 $
-*  $Revision: 1.4 $
+*  $Date: 1996/04/18 23:18:41 $
+*  $Revision: 1.5 $
 */
 
 int MissileDamage(struct char_data *ch, struct char_data *victim,
@@ -47,6 +47,7 @@ int SetVictFighting(struct char_data *ch, struct char_data *v);
 int SetCharFighting(struct char_data *ch, struct char_data *v);
 void DamageMessages( struct char_data *ch, struct char_data *v, int dam,
 		    int attacktype);
+int DamageEpilog(struct char_data *ch, struct char_data *victim);
 int is_charging(struct char_data* charger, struct char_data* chargee);
 void stop_charging(struct char_data* charger);
 void set_charging(struct char_data* ch, struct char_data* targ, int dir);

@@ -3,9 +3,9 @@
 *  Usage : Other commands.                                                *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1997/07/03 04:29:24 $
-*  $Revision: 1.39 $
+*  $Author: dwb $
+*  $Date: 1997/07/09 22:31:29 $
+*  $Revision: 1.40 $
 ************************************************************************* */
 
 #include "config.h"
@@ -212,7 +212,7 @@ void do_quit(struct char_data *ch, char *argument, int cmd)
   
     if (GET_POS(ch) < POSITION_STUNNED) {
 	send_to_char("You die before your time!\n\r", ch);
-	die(ch);
+	DamageEpilog(NULL, ch);
 	return;
     }
   

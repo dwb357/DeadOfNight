@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/08/07 22:29:50 $
-*  $Revision: 1.102 $
+*  $Date: 1997/08/12 02:14:55 $
+*  $Revision: 1.103 $
 */
 
 #include "config.h"
@@ -1105,42 +1105,9 @@ void die(struct char_data *ch)
 {
     struct char_data *pers;
     int i, clss, lev;
-    struct room_data* rp = real_roomp(ch->in_room);
 
-    if (IS_AFFECTED(ch, AFF_LIFE_PROT)) 
-    {
-	BreakLifeSaverObj(ch);
-	return;
-    }
-
-    if(rp && IS_SET(rp->room_flags, NO_DEATH))
-    {
-	int	location;
-	    
-	GET_HIT(ch) = 1;
-	    
-	act("$n disappears in a searing burst of flame.",
-	    TRUE, ch, NULL, NULL, TO_ROOM);
-	send_to_char("Your world shifts in a burst of flame.\n\r", ch);
-	    
-	if(!(location = GET_HOME(ch)))
-	    location = ROOM_RECALL;
-	if(!real_roomp(location))
-	{
-	    print_log("NO_DEATH recall %s to %d\n",
-		      GET_NAME(ch), location);
-	}
-	else
-	{
-	    char_from_room(ch);
-	    char_to_room(ch, location);
-	    act("$n suddenly appears in a puff of smoke!",
-		TRUE, ch, 0, 0, TO_ROOM);
-	    do_look(ch, "", 15);
-	}
-
-	return;
-    }
+    act("$n is dead! R.I.P.", TRUE, ch, 0, 0, TO_ROOM);
+    act("You are dead!  Sorry...", FALSE, ch, 0, 0, TO_CHAR);
 
     if((pers = pop_character(ch)) != 0)
     {
@@ -1786,8 +1753,6 @@ void DamageMessages( struct char_data *ch, struct char_data *v, int dam,
 	    FALSE, v, 0, 0, TO_CHAR);
 	break;
     case POSITION_DEAD:
-	act("$n is dead! R.I.P.", TRUE, v, 0, 0, TO_ROOM);
-	act("You are dead!  Sorry...", FALSE, v, 0, 0, TO_CHAR);
 	break;
     
     default:			/* >= POSITION SLEEPING */
@@ -1819,6 +1784,46 @@ void DamageMessages( struct char_data *ch, struct char_data *v, int dam,
     }
 }
 
+int LifeSavers(struct char_data* ch)
+{
+    struct room_data* rp = real_roomp(ch->in_room);
+
+    if (IS_AFFECTED(ch, AFF_LIFE_PROT)) 
+    {
+	BreakLifeSaverObj(ch);
+    }
+    else if(rp && IS_SET(rp->room_flags, NO_DEATH))
+    {
+	int	location;
+	    
+	GET_HIT(ch) = 1;
+	update_pos(ch);
+
+	act("$n disappears in a searing burst of flame.",
+	    TRUE, ch, NULL, NULL, TO_ROOM);
+	send_to_char("Your world shifts in a burst of flame.\n\r", ch);
+	    
+	if(!(location = GET_HOME(ch)))
+	    location = ROOM_RECALL;
+	if(!real_roomp(location))
+	{
+	    print_log("NO_DEATH recall %s to %d\n",
+		      GET_NAME(ch), location);
+	}
+	else
+	{
+	    char_from_room(ch);
+	    char_to_room(ch, location);
+	    act("$n suddenly appears in a puff of smoke!",
+		TRUE, ch, 0, 0, TO_ROOM);
+	    do_look(ch, "", 15);
+	}
+    }
+    else 
+	return 0;
+
+    return 1;
+}
 
 int DamageEpilog(struct char_data *ch, struct char_data *victim)
 {
@@ -1828,22 +1833,28 @@ int DamageEpilog(struct char_data *ch, struct char_data *victim)
 	if (victim->fighting)
 	    stop_fighting(victim);
   
-    if (GET_POS(victim) == POSITION_DEAD)
-    {
-	if(!IS_PC(victim))
-	{
-	    OccurToMob(victim, ch, occurDeath, 0, NULL);
-	    OccurToMob(ch, victim, occurKill, 0, NULL);
-	    
-	    death_exp(ch, victim);
-	}
-	else
-	    death_cries(ch, victim);
-    }
+    if(GET_POS(victim) == POSITION_DEAD)
+	LifeSavers(victim);
 
     if(GET_POS(ch) == POSITION_DEAD)
+	LifeSavers(ch);
+
+    if(ch && (ch != victim))
     {
-	if(ch != victim)
+	if(GET_POS(victim) == POSITION_DEAD)
+	{
+	    if(!IS_PC(victim))
+	    {
+		OccurToMob(victim, ch, occurDeath, 0, NULL);
+		OccurToMob(ch, victim, occurKill, 0, NULL);
+	    
+		death_exp(ch, victim);
+	    }
+	    else
+		death_cries(ch, victim);
+	}
+
+	if(GET_POS(ch) == POSITION_DEAD)
 	{
 	    if(!IS_PC(ch))
 	    {
@@ -1863,7 +1874,7 @@ int DamageEpilog(struct char_data *ch, struct char_data *victim)
 	dead = 1;
     }
     
-    if(GET_POS(ch) == POSITION_DEAD)
+    if(ch && GET_POS(ch) == POSITION_DEAD)
 	die(ch);
 
     return dead;
@@ -2662,8 +2673,8 @@ void BreakLifeSaverObj( struct char_data *ch)
 	    }
 	}
     }
-    if (found) {
-
+    if (found) 
+    {
 	/*
 	 *  break the fucker.
 	 */
@@ -2689,6 +2700,10 @@ void BreakLifeSaverObj( struct char_data *ch)
 		      GET_NAME(ch), location);
 	    location = ROOM_RECALL;
 	}
+
+	/* zap 'em */
+	GET_HIT(ch) = 1;
+	update_pos(ch);
 
 	/* a location has been found. */
 

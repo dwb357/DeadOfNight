@@ -5,9 +5,9 @@
 *         Controls earthquakes now too.                                   *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
-*  $Author: egreen $							  *
-*  $Date: 1996/05/17 20:34:42 $						  *
-*  $Revision: 1.13 $							  *
+*  $Author: dwb $							  *
+*  $Date: 1996/11/30 06:02:28 $						  *
+*  $Revision: 1.14 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -189,7 +189,7 @@ void another_hour(int mode)
 			    update_pos(mob);
 			    if(GET_POS(mob)==POSITION_DEAD) {
 				sprintf(buf,"### %s was just killed in the earthquake!\n\r", GET_NAME(mob));
-				die(mob);
+				DamageEpilog(NULL, mob);
 				send_to_all(buf);
 			    }
 			}

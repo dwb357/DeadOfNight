@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/07/25 20:40:43 $
-*  $Revision: 1.61 $
+*  $Date: 1997/07/26 06:24:29 $
+*  $Revision: 1.62 $
 */
 
 #include "config.h"
@@ -1773,7 +1773,7 @@ int StatTeller(struct char_data* targ, struct char_data *ch,
 		    FALSE, ch, 0, 0, TO_ROOM);
 		act("$n sucks the last of your body away",
 		    FALSE, targ, 0, ch, TO_VICT);
-		die(ch);
+		DamageEpilog(targ, ch);
 	    }
 	    ch->hit -= 10;
 	    return TRUE;
@@ -2316,7 +2316,8 @@ int trapper(struct char_data* targ, struct char_data *ch,
 	    act("$n has suffocated inside $N!",
 		FALSE, tch, 0, targ, TO_ROOM);
 	    act("$n is dead!", FALSE, tch, 0, targ, TO_ROOM);
-	    die(tch);
+	    GET_POS(tch) = POSITION_DEAD;
+	    DamageEpilog(ch, tch);
 	}
 	return(TRUE);
     }
