@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:34 $
-*  $Revision: 1.83 $
+*  $Date: 2002/12/12 13:30:39 $
+*  $Revision: 1.84 $
  ************************************************************************* */
 
 #include "system.h"
@@ -255,7 +255,7 @@ bool RawMove(char_data *ch, int dir)
 	    {
                 if(!IS_AFFECTED(mount, AFF_FLYING))
 		{
-                    if(!IS_AFFECTED(mount, AFF_WATERBREATH))
+                    if(Breaths(mount) && !IS_AFFECTED(mount,AFF_WATERBREATH))
 		    {
 			ring_log(NULL, "~RawMove(%s, %d): mount !WATERBREATH\n",
 				 GET_NAME(ch).c_str(), dir);
@@ -263,7 +263,7 @@ bool RawMove(char_data *ch, int dir)
 "Your mount would have to fly or swim to go there.\n\r", ch);
                         return false;
                     }
-                    if(!IS_AFFECTED(ch, AFF_WATERBREATH))
+                    if(Breaths(ch) && !IS_AFFECTED(ch, AFF_WATERBREATH))
 		    {
 			ring_log(NULL, "~RawMove(%s, %d): !WATERBREATH\n",
 				 GET_NAME(ch).c_str(), dir);
@@ -283,7 +283,7 @@ bool RawMove(char_data *ch, int dir)
                         has_boat = true;
 		} END;
 
-                if (!has_boat && !IS_AFFECTED(ch, AFF_WATERBREATH))
+                if (Breaths(ch) && !has_boat && !IS_AFFECTED(ch, AFF_WATERBREATH))
 		{
 		    ring_log(NULL, "~RawMove(%s, %d): no boat\n",
 			     GET_NAME(ch).c_str(), dir);
@@ -330,7 +330,7 @@ bool RawMove(char_data *ch, int dir)
 	    (to_here->sector_type == SECT_UNDERWATER))
 	{
 	    ring_log(NULL, "underwater movement\n");
-            if (!IS_AFFECTED(ch,AFF_WATERBREATH))
+            if (Breaths(ch) && !IS_AFFECTED(ch,AFF_WATERBREATH))
 	    {
 		ring_log(NULL, "~RawMove(%s, %d): !gills\n",
 			 GET_NAME(ch).c_str(), dir);
@@ -338,7 +338,7 @@ bool RawMove(char_data *ch, int dir)
                 return false;
             }
 
-            if ((mount = FindChar(MOUNTED(ch))) &&
+            if ((mount = FindChar(MOUNTED(ch))) && Breaths(mount) &&
 		!IS_AFFECTED(mount, AFF_WATERBREATH))
 	    {
 		ring_log(NULL, "~RawMove(%s, %d): mount !gills\n",

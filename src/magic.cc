@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/12/12 13:30:44 $
-*  $Revision: 1.175 $
+*  $Date: 2002/12/25 05:17:28 $
+*  $Revision: 1.176 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1033,6 +1033,11 @@ void spell_water_breath(SPELL_ARGS) {
     char_data* victim = dynamic_cast<char_data*>(target);
     assert(ch && victim);
     assert(level >= 0);
+
+    if (!Breaths(victim)) {
+        send_to_char("No point, they don't breath!\n\r", ch);
+        return;
+    }
 
     if(IS_AFFECTED(victim, AFF_WATERBREATH))
         return;

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/12/12 08:52:21 $
-*  $Revision: 1.241 $
+*  $Author: smith $
+*  $Date: 2002/12/12 13:30:40 $
+*  $Revision: 1.242 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1458,9 +1458,11 @@ void do_stat(COMMAND_ARGS) {
         sb.printf("\n\rAlign[%d]  Chosen Align[%d]  Practices[%d]\n\r",
                   GET_ALIGNMENT(k),
                   GET_CHOSEN_ALIGNMENT(k), k->spells_to_learn);
-
+        enable_affects(k, false);
         sb.printf("Birth:  %s\r", ctime(&k->birth));
-        sb.printf("Logon:  %s\r", ctime(&k->logon));
+        enable_affects(k, true);
+        sb.printf("Fake Birth:  %s\r", ctime(&k->birth));
+        sb.printf("Last Save Time:  %s\r", ctime(&k->logon));
 
 #if 0
 #define SECSPERMIN	60

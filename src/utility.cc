@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: sedmonds $							  *
-*  $Date: 2002/12/10 22:38:21 $						  *
-*  $Revision: 1.201 $							  *
+*  $Author: smith $							  *
+*  $Date: 2002/12/12 13:30:50 $						  *
+*  $Revision: 1.202 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -3195,5 +3195,25 @@ bool IsBleedable(const char_data *ch) {
     default:
 	return false;
 	break;
+    }
+}
+
+bool Breaths(const char_data* ch) {
+// take care of vampires first.
+    if( IsVampire(ch) ) return true;
+
+// list those that dont - shorter list.
+    switch(GET_RACE(ch)) {
+    case RACE_GHOST:
+    case RACE_GOLEM:
+    case RACE_SLIME:
+    case RACE_HEAVEN:
+    case RACE_UNDERWORLD:
+    case RACE_UNDEAD:
+        return false;
+        break;
+    default:
+        return true;
+        break;
     }
 }

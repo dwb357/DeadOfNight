@@ -4,9 +4,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2002/12/10 22:38:21 $
-*  $Revision: 1.64 $
+*  $Author: smith $
+*  $Date: 2002/12/12 13:30:50 $
+*  $Revision: 1.65 $
 */
 
 #include "structs.h"
@@ -51,6 +51,7 @@ bool IsBleedable(const char_data* ch);
 bool IsColdBlooded(const char_data* ch);
 bool IsBadBlooded(const char_data* ch);
 bool IsBloodless(const char_data* ch);
+bool Breaths(const char_data* ch);
 
 bool LearnFromMistake(char_data* ch, int sknum, bool silent);
 int CheckMeditating(char_data* s);
