@@ -1377,7 +1377,7 @@ The creature has the head of a bull and the lower body of a man.
 #OBJECTS
 #6200
 staff witch~
-staff~
+a staff~
 The staff of witches has been discarded here.
 ~
 ~
@@ -1388,7 +1388,7 @@ A
 12 20
 #6201
 belt shiny~
-A Shiny Belt~
+a shiny belt~
 The Ancient Belt is lying here.
 ~
 ~
@@ -1401,7 +1401,7 @@ A
 18 1
 #6202
 key fleece~
-key~
+a key~
 A fleece key has been discarded here.
 ~
 ~
@@ -1410,7 +1410,7 @@ A fleece key has been discarded here.
 1 0 -1
 #6203
 fleece cloak golden~
-The Golden Fleece~
+some golden fleece~
 A fine piece of golden wool is lying here.
 ~
 ~
@@ -1423,7 +1423,7 @@ A
 3 1
 #6204
 crown strange medusa~
-A crown~
+a crown~
 A strange crown
 ~
 ~
@@ -1436,7 +1436,7 @@ A
 40 3
 #6205
 sabre fine pirate~
-A sabre~
+a sabre~
 A fine sabre is lying here.
 ~
 ~
@@ -1449,7 +1449,7 @@ A
 9 2
 #6206
 shield buckler pirate~
-A buckler~
+a buckler~
 A buckler is lying here
 ~
 ~
@@ -1462,7 +1462,7 @@ A
 5 1
 #6207
 bracelet minotaur~
-A bracelet~
+a bracelet~
 A worn bracelet has been left here.
 ~
 ~

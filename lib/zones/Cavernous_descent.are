@@ -2395,7 +2395,7 @@ RustMonster
 #OBJECTS
 #5350
 symbol holy dwarven silver~
-dwarven holy symbol~
+a dwarven holy symbol~
 A silver holy symbol lies here on the ground
 ~
 ~
@@ -2462,7 +2462,7 @@ a crystal clear potion lies here.
 1 3000 950
 #5357
 bone~
-A large leg bone~
+a large leg bone~
 A large leg bone rests on the ground.
 ~
 crush~
@@ -2471,7 +2471,7 @@ crush~
 5 150 60
 #5358
 wand lightning blue silver~
-A silvery blue wand~
+a silvery blue wand~
 A silvery blue wand has been dropped in the dirt
 ~
 ~
@@ -2480,7 +2480,7 @@ A silvery blue wand has been dropped in the dirt
 1 80000 40000
 #5359
 arm rotted~
-A rotten arm~
+a rotten arm~
 A rotted arm floats lazily by your feet.
 ~
 ~
@@ -2547,7 +2547,7 @@ A
 40 2
 #5366
 spear stone~
-A stone spear~
+a stone spear~
 A spear with a stone head lies here.
 ~
 ~
@@ -2560,7 +2560,7 @@ A
 19 2
 #5367
 stone sword~
-A stone sword~
+a stone sword~
 A sword crafted of stone lies here.
 ~
 ~
@@ -2575,7 +2575,7 @@ A
 18 -3
 #5368
 crystal blade~
-The Crystal Blade~
+the Crystal Blade~
 A blade made from sharp crystal lies here, unclaimed.
 ~
 ~
@@ -2590,7 +2590,7 @@ A
 13 15
 #5369
 skull helm~
-The Skull Helm~
+the Skull Helm~
 A helmet fashioned from a human skull lies here.
 ~
 ~
@@ -2605,7 +2605,7 @@ A
 3 -4
 #5370
 ring rusty~
-A rusty ring~
+a rusty ring~
 An old rusty ring lies here in the dirt.
 ~
 ~
@@ -2634,7 +2634,7 @@ A small pile of mold dust sits here, waiting to be collected.
 1 1000 1000
 #5373
 claws margoyle~
-Margoyle claws~
+the Margoyle claws~
 A pair of sharp Margoyle claws is here, looking deadly.
 ~
 ~
@@ -2647,7 +2647,7 @@ A
 40 1
 #5374
 smokey potion~
-a smoky potion~
+a smokey potion~
 A smoky potion sits here.
 ~
 ~
@@ -2656,7 +2656,7 @@ A smoky potion sits here.
 1 20000 5000
 #5375
 pain wand~
-The wand of pain~
+the wand of pain~
 A wand engraved with runes of pain lies here.
 ~
 ~
@@ -2674,7 +2674,7 @@ A glowing potion rests here.
 1 25000 6000
 #5377
 armband mystic~
-The Mystic Armband~
+the Mystic Armband~
 A glowing armband lies here, why not take it?
 ~
 ~
@@ -2687,7 +2687,7 @@ A
 40 3
 #5378
 staff gnarled~
-A gnarled staff~
+a gnarled staff~
 An old, gnarled staff sits here.
 ~
 ~
@@ -2716,7 +2716,7 @@ A
 26 1
 #5381
 skull~
-A skull~
+a skull~
 A skull lies on the ground here
 ~
 ~
@@ -2725,7 +2725,7 @@ A skull lies on the ground here
 5 0 0
 #5382
 drow long sword longsword~
-A drow longsword~
+a drow longsword~
 A drow longsword lies here
 ~
 ~
@@ -2736,7 +2736,7 @@ A
 40 4
 #5383
 drow chain shirt~
-A drow chain shirt~
+a drow chain shirt~
 A drow chain shirt lies here
 ~
 ~
@@ -2756,7 +2756,7 @@ A pair of drow chain gauntlets lies here
 5 6000 1500
 #5385
 Crystal Sword~
-The Crystal Sword~
+the Crystal Sword~
 A transparent crystalline sword floats here.
 ~
 ~
@@ -2796,7 +2796,7 @@ A metal helm is lying here on the ground.
 8 500 70
 #5389
 ring opal~
-An Opal Ring~
+an Opal Ring~
 A ring with a stone that blends into the dirt has been left here.
 ~
 ~
@@ -2807,7 +2807,7 @@ A
 40 2
 #5390
 elf corpse~
-The corpse of an elven adventurer~
+the corpse of an elven adventurer~
 An elven adventurer's corpse, covered with bite marks, is here.  It has
 been slightly drained of blood.  Apparently the cave spiders didn't like
 the taste of elven blood very much.  It is fully equipped.
@@ -2836,7 +2836,7 @@ A collection of broken bones from past meals lies here.
 20 1 1
 #5393
 chartreuse potion~
-A chartreuse potion~
+a chartruese potion~
 A chartreuse potion is sitting here.
 ~
 ~
@@ -2845,7 +2845,7 @@ A chartreuse potion is sitting here.
 2 7900 1000
 #5394
 corpses pile~
-A pile of corpses~
+a pile of corpses~
 A pile of bloody mutilated corpses lay here rotting.
 ~
 ~

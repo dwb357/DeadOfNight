@@ -1405,8 +1405,8 @@ A two-handed sword lies here
 0 3 5 3
 30 850 150
 #6212
-Girdle jeweled~
-A Jeweled Girdle~
+girdle jeweled~
+a jeweled girdle~
 A Black Girdle studded with rubies is lying here
 ~
 ~
@@ -1419,7 +1419,7 @@ A
 17 -10
 #6213
 skin lion~
-A lion skin~
+a lion skin~
 The Skin of the Nemean Lion is lying here
 ~
 ~
@@ -1432,7 +1432,7 @@ A
 25 -1
 #6214
 green cloak scaly~
-A Green Cloak~
+a green cloak~
 The Scaly Green Dragon Cloak is lying here
 ~
 ~
@@ -1445,7 +1445,7 @@ A
 34 30
 #6215
 ring scaly~
-A Scaly Ring~
+a scaly ring~
 A Strange ring is lying here
 ~
 ~
@@ -1456,7 +1456,7 @@ A
 17 -20
 #6216
 club hercules~
-Giant Club~
+a giant club~
 A giant two headed club lies here
 ~
 ~

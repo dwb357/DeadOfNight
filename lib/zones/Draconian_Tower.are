@@ -493,7 +493,7 @@ D4
 You see a trap door.
 ~
 door trap trapdoor~
-1 -1 3001
+1 -1 31119
 S
 #4828
 Crossroads~
@@ -991,7 +991,7 @@ think it might be a good idea to leave her alone.
 #OBJECTS
 #4800
 spear jagged~
-A Jagged Spear~
+a Jagged Spear~
 A barbed spear has been left here.
 ~
 ~
@@ -1000,7 +1000,7 @@ A barbed spear has been left here.
 15 8000 100
 #4801
 dagger silver~
-A silver dagger~
+a silver dagger~
 A silver dagger is lying here.
 ~
 ~
@@ -1009,7 +1009,7 @@ A silver dagger is lying here.
 10 1000 200
 #4802
 knife tooth dragon~
-A Dragon's Tooth Knife~
+a Dragon's Tooth Knife~
 A dangerous looking knife made from a Dragon's Tooth has been left
 here.
 ~
@@ -1023,7 +1023,7 @@ A
 19 3
 #4803
 bracelet dragon~
-A Dragon Skin Bracelet~
+a Dragon Skin Bracelet~
 A Scaly Bracelet lies on the ground.
 ~
 ~
@@ -1036,7 +1036,7 @@ A
 13 10
 #4804
 belt silk black~
-A Black Silk Belt~
+a Black Silk Belt~
 A black belt made of the finest silk is hanging here.
 ~
 ~
@@ -1049,7 +1049,7 @@ A
 5 -1
 #4805
 treasure coins~
-A Huge Pile of Coins~
+a huge pile of coins~
 A Huge Pile of Coins
 ~
 ~
@@ -1074,7 +1074,7 @@ The note reads:
 ~
 #4807
 belt silk white~
-A White Silk Belt~
+a White Silk Belt~
 A white belt made of the finest silk is hanging here.
 ~
 ~
@@ -1087,7 +1087,7 @@ A
 1 1
 #4808
 bracelet platinum~
-A Platinum Bracelet~
+a Platinum Bracelet~
 A tarnished platinum bracelet has been dropped here.
 ~
 ~
@@ -1098,7 +1098,7 @@ A
 9 15
 #4809
 golden holy medallion symbol~
-A Holy Symbol~
+a Holy Symbol~
 A golden, holy medallion lies here.
 ~
 ~
@@ -1111,7 +1111,7 @@ A
 18 -1
 #4810
 robe black~
-A Plain Black Robe~
+a plain black robe~
 A black robe is hanging on a hook on the wall.
 ~
 ~
@@ -1183,7 +1183,7 @@ A steel key.
 1 1 -1
 #4816
 key ruby~
-A ruby key~
+a ruby key~
 A ruby key.
 ~
 ~
@@ -1268,7 +1268,7 @@ A powerful oak staff has been left here.
 5 10000 3000
 #4825
 mail scale~
-scale mail~
+some scale mail~
 A set of scale mail has been abandoned here.
 ~
 ~
@@ -1306,7 +1306,7 @@ A magenta potion.
 1 2000 100
 #4829
 sandals old~
-moth-eaten sandals~
+some moth-eaten sandals~
 An old pair of sandals is here.
 ~
 ~

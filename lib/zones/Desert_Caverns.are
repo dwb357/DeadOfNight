@@ -270,7 +270,7 @@ A small golden potion rests here.
 12 15 -1 -1
 1 5500 950
 #2172
-coins~
+treasure coins~
 a great pile of treasure~
 A great, gleaming pile of treasure lies at your feet.
 ~
@@ -280,7 +280,7 @@ A great, gleaming pile of treasure lies at your feet.
 0 0 0
 #2173
 scroll encrypted~
-An encrypted scroll~
+an encrypted scroll~
 An encrypted scroll lies at your feet.
 ~
 ~
@@ -307,7 +307,7 @@ A shiny golden key lies here.
 1 150 -1
 #2176
 gem ruby~
-A large ruby~
+a large ruby~
 A large ruby lies on the ground collecting dust.
 ~
 ~
@@ -316,7 +316,7 @@ A large ruby lies on the ground collecting dust.
 1 4000 -1
 #2177
 gem diamond~
-A glittering diamond~
+a glittering diamond~
 A glittering diamond lies at your feet.
 ~
 ~
@@ -325,7 +325,7 @@ A glittering diamond lies at your feet.
 1 9500 950
 #2178
 gem sapphire~
-A brilliant sapphire~
+a brilliant sapphire~
 A brilliant sapphire lies here twinkling.
 ~
 ~

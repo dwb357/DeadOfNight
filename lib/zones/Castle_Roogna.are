@@ -1298,7 +1298,7 @@ A blood red cross lies on the ground in the shape of a key.
 1 11110 -1
 #6432
 key ring cell~
-A large ring of cell keys~
+a large ring of cell keys~
 A loop with many keys dangling from it catches your eye on the ground.
 ~
 ~
@@ -1307,7 +1307,7 @@ A loop with many keys dangling from it catches your eye on the ground.
 1 10010 -1
 #6433
 key evil iron~
-A Huge Iron key~
+a Huge Iron key~
 A large iron key lies in the dirt giving off an evil presence.
 ~
 ~
@@ -1316,7 +1316,7 @@ A large iron key lies in the dirt giving off an evil presence.
 1 66660 -1
 #6434
 jet black shield~
-A Jet Black Shield~
+a Jet Black Shield~
 A shield as dark as midnight blends with the shadows.
 ~
 ~
@@ -1346,7 +1346,7 @@ A
 26 3
 #6436
 memory~
-A memory of days past~
+a memory of days past~
 You see a forgotten thought discarded on the ground.
 ~
 ~
@@ -1361,9 +1361,11 @@ A
 9 25
 A
 25 -1
+L
+40
 #6437
 regal robe king~
-A Regal Robe~
+a Regal Robe~
 A kingly robe lays crumpled on the ground.
 ~
 ~
@@ -1374,9 +1376,11 @@ A
 17 20
 A
 40 2
+L
+30
 #6438
 shield pallas kings~
-The Shield of Pallas~
+the Shield of Pallas~
 A disc-shaped shield lies face down at your feet.
 ~
 ~
@@ -1395,7 +1399,7 @@ A
 33 15
 #6439
 torch~
-A torch~
+a torch~
 A torch is mounted to the wall here, desperately trying to light the
 room.
 ~

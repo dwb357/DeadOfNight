@@ -1272,7 +1272,7 @@ It is about 50 feet long, and looks very dangerous.  Better flee!
 #OBJECTS
 #2009
 staff birch~
-a staff of cure light wounds~
+a staff made of birch~
 A birch staff has carelessly been left here.
 ~
 ~
@@ -1317,7 +1317,7 @@ A small silver vial rests here.
 1 3300 500
 #2014
 pick~
-A small mining pick~
+a small mining pick~
 A small mining pick made of what appears to be silver lies on the
 ground.
 ~
@@ -1330,7 +1330,7 @@ A
 A
 19 1
 #2015
-amulet con~
+amulet mushroom~
 the amulet~
 A mushroom shaped amulet lies on the ground.
 ~
